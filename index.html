@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORVUS — Daily Spot-the-Lie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="scanlines"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand" id="brand-home-btn" title="Return to Category Hub">
+        <span style="font-size:1.35rem;">🐦‍⬛</span>
+        <div>
+          <div class="brand-title">CORVUS</div>
+          <div class="brand-sub">Daily Spot-the-Lie Telemetry</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-vault" aria-label="Archive and Vault">📚 VAULT</button>
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle Sound">🔊 SFX: ON</button>
+        <button class="icon-btn" id="btn-help" aria-label="How to Play">? RULES</button>
+      </div>
+    </header>
+
+    <!-- VIEW: CATEGORY HUB -->
+    <main id="view-hub">
+      <section class="hero-card">
+        <div class="hero-mascot-wrap" id="hub-mascot"></div>
+        <div class="hero-info">
+          <h1>SPOT THE LIE. SOAR HIGHER.</h1>
+          <p>
+            Professor Corvus presents <strong>3 statements</strong>—two are ironclad facts, one is clever fiction.
+            Spot the lie before the <strong>25-second</strong> clock drains. Faster answers lift you higher!
+          </p>
+          <div class="telemetry-strip">
+            <div class="tele-pill">
+              <span class="label">Daily Flight</span>
+              <span class="val cyan" id="hub-puzzle-num">#001</span>
+            </div>
+            <div class="tele-pill">
+              <span class="label">Next Reset</span>
+              <span class="val" id="hub-countdown">--:--:--</span>
+            </div>
+            <div class="tele-pill">
+              <span class="label">Daily Streak</span>
+              <span class="val emerald" id="hub-streak">0 DAYS</span>
+            </div>
+            <div class="tele-pill">
+              <span class="label">Today's Total</span>
+              <span class="val gold" id="hub-total-score">0 PTS</span>
+            </div>
+            <div class="tele-pill">
+              <span class="label">Live Bank</span>
+              <span class="val cyan" id="hub-live-bank">84 PUZZLES</span>
+            </div>
+          </div>
+        </div>
+        <div class="speech-bubble" style="max-width: 240px;">
+          <span class="speaker">Prof. Corvus</span>
+          <span id="hub-quote">"Choose a flight path, scholar. Seven sharp lies await today!"</span>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <div class="section-title">SELECT FLIGHT CATEGORY</div>
+        <div class="section-meta" id="hub-date-label">7 QUESTIONS / CATEGORY / DAY</div>
+      </div>
+
+      <section class="category-grid" id="category-grid"></section>
+
+      <!-- Custom Category Forge -->
+      <section class="custom-forge-card">
+        <div>
+          <div style="font-family:var(--font-pixel); font-size:0.88rem; color:var(--violet); margin-bottom:4px;">✨ FORGE A CUSTOM CATEGORY</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Type any topic (e.g., Mythology, Marine Biology, 90s Movies) and Corvus will forge 7 fresh Spot-the-Lie puzzles!</div>
+        </div>
+        <div class="custom-forge-input-row">
+          <input type="text" id="custom-topic-input" class="text-input" placeholder="Enter any topic..." maxlength="40" />
+          <button class="btn btn-violet" id="btn-forge-custom" style="padding:10px 16px; font-size:0.76rem;">+ FORGE 7</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: GAMEPLAY -->
+    <section id="view-game" class="hidden">
+      <div class="game-layout">
+        <!-- Vertical Altitude Telemetry Sidebar -->
+        <aside class="altitude-panel">
+          <div class="alt-header">
+            <span class="alt-title">ALTITUDE</span>
+            <span class="alt-readout" id="alt-readout">0m</span>
+          </div>
+          <div class="alt-track-vertical" id="alt-track">
+            <div class="alt-band" style="top: 6%;"><span>7,000m</span><span>Starlight Apex</span></div>
+            <div class="alt-band" style="top: 26%;"><span>5,000m</span><span>Aurora Canopy</span></div>
+            <div class="alt-band" style="top: 52%;"><span>3,000m</span><span>Stratosphere</span></div>
+            <div class="alt-band" style="top: 74%;"><span>1,500m</span><span>Moonlit Clouds</span></div>
+            <div class="alt-band" style="top: 90%;"><span>0m</span><span>Rooftops</span></div>
+            <div class="alt-trail" id="alt-trail" style="height: 0px;"></div>
+            <div class="alt-raven-marker" id="alt-raven-marker" style="bottom: 10%;"></div>
+          </div>
+          <div class="alt-band-current" id="alt-zone-label">Library Rooftops</div>
+          <button class="btn btn-secondary" id="btn-back-hub" style="width:100%; font-size:0.72rem; padding:9px;">← CATEGORIES</button>
+        </aside>
+
+        <!-- Main Question Card -->
+        <div class="play-card">
+          <div class="play-top">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="cat-pill" id="play-cat-pill">⚛️ Physics</span>
+              <span class="mode-pill hidden" id="play-mode-pill">ENDLESS</span>
+              <span class="source-pill" id="play-source-pill">STARTER</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);" id="play-q-num">Q 1 / 7</span>
+              <div class="round-dots" id="round-dots"></div>
+            </div>
+          </div>
+
+          <div class="mascot-row">
+            <div id="play-mascot" style="flex-shrink:0;"></div>
+            <div class="speech-bubble" style="flex:1;">
+              <span class="speaker">Prof. Corvus</span>
+              <span id="play-corvus-msg">Inspect all three statements closely—only ONE is a lie.</span>
+            </div>
+          </div>
+
+          <div class="prompt-banner">
+            <div class="prompt-title">WHICH STATEMENT IS FALSE?</div>
+            <span class="live-pts" id="live-pts-pill">POTENTIAL: +100 PTS</span>
+          </div>
+
+          <div class="timer-wrap">
+            <div class="timer-meta">
+              <span style="color:var(--text-muted);">TIME REMAINING</span>
+              <span class="timer-readout" id="timer-readout">25.0s</span>
+            </div>
+            <div class="timer-track">
+              <div class="timer-fill" id="timer-fill"></div>
+            </div>
+          </div>
+
+          <div class="statements-list" id="statements-list"></div>
+
+          <div class="feedback-box hidden" id="feedback-box">
+            <div class="feedback-head">
+              <span class="tier-badge" id="feedback-tier">APEX CORVID</span>
+              <span class="pts-gain" id="feedback-pts">+100 PTS • +1,000m</span>
+            </div>
+            <div class="feedback-explain" id="feedback-explain"></div>
+            <div class="feedback-footer">
+              <button class="btn btn-primary" id="btn-next-q">NEXT QUESTION →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: FLIGHT SUMMARY -->
+    <section id="view-summary" class="hidden">
+      <div class="summary-card">
+        <div class="summary-hero">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div id="summary-mascot"></div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan);" id="summary-meta">DAILY #001 • PHYSICS</div>
+              <div class="rank-title" id="summary-rank">APEX STARLIGHT CORVID</div>
+            </div>
+          </div>
+          <div class="summary-actions">
+            <button class="btn btn-primary" id="btn-share">📋 SHARE RESULT</button>
+            <button class="btn btn-violet" id="btn-summary-practice">∞ FLY ENDLESS</button>
+            <button class="btn btn-secondary" id="btn-summary-hub">← ALL CATEGORIES</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="s-label">Total Score</div>
+            <div class="s-val gold" id="sum-score">0 / 700</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Peak Altitude</div>
+            <div class="s-val cyan" id="sum-alt">0m</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Accuracy</div>
+            <div class="s-val emerald" id="sum-acc">0 / 7</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Avg Speed</div>
+            <div class="s-val violet" id="sum-speed">0.0s</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div style="font-family:var(--font-pixel); font-size:0.82rem; color:var(--cyan);">FLIGHT TELEMETRY BY QUESTION</div>
+          <div class="chart-bars" id="summary-chart"></div>
+        </div>
+
+        <div>
+          <button class="btn btn-secondary" id="btn-toggle-log" style="width:100%; font-size:0.76rem;">▼ VIEW FLIGHT LOG (7 QUESTIONS)</button>
+          <div class="log-list hidden" id="summary-log" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="modal-help">
+    <div class="modal-card">
+      <h2>HOW TO PLAY CORVUS</h2>
+      <p>Professor Corvus challenges your sharpest instincts every day across <strong>6 categories</strong>.</p>
+      <ul>
+        <li><strong>Two Truths &amp; One Lie:</strong> Read all 3 statements and pick the <strong>ONE FALSE</strong> statement.</li>
+        <li><strong>25-Second Timer:</strong> Answer quickly to soar higher! Answering within the first 2.0s awards the full <strong>100 pts</strong>, then scales smoothly down to 20 pts.</li>
+        <li><strong>Altitude Telemetry:</strong> Every 1 point lifts Corvus <strong>10 meters</strong> into the night sky (max 700 pts = 7,000m Starlight Apex).</li>
+        <li><strong>7 Daily Questions:</strong> Everyone gets the same 7 questions per category each day. Finished? Fly an <strong>Endless Practice</strong> run anytime.</li>
+        <li><strong>Shortcuts:</strong> Press <code>1</code>, <code>2</code>, <code>3</code> to select a statement, and <code>Enter</code> or <code>Space</code> for the next question.</li>
+      </ul>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-primary" id="btn-close-help">GOT IT!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive & Vault Modal -->
+  <div class="modal-backdrop" id="modal-vault">
+    <div class="modal-card wide">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 style="margin-bottom:0;">📚 CORVUS ARCHIVE &amp; LIVE VAULT</h2>
+        <button class="icon-btn" id="btn-close-vault">✕ CLOSE</button>
+      </div>
+      <div class="vault-tabs">
+        <button class="vault-tab active" id="tab-vault-bank">LIVE BANK &amp; FORGE</button>
+        <button class="vault-tab" id="tab-vault-archive">PAST DAILY FLIGHTS</button>
+        <button class="vault-tab" id="tab-vault-api">⚙️ API SETTINGS</button>
+      </div>
+      <div id="vault-panel-bank"></div>
+      <div id="vault-panel-archive" class="hidden"></div>
+      <div id="vault-panel-api" class="hidden">
+        <div style="margin-bottom:14px;">
+          <label for="forge-engine-select" style="display:block; font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">Forge Engine Mode</label>
+          <select id="forge-engine-select" class="text-input" style="width:100%; cursor:pointer;">
+            <option value="auto">Auto (Gemini AI → Live Public Archives) — Recommended</option>
+            <option value="public">Live Public Archives Only (Zero Key: OpenTDB, Trivia API, Wikipedia)</option>
+            <option value="gemini">Gemini AI Only (BYOK / Custom Key)</option>
+          </select>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+          In <strong>Auto</strong> mode, if the Gemini API returns <code>HTTP 403 (Permission denied)</code> or no key is authorized, Professor Corvus automatically switches to <strong>Live Public Archives</strong> (OpenTDB, The Trivia API, and Wikipedia) with no API key required. You can also supply your own Gemini key from <code>aistudio.google.com/apikey</code> below.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="password" id="api-key-input" class="text-input" placeholder="Optional Gemini API Key (leave blank for default)" />
+          <button class="btn btn-primary" id="btn-save-apikey" style="padding:10px 14px; font-size:0.74rem;">SAVE KEY</button>
+          <button class="btn btn-secondary" id="btn-clear-apikey" style="padding:10px 14px; font-size:0.74rem;">RESET</button>
+        </div>
+        <div id="api-key-status" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forging Loader Modal -->
+  <div class="modal-backdrop" id="modal-forging">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="forge-loader-box">
+        <div id="forge-mascot"></div>
+        <div style="font-family:var(--font-pixel); font-size:0.95rem; color:var(--gold);" id="forge-title">FORGING FRESH PUZZLES...</div>
+        <div style="font-size:0.88rem; color:var(--text-muted); line-height:1.45;" id="forge-status">Corvus is scouting today's facts from the archive...</div>
+        <div class="forge-spinner" id="forge-spinner"></div>
+        <div id="forge-error-actions" class="hidden" style="display:flex; gap:10px; margin-top:6px;">
+          <button class="btn btn-primary" id="btn-forge-retry" style="padding:9px 16px; font-size:0.74rem;">↻ RETRY</button>
+          <button class="btn btn-secondary" id="btn-forge-cancel" style="padding:9px 16px; font-size:0.74rem;">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

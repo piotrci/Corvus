@@ -1,0 +1,1766 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+import { SoundFX } from "./audio.js";
+import { renderCorvusSVG } from "./mascot.js";
+import { CATEGORIES, TRIVIA_BANK } from "./trivia-bank.js";
+import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
+import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
+import { resizeCanvases, spawnParticles, animateVisuals } from "./visuals.js";
+
+/* =========================================================================
+       0. CLOUD STORAGE (FIRESTORE), LOCAL VAULT & GEMINI AI ENGINE
+       ========================================================================= */
+    const apiKey = ""; // Runtime-injected Gemini API key (do not validate or remove)
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'corvus-daily-app';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudReady = false;
+    let lastForgeRetryFn = null;
+
+    // Live expanding bank state (merged from Starter + Local + Cloud)
+    const liveBankByCat = {}; // catId -> array of { t:[s1,s2], f:lie, e:exp, tag, source }
+    const dailyFlightsArchive = {}; // `${date}__${catId}` -> { date, catId, catName, questions: [...] }
+    const seenFingerprints = new Set();
+
+    function getEffectiveApiKey() {
+      try {
+        const override = (localStorage.getItem('corvus_api_key_override') || '').trim();
+        return override || apiKey;
+      } catch {
+        return apiKey;
+      }
+    }
+
+    function getForgeEngineMode() {
+      try {
+        const mode = localStorage.getItem('corvus_forge_engine_v1');
+        if (['auto', 'public', 'gemini'].includes(mode)) return mode;
+      } catch {}
+      return 'auto';
+    }
+
+    function setForgeEngineMode(mode) {
+      try {
+        if (['auto', 'public', 'gemini'].includes(mode)) {
+          localStorage.setItem('corvus_forge_engine_v1', mode);
+        }
+      } catch {}
+    }
+
+    function loadLocalVault() {
+      try {
+        const savedCats = JSON.parse(localStorage.getItem('corvus_custom_categories_v1') || '[]');
+        if (Array.isArray(savedCats)) {
+          savedCats.forEach(c => {
+            if (c && c.id && !CATEGORIES.some(x => x.id === c.id)) {
+              CATEGORIES.push({ id: c.id, name: c.name, icon: c.icon || '✨', desc: c.desc || 'AI-forged custom flight path.', isCustom: true });
+            }
+          });
+        }
+        const savedBank = JSON.parse(localStorage.getItem('corvus_forged_bank_v1') || '{}');
+        if (savedBank && typeof savedBank === 'object') {
+          Object.entries(savedBank).forEach(([cid, puzzles]) => {
+            if (Array.isArray(puzzles)) mergePuzzlesIntoLiveBank(cid, puzzles);
+          });
+        }
+        const savedDaily = JSON.parse(localStorage.getItem('corvus_daily_archive_v1') || '{}');
+        if (savedDaily && typeof savedDaily === 'object') {
+          Object.entries(savedDaily).forEach(([k, entry]) => {
+            if (entry && Array.isArray(entry.questions)) dailyFlightsArchive[k] = entry;
+          });
+        }
+      } catch {}
+    }
+
+    function saveLocalCustomCategory(cat) {
+      try {
+        const savedCats = JSON.parse(localStorage.getItem('corvus_custom_categories_v1') || '[]');
+        if (!savedCats.some(x => x.id === cat.id)) {
+          savedCats.push(cat);
+          localStorage.setItem('corvus_custom_categories_v1', JSON.stringify(savedCats));
+        }
+      } catch {}
+    }
+
+    function saveLocalForgedBatch(catId, puzzles) {
+      try {
+        const savedBank = JSON.parse(localStorage.getItem('corvus_forged_bank_v1') || '{}');
+        const existing = Array.isArray(savedBank[catId]) ? savedBank[catId] : [];
+        const seen = new Set(existing.map(p => (p.f || '').toLowerCase().trim()));
+        puzzles.forEach(p => {
+          const k = (p.f || '').toLowerCase().trim();
+          if (k && !seen.has(k)) {
+            seen.add(k);
+            existing.push(p);
+          }
+        });
+        savedBank[catId] = existing;
+        localStorage.setItem('corvus_forged_bank_v1', JSON.stringify(savedBank));
+      } catch {}
+    }
+
+    function saveLocalDailyFlight(dailyKey, entry) {
+      try {
+        const savedDaily = JSON.parse(localStorage.getItem('corvus_daily_archive_v1') || '{}');
+        savedDaily[dailyKey] = entry;
+        localStorage.setItem('corvus_daily_archive_v1', JSON.stringify(savedDaily));
+      } catch {}
+    }
+    // Thinking-safe text extractor (skips parts where part.thought === true)
+    function extractTextFromGeminiResponse(data) {
+      const parts = data?.candidates?.[0]?.content?.parts;
+      if (!Array.isArray(parts) || !parts.length) return '';
+      const nonThought = parts.filter(p => p && p.thought !== true && typeof p.text === 'string');
+      const sourceParts = nonThought.length ? nonThought : parts.filter(p => p && typeof p.text === 'string');
+      return sourceParts.map(p => p.text).join('\n').trim();
+    }
+
+    // Robust JSON extractor & flexible validator
+    function parseAndValidateForgedPuzzles(rawText, catName, catId) {
+      let cleaned = String(rawText || '').trim();
+      // Strip markdown code fences if present
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch) cleaned = fenceMatch[1].trim();
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch {
+        // Fallback: locate outermost JSON array or object
+        const firstArr = cleaned.indexOf('[');
+        const lastArr = cleaned.lastIndexOf(']');
+        const firstObj = cleaned.indexOf('{');
+        const lastObj = cleaned.lastIndexOf('}');
+        let slice = '';
+        if (firstArr !== -1 && lastArr > firstArr && (firstObj === -1 || firstArr < firstObj)) {
+          slice = cleaned.slice(firstArr, lastArr + 1);
+        } else if (firstObj !== -1 && lastObj > firstObj) {
+          slice = cleaned.slice(firstObj, lastObj + 1);
+        }
+        if (!slice) throw new Error('Response did not contain valid JSON.');
+        parsed = JSON.parse(slice);
+      }
+
+      const rawList = Array.isArray(parsed)
+        ? parsed
+        : (Array.isArray(parsed?.questions) ? parsed.questions
+          : (Array.isArray(parsed?.puzzles) ? parsed.puzzles : []));
+
+      if (!rawList.length) throw new Error('No puzzles found in JSON response.');
+
+      const existingLies = new Set((liveBankByCat[catId] || []).map(p => (p.f || '').toLowerCase().trim()));
+      const valid = [];
+
+      for (const item of rawList) {
+        if (!item || !Array.isArray(item.statements)) continue;
+        const stmts = item.statements.map(s => String(s || '').trim()).filter(Boolean);
+        if (stmts.length !== 3) continue;
+
+        let rawIdx = item.lieIndex ?? item.falseIndex ?? item.false_index ?? item.answerIndex;
+        let lieIdx = Number.isInteger(Number(rawIdx)) ? Number(rawIdx) : -1;
+        if (lieIdx < 0 || lieIdx > 2) continue;
+
+        const lie = stmts[lieIdx];
+        const lieKey = lie.toLowerCase();
+        if (existingLies.has(lieKey)) continue;
+        existingLies.add(lieKey);
+
+        const truths = stmts.filter((_, i) => i !== lieIdx);
+        valid.push({
+          t: truths,
+          f: lie,
+          e: String(item.explanation || 'That statement was the clever fib!').trim(),
+          tag: String(item.topicTag || item.tag || catName).trim(),
+          source: 'AI-Forged'
+        });
+      }
+
+      if (valid.length < 3) {
+        throw new Error(`Only ${valid.length} valid unique puzzles parsed (need at least 3).`);
+      }
+      return valid.slice(0, 7);
+    }
+
+    // Tier 1: Resilient multi-model Gemini Forge helper (Dec 2026 active models)
+    async function callGeminiForge(catName, catId, count = 7, onProgress = null) {
+      const existing = (liveBankByCat[catId] || []).slice(-20).map(p => p.tag || p.f.slice(0, 42));
+      const avoidStr = existing.length ? `Avoid repeating these topics/lies: ${existing.join('; ')}.` : '';
+
+      const systemPrompt = `You are Professor Corvus, a witty trivia scholar creating "Two Truths and One Lie" puzzles for the category "${catName}".
+Every puzzle must have exactly 3 concise, interesting statements: 2 ironclad, verifiable facts and 1 subtle, plausible-sounding FALSE statement.
+Return strictly valid JSON only.`;
+
+      const userPrompt = `Generate ${count} brand-new, fact-checked Spot-the-Lie puzzles for "${catName}". ${avoidStr}
+Return a JSON object with a "questions" array of ${count} objects. Each object must have:
+- "statements": array of exactly 3 concise strings
+- "lieIndex": integer (0, 1, or 2) indicating which statement is FALSE
+- "explanation": 1-2 crisp sentences debunking the false statement
+- "topicTag": short 2-3 word topic label`;
+
+      const minimalSchema = {
+        type: "OBJECT",
+        properties: {
+          questions: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                statements: { type: "ARRAY", items: { type: "STRING" } },
+                lieIndex: { type: "INTEGER" },
+                explanation: { type: "STRING" },
+                topicTag: { type: "STRING" }
+              },
+              required: ["statements", "lieIndex", "explanation"]
+            }
+          }
+        },
+        required: ["questions"]
+      };
+
+      const models = [
+        'gemini-4-hydrogen',
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-3-flash-preview',
+        'gemini-3.6-flash'
+      ];
+
+      const key = getEffectiveApiKey();
+      let lastErrorMsg = 'Network error';
+
+      for (const model of models) {
+        for (const useSchema of [true, false]) {
+          const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: useSchema
+              ? { responseMimeType: "application/json", responseSchema: minimalSchema }
+              : { responseMimeType: "application/json" }
+          };
+
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+
+          for (let retry = 0; retry < 2; retry++) {
+            try {
+              if (onProgress) {
+                onProgress(`Corvus is consulting Gemini AI for "${catName}"...`);
+              }
+              const resp = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+
+              if (resp.status === 429 || resp.status === 503) {
+                lastErrorMsg = `HTTP ${resp.status} (rate limited / busy)`;
+                await new Promise(r => setTimeout(r, 1000 * Math.pow(2, retry)));
+                continue;
+              }
+
+              if (!resp.ok) {
+                let detail = '';
+                try {
+                  const errJson = await resp.json();
+                  detail = errJson?.error?.message ? `: ${errJson.error.message.slice(0, 90)}` : '';
+                } catch {}
+                lastErrorMsg = `HTTP ${resp.status}${detail}`;
+                if (resp.status === 403 || resp.status === 401) {
+                  throw new Error(lastErrorMsg);
+                }
+                break;
+              }
+
+              const data = await resp.json();
+              const text = extractTextFromGeminiResponse(data);
+              if (!text) {
+                lastErrorMsg = 'Empty model response';
+                break;
+              }
+
+              const puzzles = parseAndValidateForgedPuzzles(text, catName, catId);
+              return puzzles;
+            } catch (err) {
+              lastErrorMsg = err?.message || 'Network or JSON parse error';
+              if (lastErrorMsg.startsWith('HTTP 403') || lastErrorMsg.startsWith('HTTP 401')) {
+                throw new Error(lastErrorMsg);
+              }
+              break;
+            }
+          }
+          if (lastErrorMsg.startsWith('HTTP 404')) break;
+        }
+      }
+
+      throw new Error(lastErrorMsg);
+    }
+
+    /* =========================================================================
+       TIER 2: ZERO-KEY LIVE PUBLIC ARCHIVE FORGE (OpenTDB, Trivia API, Wikipedia)
+       ========================================================================= */
+    let lastOpenTdbFetchTime = 0;
+
+    function resolveOpenTdbCategories(catId, catName) {
+      const coreMap = {
+        physics: [17],
+        animals: [27],
+        tech: [18],
+        popculture: [11, 12, 14, 15],
+        history: [23],
+        space: [17]
+      };
+      if (coreMap[catId]) return coreMap[catId];
+
+      const n = (catName || '').toLowerCase();
+      const keywordMap = [
+        { k: ['myth', 'god', 'folklore', 'legend'], id: 20 },
+        { k: ['sport', 'football', 'soccer', 'basketball', 'baseball', 'olympic', 'tennis'], id: 21 },
+        { k: ['geo', 'country', 'capital', 'ocean', 'mountain', 'river', 'earth'], id: 22 },
+        { k: ['art', 'paint', 'sculpt', 'museum'], id: 25 },
+        { k: ['celeb', 'actor', 'star', 'hollywood'], id: 26 },
+        { k: ['car', 'vehicle', 'plane', 'train', 'ship', 'auto'], id: 28 },
+        { k: ['comic', 'marvel', 'dc', 'superhero'], id: 29 },
+        { k: ['anime', 'manga'], id: 31 },
+        { k: ['cartoon', 'animation', 'disney', 'pixar'], id: 32 },
+        { k: ['book', 'novel', 'author', 'literature'], id: 10 },
+        { k: ['math', 'number', 'algebra', 'geometry'], id: 19 },
+        { k: ['politic', 'government', 'president', 'law'], id: 24 },
+        { k: ['board game', 'chess', 'tabletop'], id: 16 },
+        { k: ['video game', 'gaming', 'nintendo', 'playstation', 'xbox'], id: 15 },
+        { k: ['film', 'movie', 'cinema', 'oscar'], id: 11 },
+        { k: ['music', 'song', 'band', 'singer', 'album'], id: 12 },
+        { k: ['tv', 'television', 'series', 'sitcom'], id: 14 },
+        { k: ['animal', 'bird', 'dog', 'cat', 'marine', 'ocean', 'wildlife', 'dinosaur'], id: 27 },
+        { k: ['tech', 'computer', 'coding', 'internet', 'ai', 'software'], id: 18 },
+        { k: ['science', 'physics', 'chem', 'bio', 'space', 'planet', 'astro'], id: 17 },
+        { k: ['history', 'ancient', 'war', 'empire', 'medieval'], id: 23 }
+      ];
+      for (const entry of keywordMap) {
+        if (entry.k.some(word => n.includes(word))) return [entry.id];
+      }
+      return [9]; // General Knowledge fallback
+    }
+
+    async function forgeFromOpenTDB(catName, catId, count = 7, onProgress = null) {
+      const catIds = resolveOpenTdbCategories(catId, catName);
+      const chosenCat = catIds[Math.floor(Math.random() * catIds.length)];
+
+      // Respect OpenTDB 5-second rate limit
+      const elapsed = Date.now() - lastOpenTdbFetchTime;
+      if (lastOpenTdbFetchTime > 0 && elapsed < 5100) {
+        if (onProgress) onProgress(`Syncing with Open Trivia DB for "${catName}"...`);
+        await new Promise(r => setTimeout(r, 5100 - elapsed));
+      }
+
+      if (onProgress) onProgress(`Fetching live True/False facts from Open Trivia DB for "${catName}"...`);
+      lastOpenTdbFetchTime = Date.now();
+
+      let results = [];
+      const urlWithCat = `https://opentdb.com/api.php?amount=30&type=boolean&encode=url3986&category=${chosenCat}`;
+      const resp = await fetch(urlWithCat);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.response_code === 0 && Array.isArray(data.results)) {
+          results = data.results;
+        }
+      }
+
+      // If category returned too few boolean items, supplement with general boolean pool
+      if (results.length < 9) {
+        await new Promise(r => setTimeout(r, 5100));
+        lastOpenTdbFetchTime = Date.now();
+        const resp2 = await fetch(`https://opentdb.com/api.php?amount=30&type=boolean&encode=url3986`);
+        if (resp2.ok) {
+          const data2 = await resp2.json();
+          if (data2.response_code === 0 && Array.isArray(data2.results)) {
+            results = results.concat(data2.results);
+          }
+        }
+      }
+
+      const existingLies = new Set((liveBankByCat[catId] || []).map(p => (p.f || '').toLowerCase().trim()));
+      const trues = [];
+      const falses = [];
+
+      for (const item of results) {
+        const qText = decodeURIComponent(item.question || '').trim();
+        const ans = decodeURIComponent(item.correct_answer || '').trim().toLowerCase();
+        if (!qText || qText.length < 18) continue;
+        if (ans === 'true') trues.push(qText);
+        else if (ans === 'false' && !existingLies.has(qText.toLowerCase())) {
+          existingLies.add(qText.toLowerCase());
+          falses.push(qText);
+        }
+      }
+
+      // Shuffle both pools
+      for (let i = trues.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [trues[i], trues[j]] = [trues[j], trues[i]];
+      }
+      for (let i = falses.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [falses[i], falses[j]] = [falses[j], falses[i]];
+      }
+
+      const puzzles = [];
+      let tIdx = 0;
+      for (let fIdx = 0; fIdx < falses.length && puzzles.length < count; fIdx++) {
+        if (tIdx + 1 >= trues.length) break;
+        const lie = falses[fIdx];
+        puzzles.push({
+          t: [trues[tIdx], trues[tIdx + 1]],
+          f: lie,
+          e: `False statement debunked: "${lie}" is actually FALSE according to Open Trivia DB, whereas the other two statements are verified facts.`,
+          tag: catName,
+          source: 'OpenTDB Live'
+        });
+        tIdx += 2;
+      }
+
+      if (puzzles.length < 3) throw new Error('Not enough unique OpenTDB boolean pairs.');
+      return puzzles;
+    }
+
+    function convertTriviaToClaim(questionText, answer) {
+      const q = String(questionText || '').trim();
+      const a = String(answer || '').trim();
+      if (!q || !a) return '';
+
+      // Smart grammatical conversion for common trivia phrasings
+      let m = q.match(/^Who (wrote|painted|directed|invented|discovered|composed|created|founded|sang|recorded|played)\s+(.+?)\?$/i);
+      if (m) return `${a} ${m[1].toLowerCase()} ${m[2]}.`;
+
+      m = q.match(/^What is the (capital|currency|largest|smallest|longest|tallest|highest|official language|chemical symbol)\s+of\s+(.+?)\?$/i);
+      if (m) return `The ${m[1].toLowerCase()} of ${m[2]} is ${a}.`;
+
+      m = q.match(/^In which (country|city|year|continent|ocean|state)\s+(?:is|was|were|did)\s+(.+?)\?$/i);
+      if (m) return `${m[2].charAt(0).toUpperCase() + m[2].slice(1)} is associated with ${a}.`;
+
+      m = q.match(/^What (?:year|date) did (.+?)\?$/i);
+      if (m) return `${m[1].charAt(0).toUpperCase() + m[1].slice(1)} happened in ${a}.`;
+
+      m = q.match(/^Which (?:planet|element|country|animal|band|author|artist|film|movie|book)\s+(.+?)\?$/i);
+      if (m) return `${a} ${m[1]}.`;
+
+      // Clean, unambiguous fallback claim format
+      return `${q} — Claimed answer: ${a}.`;
+    }
+
+    function resolveTriviaApiQuery(catId, catName) {
+      const coreMap = {
+        physics: 'categories=science&tags=physics,science',
+        animals: 'categories=science&tags=animals,biology',
+        tech: 'categories=science&tags=technology,computing',
+        popculture: 'categories=film_and_tv,music,society_and_culture',
+        history: 'categories=history',
+        space: 'categories=science&tags=space,astronomy'
+      };
+      if (coreMap[catId]) return coreMap[catId];
+
+      const n = (catName || '').toLowerCase();
+      if (n.includes('music') || n.includes('song') || n.includes('band')) return 'categories=music';
+      if (n.includes('film') || n.includes('movie') || n.includes('tv')) return 'categories=film_and_tv';
+      if (n.includes('history') || n.includes('ancient') || n.includes('war')) return 'categories=history';
+      if (n.includes('geo') || n.includes('country') || n.includes('capital')) return 'categories=geography';
+      if (n.includes('food') || n.includes('cook') || n.includes('drink')) return 'categories=food_and_drink';
+      if (n.includes('sport') || n.includes('game')) return 'categories=sport_and_leisure';
+      if (n.includes('art') || n.includes('book') || n.includes('lit')) return 'categories=arts_and_literature';
+      if (n.includes('science') || n.includes('bio') || n.includes('chem')) return 'categories=science';
+      return 'categories=general_knowledge,society_and_culture,science';
+    }
+
+    async function forgeFromTriviaAPI(catName, catId, count = 7, onProgress = null) {
+      if (onProgress) onProgress(`Fetching live questions from The Trivia API for "${catName}"...`);
+      const qParam = resolveTriviaApiQuery(catId, catName);
+      let items = [];
+
+      const resp = await fetch(`https://the-trivia-api.com/v2/questions?limit=30&${qParam}`);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (Array.isArray(data)) items = data;
+      }
+
+      if (items.length < 9) {
+        const resp2 = await fetch(`https://the-trivia-api.com/v2/questions?limit=30`);
+        if (resp2.ok) {
+          const data2 = await resp2.json();
+          if (Array.isArray(data2)) items = items.concat(data2);
+        }
+      }
+
+      // Shuffle items
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+
+      const existingLies = new Set((liveBankByCat[catId] || []).map(p => (p.f || '').toLowerCase().trim()));
+      const puzzles = [];
+
+      for (let i = 0; i + 2 < items.length && puzzles.length < count; i += 3) {
+        const q1 = items[i];
+        const q2 = items[i + 1];
+        const q3 = items[i + 2];
+        if (!q1?.question?.text || !q2?.question?.text || !q3?.question?.text) continue;
+        if (!Array.isArray(q3.incorrectAnswers) || !q3.incorrectAnswers.length) continue;
+
+        const decoy = q3.incorrectAnswers[Math.floor(Math.random() * q3.incorrectAnswers.length)];
+        const t1 = convertTriviaToClaim(q1.question.text, q1.correctAnswer);
+        const t2 = convertTriviaToClaim(q2.question.text, q2.correctAnswer);
+        const lie = convertTriviaToClaim(q3.question.text, decoy);
+
+        if (!t1 || !t2 || !lie || existingLies.has(lie.toLowerCase())) continue;
+        existingLies.add(lie.toLowerCase());
+
+        puzzles.push({
+          t: [t1, t2],
+          f: lie,
+          e: `The correct answer to "${q3.question.text}" is ${q3.correctAnswer}—not ${decoy}.`,
+          tag: catName,
+          source: 'Trivia API'
+        });
+      }
+
+      if (puzzles.length < 3) throw new Error('Not enough unique Trivia API questions.');
+      return puzzles;
+    }
+
+    function falsifyWikiSentence(sentence, siblingTitles) {
+      // Strategy 1: Mutate a 4-digit year (1000–2024) by 12–47 years
+      const yearMatch = sentence.match(/\b(1[0-9]{3}|20[0-1][0-9]|202[0-4])\b/);
+      if (yearMatch) {
+        const origYear = parseInt(yearMatch[1], 10);
+        const shift = (12 + Math.floor(Math.random() * 36)) * (Math.random() < 0.5 ? 1 : -1);
+        let fakeYear = origYear + shift;
+        if (fakeYear > 2025) fakeYear = origYear - Math.abs(shift);
+        if (fakeYear < 1000) fakeYear = origYear + Math.abs(shift);
+        return {
+          fake: sentence.replace(yearMatch[1], String(fakeYear)),
+          reason: `The year was altered to ${fakeYear}. Original Wikipedia fact: "${sentence}"`
+        };
+      }
+
+      // Strategy 2: Mutate a numeric quantity (e.g., 2–999)
+      const numMatch = sentence.match(/\b([2-9]|[1-9][0-9]{1,2})\b/);
+      if (numMatch) {
+        const origNum = parseInt(numMatch[1], 10);
+        const delta = Math.max(2, Math.round(origNum * (0.35 + Math.random() * 0.45)));
+        const fakeNum = origNum + (Math.random() < 0.5 ? delta : -Math.min(origNum - 1, delta));
+        if (fakeNum !== origNum && fakeNum > 0) {
+          return {
+            fake: sentence.replace(new RegExp(`\\b${origNum}\\b`), String(fakeNum)),
+            reason: `The number was changed to ${fakeNum}. Original Wikipedia fact: "${sentence}"`
+          };
+        }
+      }
+
+      // Strategy 3: Mutate century ordinal (e.g., 19th -> 17th)
+      const centMatch = sentence.match(/\b([1-2]?[0-9])(st|nd|rd|th)-century\b/i);
+      if (centMatch) {
+        const origC = parseInt(centMatch[1], 10);
+        const fakeC = origC > 4 ? origC - 2 : origC + 2;
+        const suffix = (fakeC % 10 === 1 && fakeC !== 11) ? 'st' : (fakeC % 10 === 2 && fakeC !== 12) ? 'nd' : (fakeC % 10 === 3 && fakeC !== 13) ? 'rd' : 'th';
+        return {
+          fake: sentence.replace(centMatch[0], `${fakeC}${suffix}-century`),
+          reason: `The century was shifted to the ${fakeC}${suffix} century. Original Wikipedia fact: "${sentence}"`
+        };
+      }
+
+      // Strategy 4: Swap a capitalized proper noun with a sibling article title
+      const cleanSiblings = siblingTitles.filter(t => t && t.length > 3 && t.length < 28 && !sentence.includes(t));
+      const properMatch = sentence.slice(1).match(/\b([A-Z][a-z]{3,}(?:\s+[A-Z][a-z]{3,})?)\b/);
+      if (properMatch && cleanSiblings.length) {
+        const swap = cleanSiblings[Math.floor(Math.random() * cleanSiblings.length)];
+        return {
+          fake: sentence.replace(properMatch[1], swap),
+          reason: `"${properMatch[1]}" was swapped with "${swap}". Original Wikipedia fact: "${sentence}"`
+        };
+      }
+
+      // Strategy 5: Negate a clear verb ("is" -> "is never", "was" -> "was never")
+      if (/\b(is|was|are|were)\b/.test(sentence)) {
+        return {
+          fake: sentence.replace(/\b(is|was|are|were)\b/, '$1 never'),
+          reason: `The statement was negated. Original Wikipedia fact: "${sentence}"`
+        };
+      }
+
+      return null;
+    }
+
+    async function forgeFromWikipedia(catName, catId, count = 7, onProgress = null) {
+      if (onProgress) onProgress(`Scouting live Wikipedia articles on "${catName}"...`);
+      const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=12&gsrnamespace=0&prop=extracts&exintro=1&explaintext=1&exsentences=4&gsrsearch=${encodeURIComponent(catName)}`;
+
+      // Plain GET fetch with no custom headers to avoid CORS preflight
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`Wikipedia HTTP ${resp.status}`);
+      const data = await resp.json();
+      const pages = Object.values(data?.query?.pages || {});
+      if (!pages.length) throw new Error(`No Wikipedia articles found for "${catName}".`);
+
+      const siblingTitles = pages.map(p => p.title).filter(Boolean);
+      const sentences = [];
+      const seenSent = new Set();
+
+      for (const page of pages) {
+        const extract = (page.extract || '').replace(/\s+/g, ' ').trim();
+        if (!extract) continue;
+        const split = extract.match(/[^.!?]+[.!?]/g) || [];
+        for (const raw of split) {
+          const s = raw.trim();
+          if (s.length < 45 || s.length > 165) continue;
+          if (/^(This |It |They |He |She |However,|In addition,|See also|May refer to)/i.test(s)) continue;
+          if (seenSent.has(s.toLowerCase())) continue;
+          seenSent.add(s.toLowerCase());
+          sentences.push(s);
+        }
+      }
+
+      // Shuffle sentences
+      for (let i = sentences.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sentences[i], sentences[j]] = [sentences[j], sentences[i]];
+      }
+
+      const existingLies = new Set((liveBankByCat[catId] || []).map(p => (p.f || '').toLowerCase().trim()));
+      const puzzles = [];
+
+      for (let i = 0; i + 2 < sentences.length && puzzles.length < count; i += 3) {
+        const s1 = sentences[i];
+        const s2 = sentences[i + 1];
+        const target = sentences[i + 2];
+        const mutated = falsifyWikiSentence(target, siblingTitles);
+        if (!mutated || existingLies.has(mutated.fake.toLowerCase())) continue;
+        existingLies.add(mutated.fake.toLowerCase());
+
+        puzzles.push({
+          t: [s1, s2],
+          f: mutated.fake,
+          e: mutated.reason,
+          tag: catName,
+          source: 'Wiki Forge'
+        });
+      }
+
+      if (puzzles.length < 3) throw new Error(`Not enough Wikipedia facts extracted for "${catName}".`);
+      return puzzles;
+    }
+
+    // Unified 3-Tier Live Question Bank Forge Orchestrator
+    async function forgePuzzles(catName, catId, count = 7, isCustom = false) {
+      const mode = getForgeEngineMode();
+      const setStatus = (msg) => {
+        const el = document.getElementById('forge-status');
+        if (el) el.textContent = msg;
+      };
+
+      // Tier 1: Gemini API Forge
+      if (mode === 'auto' || mode === 'gemini') {
+        try {
+          const aiPuzzles = await callGeminiForge(catName, catId, count, setStatus);
+          return aiPuzzles;
+        } catch (err) {
+          if (mode === 'gemini') throw err;
+          const shortReason = (err?.message || 'unavailable').split(':')[0];
+          showToast(`Gemini API (${shortReason}) — Corvus switched to Live Public Archives!`);
+        }
+      }
+
+      // Tier 2: Zero-Key Live Public Archive Forge
+      const tier2Order = isCustom
+        ? [forgeFromWikipedia, forgeFromOpenTDB, forgeFromTriviaAPI]
+        : [forgeFromOpenTDB, forgeFromTriviaAPI, forgeFromWikipedia];
+
+      let collected = [];
+      let lastErr = null;
+
+      for (const fn of tier2Order) {
+        if (collected.length >= count) break;
+        try {
+          const batch = await fn(catName, catId, count - collected.length, setStatus);
+          collected = collected.concat(batch);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (collected.length >= 3) {
+        return collected.slice(0, count);
+      }
+
+      throw lastErr || new Error('All live archive sources were unreachable.');
+    }
+
+    async function forgePuzzlesWithGemini(catName, catId, isCustom = false) {
+      return forgePuzzles(catName, catId, 7, isCustom);
+    }
+
+    function showForgingModal(title, status) {
+      document.getElementById('forge-mascot').innerHTML = renderCorvusSVG('thinking', 82);
+      document.getElementById('forge-title').textContent = title;
+      document.getElementById('forge-status').textContent = status;
+      document.getElementById('forge-spinner').classList.remove('hidden');
+      document.getElementById('forge-error-actions').classList.add('hidden');
+      document.getElementById('modal-forging').classList.add('open');
+    }
+
+    function showForgingError(title, reason, retryFn) {
+      lastForgeRetryFn = retryFn || null;
+      document.getElementById('forge-mascot').innerHTML = renderCorvusSVG('ruffled', 82);
+      document.getElementById('forge-title').textContent = title;
+      document.getElementById('forge-status').textContent = `Forge failed (${reason}). Check your connection or API Settings in the Vault, then retry.`;
+      document.getElementById('forge-spinner').classList.add('hidden');
+      document.getElementById('forge-error-actions').classList.remove('hidden');
+      document.getElementById('btn-forge-retry').classList.toggle('hidden', !retryFn);
+      document.getElementById('modal-forging').classList.add('open');
+    }
+
+    function hideForgingModal() {
+      document.getElementById('modal-forging').classList.remove('open');
+    }
+
+    function mergePuzzlesIntoLiveBank(catId, puzzles, defaultSource = 'AI-Forged') {
+      if (!catId || !Array.isArray(puzzles)) return;
+      if (!liveBankByCat[catId]) liveBankByCat[catId] = [];
+      const existingLies = new Set(liveBankByCat[catId].map(p => (p.f || '').toLowerCase().trim()));
+      puzzles.forEach(p => {
+        if (!p || !Array.isArray(p.t) || p.t.length < 2 || !p.f) return;
+        const key = String(p.f).toLowerCase().trim();
+        if (!existingLies.has(key)) {
+          existingLies.add(key);
+          liveBankByCat[catId].push({
+            t: [String(p.t[0]), String(p.t[1])],
+            f: String(p.f),
+            e: String(p.e || 'That statement was false.'),
+            tag: p.tag || '',
+            source: p.source || defaultSource
+          });
+        }
+      });
+    }
+
+    function getTotalLiveBankCount() {
+      return Object.values(liveBankByCat).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+    }
+
+    function refreshLiveBankUI() {
+      const bankEl = document.getElementById('hub-live-bank');
+      if (bankEl) bankEl.textContent = `${getTotalLiveBankCount()} PUZZLES`;
+      const hubEl = document.getElementById('view-hub');
+      if (hubEl && !hubEl.classList.contains('hidden')) {
+        renderHub();
+      }
+      const vaultModal = document.getElementById('modal-vault');
+      if (vaultModal && vaultModal.classList.contains('open')) {
+        renderVaultModal();
+      }
+    }
+
+    function formatPuzzlesToGameQuestions(puzzles, seedKey = null) {
+      const rng = seedKey ? mulberry32(hashString(`${seedKey}::stmts`)) : Math.random;
+      return puzzles.map(p => {
+        const statements = [
+          { text: p.t[0], isLie: false },
+          { text: p.t[1], isLie: false },
+          { text: p.f, isLie: true }
+        ];
+        for (let i = statements.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [statements[i], statements[j]] = [statements[j], statements[i]];
+        }
+        return {
+          statements,
+          lieIndex: statements.findIndex(s => s.isLie),
+          explanation: p.e || 'That statement was false.',
+          source: p.source || 'Starter'
+        };
+      });
+    }
+
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+        if (!firebaseConfig || !firebaseConfig.apiKey) return;
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user || null;
+          if (!user || cloudReady) return;
+          cloudReady = true;
+
+          // Sync custom categories
+          onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'corvus_custom_categories'), (snap) => {
+            snap.forEach(docSnap => {
+              const c = docSnap.data();
+              if (c && c.id && !CATEGORIES.some(x => x.id === c.id)) {
+                CATEGORIES.push({
+                  id: c.id,
+                  name: c.name,
+                  icon: c.icon || '✨',
+                  desc: c.desc || 'AI-forged custom flight path.',
+                  isCustom: true
+                });
+              }
+            });
+            refreshLiveBankUI();
+          }, () => {});
+
+          // Sync forged question batches
+          onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'corvus_question_bank'), (snap) => {
+            snap.forEach(docSnap => {
+              const d = docSnap.data();
+              if (d && d.catId && Array.isArray(d.puzzles)) {
+                mergePuzzlesIntoLiveBank(d.catId, d.puzzles, 'ai');
+              }
+            });
+            refreshLiveBankUI();
+          }, () => {});
+
+          // Sync daily flights archive
+          onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights'), (snap) => {
+            snap.forEach(docSnap => {
+              const d = docSnap.data();
+              if (d && d.date && d.catId && d.questionsJson) {
+                try {
+                  const qs = JSON.parse(d.questionsJson);
+                  if (Array.isArray(qs) && qs.length) {
+                    dailyFlightsArchive[docSnap.id] = {
+                      id: docSnap.id,
+                      date: d.date,
+                      catId: d.catId,
+                      catName: d.catName || d.catId,
+                      questions: qs
+                    };
+                  }
+                } catch {}
+              }
+            });
+          }, () => {});
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch {
+        // Cloud sync is optional; localStorage keeps everything functional offline
+      }
+    }
+
+function pickQuestions(catId, isPractice) {
+  const sourcePool = (liveBankByCat[catId] && liveBankByCat[catId].length >= 7)
+    ? liveBankByCat[catId]
+    : (TRIVIA_BANK[catId] || []);
+  let pool = sourcePool.map((q, idx) => ({ ...q, _idx: idx }));
+
+  if (isPractice) {
+    // Prioritize unseen puzzles in Endless/Practice mode
+    const unseen = pool.filter(p => !seenFingerprints.has((p.f || '').toLowerCase()));
+    if (unseen.length >= 7) pool = unseen;
+  }
+
+  const rng = isPractice
+    ? Math.random
+    : mulberry32(hashString(`${getTodayKey()}::${catId}`));
+
+  // Fisher-Yates shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const chosen = pool.slice(0, Math.min(7, pool.length));
+  const seedStr = isPractice ? null : `${getTodayKey()}::${catId}`;
+  return formatPuzzlesToGameQuestions(chosen, seedStr);
+}
+
+function loadStorage() {
+  try {
+    return JSON.parse(localStorage.getItem('corvus_state_v1') || '{}');
+  } catch {
+    return {};
+  }
+}
+
+async function persistForgedBatch(catId, puzzles) {
+  // 1. Always persist locally & update UI immediately (never blocked by Firestore)
+  mergePuzzlesIntoLiveBank(catId, puzzles);
+  saveLocalForgedBatch(catId, puzzles);
+  refreshLiveBankUI();
+
+  // 2. Sync to Firestore asynchronously in background with isolated try/catch
+  if (currentUser && db) {
+    const batchId = `${getTodayKey()}_${catId}_${Date.now()}`;
+    setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_question_bank', batchId), {
+      catId,
+      createdAt: Date.now(),
+      puzzles
+    }).catch(() => {});
+  }
+}
+
+function saveStorage(data) {
+  try {
+    localStorage.setItem('corvus_state_v1', JSON.stringify(data));
+  } catch {}
+}
+
+function getDailyRecord(catId) {
+  const store = loadStorage();
+  const today = getTodayKey();
+  return store.days?.[today]?.[catId] || null;
+}
+
+function saveDailyRecord(catId, record) {
+  const store = loadStorage();
+  const today = getTodayKey();
+  if (!store.days) store.days = {};
+  if (!store.days[today]) store.days[today] = {};
+  store.days[today][catId] = record;
+
+  // Update streak
+  const lastDay = store.lastPlayedDay;
+  if (lastDay !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    store.streak = (lastDay === yKey) ? (store.streak || 0) + 1 : 1;
+    store.lastPlayedDay = today;
+  }
+  saveStorage(store);
+}
+
+let game = {
+  catId: null,
+  isPractice: false,
+  questions: [],
+  qIndex: 0,
+  results: [], // { correct, pts, timeUsed, pickedIndex, tier, emoji }
+  score: 0,
+  locked: false,
+  startTime: 0,
+  remaining: TOTAL_TIME,
+  rafId: null,
+  lastUrgentSec: 6
+};
+
+/* =========================================================================
+   6. VIEW RENDERING
+   ========================================================================= */
+const elHub = document.getElementById('view-hub');
+const elGame = document.getElementById('view-game');
+const elSummary = document.getElementById('view-summary');
+
+function showView(view) {
+  elHub.classList.toggle('hidden', view !== 'hub');
+  elGame.classList.toggle('hidden', view !== 'game');
+  elSummary.classList.toggle('hidden', view !== 'summary');
+  if (view !== 'game' && game.rafId) {
+    cancelAnimationFrame(game.rafId);
+    game.rafId = null;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHub() {
+  showView('hub');
+  const store = loadStorage();
+  const today = getTodayKey();
+  const todayData = store.days?.[today] || {};
+
+  document.getElementById('hub-mascot').innerHTML = renderCorvusSVG('idle', 102);
+  document.getElementById('hub-puzzle-num').textContent = `#${String(getDailyPuzzleNumber()).padStart(3, '0')}`;
+  document.getElementById('hub-streak').textContent = `${store.streak || 0} DAY${(store.streak || 0) === 1 ? '' : 'S'}`;
+
+  let totalToday = 0;
+  let completedCount = 0;
+  Object.values(todayData).forEach(r => {
+    totalToday += r.score || 0;
+    completedCount++;
+  });
+  document.getElementById('hub-total-score').textContent = `${totalToday} PTS`;
+  document.getElementById('hub-live-bank').textContent = `${getTotalLiveBankCount()} PUZZLES`;
+  document.getElementById('hub-date-label').textContent = `${today} • ${completedCount}/${CATEGORIES.length} COMPLETED`;
+
+  const grid = document.getElementById('category-grid');
+  grid.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const rec = todayData[cat.id];
+    const catCount = (liveBankByCat[cat.id] || TRIVIA_BANK[cat.id] || []).length;
+    const card = document.createElement('div');
+    card.className = `cat-card ${rec ? 'completed' : ''}`;
+    card.innerHTML = `
+      <div>
+        <div class="cat-top">
+          <div class="cat-icon">${cat.icon}</div>
+          <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
+        </div>
+        <div class="cat-name" style="margin-top:12px;">${cat.name}</div>
+        <div class="cat-desc">${cat.desc}</div>
+        <span class="cat-count-chip">📚 ${catCount} IN VAULT</span>
+      </div>
+      ${rec ? `
+        <div class="cat-score-bar">
+          <span>${rec.score}/700 PTS</span>
+          <span>${(rec.score * 10).toLocaleString()}m</span>
+        </div>
+        <div class="cat-actions">
+          <button class="btn btn-secondary" data-action="report" data-cat="${cat.id}">FLIGHT LOG</button>
+          <button class="btn btn-violet" data-action="practice" data-cat="${cat.id}">∞ ENDLESS</button>
+        </div>
+      ` : `
+        <div class="cat-actions">
+          <button class="btn btn-primary" data-action="daily" data-cat="${cat.id}">START DAILY FLIGHT →</button>
+        </div>
+      `}
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      SoundFX.click();
+      const action = btn.dataset.action;
+      const cid = btn.dataset.cat;
+      if (action === 'daily') startFlight(cid, false);
+      else if (action === 'practice') startFlight(cid, true);
+      else if (action === 'report') openSavedReport(cid);
+    });
+  });
+}
+
+function updateAltitudeUI(score) {
+  const meters = score * 10;
+  const pct = Math.min(100, Math.max(0, (score / 700) * 100));
+  const trackEl = document.getElementById('alt-track');
+  const markerEl = document.getElementById('alt-raven-marker');
+  const trailEl = document.getElementById('alt-trail');
+  const readoutEl = document.getElementById('alt-readout');
+  const zoneEl = document.getElementById('alt-zone-label');
+
+  if (readoutEl) readoutEl.textContent = `${meters.toLocaleString()}m`;
+  if (zoneEl) zoneEl.textContent = getAltitudeZone(meters);
+
+  const bottomPct = 10 + pct * 0.78;
+  if (markerEl) {
+    markerEl.style.bottom = `${bottomPct}%`;
+    markerEl.innerHTML = renderCorvusSVG(score > 0 ? 'soaring' : 'idle', 42);
+  }
+  if (trailEl && trackEl) {
+    trailEl.style.height = `calc(${bottomPct}% - 14px)`;
+  }
+}
+
+function renderRoundDots() {
+  const wrap = document.getElementById('round-dots');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'r-dot';
+    if (i < game.results.length) {
+      dot.classList.add(game.results[i].correct ? 'hit' : 'miss');
+    } else if (i === game.qIndex) {
+      dot.classList.add('current');
+    }
+    wrap.appendChild(dot);
+  }
+}
+
+async function startFlight(catId, isPractice, archiveQuestions = null) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  let questionsToPlay = archiveQuestions;
+
+  if (!questionsToPlay && !isPractice) {
+    // Daily Flight: Check shared cloud archive for today's date
+    const dailyKey = `${getTodayKey()}__${catId}`;
+    if (dailyFlightsArchive[dailyKey]?.questions?.length === 7) {
+      questionsToPlay = dailyFlightsArchive[dailyKey].questions;
+    } else {
+      // Try fetching directly from Firestore first
+      let foundCloud = false;
+      if (currentUser && db) {
+        try {
+          const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights', dailyKey));
+          if (snap.exists() && snap.data().questionsJson) {
+            questionsToPlay = JSON.parse(snap.data().questionsJson);
+            foundCloud = true;
+          }
+        } catch {}
+      }
+
+      // If not forged yet today, forge 7 brand-new daily puzzles via Gemini!
+      if (!foundCloud) {
+        showForgingModal(`FORGING DAILY ${cat.name.toUpperCase()}`, `Corvus is forging 7 puzzles for ${cat.name}...`);
+        try {
+          const forged = await forgePuzzlesWithGemini(cat.name, catId);
+          await persistForgedBatch(catId, forged);
+          questionsToPlay = formatPuzzlesToGameQuestions(forged, dailyKey);
+          const flightEntry = {
+            id: dailyKey, date: getTodayKey(), catId, catName: cat.name, questions: questionsToPlay
+          };
+          dailyFlightsArchive[dailyKey] = flightEntry;
+          saveLocalDailyFlight(dailyKey, flightEntry);
+          if (currentUser && db) {
+            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights', dailyKey), {
+              date: getTodayKey(),
+              catId,
+              catName: cat.name,
+              questionsJson: JSON.stringify(questionsToPlay),
+              createdAt: Date.now()
+            }).catch(() => {});
+          }
+          showToast(`Forged ${forged.length} fresh ${cat.name} puzzles for today!`);
+        } catch {
+          questionsToPlay = pickQuestions(catId, false);
+          showToast('Using offline starter vault for today’s flight.');
+        } finally {
+          hideForgingModal();
+        }
+      }
+    }
+  } else if (!questionsToPlay && isPractice) {
+    // Endless Mode: Auto-expand with Gemini if fewer than 7 unseen puzzles remain
+    const pool = liveBankByCat[catId] || [];
+    const unseen = pool.filter(p => !seenFingerprints.has((p.f || '').toLowerCase()));
+    if (unseen.length < 7) {
+      showForgingModal(`EXPANDING ${cat.name.toUpperCase()} VAULT`, 'Running low on unseen puzzles—Corvus is forging +7 fresh ones...');
+      try {
+        const forged = await forgePuzzlesWithGemini(cat.name, catId);
+        await persistForgedBatch(catId, forged);
+        showToast(`+7 fresh ${cat.name} puzzles added to the vault!`);
+      } catch {
+        seenFingerprints.clear();
+      } finally {
+        hideForgingModal();
+      }
+    }
+    questionsToPlay = pickQuestions(catId, true);
+  }
+
+  game = {
+    catId,
+    isPractice: isPractice || Boolean(archiveQuestions),
+    questions: questionsToPlay,
+    qIndex: 0,
+    results: [],
+    score: 0,
+    locked: false,
+    startTime: 0,
+    remaining: TOTAL_TIME,
+    rafId: null,
+    lastUrgentSec: 6
+  };
+
+  document.getElementById('play-cat-pill').textContent = `${cat.icon} ${cat.name}`;
+  document.getElementById('play-mode-pill').textContent = archiveQuestions ? 'ARCHIVE' : 'ENDLESS';
+  document.getElementById('play-mode-pill').classList.toggle('hidden', !game.isPractice);
+
+  updateAltitudeUI(0);
+  showView('game');
+  renderQuestion();
+}
+
+function renderVaultModal() {
+  const bankPanel = document.getElementById('vault-panel-bank');
+  const archPanel = document.getElementById('vault-panel-archive');
+
+  // 1. Live Bank & On-Demand Forge
+  bankPanel.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Total Live Vault: <strong style="color:var(--gold);">${getTotalLiveBankCount()} puzzles</strong> across ${CATEGORIES.length} categories. Forge +7 fresh puzzles anytime to permanently expand the database.</p>`;
+  CATEGORIES.forEach(cat => {
+    const list = liveBankByCat[cat.id] || [];
+    const starterCount = (TRIVIA_BANK[cat.id] || []).length;
+    const aiCount = Math.max(0, list.length - starterCount);
+    const row = document.createElement('div');
+    row.className = 'vault-row';
+    row.innerHTML = `
+      <div>
+        <div style="font-family:var(--font-pixel); font-size:0.88rem; color:var(--text-main);">${cat.icon} ${cat.name}</div>
+        <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin-top:3px;">
+          Total: <strong style="color:var(--cyan);">${list.length}</strong> (Starter: ${starterCount} • AI-Forged: <strong style="color:var(--violet);">${aiCount}</strong>)
+        </div>
+      </div>
+      <button class="btn btn-violet" data-forge-cat="${cat.id}" style="padding:8px 12px; font-size:0.72rem;">+ FORGE 7 FRESH</button>
+    `;
+    bankPanel.appendChild(row);
+  });
+
+  bankPanel.querySelectorAll('button[data-forge-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cid = btn.dataset.forgeCat;
+      const cat = CATEGORIES.find(c => c.id === cid);
+      const runForge = async () => {
+        showForgingModal(`FORGING ${cat.name.toUpperCase()}`, `Corvus is forging 7 puzzles for ${cat.name}...`);
+        try {
+          const forged = await forgePuzzlesWithGemini(cat.name, cid);
+          await persistForgedBatch(cid, forged);
+          hideForgingModal();
+          showToast(`Added +${forged.length} new ${cat.name} puzzles to the vault!`);
+          renderVaultModal();
+        } catch (err) {
+          showForgingError(`FORGE FAILED: ${cat.name.toUpperCase()}`, err?.message || 'Unknown error', runForge);
+        }
+      };
+      runForge();
+    });
+  });
+
+  // 2. Past Daily Flights Archive
+  const entries = Object.values(dailyFlightsArchive).sort((a, b) => b.date.localeCompare(a.date));
+  if (!entries.length) {
+    archPanel.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; padding:12px 0;">No archived daily flights yet. Start a Daily Flight today to forge and archive the first entry!</p>`;
+  } else {
+    archPanel.innerHTML = '';
+    entries.forEach(entry => {
+      const cat = CATEGORIES.find(c => c.id === entry.catId) || { icon: '🐦‍⬛', name: entry.catName };
+      const row = document.createElement('div');
+      row.className = 'vault-row';
+      row.innerHTML = `
+        <div>
+          <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--cyan);">${entry.date}</div>
+          <div style="font-family:var(--font-pixel); font-size:0.88rem; color:var(--text-main); margin-top:2px;">${cat.icon} ${cat.name} (7 Questions)</div>
+        </div>
+        <button class="btn btn-secondary" data-replay-id="${entry.id}" style="padding:8px 12px; font-size:0.72rem;">REPLAY →</button>
+      `;
+      archPanel.appendChild(row);
+    });
+    archPanel.querySelectorAll('button[data-replay-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const entry = dailyFlightsArchive[btn.dataset.replayId];
+        if (entry) {
+          document.getElementById('modal-vault').classList.remove('open');
+          startFlight(entry.catId, true, entry.questions);
+        }
+      });
+    });
+  }
+}
+
+async function handleCustomCategoryForge() {
+  const input = document.getElementById('custom-topic-input');
+  const rawName = (input.value || '').trim();
+  if (!rawName) {
+    showToast('Enter a topic name first!');
+    return;
+  }
+  const catId = 'custom_' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+
+  const runCustomForge = async () => {
+    showForgingModal(`FORGING "${rawName.toUpperCase()}"`, `Corvus is forging 7 puzzles for ${rawName}...`);
+    try {
+      const forged = await forgePuzzlesWithGemini(rawName, catId, true);
+      if (!CATEGORIES.some(c => c.id === catId)) {
+        const newCat = { id: catId, name: rawName, icon: '✨', desc: `Live-forged custom flight on ${rawName}.`, isCustom: true };
+        CATEGORIES.push(newCat);
+        saveLocalCustomCategory(newCat);
+        if (currentUser && db) {
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_custom_categories', catId), newCat).catch(() => {});
+        }
+      }
+      await persistForgedBatch(catId, forged);
+      input.value = '';
+      hideForgingModal();
+      const srcLabel = forged[0]?.source || 'Live Archive';
+      showToast(`Forged "${rawName}" (${forged.length} puzzles via ${srcLabel})!`);
+      startFlight(catId, true, formatPuzzlesToGameQuestions(forged));
+    } catch (err) {
+      showForgingError(`COULD NOT FORGE "${rawName.toUpperCase()}"`, err?.message || 'Unknown error', runCustomForge);
+    }
+  };
+
+  runCustomForge();
+}
+
+function renderQuestion() {
+  const q = game.questions[game.qIndex];
+  const totalQ = game.questions.length;
+  game.locked = false;
+  game.remaining = TOTAL_TIME;
+  game.lastUrgentSec = 6;
+
+  if (q && q.statements && q.statements[q.lieIndex]) {
+    seenFingerprints.add(q.statements[q.lieIndex].text.toLowerCase().trim());
+  }
+
+  document.getElementById('play-q-num').textContent = `Q ${game.qIndex + 1} / ${totalQ}`;
+  const srcEl = document.getElementById('play-source-pill');
+  if (srcEl) srcEl.textContent = (q.source || 'Starter').toUpperCase();
+  renderRoundDots();
+
+  document.getElementById('play-mascot').innerHTML = renderCorvusSVG('thinking', 68);
+  document.getElementById('play-corvus-msg').textContent = pickQuote('thinking');
+  document.getElementById('feedback-box').classList.add('hidden');
+
+  const list = document.getElementById('statements-list');
+  list.innerHTML = '';
+  const keys = ['A', 'B', 'C'];
+
+  q.statements.forEach((st, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'stmt-btn';
+    btn.dataset.idx = idx;
+    btn.innerHTML = `
+      <span class="stmt-key">${keys[idx]}</span>
+      <span class="stmt-text">${st.text}</span>
+    `;
+    btn.addEventListener('click', () => handleAnswer(idx));
+    list.appendChild(btn);
+  });
+
+  game.startTime = performance.now();
+  runTimer();
+}
+
+function runTimer() {
+  if (game.locked) return;
+  const elapsed = (performance.now() - game.startTime) / 1000;
+  game.remaining = Math.max(0, TOTAL_TIME - elapsed);
+
+  const readout = document.getElementById('timer-readout');
+  const fill = document.getElementById('timer-fill');
+  const livePts = document.getElementById('live-pts-pill');
+
+  readout.textContent = `${game.remaining.toFixed(1)}s`;
+  fill.style.width = `${(game.remaining / TOTAL_TIME) * 100}%`;
+
+  const pot = calcPoints(game.remaining);
+  livePts.textContent = `POTENTIAL: +${pot} PTS`;
+
+  readout.classList.remove('warn', 'danger');
+  fill.classList.remove('warn', 'danger');
+
+  if (game.remaining <= 6) {
+    readout.classList.add('danger');
+    fill.classList.add('danger');
+    const sec = Math.ceil(game.remaining);
+    if (sec < game.lastUrgentSec && sec > 0) {
+      game.lastUrgentSec = sec;
+      SoundFX.tick();
+      if (sec === 5) {
+        document.getElementById('play-mascot').innerHTML = renderCorvusSVG('urgent', 68);
+        document.getElementById('play-corvus-msg').textContent = pickQuote('urgent');
+      }
+    }
+  } else if (game.remaining <= 12) {
+    readout.classList.add('warn');
+    fill.classList.add('warn');
+  }
+
+  if (game.remaining <= 0) {
+    handleAnswer(-1); // Timeout
+    return;
+  }
+
+  game.rafId = requestAnimationFrame(runTimer);
+}
+
+function handleAnswer(pickedIdx) {
+  if (game.locked) return;
+  game.locked = true;
+  if (game.rafId) cancelAnimationFrame(game.rafId);
+
+  const q = game.questions[game.qIndex];
+  const isTimeout = pickedIdx === -1;
+  const isCorrect = pickedIdx === q.lieIndex;
+  const timeUsed = Math.min(TOTAL_TIME, TOTAL_TIME - game.remaining);
+  const pts = isCorrect ? calcPoints(game.remaining) : 0;
+  const tier = isTimeout
+    ? { name: "TIME'S UP!", cls: 'tier-miss', emoji: '🟥', color: '#f43f5e' }
+    : getTier(pts);
+
+  game.score += pts;
+  game.results.push({
+    correct: isCorrect,
+    pts,
+    timeUsed: Number(timeUsed.toFixed(1)),
+    pickedIndex: pickedIdx,
+    lieIndex: q.lieIndex,
+    lieText: q.statements[q.lieIndex].text,
+    explanation: q.explanation,
+    tierName: tier.name,
+    emoji: tier.emoji,
+    color: tier.color
+  });
+
+  // Highlight statement cards
+  const buttons = document.querySelectorAll('#statements-list .stmt-btn');
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    const isLie = idx === q.lieIndex;
+    const tag = document.createElement('span');
+    tag.className = 'stmt-tag';
+
+    if (isLie && isCorrect) {
+      btn.classList.add('is-lie-correct');
+      tag.classList.add('lie-caught');
+      tag.textContent = 'THE LIE ✓';
+    } else if (isLie && !isCorrect) {
+      btn.classList.add('is-lie-missed');
+      tag.classList.add('lie');
+      tag.textContent = 'THE LIE';
+    } else if (idx === pickedIdx && !isCorrect) {
+      btn.classList.add('is-wrong-pick');
+      tag.classList.add('truth');
+      tag.textContent = 'TRUE';
+    } else {
+      btn.classList.add('is-truth-revealed');
+      tag.classList.add('truth');
+      tag.textContent = 'TRUE';
+    }
+    btn.appendChild(tag);
+  });
+
+  // Update mascot, altitude, sound & particles
+  if (isCorrect) {
+    SoundFX.correct(pts >= 85);
+    document.getElementById('play-mascot').innerHTML = renderCorvusSVG('soaring', 68);
+    document.getElementById('play-corvus-msg').textContent = pickQuote('soaring');
+    if (pts >= 75) spawnParticles(tier.color);
+  } else {
+    SoundFX.wrong();
+    document.getElementById('play-mascot').innerHTML = renderCorvusSVG('ruffled', 68);
+    document.getElementById('play-corvus-msg').textContent = isTimeout
+      ? "Time's up! Even the swiftest owl gets caught by the clock."
+      : pickQuote('ruffled');
+  }
+
+  updateAltitudeUI(game.score);
+  renderRoundDots();
+
+  // Feedback box
+  const tierEl = document.getElementById('feedback-tier');
+  tierEl.className = `tier-badge ${tier.cls}`;
+  tierEl.textContent = tier.name;
+
+  document.getElementById('feedback-pts').textContent = isCorrect
+    ? `+${pts} PTS • +${pts * 10}m`
+    : `+0 PTS • +0m`;
+  document.getElementById('feedback-explain').textContent = q.explanation;
+
+  const nextBtn = document.getElementById('btn-next-q');
+  nextBtn.textContent = game.qIndex === game.questions.length - 1 ? 'VIEW FLIGHT REPORT →' : 'NEXT QUESTION →';
+  document.getElementById('feedback-box').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  SoundFX.click();
+  if (game.qIndex < game.questions.length - 1) {
+    game.qIndex++;
+    renderQuestion();
+  } else {
+    finishFlight();
+  }
+}
+
+function finishFlight() {
+  SoundFX.fanfare();
+  const record = {
+    catId: game.catId,
+    isPractice: game.isPractice,
+    score: game.score,
+    results: game.results,
+    date: getTodayKey()
+  };
+  if (!game.isPractice) {
+    saveDailyRecord(game.catId, record);
+  }
+  renderSummary(record);
+}
+
+function openSavedReport(catId) {
+  const rec = getDailyRecord(catId);
+  if (rec) renderSummary(rec);
+}
+
+let currentSummaryRecord = null;
+
+function renderSummary(rec) {
+  currentSummaryRecord = rec;
+  showView('summary');
+
+  const cat = CATEGORIES.find(c => c.id === rec.catId);
+  const correctCount = rec.results.filter(r => r.correct).length;
+  const avgSpeed = (rec.results.reduce((s, r) => s + r.timeUsed, 0) / rec.results.length).toFixed(1);
+
+  document.getElementById('summary-mascot').innerHTML = renderCorvusSVG(rec.score >= 350 ? 'soaring' : 'idle', 82);
+  document.getElementById('summary-meta').textContent =
+    `${rec.isPractice ? 'PRACTICE FLIGHT' : `DAILY #${String(getDailyPuzzleNumber()).padStart(3, '0')}`} • ${cat.name.toUpperCase()} ${cat.icon}`;
+  document.getElementById('summary-rank').textContent = getOverallRank(rec.score);
+
+  document.getElementById('sum-score').textContent = `${rec.score} / 700`;
+  document.getElementById('sum-alt').textContent = `${(rec.score * 10).toLocaleString()}m`;
+  document.getElementById('sum-acc').textContent = `${correctCount} / 7`;
+  document.getElementById('sum-speed').textContent = `${avgSpeed}s`;
+
+  // Elevation Bar Chart
+  const chart = document.getElementById('summary-chart');
+  chart.innerHTML = '';
+  rec.results.forEach((r, i) => {
+    const col = document.createElement('div');
+    col.className = 'chart-col';
+    const h = Math.max(6, Math.round((r.pts / 100) * 92));
+    col.innerHTML = `
+      <span class="chart-bar-val">${r.pts}</span>
+      <div class="chart-bar" style="height:${h}px; background:${r.color};"></div>
+      <span class="chart-lbl">Q${i + 1}</span>
+    `;
+    chart.appendChild(col);
+  });
+
+  // Flight Log
+  const log = document.getElementById('summary-log');
+  log.innerHTML = '';
+  log.classList.add('hidden');
+  document.getElementById('btn-toggle-log').textContent = '▼ VIEW FLIGHT LOG (7 QUESTIONS)';
+
+  rec.results.forEach((r, i) => {
+    const item = document.createElement('div');
+    item.className = 'log-item';
+    item.innerHTML = `
+      <div class="log-item-head">
+        <span style="color:${r.color}; font-weight:700;">Q${i + 1} • ${r.tierName} (+${r.pts} PTS)</span>
+        <span style="color:var(--text-muted);">${r.timeUsed}s</span>
+      </div>
+      <div style="color:#fda4af; margin-bottom:4px;"><strong>The Lie:</strong> ${r.lieText}</div>
+      <div style="color:var(--text-muted);">${r.explanation}</div>
+    `;
+    log.appendChild(item);
+  });
+}
+
+function copyShareResult() {
+  if (!currentSummaryRecord) return;
+  const rec = currentSummaryRecord;
+  const cat = CATEGORIES.find(c => c.id === rec.catId);
+  const acc = rec.results.filter(r => r.correct).length;
+  const emojis = rec.results.map(r => r.emoji).join('');
+  const modeTag = rec.isPractice ? 'Practice' : `Daily #${getDailyPuzzleNumber()}`;
+
+  const text = `🐦‍⬛ CORVUS ${modeTag} • ${cat.name} ${cat.icon}\nAltitude: ${(rec.score * 10).toLocaleString()}m (${rec.score}/700) | ${acc}/7\n${emojis}`;
+
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('Flight result copied to clipboard!');
+  } catch {
+    showToast('Could not copy automatically.');
+  }
+  document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* =========================================================================
+   8. COUNTDOWN CLOCK & EVENT LISTENERS
+   ========================================================================= */
+function updateCountdown() {
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const diff = Math.max(0, Math.floor((midnight - now) / 1000));
+  const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+  const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+  const s = String(diff % 60).padStart(2, '0');
+  const el = document.getElementById('hub-countdown');
+  if (el) el.textContent = `${h}:${m}:${s}`;
+}
+
+function initEvents() {
+  const btnSound = document.getElementById('btn-sound');
+  const syncSoundLabel = () => {
+    btnSound.textContent = SoundFX.isEnabled() ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+  };
+  syncSoundLabel();
+  btnSound.addEventListener('click', () => {
+    SoundFX.toggle();
+    syncSoundLabel();
+  });
+
+  document.getElementById('brand-home-btn').addEventListener('click', () => {
+    SoundFX.click();
+    renderHub();
+  });
+  document.getElementById('btn-back-hub').addEventListener('click', () => {
+    SoundFX.click();
+    renderHub();
+  });
+  document.getElementById('btn-summary-hub').addEventListener('click', () => {
+    SoundFX.click();
+    renderHub();
+  });
+  document.getElementById('btn-summary-practice').addEventListener('click', () => {
+    SoundFX.click();
+    if (currentSummaryRecord) startFlight(currentSummaryRecord.catId, true);
+  });
+  document.getElementById('btn-next-q').addEventListener('click', nextQuestion);
+  document.getElementById('btn-share').addEventListener('click', () => {
+    SoundFX.click();
+    copyShareResult();
+  });
+  document.getElementById('btn-toggle-log').addEventListener('click', () => {
+    const log = document.getElementById('summary-log');
+    const hidden = log.classList.toggle('hidden');
+    document.getElementById('btn-toggle-log').textContent = hidden
+      ? '▼ VIEW FLIGHT LOG (7 QUESTIONS)'
+      : '▲ HIDE FLIGHT LOG';
+  });
+
+  // Help Modal
+  const modal = document.getElementById('modal-help');
+  document.getElementById('btn-help').addEventListener('click', () => {
+    SoundFX.click();
+    modal.classList.add('open');
+  });
+  document.getElementById('btn-close-help').addEventListener('click', () => {
+    SoundFX.click();
+    modal.classList.remove('open');
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  // Vault & Archive Modal
+  const vaultModal = document.getElementById('modal-vault');
+  const engineSelect = document.getElementById('forge-engine-select');
+  const syncApiKeyStatus = () => {
+    const hasCustom = Boolean((localStorage.getItem('corvus_api_key_override') || '').trim());
+    const mode = getForgeEngineMode();
+    if (engineSelect) engineSelect.value = mode;
+    const statusEl = document.getElementById('api-key-status');
+    if (statusEl) {
+      const modeText = mode === 'auto'
+        ? 'Auto (Gemini AI → Live Public Archives)'
+        : mode === 'public'
+          ? 'Live Public Archives Only (Zero Key)'
+          : 'Gemini AI Only (Custom Key)';
+      statusEl.textContent = `Engine: ${modeText} | Key: ${hasCustom ? 'Custom browser override' : 'Default runtime'}`;
+    }
+  };
+
+  if (engineSelect) {
+    engineSelect.addEventListener('change', () => {
+      setForgeEngineMode(engineSelect.value);
+      syncApiKeyStatus();
+      showToast('Forge engine updated!');
+    });
+  }
+
+  document.getElementById('btn-vault').addEventListener('click', () => {
+    SoundFX.click();
+    renderVaultModal();
+    syncApiKeyStatus();
+    vaultModal.classList.add('open');
+  });
+  document.getElementById('btn-close-vault').addEventListener('click', () => {
+    SoundFX.click();
+    vaultModal.classList.remove('open');
+  });
+  vaultModal.addEventListener('click', (e) => {
+    if (e.target === vaultModal) vaultModal.classList.remove('open');
+  });
+
+  const switchVaultTab = (tabName) => {
+    ['bank', 'archive', 'api'].forEach(name => {
+      document.getElementById(`tab-vault-${name}`).classList.toggle('active', name === tabName);
+      document.getElementById(`vault-panel-${name}`).classList.toggle('hidden', name !== tabName);
+    });
+  };
+  document.getElementById('tab-vault-bank').addEventListener('click', () => switchVaultTab('bank'));
+  document.getElementById('tab-vault-archive').addEventListener('click', () => switchVaultTab('archive'));
+  document.getElementById('tab-vault-api').addEventListener('click', () => {
+    syncApiKeyStatus();
+    switchVaultTab('api');
+  });
+
+  document.getElementById('btn-save-apikey').addEventListener('click', () => {
+    const val = (document.getElementById('api-key-input').value || '').trim();
+    if (val) {
+      localStorage.setItem('corvus_api_key_override', val);
+      document.getElementById('api-key-input').value = '';
+      showToast('Custom API key saved!');
+    }
+    syncApiKeyStatus();
+  });
+  document.getElementById('btn-clear-apikey').addEventListener('click', () => {
+    localStorage.removeItem('corvus_api_key_override');
+    document.getElementById('api-key-input').value = '';
+    showToast('Reset to default runtime API key.');
+    syncApiKeyStatus();
+  });
+
+  // Forging Modal Retry / Cancel
+  document.getElementById('btn-forge-retry').addEventListener('click', () => {
+    SoundFX.click();
+    if (typeof lastForgeRetryFn === 'function') lastForgeRetryFn();
+  });
+  document.getElementById('btn-forge-cancel').addEventListener('click', () => {
+    SoundFX.click();
+    hideForgingModal();
+  });
+
+  // Custom Category Forge
+  document.getElementById('btn-forge-custom').addEventListener('click', () => {
+    SoundFX.click();
+    handleCustomCategoryForge();
+  });
+  document.getElementById('custom-topic-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      SoundFX.click();
+      handleCustomCategoryForge();
+    }
+  });
+
+  // Keyboard Shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (elGame.classList.contains('hidden')) return;
+    if (!game.locked && ['1', '2', '3'].includes(e.key)) {
+      handleAnswer(Number(e.key) - 1);
+    } else if (game.locked && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      nextQuestion();
+    }
+  });
+
+  window.addEventListener('resize', resizeCanvases);
+}
+
+function bootCorvus() {
+  // Seed live bank with all 84 starter puzzles + any locally forged categories/packs
+  Object.keys(TRIVIA_BANK).forEach(cid => mergePuzzlesIntoLiveBank(cid, TRIVIA_BANK[cid], 'Starter'));
+  loadLocalVault();
+  resizeCanvases();
+  animateVisuals();
+  initEvents();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  renderHub();
+  initCloud();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootCorvus);
+} else {
+  bootCorvus();
+}

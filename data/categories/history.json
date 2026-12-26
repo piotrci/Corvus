@@ -959,6 +959,1149 @@
       ],
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0049",
+      "truths": [
+        "The primary intention for the Wall's construction was to prevent East German citizens from fleeing to the West.",
+        "The Black Death had far-reaching population, economic, and cultural effects."
+      ],
+      "lie": "The ancient Library of Alexandria vanished entirely in a single sudden fire ordered by Julius Caesar.",
+      "explanation": "Historical evidence shows the library declined gradually over centuries through funding cuts, unrest, and multiple fires.",
+      "tags": [
+        "ancient",
+        "egypt"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Berlin_Wall",
+        "https://en.wikipedia.org/wiki/Black_Death"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0050",
+      "truths": [
+        "Output greatly increased, and the result was an unprecedented rise in population and population growth.",
+        "Short of funds, Henry reissued the charter again in 1225 in exchange for a grant of new taxes."
+      ],
+      "lie": "Stonehenge stands on the arid sandy coastline of southern Spain.",
+      "explanation": "Stonehenge is a prehistoric megalithic monument standing on Salisbury Plain in Wiltshire, England.",
+      "tags": [
+        "ancient",
+        "europe"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stonehenge",
+        "https://en.wikipedia.org/wiki/Industrial_Revolution",
+        "https://en.wikipedia.org/wiki/Magna_Carta"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0051",
+      "truths": [
+        "The library quickly acquired many papyrus scrolls, owing largely to the Ptolemaic kings' aggressive and well-funded policies for procuring texts.",
+        "Modern radiocarbon dating places its occupation between c."
+      ],
+      "lie": "The Parthenon was originally erected in Rome as a Christian cathedral.",
+      "explanation": "Built in the fifth century BCE atop Athens's Acropolis, the Parthenon was a temple dedicated to Athena.",
+      "tags": [
+        "ancient",
+        "greece"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Parthenon",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Machu_Picchu"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0052",
+      "truths": [
+        "The cost of printed texts declined and their availability increased, facilitating higher adult literacy rates across Europe.",
+        "Like most Greek temples, the Parthenon also served as the city treasury."
+      ],
+      "lie": "Pompeii was buried beneath solid glacial ice during the last Ice Age.",
+      "explanation": "Mount Vesuvius buried Pompeii in volcanic ash and pumice in 79 CE, preserving Roman streets and frescoes.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pompeii",
+        "https://en.wikipedia.org/wiki/Printing_press",
+        "https://en.wikipedia.org/wiki/Parthenon"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0053",
+      "truths": [
+        "The Silk Road derives its name from the highly lucrative trade of silk textiles that were primarily produced in China.",
+        "By the late 3rd century AD, the empire had been divided many times."
+      ],
+      "lie": "Petra was carved out of dark black volcanic basalt atop Mount Fuji.",
+      "explanation": "The ancient Nabataean city of Petra is carved directly into rose-red sandstone cliffs in southern Jordan.",
+      "tags": [
+        "ancient",
+        "middle-east"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Petra",
+        "https://en.wikipedia.org/wiki/Silk_Road",
+        "https://en.wikipedia.org/wiki/Roman_Empire"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0054",
+      "truths": [
+        "The stone was carved during the Hellenistic period and is believed to have originally been displayed within a temple, possibly at Sais.",
+        "The legacy of the Roman Empire has been varied and significant."
+      ],
+      "lie": "Angkor Wat began as an iron railway depot built in northern China.",
+      "explanation": "Constructed in the twelfth century in modern Cambodia, Angkor Wat is the world's largest religious monument.",
+      "tags": [
+        "medieval",
+        "asia"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Angkor_Wat",
+        "https://en.wikipedia.org/wiki/Rosetta_Stone",
+        "https://en.wikipedia.org/wiki/Legacy_of_the_Roman_Empire"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0055",
+      "truths": [
+        "The figures, dating from approximately the late 200s BC, were discovered in 1974 by local farmers in Lintong County, outside Xi'an, Shaanxi, China.",
+        "The Inca civilisation rose from the Peruvian highlands sometime in the early 13th century."
+      ],
+      "lie": "Hammurabi's Code was an ancient Roman maritime insurance charter written in English.",
+      "explanation": "Babylonian king Hammurabi issued this famous Akkadian law stele in Mesopotamia around 1750 BCE.",
+      "tags": [
+        "ancient",
+        "mesopotamia"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+        "https://en.wikipedia.org/wiki/Terracotta_Army",
+        "https://en.wikipedia.org/wiki/Inca_Empire"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0056",
+      "truths": [
+        "The exploration created European colonial empires and marked an increased adoption of colonialism as a government policy in several European states.",
+        "The Han emperor was at the pinnacle of Han society and culture."
+      ],
+      "lie": "Sumerian cuneiform script was painted primarily with neon oil dyes on silk scrolls.",
+      "explanation": "Cuneiform signs were impressed as wedge-shaped marks into damp clay tablets using blunt reed styluses.",
+      "tags": [
+        "ancient",
+        "mesopotamia"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cuneiform",
+        "https://en.wikipedia.org/wiki/Age_of_Discovery",
+        "https://en.wikipedia.org/wiki/Han_dynasty"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0057",
+      "truths": [
+        "The representatives of the Third Estate broke away and re-constituted themselves as a National Assembly in June.",
+        "The city is one of the New 7 Wonders of the World and a UNESCO World Heritage Site."
+      ],
+      "lie": "The Dead Sea Scrolls were discovered inside sunken Viking longships off Iceland.",
+      "explanation": "The Dead Sea Scrolls were found starting in the 1940s inside limestone caves at Qumran near the Dead Sea.",
+      "tags": [
+        "ancient",
+        "archaeology"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
+        "https://en.wikipedia.org/wiki/French_Revolution",
+        "https://en.wikipedia.org/wiki/Petra"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0058",
+      "truths": [
+        "The whole monument, now in ruins, is aligned towards the sunrise on the summer solstice and sunset on the winter solstice.",
+        "The conflict lasted between 38 and 45 minutes, marking it as the shortest recorded war in history."
+      ],
+      "lie": "The Bayeux Tapestry is a printed 19th-century oil painting celebrating Napoleon.",
+      "explanation": "The Bayeux Tapestry is an 11th-century embroidered cloth nearly 70 meters long depicting the 1066 Norman Conquest.",
+      "tags": [
+        "medieval",
+        "europe"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+        "https://en.wikipedia.org/wiki/Stonehenge",
+        "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0059",
+      "truths": [
+        "When completed in Paris in 1884, the statue stood in public view for 10 months before being disassembled and shipped to America in 214 wooden crates.",
+        "Alexander ascended the throne at the age of 20 after his father was assassinated."
+      ],
+      "lie": "The Moai statues of Easter Island were carved primarily by medieval European crusaders.",
+      "explanation": "Polynesian Rapa Nui artisans carved and transported the monumental volcanic-tuff Moai between roughly 1250 and 1500 CE.",
+      "tags": [
+        "medieval",
+        "oceania"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moai",
+        "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+        "https://en.wikipedia.org/wiki/Alexander_the_Great"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0060",
+      "truths": [
+        "Historians generally regard the Tang as a high point of Chinese civilisation, and a golden age of cosmopolitan culture.",
+        "In the north, it bordered on the provinces of Epirus vetus and Macedonia."
+      ],
+      "lie": "Mansa Musa ruled the Mali Empire from a frozen tundra fortress in Siberia.",
+      "explanation": "Mansa Musa ruled the West African Mali Empire in the fourteenth century, renowned for his immense gold wealth.",
+      "tags": [
+        "medieval",
+        "africa"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mansa_Musa",
+        "https://en.wikipedia.org/wiki/Tang_dynasty",
+        "https://en.wikipedia.org/wiki/Achaia_(Roman_province)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0061",
+      "truths": [
+        "From the late 13th century onward, the complex was gradually transformed into a Buddhist temple as Khmer kings adopted Buddhism.",
+        "The Seleucid Empire was a center of Hellenistic culture."
+      ],
+      "lie": "Great Zimbabwe was constructed out of reinforced steel beams during the 1920s.",
+      "explanation": "Built between the 11th and 15th centuries, Great Zimbabwe features massive mortarless granite dry-stone walls.",
+      "tags": [
+        "medieval",
+        "africa"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+        "https://en.wikipedia.org/wiki/Angkor_Wat",
+        "https://en.wikipedia.org/wiki/Seleucid_Empire"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0062",
+      "truths": [
+        "The empire grew rapidly under his rule and that of his descendants, who sent out invading armies in every direction.",
+        "Ancient Egyptian deities are the gods and goddesses worshipped in ancient Egypt."
+      ],
+      "lie": "Chichen Itza was built by Aztec rulers along the banks of the Nile River.",
+      "explanation": "Chichen Itza is a major Maya archaeological city located on Mexico's Yucatán Peninsula.",
+      "tags": [
+        "medieval",
+        "americas"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chichen_Itza",
+        "https://en.wikipedia.org/wiki/Mongol_Empire",
+        "https://en.wikipedia.org/wiki/Ancient_Egyptian_deities"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0063",
+      "truths": [
+        "Despite the initial conception of the empire as an alliance of three self-governed city-states, the capital Tenochtitlan became dominant militarily.",
+        "Slavery was a widely accepted practice in ancient Greece."
+      ],
+      "lie": "The Nazca lines are intricate stone aqueducts carved deep under the Andes Mountains.",
+      "explanation": "The Nazca lines are colossal shallow geoglyphs etched into southern Peru's arid desert floor.",
+      "tags": [
+        "ancient",
+        "americas"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nazca_Lines",
+        "https://en.wikipedia.org/wiki/Aztec_Empire",
+        "https://en.wikipedia.org/wiki/Slavery_in_ancient_Greece"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0064",
+      "truths": [
+        "The origins of the Restoration lay in economic and political difficulties faced by the Tokugawa shogunate.",
+        "The Neo-Assyrian Empire was the fourth and penultimate stage of ancient Assyrian history."
+      ],
+      "lie": "Teotihuacan was established as a small coastal fishing port in southern Chile.",
+      "explanation": "Teotihuacan was a sprawling ancient metropolis in the Basin of Mexico, home to the Pyramids of the Sun and Moon.",
+      "tags": [
+        "ancient",
+        "americas"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Teotihuacan",
+        "https://en.wikipedia.org/wiki/Meiji_Restoration",
+        "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0065",
+      "truths": [
+        "Carthage was one of the most important trading hubs of the Ancient Mediterranean and one of the most affluent cities of the classical world.",
+        "The medieval period is itself subdivided into the Early, High, and Late Middle Ages."
+      ],
+      "lie": "Constantinople served as the capital of the Western Roman Empire in modern Scotland.",
+      "explanation": "Founded by Constantine in 330 CE, Constantinople (modern Istanbul) was the capital of the Eastern Roman / Byzantine Empire.",
+      "tags": [
+        "medieval",
+        "byzantium"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Constantinople",
+        "https://en.wikipedia.org/wiki/Carthage",
+        "https://en.wikipedia.org/wiki/Middle_Ages"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0066",
+      "truths": [
+        "The stele was rediscovered in 1901 at the site of Susa in present-day Iran, where it had been taken as plunder 600 years after its creation.",
+        "Battles between the Parthian Empire and the Roman Republic began in 54 BC."
+      ],
+      "lie": "Hagia Sophia in Istanbul was originally erected in the 19th century as a train hall.",
+      "explanation": "Completed under Emperor Justinian in 537 CE, Hagia Sophia stood for centuries as the world's largest cathedral.",
+      "tags": [
+        "medieval",
+        "byzantium"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hagia_Sophia",
+        "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+        "https://en.wikipedia.org/wiki/Roman%E2%80%93Parthian_Wars"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0067",
+      "truths": [
+        "Having survived the fall of the Western Roman Empire in the 5th century AD, it endured until the fall of Constantinople to the Ottoman Empire in 1453.",
+        "A feature was the inflationary debasement and replacement of coins over the centuries."
+      ],
+      "lie": "Hadrian's Wall spans the entire southern Mediterranean coastline from Spain to Greece.",
+      "explanation": "Built under Roman Emperor Hadrian starting in 122 CE, Hadrian's Wall crosses northern England near the Scottish border.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+        "https://en.wikipedia.org/wiki/Byzantine_Empire",
+        "https://en.wikipedia.org/wiki/Roman_currency"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0068",
+      "truths": [
+        "A member of the First Triumvirate, he led the Roman armies through the Gallic Wars and defeated his political rival Pompey in Caesar's civil war.",
+        "The Counts of Montfort were an ancient German noble dynasty from Swabia."
+      ],
+      "lie": "The Pantheon in Rome features a solid lead dome with zero rooftop opening.",
+      "explanation": "Rome's Pantheon boasts an unreinforced concrete dome centered around a wide open circular oculus.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+        "https://en.wikipedia.org/wiki/Julius_Caesar",
+        "https://en.wikipedia.org/wiki/Counts_of_Montfort_(Swabia)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0069",
+      "truths": [
+        "The lighthouse was severely damaged by three earthquakes between AD 956 and 1303 and became an abandoned ruin.",
+        "West Semitic includes Central Semitic, which combines the Northwest Semitic languages and Arabic."
+      ],
+      "lie": "Alexander the Great led the Mongol Empire across Japan during the 13th century.",
+      "explanation": "Alexander III of Macedon built a vast Hellenistic empire from Greece to Egypt and northwest India in the 4th century BCE.",
+      "tags": [
+        "ancient",
+        "greece"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alexander_the_Great",
+        "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Ancient_Semitic-speaking_peoples"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0070",
+      "truths": [
+        "The fighting took place primarily on Sicily and its surrounding waters, as well as in North Africa, Corsica and Sardinia.",
+        "Celsus is buried in a crypt beneath the library in a decorated marble sarcophagus."
+      ],
+      "lie": "The Punic Wars pitted ancient China against the Aztec Empire over silk trade.",
+      "explanation": "The three Punic Wars were fought between the expanding Roman Republic and Carthage between 264 and 146 BCE.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Punic_Wars",
+        "https://en.wikipedia.org/wiki/Library_of_Celsus"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0071",
+      "truths": [
+        "Hagia Sophia, officially the Hagia Sophia Grand Mosque, is a mosque and a major cultural and historical site in Istanbul, Turkey.",
+        "Two years later the Roman era began with the Corinthian defeat in the Battle of Corinth in 146 BC."
+      ],
+      "lie": "Genghis Khan founded the Ottoman Empire in Anatolia during the seventeenth century.",
+      "explanation": "Genghis Khan founded the Mongol Empire in 1206; Osman I founded the Ottoman state around 1299.",
+      "tags": [
+        "medieval",
+        "asia"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mongol_Empire",
+        "https://en.wikipedia.org/wiki/Hagia_Sophia",
+        "https://en.wikipedia.org/wiki/Greece_in_the_Roman_era"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0072",
+      "truths": [
+        "The civilization of Mesopotamia ranges from the earliest human occupation in the Paleolithic period up to late antiquity.",
+        "The Jagiellons reigned in several European countries between the 14th and 16th centuries."
+      ],
+      "lie": "The Forbidden City in Beijing served as a summer beach villa for British monarchs.",
+      "explanation": "Constructed during the Ming dynasty (1406–1420), the Forbidden City served as China's imperial palace complex.",
+      "tags": [
+        "early-modern",
+        "china"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Forbidden_City",
+        "https://en.wikipedia.org/wiki/History_of_Mesopotamia",
+        "https://en.wikipedia.org/wiki/Jagiellonian_dynasty"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0073",
+      "truths": [
+        "Egypt–Mesopotamia relations were the relations between the civilizations of ancient Egypt and Mesopotamia, in the Middle East.",
+        "For technologies developed in medieval societies, see Medieval technology and Inventions in medieval Islam."
+      ],
+      "lie": "The Taj Mahal is a fortified military castle built by Portuguese sailors in Goa.",
+      "explanation": "Mughal Emperor Shah Jahan commissioned the white marble mausoleum in Agra for his wife Mumtaz Mahal.",
+      "tags": [
+        "early-modern",
+        "india"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Taj_Mahal",
+        "https://en.wikipedia.org/wiki/Egypt%E2%80%93Mesopotamia_relations",
+        "https://en.wikipedia.org/wiki/Ancient_technology"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0074",
+      "truths": [
+        "Ancient Egypt was a cradle of civilization concentrated along the lower reaches of the Nile River in the eastern part of North Africa.",
+        "The high medieval Kingdom of Hungary was a regional power in Central Europe."
+      ],
+      "lie": "The Alhambra palace fortress overlooks the frozen fjords of northern Norway.",
+      "explanation": "The Alhambra is a historic Islamic palace and citadel crowning a hilltop in Granada, southern Spain.",
+      "tags": [
+        "medieval",
+        "spain"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alhambra",
+        "https://en.wikipedia.org/wiki/Ancient_Egypt",
+        "https://en.wikipedia.org/wiki/Kingdom_of_Hungary_(1000%E2%80%931301)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0075",
+      "truths": [
+        "The empire is documented through official inscriptions, found on carved monuments or late copies, administrative tablets, seals and other artefacts.",
+        "The movement began in Tuscany, centered in the city of Florence."
+      ],
+      "lie": "The Meiji Restoration ended ancient Egyptian pharaonic rule along the Nile Valley.",
+      "explanation": "Beginning in 1868, the Meiji Restoration restored practical imperial rule and rapidly modernized Japan.",
+      "tags": [
+        "modern",
+        "japan"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Meiji_Restoration",
+        "https://en.wikipedia.org/wiki/Akkadian_Empire",
+        "https://en.wikipedia.org/wiki/Italian_Renaissance"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0076",
+      "truths": [
+        "Mesopotamia is a historical region of West Asia situated within the Tigris–Euphrates river system, in the northern part of the Fertile Crescent.",
+        "A world map is a map of most or all of the surface of Earth."
+      ],
+      "lie": "The Qin dynasty ruled China for nearly three millennia without internal conflict.",
+      "explanation": "China's first unified imperial dynasty, the Qin, lasted only fifteen years (221–206 BCE) before giving way to the Han.",
+      "tags": [
+        "ancient",
+        "china"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Qin_dynasty",
+        "https://en.wikipedia.org/wiki/Mesopotamia",
+        "https://en.wikipedia.org/wiki/World_map"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0077",
+      "truths": [
+        "The Babylonian Empire rapidly fell apart after the death of Hammurabi, and reverted to a small kingdom centered around the city of Babylon.",
+        "The academic discipline studying it is called intellectual history."
+      ],
+      "lie": "The Song dynasty collapsed before paper money or gunpowder ever existed in China.",
+      "explanation": "Song-era China pioneered the world's first government-issued paper currency and widespread gunpowder weaponry.",
+      "tags": [
+        "medieval",
+        "china"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Song_dynasty",
+        "https://en.wikipedia.org/wiki/Babylonia",
+        "https://en.wikipedia.org/wiki/History_of_human_thought"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0078",
+      "truths": [
+        "Ancient Roman philosophy is philosophy as it was practiced in the Roman Republic and its successor state, the Roman Empire.",
+        "Despite their political fragmentation, the ED city-states shared a relatively homogeneous material culture."
+      ],
+      "lie": "The Suez Canal connects the Atlantic and Pacific Oceans across Central America.",
+      "explanation": "Egypt's Suez Canal links the Mediterranean Sea and the Red Sea; the Panama Canal crosses Central America.",
+      "tags": [
+        "modern",
+        "engineering"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Suez_Canal",
+        "https://en.wikipedia.org/wiki/Ancient_Roman_philosophy",
+        "https://en.wikipedia.org/wiki/Early_Dynastic_Period_(Mesopotamia)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0079",
+      "truths": [
+        "By the 7th century BC, the region of Persis, located in the southwestern part of the Iranian plateau, had been settled by Persian people.",
+        "A version for Wii Virtual Console released exclusively in Japan on February 19, 2008."
+      ],
+      "lie": "The Panama Canal was finished entirely by ancient Phoenician merchants in 500 BCE.",
+      "explanation": "Completed in 1914 by the United States (following an earlier French attempt), the Panama Canal links the Atlantic and Pacific.",
+      "tags": [
+        "modern",
+        "engineering"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Panama_Canal",
+        "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+        "https://en.wikipedia.org/wiki/The_Atlas_(video_game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0080",
+      "truths": [
+        "The chronology of the ancient Near East is a framework of dates for various events, rulers and dynasties.",
+        "With nine regions and up to 227 inhabited islands, it has the longest coastline on the Mediterranean basin."
+      ],
+      "lie": "The Berlin Wall fell in 1961 only days after Germany entered World War I.",
+      "explanation": "Constructed in 1961 to divide Cold War Berlin, the wall was opened and dismantled starting in November 1989.",
+      "tags": [
+        "modern",
+        "cold-war"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Berlin_Wall",
+        "https://en.wikipedia.org/wiki/Chronology_of_the_ancient_Near_East",
+        "https://en.wikipedia.org/wiki/Greece"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0081",
+      "truths": [
+        "The epoch that this supposed civilization existed started from the early 4th millennium BC and ended with the rise of the Akkadian Empire.",
+        "Ancient astronomers were able to make geometric observations with various instruments."
+      ],
+      "lie": "Ferdinand Magellan personally sailed all the way back to Spain alive in 1522.",
+      "explanation": "Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano led the surviving ship Victoria home.",
+      "tags": [
+        "early-modern",
+        "exploration"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Magellan_expedition",
+        "https://en.wikipedia.org/wiki/Kish_civilization",
+        "https://en.wikipedia.org/wiki/Discovery_and_exploration_of_the_Solar_System"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0082",
+      "truths": [
+        "Citizenship grants, demographic growth, and settler and military colonies rapidly increased the number of Roman citizens.",
+        "The fighting took place in modern-day southern mainland Greece, the Aegean Sea, and Asia Minor."
+      ],
+      "lie": "The Hundred Years' War raged without a single truce for exactly one hundred years.",
+      "explanation": "Fought between England and France from 1337 to 1453, it spanned 116 years interrupted by lengthy truces.",
+      "tags": [
+        "medieval",
+        "europe"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
+        "https://en.wikipedia.org/wiki/Roman_people",
+        "https://en.wikipedia.org/wiki/Roman%E2%80%93Seleucid_war"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0083",
+      "truths": [
+        "By the time of the late Republic and Empire, membership in the patriciate was of only nominal significance.",
+        "Ancient Rome began as an Italic settlement, traditionally dated to 753 BC, beside the River Tiber in the Italian Peninsula."
+      ],
+      "lie": "The Louisiana Purchase transferred Alaska from Imperial Japan to Canada in 1903.",
+      "explanation": "In 1803, the United States purchased roughly 828,000 square miles of French territory from Napoleonic France.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+        "https://en.wikipedia.org/wiki/Patrician_(ancient_Rome)",
+        "https://en.wikipedia.org/wiki/Ancient_Rome"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0084",
+      "truths": [
+        "The last few centuries of Roman Syria, before the region's incorporation into the Rashidun Caliphate, are called Late antique Syria.",
+        "Archaeological findings from this period in ancient China and India also include evidence of money lending."
+      ],
+      "lie": "The Wright brothers achieved the first sustained powered airplane flight in downtown London.",
+      "explanation": "Orville and Wilbur Wright flew the Wright Flyer near Kitty Hawk, North Carolina, in December 1903.",
+      "tags": [
+        "modern",
+        "aviation"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wright_brothers",
+        "https://en.wikipedia.org/wiki/Roman_Syria",
+        "https://en.wikipedia.org/wiki/History_of_banking"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0085",
+      "truths": [
+        "Antony and his wife Cleopatra were defeated at the Battle of Actium in 31 BC, leading to the annexation of Ptolemaic Egypt.",
+        "From 1700 to 1850, agricultural productivity per labourer increased by a factor of 2.5."
+      ],
+      "lie": "The Tower of London sits directly across the Seine River from the Louvre.",
+      "explanation": "The Tower of London stands on the north bank of the River Thames in central London.",
+      "tags": [
+        "medieval",
+        "england"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tower_of_London",
+        "https://en.wikipedia.org/wiki/History_of_the_Roman_Empire",
+        "https://en.wikipedia.org/wiki/British_Agricultural_Revolution"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0086",
+      "truths": [
+        "In this period, campaigns against the Dardani and Scordisci to the north and the Thracians to the east were nearly constant.",
+        "Arctic exploration is the physical exploration of the Arctic region of the Earth."
+      ],
+      "lie": "The Palace of Versailles was constructed outside Madrid for Habsburg Spanish kings.",
+      "explanation": "Louis XIV transformed Versailles outside Paris into the sumptuous royal seat of the French monarchy.",
+      "tags": [
+        "early-modern",
+        "france"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+        "https://en.wikipedia.org/wiki/Macedonia_(Roman_province)",
+        "https://en.wikipedia.org/wiki/Arctic_exploration"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0087",
+      "truths": [
+        "Clothing in ancient Greece included a wide variety of styles but primarily consisted of the chiton, peplos, himation, and chlamys.",
+        "Medieval technology is the technology used in medieval Europe under Christian rule."
+      ],
+      "lie": "The Channel Tunnel connects mainland Italy directly to the island of Sicily.",
+      "explanation": "Opened in 1994, the undersea rail Channel Tunnel links Folkestone in England with Coquelles in northern France.",
+      "tags": [
+        "modern",
+        "europe"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Channel_Tunnel",
+        "https://en.wikipedia.org/wiki/Clothing_in_ancient_Greece",
+        "https://en.wikipedia.org/wiki/Medieval_technology"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0088",
+      "truths": [
+        "The name of Greece differs in Greek compared with the names used for the country in other languages and cultures, just like the names of the Greeks.",
+        "The 19th century began on 1 January 1801 and ended on 31 December 1900."
+      ],
+      "lie": "Notre-Dame de Paris was completed in the 1960s using prefabricated aluminum walls.",
+      "explanation": "Construction on the Gothic cathedral of Notre-Dame de Paris began in 1163 and spanned nearly two centuries.",
+      "tags": [
+        "medieval",
+        "france"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+        "https://en.wikipedia.org/wiki/Name_of_Greece",
+        "https://en.wikipedia.org/wiki/19th_century"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0089",
+      "truths": [
+        "The House of Ascania is a German reigning family whose history is documented from the eleventh century onward.",
+        "The name Pagan derives from the Latin word paganus, which originally meant \"country dweller\"."
+      ],
+      "lie": "The Empire State Building took over thirty years to assemble from solid granite blocks.",
+      "explanation": "Built with steel framing in record speed, the Empire State Building rose in just over one year (1930–1931).",
+      "tags": [
+        "modern",
+        "architecture"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Empire_State_Building",
+        "https://en.wikipedia.org/wiki/House_of_Ascania",
+        "https://en.wikipedia.org/wiki/Pagan_the_Butler"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0090",
+      "truths": [
+        "Under Hohenstaufen rule, the Holy Roman Empire reached its greatest territorial extent from 1155 to 1268.",
+        "Castles are buildings that combine fortifications and residence, and many were built within the borders of modern Scotland."
+      ],
+      "lie": "The California Gold Rush began in 1912 after silver was found beneath Los Angeles.",
+      "explanation": "James Marshall spotted gold at Sutter's Mill near Coloma, California, in January 1848.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/California_Gold_Rush",
+        "https://en.wikipedia.org/wiki/Hohenstaufen",
+        "https://en.wikipedia.org/wiki/Castles_in_Scotland"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0091",
+      "truths": [
+        "The original motte and bailey castle was built in the late 11th century by Norman invaders on top of a 3rd-century Roman fort.",
+        "Beijing is the capital, while Shanghai is the most populous city by urban area."
+      ],
+      "lie": "Westminster Abbey was erected inside Washington, D.C. to house American senators.",
+      "explanation": "Westminster Abbey is the historic Gothic church in London where British monarchs have been crowned since 1066.",
+      "tags": [
+        "medieval",
+        "england"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Westminster_Abbey",
+        "https://en.wikipedia.org/wiki/Cardiff_Castle",
+        "https://en.wikipedia.org/wiki/China"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0092",
+      "truths": [
+        "The period is also extended to 1537, when Pavle Bakić, the last titular Despot of Serbia in Hungarian exile, fell in the Battle of Gorjani.",
+        "The History of Fredericksburg, Texas dates back to its founding in 1846."
+      ],
+      "lie": "The Crimean War pitted Imperial Russia against Japan along the Korean Peninsula.",
+      "explanation": "Fought from 1853 to 1856, the Crimean War matched Russia against an alliance of the Ottoman Empire, Britain, France, and Sardinia.",
+      "tags": [
+        "modern",
+        "europe"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crimean_War",
+        "https://en.wikipedia.org/wiki/Serbia_in_the_Middle_Ages",
+        "https://en.wikipedia.org/wiki/History_of_Fredericksburg,_Texas"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0093",
+      "truths": [
+        "Each of the Jiménez royal lines ultimately went extinct in the male line in the 12th or 13th century.",
+        "Exploration is the process of exploring, an activity which has some expectation of discovery."
+      ],
+      "lie": "Mesa Verde consists of sunken underwater shipwrecks off the coast of Florida.",
+      "explanation": "Mesa Verde protects ancient Ancestral Puebloan cliff dwellings built into sandstone alcoves in Colorado.",
+      "tags": [
+        "medieval",
+        "americas"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mesa_Verde_National_Park",
+        "https://en.wikipedia.org/wiki/Jim%C3%A9nez_dynasty",
+        "https://en.wikipedia.org/wiki/Exploration"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0094",
+      "truths": [
+        "Situated in the Swabian Alb region of Baden-Württemberg, Germany, this castle dominates the skyline of the town of Sigmaringen.",
+        "The Portuguese Renaissance produced a plethora of poets, historians, critics, theologians, and moralists."
+      ],
+      "lie": "Cahokia was a Viking harbor village settled along the frozen coast of Greenland.",
+      "explanation": "Cahokia was the largest urban center of the pre-Columbian Mississippian culture, located near modern St. Louis.",
+      "tags": [
+        "medieval",
+        "americas"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cahokia",
+        "https://en.wikipedia.org/wiki/Sigmaringen_Castle",
+        "https://en.wikipedia.org/wiki/History_of_Portugal_(1415%E2%80%931578)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0095",
+      "truths": [
+        "The half-Cuman monarch Ladislaus IV could not restore royal power in Hungary amid a civil war between rival baronial factions.",
+        "The history of China spans several millennia across a wide geographical area."
+      ],
+      "lie": "The Phoenicians were a landlocked Himalayan mountain kingdom isolated from all oceans.",
+      "explanation": "Centered in coastal Levant (modern Lebanon), the Phoenicians were renowned Mediterranean seafarers and traders who spread an alphabet.",
+      "tags": [
+        "ancient",
+        "mediterranean"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Phoenicia",
+        "https://en.wikipedia.org/wiki/Cuman_laws",
+        "https://en.wikipedia.org/wiki/History_of_China"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0096",
+      "truths": [
+        "The Bronze Age is the middle principal period of the three-age system, following the Stone Age and preceding the Iron Age.",
+        "The Mac version was ported over, developed and published by Destineer's MacSoft."
+      ],
+      "lie": "Ashoka ruled the Maurya Empire strictly by banning all trade, art, and Buddhism.",
+      "explanation": "After the brutal Kalinga War, Emperor Ashoka famously embraced Buddhism and promoted nonviolence across his edicts.",
+      "tags": [
+        "ancient",
+        "india"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ashoka",
+        "https://en.wikipedia.org/wiki/Bronze_Age",
+        "https://en.wikipedia.org/wiki/Age_of_Empires_III:_The_Asian_Dynasties"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0097",
+      "truths": [
+        "Religions such as Buddhism and neo-Confucianism spread in the region, while Christianity became entrenched in Europe and increasingly elsewhere.",
+        "The Information Age is a historical period that began in the mid-20th century."
+      ],
+      "lie": "The Gupta Empire oversaw India's dark economic collapse with zero mathematical advances.",
+      "explanation": "Often called India's Golden Age, the Gupta period fostered pivotal advances including the decimal system and zero.",
+      "tags": [
+        "ancient",
+        "india"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gupta_Empire",
+        "https://en.wikipedia.org/wiki/Post-classical_history",
+        "https://en.wikipedia.org/wiki/Information_Age"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0098",
+      "truths": [
+        "The Naumburg Cathedral and the High Medieval Cultural Landscape of the Rivers Saale and Unstrut is situated in the state of Saxony-Anhalt, Germany.",
+        "At its height, it ruled over the Chola Empire, an expansive maritime empire."
+      ],
+      "lie": "The Transcontinental Railroad was completed across Australia in 1945 by steamship.",
+      "explanation": "Linked at Promontory Summit, Utah, in 1869, America's First Transcontinental Railroad connected the East and West Coasts.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/First_transcontinental_railroad",
+        "https://en.wikipedia.org/wiki/Naumburg_Cathedral_and_the_High_Medieval_Cultural_Landscape_of_the_Rivers_Saale_and_Unstrut",
+        "https://en.wikipedia.org/wiki/Chola_dynasty"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0099",
+      "truths": [
+        "For art historians, Renaissance art marks the transition of Europe from the medieval period to the Early Modern age.",
+        "Wales in the late Middle Ages spanned the years 1282–1542, beginning with conquest and ending in union."
+      ],
+      "lie": "The Thirty Years' War was a peaceful diplomatic congress held in neutral Switzerland.",
+      "explanation": "From 1618 to 1648, the Thirty Years' War devastated Central Europe until ending with the Peace of Westphalia.",
+      "tags": [
+        "early-modern",
+        "europe"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
+        "https://en.wikipedia.org/wiki/Renaissance_art",
+        "https://en.wikipedia.org/wiki/Wales_in_the_Late_Middle_Ages"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0100",
+      "truths": [
+        "Stylistically, Renaissance architecture followed Gothic architecture and was succeeded by Baroque architecture and neoclassical architecture.",
+        "In the mid-18th century, artisans were inventing ways to become more productive."
+      ],
+      "lie": "Augustus served as the final medieval pope residing inside Avignon, France.",
+      "explanation": "Augustus (Octavian) became the first Roman Emperor in 27 BCE, initiating the long era known as the Pax Romana.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Augustus",
+        "https://en.wikipedia.org/wiki/Renaissance_architecture",
+        "https://en.wikipedia.org/wiki/Textile_manufacture_during_the_British_Industrial_Revolution"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26"
     }
   ]
 }

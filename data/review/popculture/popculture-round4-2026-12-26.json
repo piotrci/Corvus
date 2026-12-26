@@ -1,0 +1,2734 @@
+{
+  "schemaVersion": 1,
+  "batchId": "popculture-round4-2026-12-26",
+  "categoryId": "popculture",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/popculture_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "The Oscars are widely considered to be the most prestigious awards in the film industry, predominantly centered around films produced in Hollywood.",
+        "The script is based on a play Bong wrote in 2013."
+      ],
+      "lie": "Casablanca premiered in 1972 as a silent black-and-white European documentary.",
+      "explanation": "Casablanca is a 1942 Hollywood romantic drama starring Humphrey Bogart and Ingrid Bergman.",
+      "tags": [
+        "cinema",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Casablanca_(film)",
+        "https://en.wikipedia.org/wiki/Academy_Awards",
+        "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 147,
+            "truth2": 49,
+            "lie": 78
+          },
+          "lengthGap": 20.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0043"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "The screenplay, written by Joseph Stefano, is based on the 1959 novel by Robert Bloch.",
+        "Bushnell and Atari co-founder Ted Dabney were so surprised by the quality of Alcorn's work that they decided to manufacture the game."
+      ],
+      "lie": "Citizen Kane won nine Academy Awards including Best Picture at the 1942 Oscars.",
+      "explanation": "Despite nine nominations, Citizen Kane won only one Oscar—Best Original Screenplay for Welles and Mankiewicz.",
+      "tags": [
+        "cinema",
+        "oscars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Citizen_Kane",
+        "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
+        "https://en.wikipedia.org/wiki/Pong"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "games",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 86,
+            "truth2": 133,
+            "lie": 79
+          },
+          "lengthGap": 30.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0044"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Citizen Kane is a 1941 American drama film directed, produced by, and starring Orson Welles, who co-wrote the screenplay with Herman J. Mankiewicz.",
+        "Star Wars is one of the highest-grossing media franchises of all time and has a large following."
+      ],
+      "lie": "Alfred Hitchcock won five competitive Best Director Academy Awards during his career.",
+      "explanation": "Surprisingly, Alfred Hitchcock never won a competitive Academy Award for Best Director despite five nominations.",
+      "tags": [
+        "cinema",
+        "oscars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alfred_Hitchcock",
+        "https://en.wikipedia.org/wiki/Citizen_Kane",
+        "https://en.wikipedia.org/wiki/Star_Wars"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "cinema",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 147,
+            "truth2": 96,
+            "lie": 85
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0045"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "Rooted in skiffle, beat and 1950s rock 'n' roll, their sound incorporated elements of classical music and traditional pop in innovative ways.",
+        "Spielberg was born in Cincinnati, Ohio and grew up in Phoenix, Arizona."
+      ],
+      "lie": "Stanley Kubrick directed Jurassic Park and E.T. the Extra-Terrestrial.",
+      "explanation": "Steven Spielberg directed both Jurassic Park (1993) and E.T. (1982); Kubrick directed 2001 and The Shining.",
+      "tags": [
+        "cinema",
+        "directors"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steven_Spielberg",
+        "https://en.wikipedia.org/wiki/The_Beatles"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "general",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 141,
+            "truth2": 71,
+            "lie": 70
+          },
+          "lengthGap": 36.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0046"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "Once a horizontal line of the playfield is filled with blocks, the line disappears, granting points and clearing space.",
+        "Murray Hamilton plays the town's mayor, and Lorraine Gary portrays Brody's wife."
+      ],
+      "lie": "The Godfather was directed by Martin Scorsese and starred Jack Nicholson as Vito Corleone.",
+      "explanation": "Francis Ford Coppola directed The Godfather (1972), starring Marlon Brando as Vito Corleone.",
+      "tags": [
+        "cinema",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Godfather",
+        "https://en.wikipedia.org/wiki/Tetris",
+        "https://en.wikipedia.org/wiki/Jaws_(film)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 80,
+            "lie": 90
+          },
+          "lengthGap": 9.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0047"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "The screenplay is based on Everybody Comes to Rick's, an unproduced stage play by Murray Burnett and Joan Alison.",
+        "Various studios have developed spin-offs in genres such as edutainment, puzzle, racing, and rhythm."
+      ],
+      "lie": "Quentin Tarantino shot Pulp Fiction as a live-action silent musical starring Gene Kelly.",
+      "explanation": "Pulp Fiction (1994) is a nonlinear crime drama famous for its dialogue, soundtrack, and ensemble cast.",
+      "tags": [
+        "cinema",
+        "90s"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pulp_Fiction",
+        "https://en.wikipedia.org/wiki/Casablanca_(film)",
+        "https://en.wikipedia.org/wiki/Donkey_Kong"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 113,
+            "truth2": 99,
+            "lie": 88
+          },
+          "lengthGap": 18.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0048"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "Filming took place in California and Hawaii from August to November 1992, followed by post-production through May 1993.",
+        "Having sold over 425 million copies worldwide, Minecraft is the best-selling video game of all time."
+      ],
+      "lie": "The Matrix introduced bullet time photography in 1979 as a Star Wars prequel.",
+      "explanation": "The Wachowskis released The Matrix in 1999, revolutionizing action cinema with bullet-time visual effects.",
+      "tags": [
+        "cinema",
+        "sci-fi"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Matrix",
+        "https://en.wikipedia.org/wiki/Jurassic_Park",
+        "https://en.wikipedia.org/wiki/Minecraft"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "games",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 100,
+            "lie": 77
+          },
+          "lengthGap": 32.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0049"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "The player controls Pac-Man, who must eat all the dots inside an enclosed maze while avoiding four colored ghosts.",
+        "The recorded history of chess dates back to the emergence of chaturanga in 7th-century India."
+      ],
+      "lie": "Blade Runner was directed by George Lucas and premiered exclusively on VHS in 1995.",
+      "explanation": "Ridley Scott directed Blade Runner (1982), starring Harrison Ford in a dystopian sci-fi noir.",
+      "tags": [
+        "cinema",
+        "sci-fi"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blade_Runner",
+        "https://en.wikipedia.org/wiki/Pac-Man",
+        "https://en.wikipedia.org/wiki/Chess"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 114,
+            "truth2": 93,
+            "lie": 83
+          },
+          "lengthGap": 20.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0050"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "The screenplay is credited to Noel Langley, Florence Ryerson, and Edgar Allan Woolf, but includes contributions from other writers.",
+        "The narrative is related through letters, diary entries, and newspaper articles."
+      ],
+      "lie": "Alien (1979) starred Arnold Schwarzenegger as the lone surviving pilot of the Nostromo.",
+      "explanation": "Sigourney Weaver starred as Ellen Ripley, the iconic survivor of Ridley Scott's Alien.",
+      "tags": [
+        "cinema",
+        "sci-fi"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alien_(film)",
+        "https://en.wikipedia.org/wiki/The_Wizard_of_Oz",
+        "https://en.wikipedia.org/wiki/Dracula"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 131,
+            "truth2": 80,
+            "lie": 87
+          },
+          "lengthGap": 18.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0051"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Beethoven is widely revered as one of the greatest composers of all time, and his compositions are among the most frequently performed in the world.",
+        "Money can also be gained or lost through Chance and Community Chest cards and tax squares."
+      ],
+      "lie": "Spirited Away became the first non-English animated feature to win the Best Picture Oscar.",
+      "explanation": "Spirited Away won Best Animated Feature (2003), not Best Picture; Parasite later became the first non-English Best Picture winner.",
+      "tags": [
+        "cinema",
+        "animation"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spirited_Away",
+        "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+        "https://en.wikipedia.org/wiki/Monopoly_(game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "general",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 148,
+            "truth2": 90,
+            "lie": 90
+          },
+          "lengthGap": 29.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0052"
+      }
+    },
+    {
+      "reviewId": "rev-0011",
+      "truths": [
+        "The Summer and Winter Olympics are each held every four years, and themselves occur two years apart within the four-year Olympiad.",
+        "The duo began directing separately in the 2020s."
+      ],
+      "lie": "Studio Ghibli was founded in Paris by Walt Disney in the late 1930s.",
+      "explanation": "Hayao Miyazaki, Isao Takahata, and Toshio Suzuki founded Studio Ghibli in Tokyo in 1985.",
+      "tags": [
+        "animation",
+        "japan"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Studio_Ghibli",
+        "https://en.wikipedia.org/wiki/Olympic_Games",
+        "https://en.wikipedia.org/wiki/Joel_Coen"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 130,
+            "truth2": 48,
+            "lie": 68
+          },
+          "lengthGap": 21.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0053"
+      }
+    },
+    {
+      "reviewId": "rev-0012",
+      "truths": [
+        "All but one are set in the Victorian or Edwardian eras between 1880 and 1914.",
+        "Born into an upper-middle-class family in Zundert, Van Gogh drew as a child and was serious, quiet and thoughtful."
+      ],
+      "lie": "Shrek lost the inaugural Academy Award for Best Animated Feature to Finding Nemo.",
+      "explanation": "Shrek won the very first Best Animated Feature Oscar in 2002; Finding Nemo won two years later in 2004.",
+      "tags": [
+        "animation",
+        "oscars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Animated_Feature",
+        "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+        "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "literature_art",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 77,
+            "truth2": 114,
+            "lie": 81
+          },
+          "lengthGap": 14.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0054"
+      }
+    },
+    {
+      "reviewId": "rev-0013",
+      "truths": [
+        "Set in Middle-earth, the epic began as a sequel to Tolkien's 1937 children's book The Hobbit but eventually developed into a much larger work.",
+        "The advent of film as an artistic medium is not clearly defined."
+      ],
+      "lie": "Back to the Future used a modified vintage tractor as its iconic time machine.",
+      "explanation": "Doc Brown converted a stainless-steel DeLorean DMC-12 sports car into the time machine.",
+      "tags": [
+        "cinema",
+        "80s"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings",
+        "https://en.wikipedia.org/wiki/History_of_film"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "cinema",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 142,
+            "truth2": 64,
+            "lie": 78
+          },
+          "lengthGap": 25.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0055"
+      }
+    },
+    {
+      "reviewId": "rev-0014",
+      "truths": [
+        "At the age of five he was already competent on keyboard and violin, had begun to compose, and had performed before European royalty.",
+        "The Mona Lisa is a half-length portrait painting by the Italian artist Leonardo da Vinci."
+      ],
+      "lie": "Seven Samurai was directed by Akira Kurosawa in 1998 using computer-generated warriors.",
+      "explanation": "Kurosawa released Seven Samurai in 1954 as a landmark black-and-white Japanese epic.",
+      "tags": [
+        "cinema",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Seven_Samurai",
+        "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+        "https://en.wikipedia.org/wiki/Mona_Lisa"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 132,
+            "truth2": 89,
+            "lie": 87
+          },
+          "lengthGap": 23.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0056"
+      }
+    },
+    {
+      "reviewId": "rev-0015",
+      "truths": [
+        "The Dark Side of the Moon explores themes such as conflict, greed, time, death, and mental illness.",
+        "The trophy depicts a gilded gramophone, and the original idea was to call them the \"Gramophone Awards\"."
+      ],
+      "lie": "The Lord of the Rings trilogy was filmed separately across fifteen different European countries.",
+      "explanation": "Peter Jackson shot all three films simultaneously across New Zealand.",
+      "tags": [
+        "cinema",
+        "fantasy"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)",
+        "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+        "https://en.wikipedia.org/wiki/Grammy_Awards"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 99,
+            "truth2": 103,
+            "lie": 96
+          },
+          "lengthGap": 5.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0057"
+      }
+    },
+    {
+      "reviewId": "rev-0016",
+      "truths": [
+        "Paul McCartney appears as the first credited featured artist on a Jackson album.",
+        "The Starry Night is an oil-on-canvas painting by the Dutch Post-Impressionist painter Vincent van Gogh."
+      ],
+      "lie": "Akira (1988) was created as a stop-motion claymation children's musical from Norway.",
+      "explanation": "Katsuhiro Otomo directed Akira as a groundbreaking cyberpunk Japanese anime feature.",
+      "tags": [
+        "animation",
+        "japan"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Akira_(1988_film)",
+        "https://en.wikipedia.org/wiki/Thriller_(album)",
+        "https://en.wikipedia.org/wiki/The_Starry_Night"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 80,
+            "truth2": 103,
+            "lie": 84
+          },
+          "lengthGap": 7.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0058"
+      }
+    },
+    {
+      "reviewId": "rev-0017",
+      "truths": [
+        "Abbey Road is the eleventh studio album by the English rock band the Beatles, released on 26 September 1969 by Apple Records.",
+        "Princess Mononoke is a 1997 Japanese animated epic historical fantasy film written and directed by Hayao Miyazaki."
+      ],
+      "lie": "The original Star Wars opening crawl scrolls vertically downward in bright neon green.",
+      "explanation": "The iconic Star Wars crawl recedes diagonally away in bold yellow typography across space.",
+      "tags": [
+        "cinema",
+        "star-wars"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Star_Wars_opening_crawl",
+        "https://en.wikipedia.org/wiki/Abbey_Road",
+        "https://en.wikipedia.org/wiki/Princess_Mononoke"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "cinema",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 125,
+            "truth2": 114,
+            "lie": 86
+          },
+          "lengthGap": 33.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0059"
+      }
+    },
+    {
+      "reviewId": "rev-0018",
+      "truths": [
+        "Blade Runner is a 1982 science fiction film directed by Ridley Scott from a screenplay by Hampton Fancher and David Peoples.",
+        "Along with his friends and family, Elliott must find a way to help E.T. find his way home."
+      ],
+      "lie": "The Beatles released Abbey Road as their very first studio debut album in 1962.",
+      "explanation": "Abbey Road (1969) was the final album recorded by The Beatles; Please Please Me was their 1963 debut.",
+      "tags": [
+        "music",
+        "beatles"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Abbey_Road",
+        "https://en.wikipedia.org/wiki/Blade_Runner",
+        "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 124,
+            "truth2": 90,
+            "lie": 79
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0060"
+      }
+    },
+    {
+      "reviewId": "rev-0019",
+      "truths": [
+        "My Neighbor Totoro is a 1988 Japanese animated fantasy film written and directed by Hayao Miyazaki and animated by Studio Ghibli for Tokuma Shoten.",
+        "Rush is a Canadian rock band, formed in Toronto, Ontario in 1968."
+      ],
+      "lie": "Queen's Bohemian Rhapsody won Record of the Year at the 1976 Grammy Awards.",
+      "explanation": "Bohemian Rhapsody did not win a Grammy upon release despite becoming a classic rock anthem.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+        "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
+        "https://en.wikipedia.org/wiki/Rush_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 147,
+            "truth2": 65,
+            "lie": 75
+          },
+          "lengthGap": 31.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0061"
+      }
+    },
+    {
+      "reviewId": "rev-0020",
+      "truths": [
+        "Masayuki Uemura, a Nintendo engineer, designed the 16-bit SNES in response to the introduction of the Genesis and NEC's TurboGrafx-16.",
+        "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis."
+      ],
+      "lie": "Pink Floyd's The Dark Side of the Moon spent only two weeks on the Billboard 200 chart.",
+      "explanation": "The Dark Side of the Moon remained on the Billboard 200 for over 900 cumulative weeks, one of the longest runs ever.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+        "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System",
+        "https://en.wikipedia.org/wiki/The_Matrix"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "cinema",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 134,
+            "truth2": 88,
+            "lie": 87
+          },
+          "lengthGap": 24.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0062"
+      }
+    },
+    {
+      "reviewId": "rev-0021",
+      "truths": [
+        "Influential in world cinema, Seven Samurai is considered to be one of the greatest films ever made.",
+        "Paramount Pictures obtained the rights to the novel for $80,000, before it gained popularity."
+      ],
+      "lie": "Bob Dylan won the Nobel Prize in Chemistry in 2016 for songwriting experiments.",
+      "explanation": "Bob Dylan won the 2016 Nobel Prize in Literature for creating poetic expressions within the American song tradition.",
+      "tags": [
+        "music",
+        "awards"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bob_Dylan",
+        "https://en.wikipedia.org/wiki/Seven_Samurai",
+        "https://en.wikipedia.org/wiki/The_Godfather"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 99,
+            "truth2": 93,
+            "lie": 79
+          },
+          "lengthGap": 17.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0063"
+      }
+    },
+    {
+      "reviewId": "rev-0022",
+      "truths": [
+        "Back to the Future is a 1985 American science fiction film directed by Robert Zemeckis and written by Zemeckis and Bob Gale.",
+        "As he grows up, Simba must decide whether to return to his homeland to confront Scar and reclaim his rightful place as king."
+      ],
+      "lie": "Aretha Franklin became the first woman inducted into the Rock and Roll Hall of Fame in 2010.",
+      "explanation": "Aretha Franklin became the very first female inductee into the Rock and Roll Hall of Fame in 1987.",
+      "tags": [
+        "music",
+        "awards"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aretha_Franklin",
+        "https://en.wikipedia.org/wiki/Back_to_the_Future",
+        "https://en.wikipedia.org/wiki/The_Lion_King"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 124,
+            "truth2": 124,
+            "lie": 92
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0064"
+      }
+    },
+    {
+      "reviewId": "rev-0023",
+      "truths": [
+        "Seeking to modernize the serial films of the early 20th century, he developed the idea further with Kaufman, who suggested the Ark as the film's goal.",
+        "Tool is an American rock band formed in Los Angeles in 1990."
+      ],
+      "lie": "Miles Davis played lead electric bagpipes on the landmark jazz album Kind of Blue.",
+      "explanation": "Miles Davis was a pioneering jazz trumpeter and bandleader on Kind of Blue (1959).",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kind_of_Blue",
+        "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
+        "https://en.wikipedia.org/wiki/Tool_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 150,
+            "truth2": 60,
+            "lie": 82
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0065"
+      }
+    },
+    {
+      "reviewId": "rev-0024",
+      "truths": [
+        "Pulp Fiction is a 1994 American crime film written and directed by Quentin Tarantino from a story he conceived with Roger Avary.",
+        "At the time of the music video, the boys were 16, 14 and 11 years old."
+      ],
+      "lie": "David Bowie invented the disco genre in Nashville during the 1940s.",
+      "explanation": "Bowie rose to fame in London in the late 1960s and 1970s through glam rock personas like Ziggy Stardust.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/David_Bowie",
+        "https://en.wikipedia.org/wiki/Pulp_Fiction",
+        "https://en.wikipedia.org/wiki/Hanson_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 128,
+            "truth2": 70,
+            "lie": 67
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0066"
+      }
+    },
+    {
+      "reviewId": "rev-0025",
+      "truths": [
+        "The studio's work is highly acclaimed by both critics and audiences and has been recognized with numerous awards.",
+        "Nintendo Research & Development 1, under Gunpei Yokoi and Satoru Okada, designed the Game Boy."
+      ],
+      "lie": "Nirvana's Nevermind debuted with a photo of a calm snow-covered forest on its cover.",
+      "explanation": "Nevermind (1991) features an iconic underwater photograph of a baby swimming toward a dollar bill.",
+      "tags": [
+        "music",
+        "90s"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nevermind",
+        "https://en.wikipedia.org/wiki/Studio_Ghibli",
+        "https://en.wikipedia.org/wiki/Game_Boy"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 113,
+            "truth2": 94,
+            "lie": 84
+          },
+          "lengthGap": 19.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0067"
+      }
+    },
+    {
+      "reviewId": "rev-0026",
+      "truths": [
+        "Finding Nemo is a 2003 American animated comedy-drama film directed by Andrew Stanton, who co-wrote it with Bob Peterson and David Reynolds.",
+        "Rock of Ages: The Band in Concert is a live album by the Band, released in 1972."
+      ],
+      "lie": "Daft Punk performed bare-faced in acoustic country bluegrass outfits throughout their career.",
+      "explanation": "The French electronic duo famously concealed their identities in sleek futuristic robot helmets.",
+      "tags": [
+        "music",
+        "electronic"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Daft_Punk",
+        "https://en.wikipedia.org/wiki/Finding_Nemo",
+        "https://en.wikipedia.org/wiki/Rock_of_Ages_(The_Band_album)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 80,
+            "lie": 93
+          },
+          "lengthGap": 17.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0068"
+      }
+    },
+    {
+      "reviewId": "rev-0027",
+      "truths": [
+        "The main series of controllers utilized by the PlayStation series is the DualShock, a line of vibration-feedback gamepads.",
+        "The 29th Academy Awards were held on March 27, 1957, to honor the films of 1956."
+      ],
+      "lie": "Led Zeppelin took their band name from a gentle lullaby written by Mozart.",
+      "explanation": "The name came from Keith Moon's joke that a supergroup would go down like a lead balloon.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Led_Zeppelin",
+        "https://en.wikipedia.org/wiki/PlayStation",
+        "https://en.wikipedia.org/wiki/29th_Academy_Awards"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "general",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 122,
+            "truth2": 80,
+            "lie": 74
+          },
+          "lengthGap": 27.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0069"
+      }
+    },
+    {
+      "reviewId": "rev-0028",
+      "truths": [
+        "Alien is a 1979 science fiction horror film directed by Ridley Scott and written by Dan O'Bannon, based on a story by O'Bannon and Ronald Shusett.",
+        "Creed is an American rock band formed in Tallahassee, Florida, in 1994."
+      ],
+      "lie": "Antonio Vivaldi composed The Four Seasons in New York City during the Jazz Age.",
+      "explanation": "Vivaldi wrote The Four Seasons violin concertos in Baroque Italy around 1720.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+        "https://en.wikipedia.org/wiki/Alien_(film)",
+        "https://en.wikipedia.org/wiki/Creed_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 71,
+            "lie": 79
+          },
+          "lengthGap": 29.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0070"
+      }
+    },
+    {
+      "reviewId": "rev-0029",
+      "truths": [
+        "The Best Picture category is traditionally the final award of the night and is widely considered the most prestigious honor of the ceremony.",
+        "Sublime is an American rock band from Long Beach, California."
+      ],
+      "lie": "Tchaikovsky wrote The Nutcracker ballet exclusively as a silent trombone solo.",
+      "explanation": "The Nutcracker is a celebrated orchestral ballet featuring iconic passages like the Dance of the Sugar Plum Fairy.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Nutcracker",
+        "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture",
+        "https://en.wikipedia.org/wiki/Sublime_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 61,
+            "lie": 78
+          },
+          "lengthGap": 22.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0071"
+      }
+    },
+    {
+      "reviewId": "rev-0030",
+      "truths": [
+        "2001: A Space Odyssey is a 1968 epic science fiction film produced and directed by Stanley Kubrick, who co-wrote the screenplay with Arthur C. Clarke.",
+        "Chicago is an American rock band formed in Chicago, Illinois, in 1967."
+      ],
+      "lie": "Johann Sebastian Bach composed his Brandenburg Concertos for amplified electric guitars.",
+      "explanation": "Bach composed the six Brandenburg Concertos in the early 1720s for Baroque chamber ensembles.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brandenburg_Concertos",
+        "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey",
+        "https://en.wikipedia.org/wiki/Chicago_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 150,
+            "truth2": 70,
+            "lie": 88
+          },
+          "lengthGap": 22.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0072"
+      }
+    },
+    {
+      "reviewId": "rev-0031",
+      "truths": [
+        "Fargo is a 1996 crime comedy film written, directed, produced and edited by Joel and Ethan Coen.",
+        "The ceremony was scheduled after its usual late-February date to avoid conflicting with the 2010 Winter Olympics."
+      ],
+      "lie": "Nintendo originally launched in 1983 solely to manufacture home microwave ovens.",
+      "explanation": "Nintendo was founded in Kyoto in 1889 producing handmade hanafuda playing cards.",
+      "tags": [
+        "games",
+        "nintendo"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nintendo",
+        "https://en.wikipedia.org/wiki/Fargo_(1996_film)",
+        "https://en.wikipedia.org/wiki/82nd_Academy_Awards"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 96,
+            "truth2": 113,
+            "lie": 80
+          },
+          "lengthGap": 24.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0073"
+      }
+    },
+    {
+      "reviewId": "rev-0032",
+      "truths": [
+        "The sequel to 2002's The Lord of the Rings: The Two Towers, the film is the final instalment in the Lord of the Rings trilogy.",
+        "Heart is an American rock band formed in 1974 in the Pacific Northwest."
+      ],
+      "lie": "The Legend of Zelda's green-clad playable hero is officially named Zelda.",
+      "explanation": "The protagonist is Link; Princess Zelda is the royal character whose name gives the series its title.",
+      "tags": [
+        "games",
+        "nintendo"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Legend_of_Zelda",
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+        "https://en.wikipedia.org/wiki/Heart_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 126,
+            "truth2": 71,
+            "lie": 73
+          },
+          "lengthGap": 25.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0074"
+      }
+    },
+    {
+      "reviewId": "rev-0033",
+      "truths": [
+        "Set in Middle-earth, the story tells of the Dark Lord Sauron, who seeks the One Ring, which contains part of his might, to return to power.",
+        "The Classical period was an era of classical music between roughly 1750 and 1820."
+      ],
+      "lie": "Tetris pieces are made from five connected square blocks called pentominoes.",
+      "explanation": "Standard Tetris pieces consist of four connected squares, known as tetrominoes.",
+      "tags": [
+        "games",
+        "puzzle"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tetris",
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+        "https://en.wikipedia.org/wiki/Classical_period_(music)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 139,
+            "truth2": 81,
+            "lie": 76
+          },
+          "lengthGap": 34.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0075"
+      }
+    },
+    {
+      "reviewId": "rev-0034",
+      "truths": [
+        "A remake of the 1925 silent film with a similar title, it was adapted from Lew Wallace's 1880 novel Ben-Hur: A Tale of the Christ.",
+        "Animated cartoons are still created for entertainment, commercial, educational and personal purposes."
+      ],
+      "lie": "Sonic the Hedgehog premiered as Sony's original flagship mascot for PlayStation.",
+      "explanation": "Sega created Sonic the Hedgehog in 1991 for the Sega Genesis to rival Nintendo's Mario.",
+      "tags": [
+        "games",
+        "sega"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog",
+        "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)",
+        "https://en.wikipedia.org/wiki/Animated_cartoon"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 130,
+            "truth2": 101,
+            "lie": 80
+          },
+          "lengthGap": 35.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0076"
+      }
+    },
+    {
+      "reviewId": "rev-0035",
+      "truths": [
+        "The Departed is a 2006 neo-noir crime thriller film, directed by Martin Scorsese and written by William Monahan.",
+        "Chazelle completed the script in 2013, drawing upon his experiences in a \"very competitive\" jazz band in high school."
+      ],
+      "lie": "Game Boy shipped at launch in 1989 with a vivid full-color 4K backlit OLED display.",
+      "explanation": "The original 1989 Game Boy featured a monochrome four-shade greenish dot-matrix LCD with no backlight.",
+      "tags": [
+        "games",
+        "hardware"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Game_Boy",
+        "https://en.wikipedia.org/wiki/The_Departed",
+        "https://en.wikipedia.org/wiki/Whiplash_(2014_film)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 112,
+            "truth2": 117,
+            "lie": 83
+          },
+          "lengthGap": 31.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0077"
+      }
+    },
+    {
+      "reviewId": "rev-0036",
+      "truths": [
+        "Gone with the Wind is a 1939 American historical romance film adapted from the 1936 novel by Margaret Mitchell.",
+        "The ceremony was hosted by Alan Cumming for the first time, following David Tennant's hosting position in 2024 and 2025."
+      ],
+      "lie": "Nintendo 64 adopted CD-ROM optical discs years before the original Sony PlayStation.",
+      "explanation": "Nintendo 64 stayed with ROM cartridges while the Sony PlayStation popularized CD-ROM media.",
+      "tags": [
+        "games",
+        "hardware"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nintendo_64",
+        "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)",
+        "https://en.wikipedia.org/wiki/79th_British_Academy_Film_Awards"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 111,
+            "truth2": 120,
+            "lie": 84
+          },
+          "lengthGap": 31.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0078"
+      }
+    },
+    {
+      "reviewId": "rev-0037",
+      "truths": [
+        "Dune: Part Two is a 2024 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Jon Spaihts.",
+        "Justice are a French electronic music duo from Paris consisting of Gaspard Augé and Xavier de Rosnay."
+      ],
+      "lie": "Pong was developed in Sweden during 2005 as a multiplayer mobile puzzle app.",
+      "explanation": "Atari released Pong in 1972 as one of the earliest and most influential arcade video games.",
+      "tags": [
+        "games",
+        "arcade"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pong",
+        "https://en.wikipedia.org/wiki/Dune:_Part_Two",
+        "https://en.wikipedia.org/wiki/Justice_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 130,
+            "truth2": 101,
+            "lie": 76
+          },
+          "lengthGap": 39.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0079"
+      }
+    },
+    {
+      "reviewId": "rev-0038",
+      "truths": [
+        "Oppenheimer is a 2023 epic biographical drama film written, co-produced, and directed by Christopher Nolan.",
+        "Sumner, Hook and Morris were previously members of Joy Division, which had disbanded earlier in 1980 after the suicide of lead singer Ian Curtis."
+      ],
+      "lie": "Space Invaders first debuted on home televisions before ever reaching arcade cabinets.",
+      "explanation": "Taito launched Space Invaders in Japanese arcades in 1978 before porting it to home consoles.",
+      "tags": [
+        "games",
+        "arcade"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Space_Invaders",
+        "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+        "https://en.wikipedia.org/wiki/New_Order_(band)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 107,
+            "truth2": 145,
+            "lie": 86
+          },
+          "lengthGap": 40.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0080"
+      }
+    },
+    {
+      "reviewId": "rev-0039",
+      "truths": [
+        "Doctor Zhivago: The Original Sound Track Album is the soundtrack album composed by Maurice Jarre for the 1965 film Doctor Zhivago.",
+        "\"Abracadabra\" is a song by American rock group the Steve Miller Band, written by Steve Miller."
+      ],
+      "lie": "Doom (1993) was produced by Nintendo as a bright family kart-racing game.",
+      "explanation": "id Software released Doom in 1993 as a landmark dark first-person shooter for MS-DOS PCs.",
+      "tags": [
+        "games",
+        "pc"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+        "https://en.wikipedia.org/wiki/Doctor_Zhivago_(soundtrack)",
+        "https://en.wikipedia.org/wiki/Abracadabra_(Steve_Miller_Band_song)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 130,
+            "truth2": 94,
+            "lie": 73
+          },
+          "lengthGap": 39.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0081"
+      }
+    },
+    {
+      "reviewId": "rev-0040",
+      "truths": [
+        "The Brutalist is a 2024 epic period drama film directed and produced by Brady Corbet, who co-wrote the screenplay with Mona Fastvold.",
+        "Nintendo began developing the N64 in 1993 in collaboration with Silicon Graphics."
+      ],
+      "lie": "Street Fighter II pioneered online voice-chat battle royale matches in 1991.",
+      "explanation": "Capcom's Street Fighter II popularized competitive one-on-one arcade fighting with distinct playable characters.",
+      "tags": [
+        "games",
+        "arcade"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Street_Fighter_II",
+        "https://en.wikipedia.org/wiki/The_Brutalist",
+        "https://en.wikipedia.org/wiki/Nintendo_64"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 133,
+            "truth2": 81,
+            "lie": 76
+          },
+          "lengthGap": 31.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0082"
+      }
+    },
+    {
+      "reviewId": "rev-0041",
+      "truths": [
+        "Weapons is a 2025 American supernatural mystery horror film written, produced, directed, and co-scored by Zach Cregger.",
+        "As a composer he acted as a bridge between the 19th-century tradition and the modernism of the early 20th century."
+      ],
+      "lie": "Portal (2007) revolves around mining diamond blocks with wooden pickaxes underground.",
+      "explanation": "Valve's Portal is a puzzle-platformer built around creating linked spatial portals with a handheld gun.",
+      "tags": [
+        "games",
+        "pc"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Portal_(video_game)",
+        "https://en.wikipedia.org/wiki/Weapons_(2025_film)",
+        "https://en.wikipedia.org/wiki/Gustav_Mahler"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 114,
+            "lie": 85
+          },
+          "lengthGap": 31.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0083"
+      }
+    },
+    {
+      "reviewId": "rev-0042",
+      "truths": [
+        "By 1980, the band was reduced to a core trio of Ferry, Mackay and Manzanera, augmented by various backing musicians.",
+        "The Academy Award for Best Animated Feature was first awarded in 2002 for films released in 2001."
+      ],
+      "lie": "The Rubik's Cube was created by an American toy marketer as a two-sided flat jigsaw.",
+      "explanation": "Hungarian architecture professor Ernő Rubik invented the 3D Magic Cube in 1974 as a spatial teaching model.",
+      "tags": [
+        "games",
+        "toys"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+        "https://en.wikipedia.org/wiki/Roxy_Music",
+        "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Animated_Feature"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "cinema",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 116,
+            "truth2": 97,
+            "lie": 84
+          },
+          "lengthGap": 22.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0084"
+      }
+    },
+    {
+      "reviewId": "rev-0043",
+      "truths": [
+        "Mercury was a fan of Smile and encouraged them to experiment with more elaborate stage and recording techniques.",
+        "The history of video game consoles, both home and handheld, began in the 1970s."
+      ],
+      "lie": "Dungeons & Dragons debuted inside Soviet space stations during the 1960s.",
+      "explanation": "Gary Gygax and Dave Arneson published Dungeons & Dragons in Wisconsin in 1974.",
+      "tags": [
+        "games",
+        "tabletop"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons",
+        "https://en.wikipedia.org/wiki/Queen_(band)",
+        "https://en.wikipedia.org/wiki/History_of_video_game_consoles"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 112,
+            "truth2": 79,
+            "lie": 73
+          },
+          "lengthGap": 22.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0085"
+      }
+    },
+    {
+      "reviewId": "rev-0044",
+      "truths": [
+        "In the mid-1960s, they gained recognition for backing Bob Dylan on his 1966 concert tour as his first electric band.",
+        "Dvořák displayed his musical gifts at an early age, being a talented violin student."
+      ],
+      "lie": "Scrabble awards ten points for every ordinary vowel E placed on the board.",
+      "explanation": "Common vowels like E and A score just 1 point each in English Scrabble, while Q and Z score 10.",
+      "tags": [
+        "games",
+        "board-games"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Scrabble",
+        "https://en.wikipedia.org/wiki/The_Band",
+        "https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 116,
+            "truth2": 84,
+            "lie": 74
+          },
+          "lengthGap": 26.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0086"
+      }
+    },
+    {
+      "reviewId": "rev-0045",
+      "truths": [
+        "As of 2026, the band consists of bassist/vocalist Les Claypool, guitarist Larry \"Ler\" LaLonde, and drummer John \"Hoffer\" Hoffman.",
+        "To avoid confusion with the first film, Cukor's version was originally titled The Murder in Thornton Square in the UK."
+      ],
+      "lie": "Standard modern chess starts each player with twenty-four pawns arranged in three rows.",
+      "explanation": "Each player starts chess with eight pawns on the second rank plus eight back-rank pieces (16 total).",
+      "tags": [
+        "games",
+        "chess"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chess",
+        "https://en.wikipedia.org/wiki/Primus_(band)",
+        "https://en.wikipedia.org/wiki/Gaslight_(1944_film)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "cinema",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 129,
+            "truth2": 118,
+            "lie": 87
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0087"
+      }
+    },
+    {
+      "reviewId": "rev-0046",
+      "truths": [
+        "Major centres of film production across the country include Mumbai, Hyderabad, Chennai, Kolkata, Kochi, Bengaluru, Bhubaneswar-Cuttack, and Guwahati.",
+        "Gothic fiction is a literary aesthetic of fear and haunting."
+      ],
+      "lie": "The classic board game Go originated inside Victorian London gentlemen's clubs.",
+      "explanation": "Go originated in ancient China over 2,500 years ago, making it one of the oldest continuously played board games.",
+      "tags": [
+        "games",
+        "board-games"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Go_(game)",
+        "https://en.wikipedia.org/wiki/Cinema_of_India",
+        "https://en.wikipedia.org/wiki/Gothic_fiction"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "general",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 149,
+            "truth2": 60,
+            "lie": 79
+          },
+          "lengthGap": 25.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0088"
+      }
+    },
+    {
+      "reviewId": "rev-0047",
+      "truths": [
+        "New Line Productions, Inc., doing business as New Line Cinema, is an American film and television production company owned by Skydance.",
+        "The arcade version of Breakout uses a monochrome display underneath a translucent colored overlay."
+      ],
+      "lie": "F. Scott Fitzgerald published The Great Gatsby in 1968 about rock festivals.",
+      "explanation": "Fitzgerald published The Great Gatsby in 1925, portraying the glittering Jazz Age of Long Island.",
+      "tags": [
+        "literature",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Great_Gatsby",
+        "https://en.wikipedia.org/wiki/New_Line_Cinema",
+        "https://en.wikipedia.org/wiki/Breakout_(video_game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 135,
+            "truth2": 98,
+            "lie": 76
+          },
+          "lengthGap": 40.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0089"
+      }
+    },
+    {
+      "reviewId": "rev-0048",
+      "truths": [
+        "The studio is one of Disney's three feature animation studios, alongside Pixar Animation Studios and 20th Century Animation.",
+        "The Atari VCS is a home video game console produced by affiliates of Atari, Inc."
+      ],
+      "lie": "George Orwell wrote the dystopian novel 1984 in the year 1984.",
+      "explanation": "Orwell finished and published Nineteen Eighty-Four in 1949—reversing the final two digits of the year 1948.",
+      "tags": [
+        "literature",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+        "https://en.wikipedia.org/wiki/Walt_Disney_Animation_Studios",
+        "https://en.wikipedia.org/wiki/Atari_VCS_(2021_console)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 124,
+            "truth2": 80,
+            "lie": 62
+          },
+          "lengthGap": 40.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0090"
+      }
+    },
+    {
+      "reviewId": "rev-0049",
+      "truths": [
+        "Announced in July 2017, this is Tarantino's first film made without producers Bob and Harvey Weinstein.",
+        "Icon is the debut studio album by American rock band Icon, released in 1984 by Capitol Records."
+      ],
+      "lie": "Jane Austen authored Moby-Dick as a lighthearted comedy set in rural England.",
+      "explanation": "Herman Melville wrote Moby-Dick (1851); Jane Austen wrote novels such as Pride and Prejudice.",
+      "tags": [
+        "literature",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moby-Dick",
+        "https://en.wikipedia.org/wiki/Once_Upon_a_Time_in_Hollywood",
+        "https://en.wikipedia.org/wiki/Icon_(Icon_album)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 103,
+            "truth2": 95,
+            "lie": 77
+          },
+          "lengthGap": 22.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0091"
+      }
+    },
+    {
+      "reviewId": "rev-0050",
+      "truths": [
+        "In 1968, three of the genre's most famous pioneers – British bands Led Zeppelin, Black Sabbath, and Deep Purple – were founded.",
+        "Hawksmoor is a 1985 novel by English writer Peter Ackroyd."
+      ],
+      "lie": "Miguel de Cervantes wrote Don Quixote in ancient Greek on stone tablets.",
+      "explanation": "Cervantes wrote Don Quixote in Spanish, publishing the first volume in 1605.",
+      "tags": [
+        "literature",
+        "classics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Don_Quixote",
+        "https://en.wikipedia.org/wiki/Heavy_metal_music",
+        "https://en.wikipedia.org/wiki/Hawksmoor_(novel)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 127,
+            "truth2": 58,
+            "lie": 72
+          },
+          "lengthGap": 20.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0092"
+      }
+    },
+    {
+      "reviewId": "rev-0051",
+      "truths": [
+        "Glass's work is associated with minimalism, being built up from repetitive phrases and shifting layers.",
+        "The Moonstone: A Romance by Wilkie Collins is an 1868 British epistolary novel."
+      ],
+      "lie": "Lewis Carroll authored The Hobbit as a prequel to Alice in Wonderland.",
+      "explanation": "J. R. R. Tolkien wrote The Hobbit (1937); Lewis Carroll wrote Alice's Adventures in Wonderland (1865).",
+      "tags": [
+        "literature",
+        "fantasy"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Hobbit",
+        "https://en.wikipedia.org/wiki/Philip_Glass",
+        "https://en.wikipedia.org/wiki/The_Moonstone"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 103,
+            "truth2": 79,
+            "lie": 70
+          },
+          "lengthGap": 21.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0093"
+      }
+    },
+    {
+      "reviewId": "rev-0052",
+      "truths": [
+        "Rooted in 1950s rock and roll and 1960s garage rock, punk bands rejected the overproduction and corporate nature of mainstream arena rock.",
+        "Over his seven-decade career, he has composed many of the best-known scores in film history."
+      ],
+      "lie": "William Shakespeare wrote exclusively silent prose novels and never authored stage plays.",
+      "explanation": "Shakespeare penned roughly 37–39 stage plays alongside 154 sonnets and narrative poems.",
+      "tags": [
+        "literature",
+        "theater"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/William_Shakespeare",
+        "https://en.wikipedia.org/wiki/Punk_rock",
+        "https://en.wikipedia.org/wiki/John_Williams"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "cinema",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 138,
+            "truth2": 92,
+            "lie": 89
+          },
+          "lengthGap": 26.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0094"
+      }
+    },
+    {
+      "reviewId": "rev-0053",
+      "truths": [
+        "Considered to be one of the most important conductors of his time, he was the first American-born conductor to receive international acclaim.",
+        "Paperboy is a 1985 action video game developed and published by Atari Games for arcades."
+      ],
+      "lie": "The Mona Lisa hangs permanently on display inside the British Museum in London.",
+      "explanation": "Leonardo da Vinci's Mona Lisa is displayed permanently inside the Louvre Museum in Paris.",
+      "tags": [
+        "art",
+        "museums"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mona_Lisa",
+        "https://en.wikipedia.org/wiki/Leonard_Bernstein",
+        "https://en.wikipedia.org/wiki/Paperboy_(video_game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "games",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 141,
+            "truth2": 88,
+            "lie": 79
+          },
+          "lengthGap": 35.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0095"
+      }
+    },
+    {
+      "reviewId": "rev-0054",
+      "truths": [
+        "In 2024, the track was certified 18-times platinum by the RIAA, surpassing all previous records to become the top-selling digital track in US history.",
+        "Five additional volumes have been published between 2002 and 2016."
+      ],
+      "lie": "Vincent van Gogh painted The Starry Night in vibrant neon spray paint in Paris.",
+      "explanation": "Van Gogh painted The Starry Night in oil on canvas in 1889 while staying in Saint-Rémy-de-Provence.",
+      "tags": [
+        "art",
+        "paintings"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Starry_Night",
+        "https://en.wikipedia.org/wiki/Journey_(band)",
+        "https://en.wikipedia.org/wiki/Hyouka"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 150,
+            "truth2": 66,
+            "lie": 79
+          },
+          "lengthGap": 29.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0096"
+      }
+    },
+    {
+      "reviewId": "rev-0055",
+      "truths": [
+        "Berezovsky's place of birth and his father's name are known only from verbal accounts.",
+        "Bologne was the first classical composer of African descent to attain widespread acclaim in Western music."
+      ],
+      "lie": "Edvard Munch painted The Scream as a cheerful wedding portrait in Venice.",
+      "explanation": "Norwegian artist Edvard Munch created The Scream (1893) as an expressionist depiction of existential anxiety.",
+      "tags": [
+        "art",
+        "paintings"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Scream",
+        "https://en.wikipedia.org/wiki/Maxim_Berezovsky",
+        "https://en.wikipedia.org/wiki/Chevalier_de_Saint-Georges"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 86,
+            "truth2": 106,
+            "lie": 73
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0097"
+      }
+    },
+    {
+      "reviewId": "rev-0056",
+      "truths": [
+        "\"Rock & Roll Band\" is a song by American rock band Boston written by main songwriter and guitarist Tom Scholz, with help from lead vocalist Brad Delp.",
+        "Berzerk is a 1980 maze and shooter video game developed and published by Stern Electronics for arcades."
+      ],
+      "lie": "Pablo Picasso painted Guernica in bright pastel watercolors celebrating summer picnics.",
+      "explanation": "Picasso painted Guernica (1937) in stark monochrome oils protesting the bombing of the Basque town.",
+      "tags": [
+        "art",
+        "paintings"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guernica_(Picasso)",
+        "https://en.wikipedia.org/wiki/Rock_%26_Roll_Band",
+        "https://en.wikipedia.org/wiki/Berzerk_(video_game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "games",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 150,
+            "truth2": 103,
+            "lie": 87
+          },
+          "lengthGap": 39.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0098"
+      }
+    },
+    {
+      "reviewId": "rev-0057",
+      "truths": [
+        "The Symphony No. 9 in D minor, Op. 125, is a choral symphony, the final complete symphony by Ludwig van Beethoven, composed between 1822 and 1824.",
+        "In 2018 she became one of the first two women to receive a commission from the Metropolitan Opera House."
+      ],
+      "lie": "The modern Summer Olympic Games have been staged continuously every single year since 1896.",
+      "explanation": "Modern Olympiads run on a four-year cycle and were canceled in 1916, 1940, and 1944 due to world wars.",
+      "tags": [
+        "sports",
+        "olympics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Olympic_Games",
+        "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+        "https://en.wikipedia.org/wiki/Missy_Mazzoli"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "music",
+            "lie": "sports"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 104,
+            "lie": 91
+          },
+          "lengthGap": 34.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0099"
+      }
+    },
+    {
+      "reviewId": "rev-0058",
+      "truths": [
+        "Bengali band music is a form of modern music performed in the Bengali language that incorporates elements of Western rock, pop, jazz, and folk music.",
+        "Asteroids is a 1979 multidirectional shooter video game developed and published by Atari, Inc. for arcades."
+      ],
+      "lie": "The FIFA World Cup tournament is contested exclusively by amateur college basketball teams.",
+      "explanation": "The FIFA World Cup is the premier international men's association football (soccer) championship.",
+      "tags": [
+        "sports",
+        "soccer"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+        "https://en.wikipedia.org/wiki/Bengali_band_music",
+        "https://en.wikipedia.org/wiki/Asteroids_(video_game)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "games",
+            "lie": "sports"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 149,
+            "truth2": 107,
+            "lie": 91
+          },
+          "lengthGap": 37.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0100"
+      }
+    }
+  ]
+}

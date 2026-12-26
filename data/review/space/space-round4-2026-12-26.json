@@ -1,0 +1,3628 @@
+{
+  "schemaVersion": 1,
+  "batchId": "space-round4-2026-12-26",
+  "categoryId": "space",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/space_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "Europa consists mainly of silicate rock, and potentially has an iron-nickel core.",
+        "The two moons were discovered in 1877 by American astronomer Asaph Hall."
+      ],
+      "lie": "Jupiter is the smallest planet orbiting within our inner rocky Solar System.",
+      "explanation": "Jupiter is the largest planet in the Solar System, located beyond the asteroid belt among the outer gas giants.",
+      "tags": [
+        "planets",
+        "solar-system"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jupiter",
+        "https://en.wikipedia.org/wiki/Europa_(moon)",
+        "https://en.wikipedia.org/wiki/Phobos_(moon)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 81,
+            "truth2": 72,
+            "lie": 76
+          },
+          "lengthGap": 0.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0024"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "The atmosphere is composed mostly of carbon dioxide and has a thick cloud layer of sulfuric acid that spans the whole planet.",
+        "Ceres's diameter is about a quarter that of the Moon."
+      ],
+      "lie": "Saturn orbits closer to the Sun than both Earth and Mars.",
+      "explanation": "Saturn is the sixth planet from the Sun, orbiting far outside Earth, Mars, and Jupiter.",
+      "tags": [
+        "planets",
+        "orbits"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saturn",
+        "https://en.wikipedia.org/wiki/Venus",
+        "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 125,
+            "truth2": 53,
+            "lie": 57
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0025"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "The Kuiper belt is home to most of the objects that astronomers generally accept as dwarf planets: Orcus, Pluto, Haumea, Quaoar, and Makemake.",
+        "The probe made flybys of Jupiter, Saturn, and Saturn's largest moon, Titan."
+      ],
+      "lie": "Uranus spins with its rotational axis pointing nearly straight up perpendicular to its orbit.",
+      "explanation": "Uranus has an extreme axial tilt near 98 degrees, effectively rolling sideways along its orbital plane.",
+      "tags": [
+        "planets",
+        "rotation"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Uranus",
+        "https://en.wikipedia.org/wiki/Kuiper_belt",
+        "https://en.wikipedia.org/wiki/Voyager_1"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 142,
+            "truth2": 75,
+            "lie": 93
+          },
+          "lengthGap": 15.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0026"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "Neutron stars are the second-smallest and second-densest known class of stellar objects, surpassed only by black holes in both respects.",
+        "Sagittarius A* is a bright and very compact astronomical radio source."
+      ],
+      "lie": "Pluto remains officially classified as the ninth major planet by the IAU.",
+      "explanation": "In 2006, the International Astronomical Union reclassified Pluto as a dwarf planet.",
+      "tags": [
+        "dwarf-planets",
+        "classification"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pluto",
+        "https://en.wikipedia.org/wiki/Neutron_star",
+        "https://en.wikipedia.org/wiki/Sagittarius_A%2A"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 136,
+            "truth2": 70,
+            "lie": 73
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0027"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "With over 400 active volcanoes, Io is the most geologically active object in the Solar System.",
+        "Polaris is a yellow supergiant star in the northern circumpolar constellation of Ursa Minor."
+      ],
+      "lie": "Ceres is the largest known moon orbiting the giant planet Saturn.",
+      "explanation": "Ceres is the largest object and only dwarf planet in the inner asteroid belt between Mars and Jupiter.",
+      "tags": [
+        "dwarf-planets",
+        "asteroids"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)",
+        "https://en.wikipedia.org/wiki/Io_(moon)",
+        "https://en.wikipedia.org/wiki/Polaris"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 94,
+            "truth2": 92,
+            "lie": 65
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0028"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping.",
+        "Betelgeuse is a red supergiant star in the equatorial constellation of Orion."
+      ],
+      "lie": "Titan is the smallest rocky moon circling the inner planet Mercury.",
+      "explanation": "Mercury has zero natural moons; Titan is Saturn's largest moon and boasts a dense nitrogen atmosphere.",
+      "tags": [
+        "moons",
+        "planets"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Titan_(moon)",
+        "https://en.wikipedia.org/wiki/Black_hole",
+        "https://en.wikipedia.org/wiki/Betelgeuse"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 115,
+            "truth2": 77,
+            "lie": 67
+          },
+          "lengthGap": 29.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0029"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "Jupiter is the fifth planet from the Sun, and the largest in the Solar System.",
+        "A supernova occurs during the last evolutionary stages of a massive star, or when a white dwarf undergoes runaway nuclear fusion."
+      ],
+      "lie": "Earth possesses two large permanent natural moons orbiting side by side.",
+      "explanation": "Earth has only one permanent natural satellite, the Moon.",
+      "tags": [
+        "moons",
+        "earth"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moon",
+        "https://en.wikipedia.org/wiki/Jupiter",
+        "https://en.wikipedia.org/wiki/Supernova"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 78,
+            "truth2": 129,
+            "lie": 72
+          },
+          "lengthGap": 31.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0030"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "Being the most interior orbiting planet, it always appears close to the Sun in Earth's sky, as either a \"morning star\" or an \"evening star\".",
+        "The spacecraft was switched off on 27 March 2025."
+      ],
+      "lie": "Venus has three bright icy moons larger than Earth's Moon.",
+      "explanation": "Neither Mercury nor Venus possesses any natural moons at all.",
+      "tags": [
+        "moons",
+        "planets"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Venus",
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://en.wikipedia.org/wiki/Gaia_(spacecraft)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 49,
+            "lie": 58
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0031"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "Saturn is the sixth planet from the Sun, and is the second largest planet in the Solar System, after Jupiter.",
+        "Sirius is the brightest star in the night sky, located in the southern constellation of Canis Major."
+      ],
+      "lie": "Mars hosts thick oceans of liquid sulfuric acid covering its entire globe.",
+      "explanation": "Mars is a cold desert world with a thin carbon dioxide atmosphere and polar ice caps, not liquid acid oceans.",
+      "tags": [
+        "planets",
+        "mars"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mars",
+        "https://en.wikipedia.org/wiki/Saturn",
+        "https://en.wikipedia.org/wiki/Sirius"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 109,
+            "truth2": 100,
+            "lie": 74
+          },
+          "lengthGap": 30.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0032"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Uranus has the third-largest diameter and fourth-largest mass among the Solar System's planets.",
+        "The Hubble Space Telescope is named after astronomer Edwin Hubble and is one of NASA's Great Observatories."
+      ],
+      "lie": "Ganymede orbits Neptune as the smallest moon inside the Kuiper belt.",
+      "explanation": "Ganymede orbits Jupiter and is the largest moon in the entire Solar System—even larger than Mercury.",
+      "tags": [
+        "moons",
+        "jupiter"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ganymede_(moon)",
+        "https://en.wikipedia.org/wiki/Uranus",
+        "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 95,
+            "truth2": 107,
+            "lie": 68
+          },
+          "lengthGap": 33.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0033"
+      }
+    },
+    {
+      "reviewId": "rev-0011",
+      "truths": [
+        "Titan is the largest moon of Saturn and the second largest in the Solar System after Jupiter's moon Ganymede.",
+        "Neptune is the eighth and farthest known planet orbiting the Sun."
+      ],
+      "lie": "Io is a frozen lifeless iceball with zero volcanic eruptions on record.",
+      "explanation": "Tidal heating from Jupiter makes Io the most volcanically active body known in the Solar System.",
+      "tags": [
+        "moons",
+        "volcanism"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Io_(moon)",
+        "https://en.wikipedia.org/wiki/Titan_(moon)",
+        "https://en.wikipedia.org/wiki/Neptune"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 109,
+            "truth2": 65,
+            "lie": 71
+          },
+          "lengthGap": 16.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0034"
+      }
+    },
+    {
+      "reviewId": "rev-0012",
+      "truths": [
+        "Ganymede is a natural satellite of Jupiter and is the largest and most massive moon in the Solar System.",
+        "The Andromeda Galaxy is a barred spiral galaxy and is the nearest major galaxy to the Milky Way."
+      ],
+      "lie": "Enceladus orbits Mars and shoots clouds of glowing neon gas into space.",
+      "explanation": "Enceladus is an icy moon of Saturn whose south-polar plumes eject water ice and vapor from a subsurface ocean.",
+      "tags": [
+        "moons",
+        "saturn"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Enceladus",
+        "https://en.wikipedia.org/wiki/Ganymede_(moon)",
+        "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 104,
+            "truth2": 96,
+            "lie": 71
+          },
+          "lengthGap": 29.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0035"
+      }
+    },
+    {
+      "reviewId": "rev-0013",
+      "truths": [
+        "Enceladus is the sixth-largest moon of Saturn and the 18th largest in the Solar System.",
+        "A white dwarf is a very dense type of star: in an Earth-sized volume, it packs a mass that is comparable to the Sun."
+      ],
+      "lie": "Triton orbits Neptune in the same prograde direction as Neptune's rotation.",
+      "explanation": "Triton has a retrograde orbit opposite Neptune's spin, indicating it is likely a captured Kuiper belt object.",
+      "tags": [
+        "moons",
+        "neptune"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Triton_(moon)",
+        "https://en.wikipedia.org/wiki/Enceladus",
+        "https://en.wikipedia.org/wiki/White_dwarf"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 87,
+            "truth2": 116,
+            "lie": 75
+          },
+          "lengthGap": 26.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0036"
+      }
+    },
+    {
+      "reviewId": "rev-0014",
+      "truths": [
+        "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, appearing roughly every 74–79 years.",
+        "An exoplanet or extrasolar planet is a planet outside the Solar System."
+      ],
+      "lie": "The rings of Saturn consist primarily of unbroken solid metallic plates.",
+      "explanation": "Saturn's rings are composed of countless individual particles of water ice and rock ranging from dust grains to house-sized chunks.",
+      "tags": [
+        "planets",
+        "rings"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+        "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+        "https://en.wikipedia.org/wiki/Exoplanet"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 71,
+            "lie": 72
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0037"
+      }
+    },
+    {
+      "reviewId": "rev-0015",
+      "truths": [
+        "The asteroid belt is the innermost and smallest circumstellar disc in the Solar System.",
+        "The Webb was launched on 25 December 2021 on an Ariane 5 rocket from Kourou, French Guiana."
+      ],
+      "lie": "Neptune is the brightest naked-eye planet regularly visible without binoculars.",
+      "explanation": "Neptune is too faint to see with the unaided eye; it was the first planet found via mathematical prediction.",
+      "tags": [
+        "planets",
+        "discovery"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Neptune",
+        "https://en.wikipedia.org/wiki/Asteroid_belt",
+        "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 87,
+            "truth2": 91,
+            "lie": 79
+          },
+          "lengthGap": 10.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0038"
+      }
+    },
+    {
+      "reviewId": "rev-0016",
+      "truths": [
+        "Saturn has the most extensive and complex ring system of any planet in the Solar System.",
+        "Discovered in 1915 by Robert Innes, it is a small, low-mass star, too faint to be seen with the naked eye, with an apparent magnitude of 11.13."
+      ],
+      "lie": "The Sun rotates rigidly as a solid ball completing every latitude spin identically.",
+      "explanation": "As plasma, the Sun undergoes differential rotation: its equator spins faster (~25 days) than its poles (~35 days).",
+      "tags": [
+        "stars",
+        "sun"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sun",
+        "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+        "https://en.wikipedia.org/wiki/Proxima_Centauri"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 88,
+            "truth2": 143,
+            "lie": 83
+          },
+          "lengthGap": 32.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0039"
+      }
+    },
+    {
+      "reviewId": "rev-0017",
+      "truths": [
+        "Like other Kuiper belt objects, Pluto is made primarily of ice and rock and is much smaller than the inner planets.",
+        "Alongside China's Tiangong, it is one of two currently operational space stations."
+      ],
+      "lie": "Our Sun is classified astronomically as a massive blue supergiant star.",
+      "explanation": "The Sun is a G-type main-sequence star (yellow dwarf), far smaller and cooler than blue supergiants.",
+      "tags": [
+        "stars",
+        "sun"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sun",
+        "https://en.wikipedia.org/wiki/Pluto",
+        "https://en.wikipedia.org/wiki/International_Space_Station"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 115,
+            "truth2": 82,
+            "lie": 71
+          },
+          "lengthGap": 27.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0040"
+      }
+    },
+    {
+      "reviewId": "rev-0018",
+      "truths": [
+        "Neutron stars are very dense and have short, regular rotational periods.",
+        "In astrophysics, an event horizon is a boundary in spacetime beyond which no signal can ever reach a given observer."
+      ],
+      "lie": "Betelgeuse is a cool tiny white dwarf orbiting right beside Alpha Centauri.",
+      "explanation": "Betelgeuse is a luminous red supergiant in Orion hundreds of light-years away, huge enough to engulf Mars's orbit.",
+      "tags": [
+        "stars",
+        "constellations"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Betelgeuse",
+        "https://en.wikipedia.org/wiki/Pulsar",
+        "https://en.wikipedia.org/wiki/Event_horizon"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 72,
+            "truth2": 116,
+            "lie": 75
+          },
+          "lengthGap": 19.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0041"
+      }
+    },
+    {
+      "reviewId": "rev-0019",
+      "truths": [
+        "Galileo Galilei first resolved the band of light into individual stars with his telescope in 1610.",
+        "The coma may be up to 15 times Earth's diameter, while the tail may stretch beyond one astronomical unit."
+      ],
+      "lie": "Polaris sits directly inside the Southern Cross constellation guiding southern sailors.",
+      "explanation": "Polaris lies close to the north celestial pole inside Ursa Minor and is not visible from most of the Southern Hemisphere.",
+      "tags": [
+        "stars",
+        "navigation"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Polaris",
+        "https://en.wikipedia.org/wiki/Milky_Way",
+        "https://en.wikipedia.org/wiki/Comet"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 98,
+            "truth2": 105,
+            "lie": 87
+          },
+          "lengthGap": 14.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0042"
+      }
+    },
+    {
+      "reviewId": "rev-0020",
+      "truths": [
+        "Red-clump stars in the cool half of the horizontal branch fuse helium into carbon in their cores via the triple-alpha process.",
+        "Mathematically, this involves the solution of the restricted three-body problem."
+      ],
+      "lie": "Proxima Centauri is a giant spiral galaxy several million light-years away.",
+      "explanation": "Proxima Centauri is a small red dwarf star and the closest known star to the Sun at roughly 4.24 light-years.",
+      "tags": [
+        "stars",
+        "neighbors"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Proxima_Centauri",
+        "https://en.wikipedia.org/wiki/Red_giant",
+        "https://en.wikipedia.org/wiki/Lagrange_point"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 126,
+            "truth2": 80,
+            "lie": 75
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0043"
+      }
+    },
+    {
+      "reviewId": "rev-0021",
+      "truths": [
+        "With a standard optical telescope, the background space between stars and galaxies is almost completely dark.",
+        "The Sun accounts for 99.86% of the Solar System's total mass."
+      ],
+      "lie": "Andromeda is a tiny asteroid drifting inside the Kuiper belt past Neptune.",
+      "explanation": "The Andromeda Galaxy is the nearest major spiral galaxy to our Milky Way, about 2.5 million light-years away.",
+      "tags": [
+        "galaxies",
+        "cosmology"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+        "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+        "https://en.wikipedia.org/wiki/Solar_System"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 109,
+            "truth2": 61,
+            "lie": 74
+          },
+          "lengthGap": 11.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0044"
+      }
+    },
+    {
+      "reviewId": "rev-0022",
+      "truths": [
+        "The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side.",
+        "Voyager 2 is a space probe launched by NASA on August 20, 1977, as a part of the Voyager program."
+      ],
+      "lie": "The Milky Way is an elliptical galaxy containing fewer than one million stars.",
+      "explanation": "The Milky Way is a barred spiral galaxy housing roughly 100 to 400 billion stars.",
+      "tags": [
+        "galaxies",
+        "milky-way"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Milky_Way",
+        "https://en.wikipedia.org/wiki/Moon",
+        "https://en.wikipedia.org/wiki/Voyager_2"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 135,
+            "truth2": 97,
+            "lie": 78
+          },
+          "lengthGap": 38.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0045"
+      }
+    },
+    {
+      "reviewId": "rev-0023",
+      "truths": [
+        "In the space environment close to a planetary body with a dipole magnetic field such as Earth, the field lines resemble a simple magnetic dipole.",
+        "In a total eclipse, the disk of the Sun is fully obscured by the Moon."
+      ],
+      "lie": "Sagittarius A* is the largest rocky comet orbiting our outer Solar System.",
+      "explanation": "Sagittarius A* is the supermassive black hole at the dynamic center of the Milky Way galaxy.",
+      "tags": [
+        "black-holes",
+        "galaxies"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sagittarius_A*",
+        "https://en.wikipedia.org/wiki/Magnetosphere",
+        "https://en.wikipedia.org/wiki/Solar_eclipse"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 145,
+            "truth2": 70,
+            "lie": 74
+          },
+          "lengthGap": 33.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0046"
+      }
+    },
+    {
+      "reviewId": "rev-0024",
+      "truths": [
+        "Nebulae are often star-forming regions, such as the Pillars of Creation in the Eagle Nebula.",
+        "Triton is the largest natural satellite of the planet Neptune."
+      ],
+      "lie": "An event horizon is a gleaming solid shell made of compressed diamond.",
+      "explanation": "An event horizon is a mathematical spacetime boundary past which even light cannot escape a black hole.",
+      "tags": [
+        "black-holes",
+        "relativity"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Event_horizon",
+        "https://en.wikipedia.org/wiki/Nebula",
+        "https://en.wikipedia.org/wiki/Triton_(moon)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 92,
+            "truth2": 62,
+            "lie": 70
+          },
+          "lengthGap": 7.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0047"
+      }
+    },
+    {
+      "reviewId": "rev-0025",
+      "truths": [
+        "The Sun is the star located at the centre of the Solar System.",
+        "Charon is a planetary-mass moon and the sixth-largest known trans-Neptunian object after Pluto, Eris, Haumea, Makemake, and Gonggong."
+      ],
+      "lie": "Pulsars are giant clouds of cold interstellar dust emitting steady infrared glow.",
+      "explanation": "Pulsars are rapidly spinning magnetized neutron stars sweeping regular beams of radiation like cosmic lighthouses.",
+      "tags": [
+        "stars",
+        "neutron-stars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pulsar",
+        "https://en.wikipedia.org/wiki/Sun",
+        "https://en.wikipedia.org/wiki/Charon_(moon)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "planets_moons",
+            "lie": "small_bodies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 62,
+            "truth2": 133,
+            "lie": 81
+          },
+          "lengthGap": 16.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0048"
+      }
+    },
+    {
+      "reviewId": "rev-0026",
+      "truths": [
+        "The surface of Callisto is the oldest and most heavily cratered in the Solar System, with the surface almost completely covered with impact craters.",
+        "Mons Huygens is the highest mountain in the Moon's Montes Apenninus range."
+      ],
+      "lie": "Brown dwarfs are giant glowing blue stars fusing carbon stably for billions of years.",
+      "explanation": "Brown dwarfs lack enough mass to sustain hydrogen fusion, sitting between giant planets and the smallest stars.",
+      "tags": [
+        "stars",
+        "substellar"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brown_dwarf",
+        "https://en.wikipedia.org/wiki/Callisto_(moon)",
+        "https://en.wikipedia.org/wiki/Mons_Huygens"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "planets_moons",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 148,
+            "truth2": 74,
+            "lie": 85
+          },
+          "lengthGap": 26.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0049"
+      }
+    },
+    {
+      "reviewId": "rev-0027",
+      "truths": [
+        "Cassini was the fourth space probe to visit Saturn and the first to enter its orbit, where it stayed from 2004 to 2017.",
+        "Eris was discovered in January 2005 by a Palomar Observatory–based team led by Mike Brown and verified later that year."
+      ],
+      "lie": "White dwarfs represent the very first glowing phase before a star begins fusing hydrogen.",
+      "explanation": "White dwarfs are dense stellar remnants left behind after low- to medium-mass stars exhaust their nuclear fuel.",
+      "tags": [
+        "stars",
+        "evolution"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/White_dwarf",
+        "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens",
+        "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 119,
+            "lie": 89
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0050"
+      }
+    },
+    {
+      "reviewId": "rev-0028",
+      "truths": [
+        "New Horizons is an interplanetary space probe launched as a part of NASA's New Frontiers program.",
+        "The Big Bang is a physical theory that describes how the universe expanded from an early state of high density and temperature."
+      ],
+      "lie": "A supernova happens peacefully whenever a tiny moon drifts into a planetary ring.",
+      "explanation": "Supernovae are cataclysmic explosions marking massive stars' core collapse or runaway thermonuclear disruption of white dwarfs.",
+      "tags": [
+        "stars",
+        "supernovae"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Supernova",
+        "https://en.wikipedia.org/wiki/New_Horizons",
+        "https://en.wikipedia.org/wiki/Big_Bang"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 97,
+            "truth2": 127,
+            "lie": 81
+          },
+          "lengthGap": 31.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0051"
+      }
+    },
+    {
+      "reviewId": "rev-0029",
+      "truths": [
+        "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+        "Sunspots are temporary spots on the Sun's surface that are darker than the surrounding area."
+      ],
+      "lie": "Halley's Comet swings brightly past Earth roughly once every single calendar year.",
+      "explanation": "Halley's Comet is a periodic comet returning to the inner Solar System roughly every 74 to 79 years.",
+      "tags": [
+        "comets",
+        "orbits"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+        "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)",
+        "https://en.wikipedia.org/wiki/Sunspot"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 132,
+            "truth2": 92,
+            "lie": 82
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0052"
+      }
+    },
+    {
+      "reviewId": "rev-0030",
+      "truths": [
+        "Perseverance is a NASA rover that has been exploring Mars since February 18, 2021, as part of the Mars 2020 mission.",
+        "The opposite change, a decrease in wavelength and increase in frequency and energy, is known as a blueshift."
+      ],
+      "lie": "A comet's bright tail always trails straight behind its direction of orbital motion.",
+      "explanation": "Solar wind and radiation pressure push a comet's tails directly away from the Sun, even when heading outward.",
+      "tags": [
+        "comets",
+        "solar-wind"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Comet",
+        "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+        "https://en.wikipedia.org/wiki/Redshift"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "small_bodies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 116,
+            "truth2": 108,
+            "lie": 84
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0053"
+      }
+    },
+    {
+      "reviewId": "rev-0031",
+      "truths": [
+        "Solar wind is a stream of charged particles released from the Sun's outermost atmospheric layer, the corona.",
+        "When observed in high-latitude regions they are called polar lights and aurora polaris."
+      ],
+      "lie": "The Oort cloud sits snugly between the orbits of Venus and Earth.",
+      "explanation": "The Oort cloud is a distant spherical shell of icy bodies surrounding the Solar System thousands of AU from the Sun.",
+      "tags": [
+        "small-bodies",
+        "solar-system"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Oort_cloud",
+        "https://en.wikipedia.org/wiki/Solar_wind",
+        "https://en.wikipedia.org/wiki/Aurora"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 108,
+            "truth2": 87,
+            "lie": 65
+          },
+          "lengthGap": 32.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0054"
+      }
+    },
+    {
+      "reviewId": "rev-0032",
+      "truths": [
+        "Alternative names for tidal locking are gravitational locking, captured rotation, and spin–orbit locking.",
+        "From that announcement, it received the provisional designation 2003 EL61."
+      ],
+      "lie": "The Kuiper belt lies closer to the Sun than the asteroid belt.",
+      "explanation": "The asteroid belt sits between Mars and Jupiter, while the Kuiper belt extends beyond Neptune's orbit (30–50 AU).",
+      "tags": [
+        "small-bodies",
+        "solar-system"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kuiper_belt",
+        "https://en.wikipedia.org/wiki/Tidal_locking",
+        "https://en.wikipedia.org/wiki/Haumea"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "general",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 105,
+            "truth2": 74,
+            "lie": 62
+          },
+          "lengthGap": 27.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0055"
+      }
+    },
+    {
+      "reviewId": "rev-0033",
+      "truths": [
+        "In most cases, this results in an unstable interaction, in which the bodies exchange momentum and shift orbits until the resonance no longer exists.",
+        "The atmosphere of the Moon is very sparse, consisting only of an exosphere."
+      ],
+      "lie": "An astronomical unit equals the vast distance separating the Milky Way and Andromeda.",
+      "explanation": "One astronomical unit (AU) is approximately the average distance between Earth and the Sun (~150 million km).",
+      "tags": [
+        "units",
+        "astronomy"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Astronomical_unit",
+        "https://en.wikipedia.org/wiki/Orbital_resonance",
+        "https://en.wikipedia.org/wiki/Atmosphere_of_the_Moon"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 148,
+            "truth2": 75,
+            "lie": 85
+          },
+          "lengthGap": 26.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0056"
+      }
+    },
+    {
+      "reviewId": "rev-0034",
+      "truths": [
+        "A solar flare is a relatively intense, localized emission of electromagnetic radiation in the Sun's atmosphere.",
+        "In June 2018, the Japanese spacecraft Hayabusa2 arrived at the asteroid."
+      ],
+      "lie": "A parsec measures the exact brightness of a star rather than cosmic distance.",
+      "explanation": "A parsec is a unit of distance equal to roughly 3.26 light-years, derived from stellar parallax.",
+      "tags": [
+        "units",
+        "astronomy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Parsec",
+        "https://en.wikipedia.org/wiki/Solar_flare",
+        "https://en.wikipedia.org/wiki/162173_Ryugu"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "small_bodies",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 111,
+            "truth2": 72,
+            "lie": 77
+          },
+          "lengthGap": 14.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0057"
+      }
+    },
+    {
+      "reviewId": "rev-0035",
+      "truths": [
+        "Inside the Roche limit, orbiting material disperses and forms rings, whereas outside the limit, material tends to coalesce.",
+        "The largest recorded geomagnetic perturbation, resulting presumably from a CME, was the solar storm of 1859."
+      ],
+      "lie": "A lunar eclipse occurs when the Moon passes squarely between Earth and the Sun.",
+      "explanation": "Earth casts its shadow on the Moon during a lunar eclipse; the Moon passing before the Sun causes a solar eclipse.",
+      "tags": [
+        "eclipses",
+        "moon"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lunar_eclipse",
+        "https://en.wikipedia.org/wiki/Roche_limit",
+        "https://en.wikipedia.org/wiki/Coronal_mass_ejection"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 123,
+            "truth2": 108,
+            "lie": 79
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0058"
+      }
+    },
+    {
+      "reviewId": "rev-0036",
+      "truths": [
+        "Hellas Planitia is a plain located within the huge, roughly circular impact basin Hellas located in the southern hemisphere of the planet Mars.",
+        "SOFIA's telescope saw first light on May 26, 2010."
+      ],
+      "lie": "A total solar eclipse can safely occur during any full moon phase.",
+      "explanation": "Solar eclipses happen exclusively during new moons, when the Moon lies between Earth and the Sun.",
+      "tags": [
+        "eclipses",
+        "moon"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Solar_eclipse",
+        "https://en.wikipedia.org/wiki/Hellas_Planitia",
+        "https://en.wikipedia.org/wiki/Stratospheric_Observatory_for_Infrared_Astronomy"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 143,
+            "truth2": 50,
+            "lie": 66
+          },
+          "lengthGap": 30.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0059"
+      }
+    },
+    {
+      "reviewId": "rev-0037",
+      "truths": [
+        "In plasma physics terms, it is the cavity formed by the Sun in the surrounding interstellar medium.",
+        "Makemake's surface is similar to that of Pluto: it is highly reflective, covered largely by frozen methane, and stained reddish-brown by tholins."
+      ],
+      "lie": "The Moon rotates zero times relative to the distant stars, keeping its face fixed in space.",
+      "explanation": "Tidally locked to Earth, the Moon rotates once on its axis for every single orbit around Earth.",
+      "tags": [
+        "moon",
+        "rotation"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tidal_locking",
+        "https://en.wikipedia.org/wiki/Heliosphere",
+        "https://en.wikipedia.org/wiki/Makemake"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 99,
+            "truth2": 145,
+            "lie": 91
+          },
+          "lengthGap": 31.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0060"
+      }
+    },
+    {
+      "reviewId": "rev-0038",
+      "truths": [
+        "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
+        "Centaurs typically exhibit the characteristics of both asteroids and comets."
+      ],
+      "lie": "A blue moon refers to atmospheric dust turning the Moon vividly cobalt every July.",
+      "explanation": "In modern usage, a blue moon simply refers to the second full moon within a calendar month (or third of four in a season).",
+      "tags": [
+        "moon",
+        "calendar"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blue_moon",
+        "https://en.wikipedia.org/wiki/Earth",
+        "https://en.wikipedia.org/wiki/Centaur_(small_Solar_System_body)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 93,
+            "truth2": 76,
+            "lie": 82
+          },
+          "lengthGap": 2.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0061"
+      }
+    },
+    {
+      "reviewId": "rev-0039",
+      "truths": [
+        "The invention of the telescope allowed astronomers to discover the moons in 1610.",
+        "Planets grow in this disk by the gradual accumulation of material driven by gravity, a process called accretion."
+      ],
+      "lie": "Mercury experiences steady mild spring temperatures across both day and night sides.",
+      "explanation": "With virtually no atmosphere, Mercury swings wildly from scorching sunlit days to frigid subzero nights.",
+      "tags": [
+        "planets",
+        "mercury"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://en.wikipedia.org/wiki/Galilean_moons",
+        "https://en.wikipedia.org/wiki/Planet"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 81,
+            "truth2": 112,
+            "lie": 84
+          },
+          "lengthGap": 12.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0062"
+      }
+    },
+    {
+      "reviewId": "rev-0040",
+      "truths": [
+        "An atmosphere is a layer of gases that envelop an astronomical object, held in place by the gravity of the object.",
+        "Minor planets are small bodies in the Solar System: asteroids, distant objects, and dwarf planets, but not comets."
+      ],
+      "lie": "The Hubble Space Telescope orbits quietly inside an underground cavern in Chile.",
+      "explanation": "Hubble orbits roughly 500 kilometers above Earth in low Earth orbit, free of atmospheric distortion.",
+      "tags": [
+        "exploration",
+        "telescopes"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+        "https://en.wikipedia.org/wiki/Atmosphere",
+        "https://en.wikipedia.org/wiki/Lists_of_minor_planets"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "exploration"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 114,
+            "truth2": 114,
+            "lie": 80
+          },
+          "lengthGap": 34.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0063"
+      }
+    },
+    {
+      "reviewId": "rev-0041",
+      "truths": [
+        "Sedna is not expected to have a substantial atmosphere.",
+        "The prototypical dwarf planet is Pluto, which for decades was regarded as a planet before the \"dwarf\" concept was adopted in 2006."
+      ],
+      "lie": "The James Webb Space Telescope observes primarily high-energy gamma rays from low Earth orbit.",
+      "explanation": "JWST studies infrared wavelengths from near the Sun-Earth L2 Lagrange point roughly 1.5 million km away.",
+      "tags": [
+        "exploration",
+        "telescopes"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+        "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)",
+        "https://en.wikipedia.org/wiki/Dwarf_planet"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 55,
+            "truth2": 130,
+            "lie": 94
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0064"
+      }
+    },
+    {
+      "reviewId": "rev-0042",
+      "truths": [
+        "Space colonization, or extraterrestrial colonization, is the establishment of human settlements or colonies in outer space and on astronomical bodies.",
+        "Earth is the only terrestrial planet known to have an active hydrosphere."
+      ],
+      "lie": "Voyager 1 was launched specifically to orbit and map the surface of Pluto forever.",
+      "explanation": "Voyager 1 flew past Jupiter and Saturn (plus Titan) before leaving the heliosphere into interstellar space; New Horizons visited Pluto.",
+      "tags": [
+        "exploration",
+        "probes"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Voyager_1",
+        "https://en.wikipedia.org/wiki/Space_colonization",
+        "https://en.wikipedia.org/wiki/Geology_of_solar_terrestrial_planets"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 150,
+            "truth2": 73,
+            "lie": 82
+          },
+          "lengthGap": 29.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0065"
+      }
+    },
+    {
+      "reviewId": "rev-0043",
+      "truths": [
+        "2060 Chiron is a ringed small Solar System body in the outer Solar System, orbiting the Sun between Saturn and Uranus.",
+        "The atmosphere of Venus is the very dense layer of gases surrounding the planet Venus."
+      ],
+      "lie": "New Horizons flew past Pluto carrying a crew of four astronauts in 2015.",
+      "explanation": "New Horizons is an uncrewed robotic space probe; no human has traveled beyond the Moon.",
+      "tags": [
+        "exploration",
+        "probes"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/New_Horizons",
+        "https://en.wikipedia.org/wiki/2060_Chiron",
+        "https://en.wikipedia.org/wiki/Atmosphere_of_Venus"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 118,
+            "truth2": 86,
+            "lie": 72
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0066"
+      }
+    },
+    {
+      "reviewId": "rev-0044",
+      "truths": [
+        "Four orbit inside of the diffuse G ring or between the major moons Mimas and Enceladus.",
+        "An alternate proposal included dwarf planets as a subcategory of planets, but IAU members voted against this proposal."
+      ],
+      "lie": "Cassini–Huygens landed its surface probe safely on the cloudy atmosphere of Venus.",
+      "explanation": "Cassini orbited Saturn while the Huygens probe landed on Saturn's giant moon Titan in 2005.",
+      "tags": [
+        "exploration",
+        "saturn"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens",
+        "https://en.wikipedia.org/wiki/Moons_of_Saturn",
+        "https://en.wikipedia.org/wiki/IAU_definition_of_planet"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 87,
+            "truth2": 118,
+            "lie": 82
+          },
+          "lengthGap": 20.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0067"
+      }
+    },
+    {
+      "reviewId": "rev-0045",
+      "truths": [
+        "Máni is suspected to have one large moon, although it has not been confirmed with direct observations.",
+        "The object was discovered by American astronomers Chad Trujillo and Michael Brown at Palomar Observatory on 4 June 2002."
+      ],
+      "lie": "Apollo 11 became the first human mission to land astronauts on the surface of Mars.",
+      "explanation": "Apollo 11 landed Neil Armstrong and Buzz Aldrin on Earth's Moon in July 1969; no crewed Mars landing has occurred yet.",
+      "tags": [
+        "exploration",
+        "apollo"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apollo_11",
+        "https://en.wikipedia.org/wiki/307261_M%C3%A1ni",
+        "https://en.wikipedia.org/wiki/Quaoar"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 102,
+            "truth2": 120,
+            "lie": 83
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0068"
+      }
+    },
+    {
+      "reviewId": "rev-0046",
+      "truths": [
+        "The study of extraterrestrial atmospheres is an active field of research, both as an aspect of astronomy and to gain insight into Earth's atmosphere.",
+        "Stellar evolution is the process by which a star changes over the course of time."
+      ],
+      "lie": "The International Space Station orbits halfway between Earth and the orbit of Mars.",
+      "explanation": "The ISS circles Earth in low Earth orbit roughly 400 kilometers above the surface.",
+      "tags": [
+        "exploration",
+        "iss"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Space_Station",
+        "https://en.wikipedia.org/wiki/Extraterrestrial_atmosphere",
+        "https://en.wikipedia.org/wiki/Stellar_evolution"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 149,
+            "truth2": 81,
+            "lie": 83
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0069"
+      }
+    },
+    {
+      "reviewId": "rev-0047",
+      "truths": [
+        "Approximately nine of the numbered minor planets are known or suspected to be dwarf planets.",
+        "In astronomy, stellar classification is the classification of stars based on their spectral characteristics."
+      ],
+      "lie": "The Mars rover Curiosity draws all of its electricity from giant folding glass solar wings.",
+      "explanation": "Curiosity runs on a radioisotope thermoelectric generator powered by decaying plutonium-238, not solar panels.",
+      "tags": [
+        "exploration",
+        "mars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+        "https://en.wikipedia.org/wiki/Minor_planet",
+        "https://en.wikipedia.org/wiki/Stellar_classification"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 92,
+            "truth2": 108,
+            "lie": 91
+          },
+          "lengthGap": 9.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0070"
+      }
+    },
+    {
+      "reviewId": "rev-0048",
+      "truths": [
+        "Out of approximately 3,000 neutron stars, there are 31 confirmed magnetars of which five are both magnetars and pulsars, as of January 2021.",
+        "The X-ray periods range from as little as a fraction of a second to as much as several minutes."
+      ],
+      "lie": "Ingenuity tested powered flight by flying a helicopter across Saturn's dense moon Titan.",
+      "explanation": "Ingenuity flew 72 times in Mars's thin atmosphere alongside Perseverance; Dragonfly targets Titan in the future.",
+      "tags": [
+        "exploration",
+        "mars"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)",
+        "https://en.wikipedia.org/wiki/Magnetar",
+        "https://en.wikipedia.org/wiki/X-ray_pulsar"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 95,
+            "lie": 88
+          },
+          "lengthGap": 29.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0071"
+      }
+    },
+    {
+      "reviewId": "rev-0049",
+      "truths": [
+        "Like supernovae, SLSNe seem to be produced by several mechanisms, which is readily revealed by their light-curves and spectra.",
+        "The members of the families are thought to be fragments of past asteroid collisions."
+      ],
+      "lie": "Parker Solar Probe was designed to descend deep beneath Jupiter's swirling clouds.",
+      "explanation": "Parker Solar Probe sweeps closer to the Sun's corona than any prior spacecraft; Juno orbits Jupiter.",
+      "tags": [
+        "exploration",
+        "sun"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Parker_Solar_Probe",
+        "https://en.wikipedia.org/wiki/Superluminous_supernova",
+        "https://en.wikipedia.org/wiki/Asteroid_family"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "small_bodies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 126,
+            "truth2": 84,
+            "lie": 82
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0072"
+      }
+    },
+    {
+      "reviewId": "rev-0050",
+      "truths": [
+        "A star system or stellar system is a small number of stars that orbit each other, bound by gravitational attraction.",
+        "The known history of supernova observation goes back to 1006 AD."
+      ],
+      "lie": "OSIRIS-REx collected rock samples from the surface of Mercury and dropped them on Mars.",
+      "explanation": "OSIRIS-REx sampled near-Earth asteroid Bennu and delivered its capsule back to Earth in 2023.",
+      "tags": [
+        "exploration",
+        "asteroids"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OSIRIS-REx",
+        "https://en.wikipedia.org/wiki/Star_system",
+        "https://en.wikipedia.org/wiki/History_of_supernova_observation"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 116,
+            "truth2": 64,
+            "lie": 87
+          },
+          "lengthGap": 3.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0073"
+      }
+    },
+    {
+      "reviewId": "rev-0051",
+      "truths": [
+        "The spectra indicate very high surface enhancement of heavy elements, depletion of hydrogen, and strong stellar winds.",
+        "An O-type star is a hot, blue star of spectral type O in the Yerkes classification system employed by astronomers."
+      ],
+      "lie": "Rosetta became the first spacecraft to orbit Earth's Moon inside a subterranean lava tube.",
+      "explanation": "ESA's Rosetta orbited Comet 67P and deployed the Philae lander onto its icy nucleus.",
+      "tags": [
+        "exploration",
+        "comets"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rosetta_(spacecraft)",
+        "https://en.wikipedia.org/wiki/Wolf%E2%80%93Rayet_star",
+        "https://en.wikipedia.org/wiki/O-type_star"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 118,
+            "truth2": 114,
+            "lie": 90
+          },
+          "lengthGap": 26.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0074"
+      }
+    },
+    {
+      "reviewId": "rev-0052",
+      "truths": [
+        "Varuna's light curve is compatible with the body being a Jacobi ellipsoid, suggesting that it has an elongated shape due to its rapid rotation.",
+        "BCGs include the most massive galaxies in the universe."
+      ],
+      "lie": "The Arecibo Observatory used a giant floating balloon drifting over Antarctica.",
+      "explanation": "Arecibo was a massive fixed spherical dish built into a natural limestone sinkhole in Puerto Rico.",
+      "tags": [
+        "telescopes",
+        "history"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Arecibo_Observatory",
+        "https://en.wikipedia.org/wiki/20000_Varuna",
+        "https://en.wikipedia.org/wiki/Brightest_cluster_galaxy"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 143,
+            "truth2": 55,
+            "lie": 79
+          },
+          "lengthGap": 20.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0075"
+      }
+    },
+    {
+      "reviewId": "rev-0053",
+      "truths": [
+        "SN 1181 was a supernova, first observed between August 4 and August 6, 1181, recorded by Chinese and Japanese astronomers in eight separate texts.",
+        "The stage sees the dying star, initially very cool and large, shrink and heat up."
+      ],
+      "lie": "Cosmic microwave background radiation comes primarily from modern Earth-based Wi-Fi routers.",
+      "explanation": "The CMB is ancient thermal remnant radiation filling space from roughly 380,000 years after the Big Bang.",
+      "tags": [
+        "cosmology",
+        "radiation"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+        "https://en.wikipedia.org/wiki/SN_1181",
+        "https://en.wikipedia.org/wiki/Post-AGB_star"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 81,
+            "lie": 92
+          },
+          "lengthGap": 21.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0076"
+      }
+    },
+    {
+      "reviewId": "rev-0054",
+      "truths": [
+        "Physical cosmology is a branch of physics concerned with modeling the universe based on the laws of physics.",
+        "Hydrodynamics simulation, which simulates both baryons and dark matter, is widely used to study galaxy formation and evolution."
+      ],
+      "lie": "Redshift observed in distant galaxies proves they are all hurtling straight toward Earth.",
+      "explanation": "Cosmological redshift indicates distant galaxies are moving away as spacetime itself expands.",
+      "tags": [
+        "cosmology",
+        "expansion"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Redshift",
+        "https://en.wikipedia.org/wiki/Physical_cosmology",
+        "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 108,
+            "truth2": 127,
+            "lie": 89
+          },
+          "lengthGap": 28.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0077"
+      }
+    },
+    {
+      "reviewId": "rev-0055",
+      "truths": [
+        "Supermassive black holes are a common feature at the centers of galaxies.",
+        "A globular cluster is a spheroidal conglomeration of stars that is bound together by gravity, with a higher concentration of stars towards its center."
+      ],
+      "lie": "Dark matter emits brilliant ultraviolet beams visible through backyard refracting telescopes.",
+      "explanation": "Dark matter neither emits, absorbs, nor reflects light; astronomers infer its presence from gravitational effects.",
+      "tags": [
+        "cosmology",
+        "dark-matter"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dark_matter",
+        "https://en.wikipedia.org/wiki/Galaxy",
+        "https://en.wikipedia.org/wiki/Globular_cluster"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 73,
+            "truth2": 150,
+            "lie": 93
+          },
+          "lengthGap": 18.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0078"
+      }
+    },
+    {
+      "reviewId": "rev-0056",
+      "truths": [
+        "A radio galaxy is a galaxy with giant regions of radio emission extending well beyond its visible structure.",
+        "The French astronomer Charles Messier discovered M87 in 1781, and cataloged it as a nebula."
+      ],
+      "lie": "Dark energy makes up less than one percent of the observable universe's total mass-energy.",
+      "explanation": "Current cosmological measurements place dark energy near 68 percent of the universe's energy density.",
+      "tags": [
+        "cosmology",
+        "dark-energy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dark_energy",
+        "https://en.wikipedia.org/wiki/Radio_galaxy",
+        "https://en.wikipedia.org/wiki/Messier_87"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 108,
+            "truth2": 91,
+            "lie": 90
+          },
+          "lengthGap": 9.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0079"
+      }
+    },
+    {
+      "reviewId": "rev-0057",
+      "truths": [
+        "The unexpected result was that objects in the universe are moving away from one another at an accelerating rate.",
+        "In astronomy, quenching refers to the shutting-down of star formation within a galaxy."
+      ],
+      "lie": "Ordinary baryonic matter accounts for over ninety percent of the entire cosmos.",
+      "explanation": "Ordinary matter makes up roughly 5 percent of the universe's total mass-energy budget.",
+      "tags": [
+        "cosmology",
+        "matter"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Baryon",
+        "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+        "https://en.wikipedia.org/wiki/Quenching_(astronomy)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "stars_galaxies",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 112,
+            "truth2": 86,
+            "lie": 79
+          },
+          "lengthGap": 20.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0080"
+      }
+    },
+    {
+      "reviewId": "rev-0058",
+      "truths": [
+        "Dark matter is implied by gravitational effects that cannot be explained by general relativity unless more matter is present than can be observed.",
+        "The mission's principal investigator is Gary J. Melnick."
+      ],
+      "lie": "Geostationary satellites circle Earth once every ninety minutes from pole to pole.",
+      "explanation": "Geostationary satellites match Earth's sidereal rotation above the equator, taking roughly 24 hours per orbit.",
+      "tags": [
+        "orbits",
+        "satellites"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Geostationary_orbit",
+        "https://en.wikipedia.org/wiki/Dark_matter",
+        "https://en.wikipedia.org/wiki/Submillimeter_Wave_Astronomy_Satellite"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 56,
+            "lie": 82
+          },
+          "lengthGap": 19.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0081"
+      }
+    },
+    {
+      "reviewId": "rev-0059",
+      "truths": [
+        "Observational evidence indicates that almost every large galaxy has a supermassive black hole at its center.",
+        "Giant stars have radii up to a few hundred times the Sun and luminosities over 10 times that of the Sun."
+      ],
+      "lie": "A Lagrange point is a deep volcanic trench carved into the surface of Jupiter.",
+      "explanation": "Lagrange points are orbital equilibrium positions where two bodies' gravities balance a spacecraft's centripetal motion.",
+      "tags": [
+        "orbits",
+        "mechanics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lagrange_point",
+        "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+        "https://en.wikipedia.org/wiki/Giant_star"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 108,
+            "truth2": 104,
+            "lie": 78
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0082"
+      }
+    },
+    {
+      "reviewId": "rev-0060",
+      "truths": [
+        "Interacting galaxies, also known as colliding galaxies, are two or more galaxies whose gravitational fields result in a disturbance of one another.",
+        "Current observations suggest that the expansion of the universe will continue forever."
+      ],
+      "lie": "Escape velocity from Earth depends heavily on whether the launched pebble weighs one gram or one ton.",
+      "explanation": "Neglecting drag, escape velocity depends solely on Earth's mass and distance from its center (~11.2 km/s), not projectile mass.",
+      "tags": [
+        "orbits",
+        "mechanics"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Escape_velocity",
+        "https://en.wikipedia.org/wiki/Interacting_galaxy",
+        "https://en.wikipedia.org/wiki/Future_of_an_expanding_universe"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 147,
+            "truth2": 86,
+            "lie": 101
+          },
+          "lengthGap": 15.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0083"
+      }
+    },
+    {
+      "reviewId": "rev-0061",
+      "truths": [
+        "The M–σ relation was first presented in 1999 during a conference at the Institut d'Astrophysique de Paris in France by David Merritt.",
+        "As of 2025, over 300 little red dots have been observed."
+      ],
+      "lie": "Earth's atmosphere causes auroras primarily when moonlight freezes high nitrogen clouds.",
+      "explanation": "Auroras glow when charged solar-wind particles channeled by Earth's magnetic field excite upper-atmospheric gases.",
+      "tags": [
+        "space-weather",
+        "earth"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aurora",
+        "https://en.wikipedia.org/wiki/M%E2%80%93sigma_relation",
+        "https://en.wikipedia.org/wiki/Little_Red_Dots"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 133,
+            "truth2": 56,
+            "lie": 88
+          },
+          "lengthGap": 6.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0084"
+      }
+    },
+    {
+      "reviewId": "rev-0062",
+      "truths": [
+        "Space telescopes can also observe dim objects during the daytime, and they avoid light pollution which ground-based observatories encounter.",
+        "An airborne observatory is an airplane or airship with an astronomical telescope."
+      ],
+      "lie": "Valles Marineris is a towering icy glacier sitting atop Neptune's moon Triton.",
+      "explanation": "Valles Marineris is a colossal canyon system stretching thousands of kilometers across Mars.",
+      "tags": [
+        "planets",
+        "mars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Valles_Marineris",
+        "https://en.wikipedia.org/wiki/Space_telescope",
+        "https://en.wikipedia.org/wiki/Airborne_observatory"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 81,
+            "lie": 78
+          },
+          "lengthGap": 32.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0085"
+      }
+    },
+    {
+      "reviewId": "rev-0063",
+      "truths": [
+        "On August 10 and November 6, 2020, two of the receiver's support cables broke and the NSF announced that it would decommission the telescope.",
+        "X-ray astronomy uses the next lower energy range, X-ray radiation, with energy below 100 keV."
+      ],
+      "lie": "The Great Red Spot on Jupiter is a solid rocky continent drifting in molten lava.",
+      "explanation": "Jupiter's Great Red Spot is a persistent high-pressure anticyclonic storm larger than Earth.",
+      "tags": [
+        "planets",
+        "jupiter"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Great_Red_Spot",
+        "https://en.wikipedia.org/wiki/Arecibo_Observatory",
+        "https://en.wikipedia.org/wiki/Gamma-ray_astronomy"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 141,
+            "truth2": 93,
+            "lie": 81
+          },
+          "lengthGap": 36.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0086"
+      }
+    },
+    {
+      "reviewId": "rev-0064",
+      "truths": [
+        "Described by Messier as nebulae without stars, their true nature was not recognized until the 1920s.",
+        "Chandra is sensitive to X-ray sources 100 times fainter than any previous X-ray telescope, enabled by the high angular resolution of its mirrors."
+      ],
+      "lie": "Sunspots appear darker because they are frozen sheets of solid ice floating on the Sun.",
+      "explanation": "Sunspots are simply cooler magnetic regions of plasma (still thousands of kelvin) contrasting against hotter surroundings.",
+      "tags": [
+        "stars",
+        "sun"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sunspot",
+        "https://en.wikipedia.org/wiki/Virgo_Cluster",
+        "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "exploration",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 100,
+            "truth2": 145,
+            "lie": 87
+          },
+          "lengthGap": 35.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0087"
+      }
+    },
+    {
+      "reviewId": "rev-0065",
+      "truths": [
+        "Without liquid helium to cool the telescope to the very low temperatures needed to operate, most of the instruments were no longer usable.",
+        "2001 Mars Odyssey is an inactive robotic spacecraft orbiting the planet Mars."
+      ],
+      "lie": "A solar flare lasts strictly one second and emits zero charged particles or X-rays.",
+      "explanation": "Solar flares unleash intense radiation across the electromagnetic spectrum for minutes to hours and often eject energetic particles.",
+      "tags": [
+        "sun",
+        "space-weather"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Solar_flare",
+        "https://en.wikipedia.org/wiki/Spitzer_Space_Telescope",
+        "https://en.wikipedia.org/wiki/2001_Mars_Odyssey"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 138,
+            "truth2": 77,
+            "lie": 83
+          },
+          "lengthGap": 24.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0088"
+      }
+    },
+    {
+      "reviewId": "rev-0066",
+      "truths": [
+        "Established on May 1, 1959, as NASA's first space flight center, GSFC employs about 10,000 civil servants and contractors.",
+        "Powerful imaging and spectroscopy observations of Solar System bodies would also be possible."
+      ],
+      "lie": "Phobos and Deimos are large ocean-covered worlds orbiting the icy planet Uranus.",
+      "explanation": "Phobos and Deimos are Mars's two small, irregularly shaped moons.",
+      "tags": [
+        "moons",
+        "mars"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Phobos_(moon)",
+        "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center",
+        "https://en.wikipedia.org/wiki/Large_Ultraviolet_Optical_Infrared_Surveyor"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "stars_galaxies",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 122,
+            "truth2": 93,
+            "lie": 80
+          },
+          "lengthGap": 27.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0089"
+      }
+    },
+    {
+      "reviewId": "rev-0067",
+      "truths": [
+        "Griffith Observatory is an observatory in Los Angeles, California, on the south-facing slope of Mount Hollywood in Griffith Park.",
+        "Lunar eclipses are safe to observe without eye protection."
+      ],
+      "lie": "The Roche limit dictates how swiftly a photon slows inside empty intergalactic space.",
+      "explanation": "The Roche limit is the minimum orbital distance a body held only by gravity can approach a planet before tidal forces tear it apart.",
+      "tags": [
+        "orbits",
+        "rings"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Roche_limit",
+        "https://en.wikipedia.org/wiki/Griffith_Observatory",
+        "https://en.wikipedia.org/wiki/Lunar_eclipse"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 129,
+            "truth2": 58,
+            "lie": 85
+          },
+          "lengthGap": 8.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0090"
+      }
+    },
+    {
+      "reviewId": "rev-0068",
+      "truths": [
+        "NASA's series of Great Observatories satellites are four large, powerful space-based astronomical telescopes launched between 1990 and 2003.",
+        "A Mars rover is a remote-controlled motor vehicle designed to travel on the surface of Mars."
+      ],
+      "lie": "A planetary nebula is literally the dusty cloud of gas left behind by a newborn planet.",
+      "explanation": "Planetary nebulae are glowing gas shells expelled by aging low- to medium-mass stars—named only for their round telescopic appearance.",
+      "tags": [
+        "nebulae",
+        "stars"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Planetary_nebula",
+        "https://en.wikipedia.org/wiki/Great_Observatories_program",
+        "https://en.wikipedia.org/wiki/Mars_rover"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 92,
+            "lie": 87
+          },
+          "lengthGap": 29.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0091"
+      }
+    },
+    {
+      "reviewId": "rev-0069",
+      "truths": [
+        "The observatory is named for Vera Rubin, an American astronomer who pioneered discoveries about galactic rotation rates.",
+        "The spacecraft was launched on 23 July 2020 and inserted into Martian orbit on 10 February 2021."
+      ],
+      "lie": "The Crab Nebula is a dense cluster of icy asteroids inside our outer Oort cloud.",
+      "explanation": "The Crab Nebula is an expanding supernova remnant powered by a central pulsar roughly 6,500 light-years away.",
+      "tags": [
+        "nebulae",
+        "supernovae"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crab_Nebula",
+        "https://en.wikipedia.org/wiki/Vera_C._Rubin_Observatory",
+        "https://en.wikipedia.org/wiki/Zhurong_(rover)"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "exploration",
+            "lie": "small_bodies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 120,
+            "truth2": 96,
+            "lie": 80
+          },
+          "lengthGap": 28.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0092"
+      }
+    },
+    {
+      "reviewId": "rev-0070",
+      "truths": [
+        "Herschel was the fourth and final cornerstone mission in the Horizon 2000 programme, following SOHO, Cluster II, XMM-Newton and Rosetta.",
+        "A Mars landing is a landing of a spacecraft on the surface of Mars."
+      ],
+      "lie": "The Orion Nebula is completely devoid of gas and cannot form any new stars.",
+      "explanation": "The Orion Nebula is one of the brightest nearby star-forming regions, actively birthing young stars and protoplanetary disks.",
+      "tags": [
+        "nebulae",
+        "stars"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Orion_Nebula",
+        "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
+        "https://en.wikipedia.org/wiki/Mars_landing"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "planets_moons",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 136,
+            "truth2": 67,
+            "lie": 75
+          },
+          "lengthGap": 26.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0093"
+      }
+    },
+    {
+      "reviewId": "rev-0071",
+      "truths": [
+        "HabEx would aim to understand how common terrestrial worlds beyond the Solar System may be and determine the range of their characteristics.",
+        "The first part of the programme is a mission launched in 2016."
+      ],
+      "lie": "The Large Magellanic Cloud is a distant galaxy outside our entire Local Group.",
+      "explanation": "The Large Magellanic Cloud is a prominent satellite galaxy gravitationally bound to the Milky Way.",
+      "tags": [
+        "galaxies",
+        "local-group"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Large_Magellanic_Cloud",
+        "https://en.wikipedia.org/wiki/Habitable_Exoplanets_Observatory",
+        "https://en.wikipedia.org/wiki/ExoMars"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "exploration",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 62,
+            "lie": 78
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0094"
+      }
+    },
+    {
+      "reviewId": "rev-0072",
+      "truths": [
+        "Mars 3 was a robotic space probe of the Soviet Mars program, launched May 28, 1971, nine days after its twin spacecraft Mars 2.",
+        "In astronomy, this characteristic is found in bodies in orbit."
+      ],
+      "lie": "Quasars are quiet dim moons reflecting faint sunlight beyond Neptune.",
+      "explanation": "Quasars are intensely luminous active galactic nuclei powered by matter spiraling into supermassive black holes.",
+      "tags": [
+        "galaxies",
+        "black-holes"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Quasar",
+        "https://en.wikipedia.org/wiki/Mars_3",
+        "https://en.wikipedia.org/wiki/Axial_parallelism"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 127,
+            "truth2": 62,
+            "lie": 69
+          },
+          "lengthGap": 25.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0095"
+      }
+    },
+    {
+      "reviewId": "rev-0073",
+      "truths": [
+        "A telescope is a device used to observe distant objects by their emission, absorption, or reflection of electromagnetic radiation.",
+        "Planet Nine is a hypothetical ninth planet in the outer region of the Solar System."
+      ],
+      "lie": "A magnetar is a tiny metallic meteor made entirely of non-magnetic aluminum.",
+      "explanation": "Magnetars are neutron stars possessing extraordinarily powerful magnetic fields trillions of times stronger than Earth's.",
+      "tags": [
+        "stars",
+        "neutron-stars"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Magnetar",
+        "https://en.wikipedia.org/wiki/Telescope",
+        "https://en.wikipedia.org/wiki/Planet_Nine"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "exploration",
+            "truth2": "planets_moons",
+            "lie": "small_bodies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 130,
+            "truth2": 83,
+            "lie": 76
+          },
+          "lengthGap": 30.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0096"
+      }
+    },
+    {
+      "reviewId": "rev-0074",
+      "truths": [
+        "Mars Pathfinder was an American robotic spacecraft that landed a base station with a roving probe on Mars in 1997.",
+        "MGS was a global mapping mission that examined the entire planet, from the ionosphere down through the atmosphere to the surface."
+      ],
+      "lie": "Venus experiences brisk freezing blizzards of solid water snow across its equatorial plains.",
+      "explanation": "Venus's crushing CO₂ greenhouse atmosphere keeps surface temperatures blistering near 465 °C, hot enough to melt lead.",
+      "tags": [
+        "planets",
+        "venus"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Venus",
+        "https://en.wikipedia.org/wiki/Mars_Pathfinder",
+        "https://en.wikipedia.org/wiki/Mars_Global_Surveyor"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 114,
+            "truth2": 129,
+            "lie": 92
+          },
+          "lengthGap": 29.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0097"
+      }
+    },
+    {
+      "reviewId": "rev-0075",
+      "truths": [
+        "Mars Express consisted of two parts, the Mars Express Orbiter and Beagle 2, a lander designed to perform exobiology and geochemistry research.",
+        "In November 2006, after six months of aerobraking, it entered its final science orbit and began its primary science phase."
+      ],
+      "lie": "Kepler's space telescope discovered thousands of exoplanets exclusively by photographing continents directly.",
+      "explanation": "Kepler primarily used the transit method, detecting faint periodic dips in starlight as planets crossed their host stars.",
+      "tags": [
+        "exoplanets",
+        "telescopes"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kepler_space_telescope",
+        "https://en.wikipedia.org/wiki/Mars_Express",
+        "https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "exploration",
+            "lie": "exploration"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 142,
+            "truth2": 122,
+            "lie": 109
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0098"
+      }
+    },
+    {
+      "reviewId": "rev-0076",
+      "truths": [
+        "A lander is a spacecraft that descends towards, then comes to rest on the surface of an astronomical body other than Earth.",
+        "The science of extraterrestrial life is known as astrobiology."
+      ],
+      "lie": "TESS hunts for moons around Earth using underwater sonar stations in the Pacific.",
+      "explanation": "NASA's TESS space telescope scans bright nearby stars from orbit to discover transiting exoplanets.",
+      "tags": [
+        "exoplanets",
+        "telescopes"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/TESS",
+        "https://en.wikipedia.org/wiki/Lander_(spacecraft)",
+        "https://en.wikipedia.org/wiki/Extraterrestrial_life"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "general",
+            "lie": "planets_moons"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 123,
+            "truth2": 62,
+            "lie": 81
+          },
+          "lengthGap": 11.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0099"
+      }
+    },
+    {
+      "reviewId": "rev-0077",
+      "truths": [
+        "Engineering interplanetary journeys is complicated and the exploration of Mars has experienced a high failure rate, especially the early attempts.",
+        "Tau Ceti is a single star in the constellation Cetus."
+      ],
+      "lie": "The Spitzer Space Telescope observed deep-space gamma rays from underground mines.",
+      "explanation": "Spitzer was an infrared space observatory studying cool dust, distant galaxies, and star-forming nebulae.",
+      "tags": [
+        "telescopes",
+        "infrared"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spitzer_Space_Telescope",
+        "https://en.wikipedia.org/wiki/Exploration_of_Mars",
+        "https://en.wikipedia.org/wiki/Tau_Ceti"
+      ],
+      "author": "wikipedia-curated",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100 > 95)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "stars_galaxies",
+            "lie": "exploration"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 146,
+            "truth2": 53,
+            "lie": 82
+          },
+          "lengthGap": 17.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0100"
+      }
+    }
+  ]
+}

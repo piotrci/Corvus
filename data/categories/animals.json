@@ -211,6 +211,226 @@
       "sources": [],
       "author": "corvus-starter",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0015",
+      "truths": [
+        "Capybaras are the largest living rodents and can gather in groups of up to one hundred.",
+        "Cuttlefish regulate buoyancy using a specialized internal shell called the cuttlebone."
+      ],
+      "lie": "Lemmings routinely commit mass suicide by leaping off coastal cliffs.",
+      "explanation": "The mass-suicide myth was staged and popularized by the 1958 Disney documentary White Wilderness, where filmmakers pushed lemmings off a cliff.",
+      "tags": [
+        "mammals",
+        "behavior"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Capybara",
+        "https://en.wikipedia.org/wiki/Cuttlefish"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0016",
+      "truths": [
+        "Sea otters stay warm primarily with the densest fur coat in the animal kingdom.",
+        "Albatrosses rely heavily on cold ocean currents for their foraging and nesting grounds."
+      ],
+      "lie": "Wild wolf packs are ruled by an alpha male who fights unrelated rivals for leadership.",
+      "explanation": "Wild wolf packs function as family units led by the breeding parents; the alpha concept came from studies of unrelated captive wolves.",
+      "tags": [
+        "mammals",
+        "pack-behavior"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Sea_otter",
+        "https://en.wikipedia.org/wiki/Albatross"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0017",
+      "truths": [
+        "Octopuses can squeeze through tight openings by radically deforming their boneless bodies.",
+        "Narwhals sometimes interbreed with closely related beluga whales in Arctic waters."
+      ],
+      "lie": "The piercing scream commonly attributed to bald eagles is their actual natural call.",
+      "explanation": "Real bald eagles emit soft, chirpy whistles; filmmakers almost always replace their voices with the harsh cry of a red-tailed hawk.",
+      "tags": [
+        "birds",
+        "acoustics"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Birds",
+        "https://en.wikipedia.org/wiki/Octopus",
+        "https://en.wikipedia.org/wiki/Narwhal"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0018",
+      "truths": [
+        "Axolotls originally inhabited interconnected wetlands and lakes in the highlands of Mexico.",
+        "Mantis shrimp belong to the suborder Unipeltata, which arose around 250 million years ago."
+      ],
+      "lie": "Every calendar year of a dog's life equals exactly seven human years across breeds.",
+      "explanation": "Canine aging is nonlinear and varies sharply by size; giant breeds mature and age much faster than smaller breeds.",
+      "tags": [
+        "mammals",
+        "aging"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Axolotl",
+        "https://en.wikipedia.org/wiki/Mantis_shrimp"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0019",
+      "truths": [
+        "Cheetahs are the only surviving member of the feline genus Acinonyx.",
+        "Peregrine falcons are sexually dimorphic, with females growing considerably larger than males."
+      ],
+      "lie": "Aging elephants leave their herd to seek out a secret elephants' graveyard to die.",
+      "explanation": "No hidden graveyards exist; elderly elephants with worn teeth often gather near marshy food sources and simply die near the same watering holes.",
+      "tags": [
+        "mammals",
+        "behavior"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Cheetah",
+        "https://en.wikipedia.org/wiki/Peregrine_falcon"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0020",
+      "truths": [
+        "Platypuses detect underwater prey using electrolocation while closing their eyes, ears, and nostrils.",
+        "Tardigrades received their name in 1776 from Italian biologist Lazzaro Spallanzani."
+      ],
+      "lie": "Mice crave cheese above all other foods, strongly preferring it over sugary snacks.",
+      "explanation": "Mice actually favor grains, seeds, and sweet foods; they eat strong-smelling cheese mainly when better options are unavailable.",
+      "tags": [
+        "mammals",
+        "diet"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Platypus",
+        "https://en.wikipedia.org/wiki/Tardigrade"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0021",
+      "truths": [
+        "Honey bees belong to the genus Apis and include the domesticated western honey bee.",
+        "No consistent anatomical rule separates crows from ravens; species names follow size."
+      ],
+      "lie": "Wild rabbits naturally thrive on a diet made primarily of sweet orange carrots.",
+      "explanation": "Wild rabbits mainly eat grasses and leafy greens; too many sugary root vegetables like carrots can harm their digestion and teeth.",
+      "tags": [
+        "mammals",
+        "diet"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Honey_bee",
+        "https://en.wikipedia.org/wiki/Raven"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0022",
+      "truths": [
+        "Giraffes are African hoofed mammals traditionally grouped into nine subspecies.",
+        "Blue whales reach lengths around 30 meters and are the largest baleen whale species."
+      ],
+      "lie": "Hippopotamuses sweat genuine red blood to keep cool in harsh tropical sunlight.",
+      "explanation": "Their reddish secretion is hipposudoric acid, a protective skin pigment that acts as a natural sunscreen and mild antibiotic rather than blood.",
+      "tags": [
+        "mammals",
+        "adaptations"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Giraffe",
+        "https://en.wikipedia.org/wiki/Blue_whale"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0023",
+      "truths": [
+        "Echidnas and platypuses are the only five living species of egg-laying monotremes.",
+        "Cephalopods include roughly 300 octopus types alongside squids, cuttlefish, and nautiloids."
+      ],
+      "lie": "Domestic cat personality traits can be reliably predicted from their coat color.",
+      "explanation": "Behavioral studies show a cat's temperament stems from genetics, socialization, and environment rather than fur color or pattern.",
+      "tags": [
+        "mammals",
+        "genetics"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Platypus",
+        "https://en.wikipedia.org/wiki/Octopus"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0024",
+      "truths": [
+        "Sea otters lack thick blubber and instead rely on tightly packed waterproof fur.",
+        "Peregrine falcons breed across habitats stretching from Arctic tundra to the tropics."
+      ],
+      "lie": "Almost every domestic cat experiences strong euphoria when exposed to catnip.",
+      "explanation": "Responsiveness to nepetalactone in catnip is inherited; roughly one-third of domestic cats show little or no reaction to it.",
+      "tags": [
+        "mammals",
+        "chemistry"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Sea_otter",
+        "https://en.wikipedia.org/wiki/Peregrine_falcon"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

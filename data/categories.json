@@ -10,8 +10,8 @@
       "file": "data/categories/physics.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 27,
+        "verified": 27,
         "draft": 0,
         "retired": 0
       }
@@ -25,8 +25,8 @@
       "file": "data/categories/animals.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 24,
+        "verified": 24,
         "draft": 0,
         "retired": 0
       }
@@ -40,8 +40,8 @@
       "file": "data/categories/tech.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 24,
+        "verified": 24,
         "draft": 0,
         "retired": 0
       }
@@ -55,8 +55,8 @@
       "file": "data/categories/popculture.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 24,
+        "verified": 24,
         "draft": 0,
         "retired": 0
       }
@@ -70,8 +70,8 @@
       "file": "data/categories/history.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 24,
+        "verified": 24,
         "draft": 0,
         "retired": 0
       }
@@ -85,8 +85,8 @@
       "file": "data/categories/space.json",
       "enabled": true,
       "counts": {
-        "total": 14,
-        "verified": 14,
+        "total": 21,
+        "verified": 21,
         "draft": 0,
         "retired": 0
       }

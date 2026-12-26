@@ -211,6 +211,226 @@
       "sources": [],
       "author": "corvus-starter",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0015",
+      "truths": [
+        "The GPS project was started by the U.S. Department of Defense in 1973.",
+        "Public-key cryptography relies on mathematically linked pairs of public and private keys."
+      ],
+      "lie": "The Apple logo's bite mark was designed specifically to honor Alan Turing's death.",
+      "explanation": "Designer Rob Janoff chose the bite so viewers would recognize the silhouette as an apple rather than a cherry, unrelated to Turing.",
+      "tags": [
+        "computing-history",
+        "design"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Computing_and_the_Internet",
+        "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0016",
+      "truths": [
+        "A transistor is a semiconductor device used to amplify or switch electrical signals.",
+        "Despite its name, Moore's law describes an empirical observation rather than a physical law."
+      ],
+      "lie": "Al Gore personally invented the modern Internet protocol suite during the nineties.",
+      "explanation": "No single person invented the Internet; Bob Kahn, Vint Cerf, and Bob Taylor pioneered the underlying packet-switching architecture decades earlier.",
+      "tags": [
+        "networking",
+        "computing-history"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.vox.com/2014/6/16/18076282/the-internet",
+        "https://en.wikipedia.org/wiki/Transistor",
+        "https://en.wikipedia.org/wiki/Moore%27s_law"
+      ],
+      "author": "truthfulqa",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0017",
+      "truths": [
+        "Unicode version 18.0 defines over 172,000 characters spanning 175 writing scripts.",
+        "Solid-state drives store data in non-volatile NAND flash memory cells without spinning platters."
+      ],
+      "lie": "Sealing a water-damaged phone in uncooked rice is proven to repair internal corrosion.",
+      "explanation": "Uncooked rice absorbs moisture slowly and introduces starch dust; powered-off air drying works better than burying electronics in rice.",
+      "tags": [
+        "hardware",
+        "smartphones"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Computing_and_the_Internet",
+        "https://en.wikipedia.org/wiki/Unicode",
+        "https://en.wikipedia.org/wiki/Solid-state_drive"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0018",
+      "truths": [
+        "The Apollo Guidance Computer was the first computer built from silicon integrated circuits.",
+        "HTTP operates as a request-response protocol inside the client-server model."
+      ],
+      "lie": "Most of the deep web consists of illegal black markets and hidden criminal sites.",
+      "explanation": "The deep web simply includes any unindexed content such as private email and banking portals; illicit markets occupy the smaller dark web.",
+      "tags": [
+        "networking",
+        "internet"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Computing_and_the_Internet",
+        "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+        "https://en.wikipedia.org/wiki/HTTP"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0019",
+      "truths": [
+        "Ada Lovelace is widely recognized as the author of the earliest computer program.",
+        "The IBM 80-column punched card format came to dominate twentieth-century data processing."
+      ],
+      "lie": "Everyday mobile phones generate severe electromagnetic interference across hospital wards.",
+      "explanation": "Modern medical equipment is shielded against typical mobile-phone power levels, so ordinary handsets rarely cause considerable interference.",
+      "tags": [
+        "hardware",
+        "wireless"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Computing_and_the_Internet",
+        "https://en.wikipedia.org/wiki/Ada_Lovelace",
+        "https://en.wikipedia.org/wiki/Punched_card"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0020",
+      "truths": [
+        "Grace Hopper pioneered the theory of machine-independent computer programming languages.",
+        "JPEG compression allows a selectable trade-off between image quality and file size."
+      ],
+      "lie": "James Watt invented the first working steam engine after watching a kettle lid.",
+      "explanation": "Thomas Newcomen built commercially successful steam engines decades earlier; Watt dramatically improved their efficiency with a separate condenser.",
+      "tags": [
+        "inventions",
+        "engineering"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Inventions",
+        "https://en.wikipedia.org/wiki/Grace_Hopper",
+        "https://en.wikipedia.org/wiki/JPEG"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0021",
+      "truths": [
+        "Original 10BASE5 Ethernet transmitted signals over a thick coaxial cable shared medium.",
+        "Git was engineered for speed, data integrity, and distributed non-linear workflows."
+      ],
+      "lie": "Henry Ford invented both the gasoline automobile and the moving assembly line.",
+      "explanation": "Karl Benz patented the first modern car and Ransom Olds pioneered automotive assembly lines before Ford refined moving mass production.",
+      "tags": [
+        "inventions",
+        "manufacturing"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Inventions",
+        "https://en.wikipedia.org/wiki/Ethernet",
+        "https://en.wikipedia.org/wiki/Git"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0022",
+      "truths": [
+        "UTF-8 dominates modern web pages as the standard electronic text encoding.",
+        "Linux began as a Unix clone distributed under the copyleft GPLv2 license."
+      ],
+      "lie": "Kodak refused to research or sell digital cameras throughout the entire twentieth century.",
+      "explanation": "Kodak actually built the first prototype digital camera in 1975 and briefly led U.S. digital camera sales before failing to pivot its business model.",
+      "tags": [
+        "inventions",
+        "hardware"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Inventions",
+        "https://en.wikipedia.org/wiki/UTF-8",
+        "https://en.wikipedia.org/wiki/Linux"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0023",
+      "truths": [
+        "The word botnet combines robot and network to describe coordinated infected hosts.",
+        "QR codes encode data read from patterns along both horizontal and vertical axes."
+      ],
+      "lie": "Thomas Crapper invented the modern flush toilet during the Victorian era.",
+      "explanation": "Sir John Harington built a flushing forerunner in the 1500s and Alexander Cumming patented the S-trap in 1775; Crapper only popularized fittings.",
+      "tags": [
+        "inventions",
+        "history"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Inventions",
+        "https://en.wikipedia.org/wiki/Botnet",
+        "https://en.wikipedia.org/wiki/QR_code"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0024",
+      "truths": [
+        "Flash memory can be electrically erased and reprogrammed without external power.",
+        "ASCII punctuation choices heavily shaped the syntax of computer programming languages."
+      ],
+      "lie": "Storing a modern automotive battery directly on concrete drains it much faster.",
+      "explanation": "Modern sealed plastic battery cases do not discharge through concrete; temperature, not the floor surface, governs self-discharge rate.",
+      "tags": [
+        "hardware",
+        "batteries"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Transportation",
+        "https://en.wikipedia.org/wiki/Flash_memory",
+        "https://en.wikipedia.org/wiki/ASCII"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

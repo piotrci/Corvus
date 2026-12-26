@@ -7,6 +7,8 @@ Compiled candidate sets produced by `scripts/curate_sets.py compile` live here g
 1. **Compiled (`pending`)** — Created by `curate_sets.py compile --category <id>`.
 2. **Reviewed (`approved` / `rejected` / `needs_edit`)** — Review interactively one set at a time with:
    ```bash
+   python3 scripts/review_batch.py              # scrollable menu of files needing review
+   python3 scripts/review_batch.py --list       # numbered list prompt
    python3 scripts/review_batch.py data/review/<category>/<batch-id>.json
    ```
    *(Or mark items non-interactively via `curate_sets.py decide`.)*

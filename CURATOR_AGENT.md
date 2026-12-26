@@ -82,9 +82,14 @@ Before asking a human to review a batch:
 
 For interactive one-by-one human review in the terminal (Approve / Reject / Skip / Note, auto-saving JSON & Markdown):
 ```bash
+# Scrollable menu of all files needing review (Arrow keys / j/k / number + Enter):
+python3 scripts/review_batch.py
+# Or numbered text prompt directly:
+python3 scripts/review_batch.py --list
+# Or jump straight into a specific batch:
 python3 scripts/review_batch.py data/review/physics/physics-YYYY-MM-DD.json
 # Revisit already-decided items:
-python3 scripts/review_batch.py data/review/physics/physics-YYYY-MM-DD.json --include-reviewed
+python3 scripts/review_batch.py --include-reviewed
 ```
 
 Or record decisions non-interactively:

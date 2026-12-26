@@ -38,7 +38,7 @@ DOMAIN_LEAK_PATTERNS = {
     "physics": [
         ("biology/health", re.compile(
             r"\b(vein|veins|blood|deoxygenated|artery|swallow|swallowed|fatal|die|death|sleep|sleeping|"
-            r"health|medical|medicine|disease|cancer|cold|virus|bacteria|infection|osteoarthritis|knuckle|"
+            r"health|medical|medicine|disease|cancer|common cold|virus|bacteria|infection|osteoarthritis|knuckle|"
             r"knuckles|bone|bones|brain|stomach|digestive|organ|organs|skin|tissue|muscle|gene|genes|dna|"
             r"genetic|allergy|vitamin|toxic|poison|nutrition|human body|heart|lung|lungs|frog|frogs|mouse|"
             r"chameleon|earthworm|watermelon)\b",
@@ -53,17 +53,105 @@ DOMAIN_LEAK_PATTERNS = {
             re.I,
         )),
     ],
+    "animals": [
+        ("tech/computing", re.compile(
+            r"\b(computer|software|hardware|internet|wi-fi|browser|malware|algorithm|bitcoin|smartphone|javascript|linux|server|tcp/ip)\b",
+            re.I,
+        )),
+        ("popculture/food", re.compile(
+            r"\b(movie|movies|album|oscar|grammy|novel|opera|disney|pokemon|mario|pac-man|twinkies|cookie|chili pepper)\b",
+            re.I,
+        )),
+        ("space/astrophysics", re.compile(
+            r"\b(exoplanet|black hole|supernova|galaxy|nebula|quasar|light-year|hubble|apollo 11|voyager)\b",
+            re.I,
+        )),
+    ],
+    "tech": [
+        ("animals/biology", re.compile(
+            r"\b(shark|whale|octopus|penguin|bat|bats|goldfish|ostrich|chameleon|camel|porcupine|dinosaur|mammal|amphibian|reptile)\b",
+            re.I,
+        )),
+        ("food/health", re.compile(
+            r"\b(twinkies|cookie|chili pepper|watermelon|osteoarthritis|knuckles|vitamin|common cold|veins|blood)\b",
+            re.I,
+        )),
+    ],
+    "popculture": [
+        ("medical/health", re.compile(
+            r"\b(osteoarthritis|knuckles|veins|deoxygenated|cancer|bacteria|virus|infection|vitamin|digestive|watermelon seed)\b",
+            re.I,
+        )),
+        ("tech/specs", re.compile(
+            r"\b(tcp/ip|utf-8|public-key|dns|http|firewall|botnet|superconductor|quantum tunneling)\b",
+            re.I,
+        )),
+    ],
+    "history": [
+        ("medical/health", re.compile(
+            r"\b(osteoarthritis|knuckles|veins|deoxygenated|cancer|vitamin|digestive|watermelon seed)\b",
+            re.I,
+        )),
+        ("tech/modern", re.compile(
+            r"\b(smartphone|bluetooth|wi-fi|usb|bitcoin|incognito|megapixel|oled|linux|javascript)\b",
+            re.I,
+        )),
+    ],
+    "space": [
+        ("animals/biology", re.compile(
+            r"\b(shark|whale|octopus|penguin|goldfish|ostrich|chameleon|camel|porcupine|frog|dog|cat|mammal|insect)\b",
+            re.I,
+        )),
+        ("food/health", re.compile(
+            r"\b(twinkies|cookie|chili pepper|watermelon|osteoarthritis|knuckles|vitamin|veins|blood|cancer)\b",
+            re.I,
+        )),
+    ],
 }
 
-PHYSICS_SUBDOMAINS = [
-    ("optics", re.compile(r"\b(light|laser|refract|refraction|prism|photon|polariz|wavelength|cherenkov|optical|mirror|rainbow|spectrum|electromagnetic)\b", re.I)),
-    ("thermodynamics", re.compile(r"\b(heat|temperature|kelvin|rankine|absolute zero|boil|freeze|triple point|thermal|entropy|mpemba|adiabatic|compression|melting|glass)\b", re.I)),
-    ("electromagnetism", re.compile(r"\b(electric|electricity|magnetic|magnet|superconduct|voltage|current|eddy|electrostatic|electron|charge|battery|microwave|light bulb|lightning)\b", re.I)),
-    ("mechanics", re.compile(r"\b(momentum|angular|friction|gravity|velocity|acceleration|penny|inertia|pendulum|force|mass|weight|meteor|entry|collision)\b", re.I)),
-    ("fluids", re.compile(r"\b(fluid|buoyancy|bernoulli|laminar|cavitation|superfluid|pressure|density|turbulent|liquid|coriolis|water|drain)\b", re.I)),
-    ("acoustics", re.compile(r"\b(sound|acoustic|doppler|pitch|sonic|resonance|decibel|echo|frequency|gunshot)\b", re.I)),
-    ("nuclear_quantum", re.compile(r"\b(nuclear|fission|fusion|atom|atomic|nucleus|quantum|tunneling|higgs|boson|radiation|plasma|relativity)\b", re.I)),
-]
+CATEGORY_SUBDOMAINS = {
+    "physics": [
+        ("optics", re.compile(r"\b(light|laser|refract|refraction|prism|photon|polariz|wavelength|cherenkov|optical|mirror|rainbow|spectrum|electromagnetic|diffract|photoelectric)\b", re.I)),
+        ("thermodynamics", re.compile(r"\b(heat|temperature|kelvin|rankine|absolute zero|boil|freeze|triple point|thermal|entropy|mpemba|adiabatic|compression|melting|glass)\b", re.I)),
+        ("electromagnetism", re.compile(r"\b(electric|electricity|magnetic|magnet|superconduct|voltage|current|eddy|electrostatic|electron|charge|battery|microwave|light bulb|lightning|faraday|piezo)\b", re.I)),
+        ("mechanics", re.compile(r"\b(momentum|angular|friction|gravity|velocity|acceleration|penny|inertia|pendulum|force|mass|weight|meteor|entry|collision|lift|wing|kinetic)\b", re.I)),
+        ("fluids", re.compile(r"\b(fluid|buoyancy|bernoulli|laminar|cavitation|superfluid|pressure|density|turbulent|liquid|coriolis|water|drain|viscosity)\b", re.I)),
+        ("acoustics", re.compile(r"\b(sound|acoustic|doppler|pitch|sonic|resonance|decibel|echo|frequency|gunshot|standing wave)\b", re.I)),
+        ("nuclear_quantum", re.compile(r"\b(nuclear|fission|fusion|atom|atomic|nucleus|quantum|tunneling|higgs|boson|radiation|plasma|relativity)\b", re.I)),
+    ],
+    "animals": [
+        ("mammals", re.compile(r"\b(mammal|whale|orca|dolphin|bat|bats|elephant|cheetah|bear|otter|sloth|panda|leopard|giraffe|hippo|wombat|pangolin|camel|dog|cat|wolf|lion|cow|bull|rat|mole|kangaroo|koala|platypus|echidna|capybara|narwhal|meerkat|lemur|lemming|porcupine|gorilla|chimpanzee|zebra|deer|moose|beaver)\b", re.I)),
+        ("birds", re.compile(r"\b(bird|birds|raven|crow|falcon|albatross|hummingbird|lyrebird|flamingo|owl|kiwi|kakapo|penguin|ostrich|duck|eagle|parrot|pigeon|woodpecker|stork|vulture|pelican|swan|peacock|cuckoo|magpie)\b", re.I)),
+        ("marine", re.compile(r"\b(octopus|cuttlefish|squid|shrimp|shark|whale|fish|eel|seahorse|coral|jellyfish|starfish|crab|lobster|clam|dolphin|orca|salmon|tuna|ray|orca|turtle|walrus|seal)\b", re.I)),
+        ("insects_arachnids", re.compile(r"\b(insect|ant|bee|butterfly|beetle|spider|tarantula|scorpion|mosquito|fly|wasp|moth|grasshopper|mantis|dragonfly|termite|cockroach|cricket|firefly|centipede|flea|harvestmen|daddy longlegs)\b", re.I)),
+        ("reptiles_amphibians", re.compile(r"\b(reptile|snake|lizard|chameleon|crocodile|alligator|komodo|dragon|gecko|iguana|tortoise|frog|toad|salamander|axolotl|newt|amphibian|cobra|python|viper)\b", re.I)),
+    ],
+    "tech": [
+        ("networking", re.compile(r"\b(internet|web|http|https|dns|tcp|ip|arpanet|ethernet|wi-fi|bluetooth|nfc|li-fi|fiber-optic|network|packet|router|protocol|email|sms|url)\b", re.I)),
+        ("hardware", re.compile(r"\b(transistor|ssd|ram|flash|cpu|microprocessor|chip|integrated circuit|vacuum tube|mouse|keyboard|qwerty|touchscreen|oled|display|screen|camera|megapixel|battery|usb|optical disc|hardware|eniac|punch card)\b", re.I)),
+        ("software_security", re.compile(r"\b(software|operating system|unix|linux|windows|macos|git|browser|incognito|malware|virus|firewall|botnet|encryption|cryptography|zero-day|algorithm|programming|code|unicode|ascii|utf-8|jpeg|mp3|qr code|gui|app|javascript|java)\b", re.I)),
+        ("computing_history", re.compile(r"\b(turing|lovelace|hopper|babbage|apollo guidance|apple|google|microsoft|ibm|moore|early computer|first computer|invented|194\d|195\d|196\d|197\d|198\d)\b", re.I)),
+    ],
+    "popculture": [
+        ("cinema", re.compile(r"\b(film|movie|cinema|oscar|academy award|director|actor|star wars|jaws|psycho|citizen kane|casablanca|jurassic|toy story|wizard of oz|spirited away|parasite|chaplin|disney|ghibli|snow white|hollywood)\b", re.I)),
+        ("music", re.compile(r"\b(music|song|album|band|beatles|elvis|thriller|grammy|beethoven|mozart|opera|symphony|bohemian|rhapsody|pink floyd|abbey road|composer|violin|piano|guitar|singer|rock)\b", re.I)),
+        ("games", re.compile(r"\b(video game|game|tetris|mario|pac-man|pikachu|pokemon|minecraft|pong|donkey kong|playstation|nintendo|snes|game boy|xbox|atari|monopoly|chess|console|arcade)\b", re.I)),
+        ("literature_art", re.compile(r"\b(novel|book|author|literature|poem|shakespeare|sherlock|holmes|frankenstein|dracula|tolkien|mona lisa|starry night|van gogh|picasso|painting|sculpture|art|museum|artist|quote|phrase)\b", re.I)),
+        ("sports", re.compile(r"\b(sport|olympic|world cup|football|soccer|baseball|basketball|tennis|golf|hockey|boxing|marathon|athlete|stadium)\b", re.I)),
+    ],
+    "history": [
+        ("ancient", re.compile(r"\b(ancient|pyramid|egypt|pharaoh|rome|roman|greece|greek|colosseum|pompeii|parthenon|stonehenge|hammurabi|rosetta|library of alexandria|terracotta|silk road|antikythera|petra|maya|aztec|inca|dead sea|gladiator|sparta|cleopatra|caesar)\b", re.I)),
+        ("medieval", re.compile(r"\b(medieval|middle ages|viking|vikings|magna carta|black death|bayeux|byzantine|ottoman|mongol|crusade|castle|knight|feudal|angkor|plague|gutenberg|printing press|1[0-4]\d{2})\b", re.I)),
+        ("early_modern", re.compile(r"\b(renaissance|columbus|magellan|age of discovery|pilgrim|salem|witch|french revolution|american revolution|declaration|george washington|napoleon|marie antoinette|newton|galileo|1[5-7]\d{2})\b", re.I)),
+        ("modern", re.compile(r"\b(industrial revolution|titanic|suez|panama|statue of liberty|eiffel|anglo-zanzibar|berlin wall|world war|apollo 11|meiji|president|18\d{2}|19\d{2})\b", re.I)),
+    ],
+    "space": [
+        ("planets_moons", re.compile(r"\b(planet|mercury|venus|earth|mars|jupiter|saturn|uranus|neptune|pluto|ceres|moon|europa|titan|enceladus|ganymede|phobos|deimos|io|olympus mons|great red spot|ring|rings)\b", re.I)),
+        ("stars_galaxies", re.compile(r"\b(star|sun|solar|proxima|sirius|betelgeuse|polaris|neutron star|pulsar|white dwarf|red giant|supernova|black hole|event horizon|milky way|andromeda|galaxy|sagittarius)\b", re.I)),
+        ("small_bodies", re.compile(r"\b(comet|asteroid|kuiper|oort|meteor|meteorite|dwarf planet|halley|belt|debris|dust|ice)\b", re.I)),
+        ("exploration", re.compile(r"\b(nasa|voyager|hubble|james webb|telescope|iss|international space station|cassini|new horizons|perseverance|ingenuity|rover|apollo|spacecraft|astronaut|mission|orbit|probe)\b", re.I)),
+    ],
+}
 
 
 def detect_domain_leak(text: str, category: str | None) -> str | None:
@@ -77,8 +165,9 @@ def detect_domain_leak(text: str, category: str | None) -> str | None:
 
 
 def detect_subdomain(text: str, category: str | None) -> str:
-    if category == "physics":
-        for name, pat in PHYSICS_SUBDOMAINS:
+    pats = CATEGORY_SUBDOMAINS.get(category or "")
+    if pats:
+        for name, pat in pats:
             if pat.search(text):
                 return name
     return "general"
@@ -86,7 +175,7 @@ def detect_subdomain(text: str, category: str | None) -> str:
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "because", "been", "being", "but",
     "by", "can", "could", "did", "do", "does", "for", "from", "had", "has", "have",
-    "how", "in", "into", "is", "it", "its", "may", "might", "more", "most", "not",
+    "how", "in", "into", "is", "it", "its", "his", "her", "him", "may", "might", "more", "most", "not",
     "of", "on", "one", "only", "or", "other", "over", "said", "same", "should",
     "since", "so", "some", "such", "than", "that", "the", "their", "them", "then",
     "there", "these", "they", "this", "those", "through", "to", "two", "under",
@@ -244,7 +333,7 @@ def check_triple(
             score -= (ln - IDEAL_MAX_LEN) * 0.30
     if truth1.get("topic") and truth1.get("topic") == truth2.get("topic"):
         hard_issues.append(f"both truths share topic '{truth1['topic']}'")
-    if category == "physics":
+    if category in CATEGORY_SUBDOMAINS:
         if subdomains["lie"] != "general":
             score += 4.0
         if subdomains["truth1"] != "general" and subdomains["truth2"] != "general":

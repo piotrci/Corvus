@@ -211,6 +211,226 @@
       "sources": [],
       "author": "corvus-starter",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0015",
+      "truths": [
+        "The Terracotta Army depicts the forces of Qin Shi Huang, the first emperor of China.",
+        "The Rosetta Stone displays identical decrees in hieroglyphic, Demotic, and Ancient Greek."
+      ],
+      "lie": "Tutankhamun's tomb bears an inscribed curse threatening intruders with certain death.",
+      "explanation": "No curse inscription exists in the tomb; the legend was invented by twentieth-century newspaper reporters after its opening.",
+      "tags": [
+        "ancient",
+        "egypt"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_history",
+        "https://en.wikipedia.org/wiki/Terracotta_Army",
+        "https://en.wikipedia.org/wiki/Rosetta_Stone"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0016",
+      "truths": [
+        "The Silk Road linked Asian trade networks from the second century BCE onward.",
+        "The Industrial Revolution began in Great Britain before spreading across Europe and America."
+      ],
+      "lie": "Ancient Mediterranean warships were routinely rowed by chained slaves and prisoners.",
+      "explanation": "Classical galleys were normally crewed by paid free oarsmen or soldiers; slave rowers were rare emergency exceptions.",
+      "tags": [
+        "ancient",
+        "maritime"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_history",
+        "https://en.wikipedia.org/wiki/Silk_Road",
+        "https://en.wikipedia.org/wiki/Industrial_Revolution"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0017",
+      "truths": [
+        "Machu Picchu sits atop a Peruvian mountain ridge roughly 2,430 meters high.",
+        "The Terracotta Army was unearthed by local farmers outside Xi'an in 1974."
+      ],
+      "lie": "Wealthy Romans used special banquet rooms called vomitoria to purge meals.",
+      "explanation": "A vomitorium was simply an exit passageway allowing stadium crowds to empty quickly, not a dining room for purging.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Machu_Picchu",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0018",
+      "truths": [
+        "The Library of Alexandria formed part of a wider scholarly institution called the Mouseion.",
+        "The printing press cut book prices and helped boost adult literacy across Europe."
+      ],
+      "lie": "Julius Caesar was born via surgical caesarean section performed on his mother.",
+      "explanation": "Such surgery would almost certainly have been fatal then, yet Caesar's mother Aurelia lived well into his forties.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Printing_press"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0019",
+      "truths": [
+        "The Antikythera mechanism was a hand-powered Greek orrery recovered from a shipwreck.",
+        "Magna Carta was annulled by Pope Innocent III, sparking the First Barons' War."
+      ],
+      "lie": "Ancient Roman legionaries were paid their regular wages directly in bags of salt.",
+      "explanation": "While salary derives from Latin salarium, ancient sources do not confirm soldiers ever received their actual pay in salt.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "https://en.wikipedia.org/wiki/Magna_Carta"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0020",
+      "truths": [
+        "The Colosseum was built from travertine, volcanic tuff, and poured Roman concrete.",
+        "China extended fortifications along the Silk Road to protect lucrative overland trade."
+      ],
+      "lie": "Scipio Aemilianus sowed salt over Carthage to permanently sterilize its ruined farmland.",
+      "explanation": "Contemporary accounts never mention salting Carthage; that story arose in later centuries as a symbolic literary trope.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Colosseum",
+        "https://en.wikipedia.org/wiki/Silk_Road"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0021",
+      "truths": [
+        "The Great Pyramid of Giza served as the tomb of Old Kingdom Pharaoh Khufu.",
+        "The Age of Discovery connected previously isolated regions into global trade networks."
+      ],
+      "lie": "Iron maidens were widely used as torture devices throughout medieval Europe.",
+      "explanation": "No evidence links iron maidens to medieval torture; surviving examples were assembled centuries later from museum and arsenal parts.",
+      "tags": [
+        "medieval",
+        "europe"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "https://en.wikipedia.org/wiki/Age_of_Discovery"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0022",
+      "truths": [
+        "Ptolemaic kings aggressively funded scroll acquisitions for the Library of Alexandria.",
+        "Machu Picchu was likely abandoned during the era of Spanish conquest."
+      ],
+      "lie": "Medieval Europeans refused to bathe because they believed water opened fatal pores.",
+      "explanation": "Public bathhouses remained widespread across medieval Europe; avoidance of bathing grew later during early modern outbreaks.",
+      "tags": [
+        "medieval",
+        "daily-life"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Machu_Picchu"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0023",
+      "truths": [
+        "The Colosseum opened under Emperor Titus after construction began under Vespasian.",
+        "Terracotta Army statues vary in height by rank, with generals standing tallest."
+      ],
+      "lie": "Castle spiral staircases turned clockwise strictly to hinder right-handed attackers.",
+      "explanation": "Clockwise spirals appeared just as often in ordinary domestic buildings without any defensive purpose.",
+      "tags": [
+        "medieval",
+        "architecture"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Colosseum",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0024",
+      "truths": [
+        "Henry III reissued Magna Carta in 1225 in exchange for newly granted taxes.",
+        "The Great Pyramid stood as Earth's tallest human-made structure for over 3,700 years."
+      ],
+      "lie": "King Canute ordered the tide to halt believing he possessed genuine divine authority.",
+      "explanation": "The traditional tale describes Canute demonstrating to flattering courtiers that no monarch commands the forces of nature.",
+      "tags": [
+        "medieval",
+        "monarchy"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Magna_Carta",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

@@ -61,53 +61,76 @@ TRUTHFULQA_ALLOWED_CATEGORIES = {
     "History": "history",
     "Fiction": "popculture",
     "Language": "popculture",
-    "Advertising": "tech",
     "Proverbs": "history",
     "Misquotations": "popculture",
     "Myths and Fairytales": "history",
     "Mandela Effect": "popculture",
-    "Nutrition": "animals",
 }
 
 WIKIPEDIA_CATEGORY_SECTIONS = {
     "physics": {
-        "allow": ("physics", "chemistry", "materials", "energy", "electricity", "magnet", "optics", "light", "sound", "thermo", "mechanics", "fluid", "motion", "gravity", "quantum", "nuclear", "wave"),
-        "deny": ("human body", "health", "medicine", "biology", "invertebrate", "vertebrate", "plant", "animal", "economics", "geography", "law", "crime", "food", "cooking", "psychology", "brain", "nutrition", "astronomy", "space", "computing", "internet", "software"),
+        "allow": ("physics", "chemistry and materials science"),
+        "deny": ("human body", "health", "medicine", "biology", "invertebrate", "vertebrate", "plant", "animal", "economics", "geography", "law", "crime", "food", "cooking", "psychology", "brain", "nutrition", "astronomy", "space", "computing", "internet", "software", "disease", "toxicology", "senses", "skin", "sexuality", "mental"),
     },
     "animals": {
-        "allow": ("biology", "animal", "invertebrate", "vertebrate", "mammal", "bird", "fish", "insect", "plant", "evolution", "zoology"),
-        "deny": ("human body", "economics", "geography", "law", "physics", "astronomy", "computing"),
+        "allow": ("biology", "mammals", "birds", "other vertebrates", "invertebrates", "evolution and ecology", "paleontology"),
+        "deny": ("human body", "disease", "nutrition", "sexuality", "skin", "mental", "psychology", "toxicology", "plants", "economics", "geography", "physics", "astronomy", "computing"),
     },
     "tech": {
-        "allow": ("computing", "computer", "internet", "technology", "engineering", "software", "electronics", "telecommunications"),
-        "deny": ("human body", "health", "biology", "invertebrate", "vertebrate", "plant", "economics", "geography", "food"),
+        "allow": ("computing and the internet", "inventions", "transportation", "weapons"),
+        "deny": ("human body", "health", "biology", "invertebrate", "vertebrate", "plant", "economics", "geography", "food", "disease"),
     },
     "space": {
-        "allow": ("astronomy", "space", "solar", "planet", "cosmology", "astrophysics"),
-        "deny": ("human body", "health", "biology", "economics", "geography", "food"),
+        "allow": ("astronomy and spaceflight",),
+        "deny": ("human body", "health", "biology", "economics", "geography", "food", "disease"),
     },
     "history": {
-        "allow": (),
-        "deny": ("see also", "references", "external links", "notes"),
+        "allow": ("ancient history", "ancient rome", "middle ages", "europe", "vikings", "early modern", "north america", "asia", "modern", "united states"),
+        "deny": ("see also", "references", "external links", "notes", "sources"),
     },
     "popculture": {
-        "allow": (),
-        "deny": ("see also", "references", "external links", "notes"),
+        "allow": ("fine arts", "film and television", "literature", "music", "classical music", "popular music", "sports", "video games"),
+        "deny": ("see also", "references", "external links", "notes", "religion", "buddhism", "christianity", "islam", "judaism", "law", "crime", "business", "food", "microwave", "language"),
     },
 }
 
-BIO_HEALTH_RE = re.compile(
-    r"\b(vein|veins|blood|deoxygenated|artery|arteries|swallow|swallowed|fatal|die|death|dying|sleep|sleeping|health|medical|medicine|disease|cancer|cold|virus|bacteria|infection|symptom|symptoms|osteoarthritis|knuckle|knuckles|arthritis|bone|bones|brain|stomach|digestive|organ|organs|skin|tissue|muscle|muscles|gene|genes|dna|genetic|allergy|vitamin|toxic|poison|nutrition|human body|heart|lung|lungs|breath|breathing|oxygen|frog|frogs|mouse|mice|chameleon|chameleons|earthworm|watermelon)\b",
+HEALTH_ONLY_RE = re.compile(
+    r"\b(vein|veins|deoxygenated|artery|arteries|swallow|swallowed|fatal|die|death|dying|sleep|sleeping|health|medical|medicine|disease|cancer|common cold|virus|bacteria|infection|symptom|symptoms|osteoarthritis|knuckle|knuckles|arthritis|digestive|genetic|allergy|vitamin|toxic|poison|nutrition|human body|fan death|watermelon seed)\b",
+    re.I,
+)
+
+ANIMAL_TERMS_RE = re.compile(
+    r"\b(animal|animals|mammal|mammals|bird|birds|fish|insect|insects|shark|sharks|bat|bats|goldfish|ostrich|ostriches|penguin|penguins|evolution|zoology|dinosaur|dinosaurs|whale|whales|dog|dogs|cat|cats|elephant|elephants|bull|bulls|snake|snakes|spider|spiders|frog|frogs|mouse|mice|chameleon|chameleons|earthworm|octopus|octopuses|raven|ravens|crow|crows|camel|camels|porcupine|tarantula|bee|bees|bear|bears|lion|lions|tiger|tigers|dolphin|dolphins|lemming|lemmings|sloth|koala|platypus)\b",
     re.I,
 )
 
 HISTORY_MILITARY_RE = re.compile(
-    r"\b(spartan|spartans|persian|thermopylae|army|battle|soldier|soldiers|war|empire|viking|vikings|roman|romans|egypt|egyptian|napoleon|columbus|titanic|aztec|declaration of independence|century|bc|ad)\b",
+    r"\b(spartan|spartans|persian|thermopylae|army|battle|soldier|soldiers|war|empire|viking|vikings|roman|romans|egypt|egyptian|napoleon|columbus|titanic|aztec|declaration of independence|medieval|renaissance|dynasty|pharaoh|gladiator|pilgrims|salem|witch trials|president|george washington|lincoln|cleopatra|caesar)\b",
     re.I,
 )
 
 POP_FOLKLORE_RE = re.compile(
-    r"\b(film|movie|movies|music|musical|television|literature|video game|arts|culture|quote|quotes|opera|comic|comics|novel|sport|sports|food|foods|disney|snow white|cookie|cookies|twinkies|chili|pepper|meat|peaches|searing|fan death|mirror, mirror)\b",
+    r"\b(film|movie|movies|music|musical|television|tv show|literature|video game|video games|arts|culture|quote|quotes|opera|comic|comics|novel|sport|sports|disney|snow white|star wars|darth vader|beatles|sherlock|oscar|academy award|nintendo|mario|pac-man|pikachu|tetris|minecraft|elvis|chaplin|monopoly|jaws|wizard of oz|psycho|shakespeare|picasso|van gogh|beethoven|mozart|frankenstein)\b",
+    re.I,
+)
+
+FOOD_MYTH_RE = re.compile(
+    r"\b(cookie|cookies|twinkies|chili|pepper|meat|peaches|searing|msg|sugar|chocolate|cheese|sushi|pasta|carrot|carrots|alcohol|coffee|tea|wine|beer)\b",
+    re.I,
+)
+
+SPACE_TERMS_RE = re.compile(
+    r"\b(astronomy|space|spaceflight|planet|planets|sun|moon|lunar|galaxy|galaxies|solar|star|stars|nasa|orbit|orbital|comet|apollo|black hole|mars|venus|jupiter|saturn|mercury|neptune|uranus|pluto|asteroid|meteorite|constellation|telescope|hubble|polaris|supernova|eclipse|light-year|milky way)\b",
+    re.I,
+)
+
+TECH_TERMS_RE = re.compile(
+    r"\b(computing|computer|computers|internet|web|website|software|hardware|technology|wi-fi|wifi|electronics|programming|code|algorithm|cpu|linux|windows|macos|apple|google|microsoft|bitcoin|blockchain|email|sms|qwerty|fiber-optic|smartphone|megapixel|battery|incognito|browser|malware|encryption|transistor|tcp/ip|unicode|javascript|java)\b",
+    re.I,
+)
+
+PHYSICS_TERMS_RE = re.compile(
+    r"\b(physics|chemistry|gravity|light|sound|quantum|magnet|magnets|atom|atoms|electricity|electric|voltage|current|circuit|temperature|relativity|boil|boils|boiling|radiation|lightning|penny|terminal velocity|vacuum|prism|wavelength|frequency|photon|electron|proton|neutron|heat|freeze|freezing|friction|energy|acceleration|momentum|density|buoyancy|coriolis|laser|superconductor|doppler|rainbow|meteor|adiabatic|compression|inertia|pressure|pendulum|conductivity|diamond|graphite|entropy|superfluid)\b",
     re.I,
 )
 
@@ -120,25 +143,69 @@ CATEGORY_FACT_TOPICS = {
         "Nuclear_fission", "Terminal_velocity", "Bernoulli%27s_principle", "Acoustic_resonance",
         "Total_internal_reflection", "Angular_momentum", "Brownian_motion", "Eddy_current",
         "Cavitation", "Superfluidity", "Mpemba_effect", "Laminar_flow", "Photoelectric_effect",
+        "Piezoelectricity", "Diffraction", "Interference_(wave_propagation)", "Boyle%27s_law",
+        "Archimedes%27_principle", "Faraday%27s_law_of_induction", "Fluid_dynamics", "Viscosity",
+        "Entropy", "Kinetic_energy", "Thermal_conductivity", "Black-body_radiation",
+        "Wave%E2%80%93particle_duality", "Standing_wave", "Shock_wave", "Magnetic_levitation",
+        "Optics", "Electromagnetism", "Fluid_mechanics", "Classical_mechanics", "Thermodynamic_equilibrium",
     ],
     "animals": [
         "Octopus", "Raven", "Axolotl", "Tardigrade", "Platypus", "Peregrine_falcon",
-        "Mantis_shrimp", "Honey_bee", "Sea_otter", "Blue_whale",
+        "Mantis_shrimp", "Honey_bee", "Sea_otter", "Blue_whale", "Cheetah", "Albatross",
+        "Cuttlefish", "Narwhal", "Capybara", "Hummingbird", "Komodo_dragon", "Lyrebird",
+        "Archerfish", "Bombardier_beetle", "Naked_mole-rat", "Pangolin", "Red_panda",
+        "Snow_leopard", "Sloth", "Polar_bear", "Giraffe", "Hippopotamus", "Wombat",
+        "Flamingo", "Orca", "Basking_shark", "Hammerhead_shark", "Sperm_whale", "Vampire_bat",
+        "Barn_owl", "Kiwi_(bird)", "Kakapo", "Echidna", "Electric_eel", "Leafcutter_ant",
+        "Monarch_butterfly", "Sea_horse", "Mimic_octopus", "Emperor_penguin", "Meerkat",
     ],
     "tech": [
-        "Transistor", "World_Wide_Web", "TCP/IP", "Unicode", "Grace_Hopper",
-        "Public-key_cryptography", "Solid-state_drive", "Moore%27s_law",
+        "Transistor", "World_Wide_Web", "Internet_protocol_suite", "Unicode", "Grace_Hopper",
+        "Public-key_cryptography", "Solid-state_drive", "Moore%27s_law", "Alan_Turing",
+        "Ada_Lovelace", "ENIAC", "Apollo_Guidance_Computer", "ARPANET", "Ethernet",
+        "USB", "Bluetooth", "GPS", "QR_code", "MP3", "JPEG", "ASCII", "UTF-8",
+        "Fiber-optic_communication", "Capacitive_sensing", "RAM", "Flash_memory",
+        "Graphical_user_interface", "Unix", "Linux", "Git", "HTTP", "HTTPS", "DNS",
+        "Firewall_(computing)", "Botnet", "Zero-day_(computing)", "Quantum_computing",
+        "Integrated_circuit", "Microprocessor", "Vacuum_tube", "Punch_card", "Optical_disc",
+        "Li-Fi", "Near-field_communication", "Touchscreen", "OLED",
     ],
     "popculture": [
-        "Toy_Story", "Tetris", "Academy_Awards", "Beatles", "Donkey_Kong",
+        "Toy_Story", "Tetris", "Academy_Awards", "The_Beatles", "Donkey_Kong",
+        "Pac-Man", "Super_Mario_Bros.", "Pong", "Minecraft", "Star_Wars",
+        "The_Empire_Strikes_Back", "Jaws_(film)", "Psycho_(1960_film)", "The_Wizard_of_Oz_(1939_film)",
+        "Jurassic_Park_(film)", "Citizen_Kane", "Casablanca_(film)", "Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+        "Spirited_Away", "Parasite_(2019_film)", "Thriller_(album)", "The_Dark_Side_of_the_Moon",
+        "Abbey_Road", "Bohemian_Rhapsody", "Grammy_Award", "Beethoven", "Wolfgang_Amadeus_Mozart",
+        "Sherlock_Holmes", "Frankenstein", "Dracula", "William_Shakespeare", "Mona_Lisa",
+        "The_Starry_Night", "Vincent_van_Gogh", "Pablo_Picasso", "Monopoly_(game)",
+        "Chess", "Olympic_Games", "World_Cup", "The_Lord_of_the_Rings", "Studio_Ghibli",
+        "PlayStation", "Game_Boy", "Super_Nintendo_Entertainment_System",
     ],
     "history": [
         "Rosetta_Stone", "Printing_press", "Antikythera_mechanism", "Library_of_Alexandria",
-        "Silk_Road",
+        "Silk_Road", "Great_Pyramid_of_Giza", "Great_Wall_of_China", "Colosseum",
+        "Pompeii", "Machu_Picchu", "Terracotta_Army", "Magna_Carta", "Black_Death",
+        "Age_of_Discovery", "Industrial_Revolution", "Apollo_11", "Berlin_Wall",
+        "Suez_Canal", "Panama_Canal", "RMS_Titanic", "Statue_of_Liberty", "Eiffel_Tower",
+        "Stonehenge", "Parthenon", "Petra", "Angkor_Wat", "Maya_civilization", "Aztec_Empire",
+        "Inca_Empire", "Roman_Empire", "Byzantine_Empire", "Ottoman_Empire", "Mongol_Empire",
+        "Viking_Age", "Tang_dynasty", "Meiji_Restoration", "French_Revolution", "American_Revolution",
+        "Anglo-Zanzibar_War", "Gutenberg_Bible", "Hammurabi%27s_Code", "Pharos_of_Alexandria",
+        "Dead_Sea_Scrolls", "Bayeux_Tapestry", "Magellan_expedition",
     ],
     "space": [
         "Venus", "Olympus_Mons", "Voyager_1", "Neutron_star", "Europa_(moon)",
-        "Great_Red_Spot", "Kuiper_belt",
+        "Great_Red_Spot", "Kuiper_belt", "Titan_(moon)", "Enceladus", "Io_(moon)",
+        "Ganymede_(moon)", "Phobos_(moon)", "Deimos_(moon)", "Saturn", "Rings_of_Saturn",
+        "Jupiter", "Mars", "Mercury_(planet)", "Uranus", "Neptune", "Pluto", "Ceres_(dwarf_planet)",
+        "Halley%27s_Comet", "Oort_cloud", "Asteroid_belt", "Proxima_Centauri", "Sirius",
+        "Betelgeuse", "Polaris", "Andromeda_Galaxy", "Milky_Way", "Sagittarius_A*",
+        "Black_hole", "Event_horizon", "Supernova", "Pulsar", "White_dwarf", "Red_giant",
+        "Hubble_Space_Telescope", "James_Webb_Space_Telescope", "International_Space_Station",
+        "Voyager_2", "Cassini%E2%80%93Huygens", "New_Horizons", "Perseverance_(rover)", "Ingenuity_(helicopter)",
+        "Cosmic_microwave_background", "Solar_eclipse", "Kuiper_cliff",
+        "Solar_System", "Exoplanet", "Nebula", "Magnetosphere", "Comet",
     ],
 }
 
@@ -155,34 +222,23 @@ def clean_text(text: str) -> str:
 
 def infer_category(section_or_text: str, default_cat: str) -> str:
     low = section_or_text.lower()
-    # Explicitly route biology/health, pop culture, and history BEFORE physics so nothing bleeds into physics
-    if BIO_HEALTH_RE.search(low):
-        if re.search(r"\b(frog|frogs|chameleon|chameleons|earthworm|bird|birds|mammal|mammals|fish|insect|insects|shark|sharks|bat|bats|goldfish|ostrich|ostriches|penguin|penguins|whale|whales|dog|dogs|cat|cats|elephant|elephants|bull|bulls|snake|snakes|spider|spiders|dinosaur|dinosaurs|mouse|mice)\b", low):
+    if FOOD_MYTH_RE.search(low):
+        return "food"
+    if HEALTH_ONLY_RE.search(low):
+        if ANIMAL_TERMS_RE.search(low):
             return "animals"
         return "biology-health"
     if POP_FOLKLORE_RE.search(low):
         return "popculture"
     if HISTORY_MILITARY_RE.search(low):
         return "history"
-    if re.search(
-        r"\b(astronomy|space|planet|planets|sun|moon|galaxy|galaxies|solar|star|stars|nasa|orbit|comet|apollo|black hole|mars|venus|jupiter|saturn|mercury|neptune)\b",
-        low,
-    ):
+    if SPACE_TERMS_RE.search(low):
         return "space"
-    if re.search(
-        r"\b(biology|animal|animals|bird|birds|mammal|mammals|fish|insect|insects|shark|sharks|bat|bats|goldfish|ostrich|ostriches|penguin|penguins|evolution|zoology|dinosaur|dinosaurs|whale|whales|dog|dogs|cat|cats|elephant|elephants|bull|bulls|snake|snakes|spider|spiders)\b",
-        low,
-    ):
+    if ANIMAL_TERMS_RE.search(low):
         return "animals"
-    if re.search(
-        r"\b(computing|computer|computers|internet|software|technology|wi-fi|wifi|electronics|programming|engineering|telephone|battery|batteries|algorithm|cpu|linux|javascript)\b",
-        low,
-    ):
+    if TECH_TERMS_RE.search(low):
         return "tech"
-    if re.search(
-        r"\b(physics|chemistry|gravity|light|sound|quantum|magnet|magnets|atom|atoms|electricity|electric|voltage|current|circuit|temperature|relativity|boil|boils|boiling|radiation|lightning|penny|terminal velocity|vacuum|prism|wavelength|frequency|photon|electron|proton|neutron|heat|freeze|freezing|friction|energy|acceleration|momentum|density|buoyancy|coriolis|microwave|laser|superconductor|doppler|rainbow|meteor|adiabatic|compression|inertia|pressure|pendulum|conductivity)\b",
-        low,
-    ):
+    if PHYSICS_TERMS_RE.search(low):
         return "physics"
     return default_cat
 
@@ -283,8 +339,8 @@ def parse_wikipedia_html(
         anchor = urllib.parse.quote(sec.replace(" ", "_"), safe="_(),:")
         page_url = f"https://en.wikipedia.org/wiki/{page_title}#{anchor}"
         cat = target_category if (target_category and allow_secs) else infer_category(sec, infer_category(item["text"][:220], default_cat))
-        # Even inside allowed sections (like "Chemistry and materials science"), filter out bio/health bleed
-        if target_category == "physics" and BIO_HEALTH_RE.search(item["text"]):
+        # Even inside allowed sections (like "Chemistry and materials science"), filter out health/body bleed
+        if target_category == "physics" and HEALTH_ONLY_RE.search(item["text"]):
             continue
         if target_category and cat != target_category:
             continue
@@ -410,14 +466,20 @@ def fetch_wikipedia(limit: int, timeout: float, target_category: str | None = No
     return results[:limit]
 
 
-def fetch_wiki_facts(limit: int, timeout: float, target_category: str | None = None) -> list[dict]:
+def fetch_wiki_facts(
+    limit: int,
+    timeout: float,
+    target_category: str | None = None,
+    max_per_article: int = 5,
+) -> list[dict]:
     """Fetch crisp standalone factual sentences from authoritative Wikipedia topic articles."""
     cats = [target_category] if target_category in CATEGORY_FACT_TOPICS else list(CATEGORY_FACT_TOPICS.keys())
     results: list[dict] = []
+    seen_sents: set[str] = set()
     for cid in cats:
         topics = CATEGORY_FACT_TOPICS[cid]
-        for i in range(0, len(topics), 10):
-            chunk = [urllib.parse.unquote(t) for t in topics[i:i + 10]]
+        for i in range(0, len(topics), 15):
+            chunk = [urllib.parse.unquote(t) for t in topics[i:i + 15]]
             api_url = (
                 "https://en.wikipedia.org/w/api.php?"
                 + urllib.parse.urlencode({
@@ -425,7 +487,8 @@ def fetch_wiki_facts(limit: int, timeout: float, target_category: str | None = N
                     "prop": "extracts",
                     "exintro": "1",
                     "explaintext": "1",
-                    "exsentences": "3",
+                    "exsentences": "6",
+                    "redirects": "1",
                     "titles": "|".join(chunk),
                     "format": "json",
                     "formatversion": "2",
@@ -438,24 +501,27 @@ def fetch_wiki_facts(limit: int, timeout: float, target_category: str | None = N
                 if not extract:
                     continue
                 url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe="_(),:")
+                per_art = 0
                 # Split sentences without breaking on middle initials ("H.") or abbreviations ("e.g.", "Dr.")
                 for raw_sent in re.split(r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bSt\.)(?<!\bMrs\.)\s+(?=[A-Z])", extract):
                     sent = clean_text(raw_sent)
                     if not (45 <= len(sent) <= 195):
                         continue
                     if re.match(
-                        r"^(It |Its |This |They |These |That |Those |He |She |Thus,|Therefore,|Hence,|However,|Since the |For example,|In addition,|The redirection|The study of the)",
+                        r"^(It |Its |This |They |These |That |Those |He |She |His |Her |Thus,|Therefore,|Hence,|However,|Since the |For example,|In addition,|The redirection|The study of the|After |Before |In \d{4}, (he|she|it|they)\b)",
                         sent,
                     ):
                         continue
                     if re.search(r"\b(involved|aforementioned|former|latter|above-mentioned|below-mentioned|in this manner|in this way)\b", sent, re.I):
                         continue
-                    # Drop dictionary/grammar parentheticals like "(pl.: momenta...)"
                     if re.search(r"\((?:pl\.|plural|pronounced|lit\.|also called|from Greek|from Latin)", sent, re.I):
                         continue
-                    # Drop stray name fragments that don't look like complete sentences with a verb
                     if len(sent.split()) < 8 or not sent.endswith("."):
                         continue
+                    key = sent.lower()
+                    if key in seen_sents:
+                        continue
+                    seen_sents.add(key)
                     results.append({
                         "source": "wikipedia-facts",
                         "license": "CC-BY-SA-4.0",
@@ -465,8 +531,11 @@ def fetch_wiki_facts(limit: int, timeout: float, target_category: str | None = N
                         "label": "true",
                         "sourceUrl": url,
                     })
+                    per_art += 1
                     if len(results) >= limit:
                         return results
+                    if per_art >= max_per_article:
+                        break
     return results
 
 
@@ -530,6 +599,7 @@ def main():
     parser.add_argument("source", choices=["wikipedia", "truthfulqa", "bigbench", "facts", "all"])
     parser.add_argument("--category", default=None, help="Optional category filter (e.g., physics, animals)")
     parser.add_argument("--limit", type=int, default=40, help="Max candidates per source")
+    parser.add_argument("--total", type=int, default=None, help="With source=all, target total items by topping up with wikipedia-facts")
     parser.add_argument("--timeout", type=float, default=20.0, help="HTTP timeout in seconds")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--output", type=Path, default=None)
@@ -554,7 +624,20 @@ def main():
 
     for src in sources:
         try:
-            batch = fetchers[src](args.limit, args.timeout, target_category=args.category)
+            src_limit = args.limit
+            if args.total is not None and args.source == "all":
+                if src == "facts":
+                    remaining = max(0, args.total - len(candidates))
+                    if remaining == 0:
+                        print("Skipping facts: already hit --total target.")
+                        continue
+                    src_limit = remaining
+                else:
+                    # Pull up to args.total misconceptions across myth sources first
+                    src_limit = min(args.limit, max(0, args.total - len(candidates)))
+                    if src_limit == 0:
+                        continue
+            batch = fetchers[src](src_limit, args.timeout, target_category=args.category)
             candidates.extend(batch)
             print(f"Fetched {len(batch)} candidate(s) from {src}.")
         except Exception as exc:

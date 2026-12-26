@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "batchId": "history-2026-12-26",
+  "categoryId": "history",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/history_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "The Terracotta Army depicts the forces of Qin Shi Huang, the first emperor of China.",
+        "The Rosetta Stone displays identical decrees in hieroglyphic, Demotic, and Ancient Greek."
+      ],
+      "lie": "Tutankhamun's tomb bears an inscribed curse threatening intruders with certain death.",
+      "explanation": "No curse inscription exists in the tomb; the legend was invented by twentieth-century newspaper reporters after its opening.",
+      "tags": [
+        "ancient",
+        "egypt"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_history",
+        "https://en.wikipedia.org/wiki/Terracotta_Army",
+        "https://en.wikipedia.org/wiki/Rosetta_Stone"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "ancient",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 84,
+            "truth2": 89,
+            "lie": 85
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0015"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "The Silk Road linked Asian trade networks from the second century BCE onward.",
+        "The Industrial Revolution began in Great Britain before spreading across Europe and America."
+      ],
+      "lie": "Ancient Mediterranean warships were routinely rowed by chained slaves and prisoners.",
+      "explanation": "Classical galleys were normally crewed by paid free oarsmen or soldiers; slave rowers were rare emergency exceptions.",
+      "tags": [
+        "ancient",
+        "maritime"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_history",
+        "https://en.wikipedia.org/wiki/Silk_Road",
+        "https://en.wikipedia.org/wiki/Industrial_Revolution"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "modern",
+            "lie": "ancient"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 77,
+            "truth2": 92,
+            "lie": 84
+          },
+          "lengthGap": 0.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0016"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Machu Picchu sits atop a Peruvian mountain ridge roughly 2,430 meters high.",
+        "The Terracotta Army was unearthed by local farmers outside Xi'an in 1974."
+      ],
+      "lie": "Wealthy Romans used special banquet rooms called vomitoria to purge meals.",
+      "explanation": "A vomitorium was simply an exit passageway allowing stadium crowds to empty quickly, not a dining room for purging.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Machu_Picchu",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "ancient",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 75,
+            "truth2": 73,
+            "lie": 74
+          },
+          "lengthGap": 0.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0017"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "The Library of Alexandria formed part of a wider scholarly institution called the Mouseion.",
+        "The printing press cut book prices and helped boost adult literacy across Europe."
+      ],
+      "lie": "Julius Caesar was born via surgical caesarean section performed on his mother.",
+      "explanation": "Such surgery would almost certainly have been fatal then, yet Caesar's mother Aurelia lived well into his forties.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Printing_press"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "medieval",
+            "lie": "ancient"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 91,
+            "truth2": 81,
+            "lie": 78
+          },
+          "lengthGap": 8.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0018"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "The Antikythera mechanism was a hand-powered Greek orrery recovered from a shipwreck.",
+        "Magna Carta was annulled by Pope Innocent III, sparking the First Barons' War."
+      ],
+      "lie": "Ancient Roman legionaries were paid their regular wages directly in bags of salt.",
+      "explanation": "While salary derives from Latin salarium, ancient sources do not confirm soldiers ever received their actual pay in salt.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "https://en.wikipedia.org/wiki/Magna_Carta"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "medieval",
+            "lie": "ancient"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 85,
+            "truth2": 78,
+            "lie": 81
+          },
+          "lengthGap": 0.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0019"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "The Colosseum was built from travertine, volcanic tuff, and poured Roman concrete.",
+        "China extended fortifications along the Silk Road to protect lucrative overland trade."
+      ],
+      "lie": "Scipio Aemilianus sowed salt over Carthage to permanently sterilize its ruined farmland.",
+      "explanation": "Contemporary accounts never mention salting Carthage; that story arose in later centuries as a symbolic literary trope.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Colosseum",
+        "https://en.wikipedia.org/wiki/Silk_Road"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "ancient",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 82,
+            "truth2": 86,
+            "lie": 88
+          },
+          "lengthGap": 4.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0020"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "The Great Pyramid of Giza served as the tomb of Old Kingdom Pharaoh Khufu.",
+        "The Age of Discovery connected previously isolated regions into global trade networks."
+      ],
+      "lie": "Iron maidens were widely used as torture devices throughout medieval Europe.",
+      "explanation": "No evidence links iron maidens to medieval torture; surviving examples were assembled centuries later from museum and arsenal parts.",
+      "tags": [
+        "medieval",
+        "europe"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "https://en.wikipedia.org/wiki/Age_of_Discovery"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "early_modern",
+            "lie": "medieval"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 74,
+            "truth2": 86,
+            "lie": 76
+          },
+          "lengthGap": 4.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0021"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "Ptolemaic kings aggressively funded scroll acquisitions for the Library of Alexandria.",
+        "Machu Picchu was likely abandoned during the era of Spanish conquest."
+      ],
+      "lie": "Medieval Europeans refused to bathe because they believed water opened fatal pores.",
+      "explanation": "Public bathhouses remained widespread across medieval Europe; avoidance of bathing grew later during early modern outbreaks.",
+      "tags": [
+        "medieval",
+        "daily-life"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Machu_Picchu"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "general",
+            "lie": "medieval"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 86,
+            "truth2": 69,
+            "lie": 83
+          },
+          "lengthGap": 5.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0022"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "The Colosseum opened under Emperor Titus after construction began under Vespasian.",
+        "Terracotta Army statues vary in height by rank, with generals standing tallest."
+      ],
+      "lie": "Castle spiral staircases turned clockwise strictly to hinder right-handed attackers.",
+      "explanation": "Clockwise spirals appeared just as often in ordinary domestic buildings without any defensive purpose.",
+      "tags": [
+        "medieval",
+        "architecture"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Colosseum",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "ancient",
+            "truth2": "ancient",
+            "lie": "medieval"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 82,
+            "truth2": 79,
+            "lie": 84
+          },
+          "lengthGap": 3.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0023"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Henry III reissued Magna Carta in 1225 in exchange for newly granted taxes.",
+        "The Great Pyramid stood as Earth's tallest human-made structure for over 3,700 years."
+      ],
+      "lie": "King Canute ordered the tide to halt believing he possessed genuine divine authority.",
+      "explanation": "The traditional tale describes Canute demonstrating to flattering courtiers that no monarch commands the forces of nature.",
+      "tags": [
+        "medieval",
+        "monarchy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Magna_Carta",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "medieval",
+            "truth2": "ancient",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 75,
+            "truth2": 85,
+            "lie": 85
+          },
+          "lengthGap": 5.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "his-0024"
+      }
+    }
+  ]
+}

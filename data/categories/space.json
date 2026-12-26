@@ -211,6 +211,160 @@
       "sources": [],
       "author": "corvus-starter",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0015",
+      "truths": [
+        "A neutron star is the gravitationally collapsed core of a massive supergiant star.",
+        "With over 400 active volcanoes, Io is the most geologically active known object."
+      ],
+      "lie": "Viewed from outside Earth's atmosphere, the Sun shines visibly yellow.",
+      "explanation": "The Sun radiates across the full visible spectrum and appears white from space; atmospheric scattering gives it a yellow hue near the horizon.",
+      "tags": [
+        "stars",
+        "optics"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Neutron_star",
+        "https://en.wikipedia.org/wiki/Io_(moon)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0016",
+      "truths": [
+        "Ganymede orbits Jupiter and is the largest moon in our Solar System.",
+        "The Andromeda Galaxy is a barred spiral galaxy nearest to the Milky Way."
+      ],
+      "lie": "NASA spent millions inventing the Space Pen while Soviet cosmonauts used pencils.",
+      "explanation": "Fisher developed the pen privately, and both agencies adopted it because loose graphite dust and wood shavings pose fire hazards in cabins.",
+      "tags": [
+        "exploration",
+        "engineering"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Ganymede_(moon)",
+        "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0017",
+      "truths": [
+        "Europa is the smallest and least massive of Jupiter's four Galilean moons.",
+        "Proxima Centauri is too faint to spot with the naked eye from Earth."
+      ],
+      "lie": "Tang, Velcro, and Teflon were invented by NASA specifically for human spaceflight.",
+      "explanation": "All three existed privately before NASA missions; space blankets and memory foam are genuine NASA-linked spinoffs instead.",
+      "tags": [
+        "exploration",
+        "technology"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Europa_(moon)",
+        "https://en.wikipedia.org/wiki/Proxima_Centauri"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0018",
+      "truths": [
+        "Titan is Saturn's largest moon and the second largest in our Solar System.",
+        "Halley's Comet returns to the inner sky roughly every 74 to 79 years."
+      ],
+      "lie": "The Big Bang model explains exactly what existed before space and time began.",
+      "explanation": "The Big Bang describes how the cosmos expanded from a hot dense state; it does not explain what preceded or caused that state.",
+      "tags": [
+        "cosmology",
+        "theory"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Titan_(moon)",
+        "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0019",
+      "truths": [
+        "Olympus Mons rises roughly 2.5 times higher above Mars than Mount Everest.",
+        "Betelgeuse is a red supergiant star located in the constellation Orion."
+      ],
+      "lie": "A raw egg can balance upright on its end only during the vernal equinox.",
+      "explanation": "Gravity acts the same on every calendar date; balancing an egg depends on shell shape and patience rather than equinox alignment.",
+      "tags": [
+        "orbits",
+        "gravity"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Olympus_Mons",
+        "https://en.wikipedia.org/wiki/Betelgeuse"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0020",
+      "truths": [
+        "Voyager 1 completed flybys of Jupiter, Saturn, and Saturn's largest moon Titan.",
+        "The event horizon marks the boundary beyond which nothing can escape a black hole."
+      ],
+      "lie": "If Earth drifted ten feet closer to the Sun, the oceans would boil away.",
+      "explanation": "Earth's elliptical orbit already swings by over three million miles between perihelion and aphelion with no catastrophic boiling.",
+      "tags": [
+        "orbits",
+        "solar-system"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+        "https://en.wikipedia.org/wiki/Voyager_1",
+        "https://en.wikipedia.org/wiki/Event_horizon"
+      ],
+      "author": "truthfulqa",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0021",
+      "truths": [
+        "Enceladus is the sixth-largest moon orbiting the ringed gas giant Saturn.",
+        "The asteroid belt forms the innermost circumstellar disc in our Solar System."
+      ],
+      "lie": "Galileo definitely muttered 'And yet it moves' right after his Inquisition trial.",
+      "explanation": "No contemporary account records the famous phrase; it first appeared in print more than a century after Galileo's trial ended.",
+      "tags": [
+        "history",
+        "astronomy"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/misconceptions",
+        "https://en.wikipedia.org/wiki/Enceladus",
+        "https://en.wikipedia.org/wiki/Asteroid_belt"
+      ],
+      "author": "bigbench-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

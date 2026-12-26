@@ -26,7 +26,7 @@
       "author": "bigbench-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -48,7 +48,8 @@
           "lengthGap": 26.5,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0015"
       }
     },
     {
@@ -72,7 +73,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -94,7 +95,8 @@
           "lengthGap": 10.5,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0016"
       }
     },
     {
@@ -118,7 +120,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -140,7 +142,8 @@
           "lengthGap": 7.5,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0017"
       }
     },
     {
@@ -164,7 +167,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -186,7 +189,8 @@
           "lengthGap": 6.5,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0018"
       }
     },
     {
@@ -210,7 +214,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -232,7 +236,8 @@
           "lengthGap": 1.5,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0019"
       }
     },
     {
@@ -256,7 +261,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "rejected",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -302,7 +307,7 @@
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26",
       "review": {
-        "decision": "pending",
+        "decision": "approved",
         "notes": "",
         "pairingScore": 100.0,
         "needsPolish": false,
@@ -324,7 +329,8 @@
           "lengthGap": 4.0,
           "hardIssues": [],
           "warnings": []
-        }
+        },
+        "mergedPuzzleId": "phy-0020"
       }
     }
   ]

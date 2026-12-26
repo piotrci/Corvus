@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "batchId": "popculture-2026-12-26",
+  "categoryId": "popculture",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/popculture_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "Pong was released by Atari in 1972 as the first commercially successful arcade game.",
+        "Bram Stoker's 1897 novel Dracula tells its story through letters, diaries, and clippings."
+      ],
+      "lie": "Ancient Greek and Roman marble statues were originally left bare white when completed.",
+      "explanation": "Classical sculptures were brightly painted in vivid pigments that faded or eroded over centuries, leaving bare stone today.",
+      "tags": [
+        "art",
+        "history"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Fine_arts",
+        "https://en.wikipedia.org/wiki/Pong",
+        "https://en.wikipedia.org/wiki/Dracula"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 84,
+            "truth2": 89,
+            "lie": 86
+          },
+          "lengthGap": 0.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0015"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "Tetris was created in the mid-1980s by Soviet software engineer Alexey Pajitnov.",
+        "Jaws is a 1975 thriller directed by Steven Spielberg from Peter Benchley's novel."
+      ],
+      "lie": "Michelangelo painted the Sistine Chapel ceiling while lying flat on his back.",
+      "explanation": "Michelangelo worked standing upright on specially built wooden scaffolding, craning his neck upward to paint the frescoes overhead.",
+      "tags": [
+        "art",
+        "renaissance"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Fine_arts",
+        "https://en.wikipedia.org/wiki/Tetris",
+        "https://en.wikipedia.org/wiki/Jaws_(film)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "cinema",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 80,
+            "truth2": 81,
+            "lie": 77
+          },
+          "lengthGap": 3.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0016"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Orson Welles directed, produced, and starred in the 1941 drama Citizen Kane.",
+        "Queen released Bohemian Rhapsody as the penultimate track on A Night at the Opera."
+      ],
+      "lie": "Snow White and the Seven Dwarfs was the first feature-length animated movie.",
+      "explanation": "The lost 1917 Argentine cutout film El Apóstol predated Snow White by twenty years as the first animated feature film.",
+      "tags": [
+        "cinema",
+        "animation"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Film_and_television",
+        "https://en.wikipedia.org/wiki/Citizen_Kane",
+        "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 76,
+            "truth2": 82,
+            "lie": 76
+          },
+          "lengthGap": 3.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0017"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "The Beatles formed in Liverpool in 1960 with Lennon, McCartney, Harrison, and Starr.",
+        "Super Mario Bros. launched in 1985 for the Nintendo Entertainment System."
+      ],
+      "lie": "The Wizard of Oz from 1939 was the very first feature film shot in color.",
+      "explanation": "Kinemacolor premiered in 1902 and early Technicolor processes appeared in 1917, decades before The Wizard of Oz hit theaters.",
+      "tags": [
+        "cinema",
+        "film-history"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Film_and_television",
+        "https://en.wikipedia.org/wiki/The_Beatles",
+        "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "games",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 84,
+            "truth2": 73,
+            "lie": 73
+          },
+          "lengthGap": 5.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0018"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "Alfred Hitchcock's 1960 thriller Psycho stars Anthony Perkins as motel keeper Norman Bates.",
+        "Donkey Kong was created for Nintendo by Japanese game designer Shigeru Miyamoto."
+      ],
+      "lie": "In Mary Shelley's original novel, the creature itself is officially named Frankenstein.",
+      "explanation": "Victor Frankenstein is the scientist who built the being; Shelley never assigns a proper name to the creature itself.",
+      "tags": [
+        "literature",
+        "horror"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Literature",
+        "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
+        "https://en.wikipedia.org/wiki/Donkey_Kong"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "literature_art"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 91,
+            "truth2": 80,
+            "lie": 87
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0019"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "George Lucas created the Star Wars saga, launching the first film in 1977.",
+        "The Academy Awards are widely called the Oscars and honor merit in cinema."
+      ],
+      "lie": "Ernest Hemingway wrote the six-word story For sale: baby shoes, never worn.",
+      "explanation": "No evidence connects Hemingway to that famous flash-fiction line; the attribution emerged only decades after his death.",
+      "tags": [
+        "literature",
+        "attribution"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Literature",
+        "https://en.wikipedia.org/wiki/Star_Wars",
+        "https://en.wikipedia.org/wiki/Academy_Awards"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "cinema",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 74,
+            "truth2": 74,
+            "lie": 75
+          },
+          "lengthGap": 1.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0020"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "Sherlock Holmes first appeared in print in the 1887 story A Study in Scarlet.",
+        "Minecraft debuted in public alpha in May 2009 before its full release in November 2011."
+      ],
+      "lie": "Ludwig van Beethoven was completely deaf and heard zero frequencies late in life.",
+      "explanation": "Even in his final years, Beethoven retained faint residual hearing and could still sense certain low tones and vibrations.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+        "https://en.wikipedia.org/wiki/Minecraft"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "games",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 77,
+            "truth2": 87,
+            "lie": 81
+          },
+          "lengthGap": 1.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0021"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "The Beatles recorded songs rooted in skiffle, beat, and classic fifties rock styles.",
+        "Orson Welles co-wrote Citizen Kane alongside screenwriter Herman Mankiewicz."
+      ],
+      "lie": "Composer Antonio Salieri poisoned Wolfgang Amadeus Mozart out of professional rivalry.",
+      "explanation": "Modern historians find no evidence of poisoning; the rivalry myth grew from nineteenth-century theater and later films like Amadeus.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/The_Beatles",
+        "https://en.wikipedia.org/wiki/Citizen_Kane"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "music",
+            "truth2": "cinema",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 84,
+            "truth2": 76,
+            "lie": 86
+          },
+          "lengthGap": 6.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0022"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "Pac-Man launched in Japanese arcades in 1980 under developer and publisher Namco.",
+        "Bram Stoker spent years collecting folklore notes before writing his Gothic novel."
+      ],
+      "lie": "Frédéric Chopin titled his Minute Waltz because it finishes in sixty seconds.",
+      "explanation": "The piece averages roughly two minutes; the word minute carries the adjective meaning small rather than one clock minute.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/Pac-Man",
+        "https://en.wikipedia.org/wiki/Dracula"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "literature_art",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 81,
+            "truth2": 82,
+            "lie": 77
+          },
+          "lengthGap": 4.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0023"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Arthur Conan Doyle set nearly all Holmes tales in Victorian or Edwardian eras.",
+        "Mojang Studios in Sweden developed Minecraft across desktop, mobile, and console platforms."
+      ],
+      "lie": "Edelweiss from The Sound of Music serves as Austria's official national anthem.",
+      "explanation": "Edelweiss was written in 1959 specifically for the musical; Austria's actual anthem is Land der Berge, Land am Strome.",
+      "tags": [
+        "music",
+        "theater"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+        "https://en.wikipedia.org/wiki/Minecraft"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "games",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 78,
+            "truth2": 91,
+            "lie": 79
+          },
+          "lengthGap": 5.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0024"
+      }
+    }
+  ]
+}

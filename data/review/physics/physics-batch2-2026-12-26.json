@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "batchId": "physics-batch2-2026-12-26",
+  "categoryId": "physics",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/physics_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "Laminar flow occurs when gas or liquid moves in smooth parallel layers without swirling eddies.",
+        "In electrostatics, stationary electric charges generate fields without magnetic complications."
+      ],
+      "lie": "Microwave ovens heat food by matching a unique resonant frequency of water molecules.",
+      "explanation": "Microwave ovens rely on dielectric heating, where oscillating electric fields rotate polar molecules, rather than a narrow water resonance peak.",
+      "tags": [
+        "electromagnetism",
+        "thermodynamics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/misconceptions",
+        "https://en.wikipedia.org/wiki/Laminar_flow",
+        "https://en.wikipedia.org/wiki/Electrostatics"
+      ],
+      "author": "bigbench-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "fluids",
+            "truth2": "electromagnetism",
+            "lie": "thermodynamics"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 95,
+            "truth2": 94,
+            "lie": 85
+          },
+          "lengthGap": 9.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0021"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "Newton's second law of motion states that the rate of change of momentum equals the net force applied.",
+        "The reciprocal of thermal conductivity is known as thermal resistivity."
+      ],
+      "lie": "General relativity implies an object's rest mass increases as it nears light speed.",
+      "explanation": "An object's invariant mass stays constant; relativistic momentum grows asymptotically as speed approaches the speed of light.",
+      "tags": [
+        "relativity",
+        "mechanics"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Momentum",
+        "https://en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mechanics",
+            "truth2": "thermodynamics",
+            "lie": "optics"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 102,
+            "truth2": 71,
+            "lie": 83
+          },
+          "lengthGap": 3.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0022"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Tunnelling is a consequence of the wave nature of matter and quantum indeterminacy.",
+        "Stars consist almost entirely of plasma, the dominant state of ordinary matter in space."
+      ],
+      "lie": "Modern tin cans and kitchen foil still rely on elemental tin as their primary metal.",
+      "explanation": "Aluminum replaced tin foil early in the twentieth century, and modern tin cans are made primarily from steel or aluminum.",
+      "tags": [
+        "materials",
+        "chemistry"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Chemistry_and_materials_science",
+        "https://en.wikipedia.org/wiki/Quantum_tunnelling",
+        "https://en.wikipedia.org/wiki/Plasma_(physics)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "nuclear_quantum",
+            "truth2": "nuclear_quantum",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 83,
+            "truth2": 88,
+            "lie": 84
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0023"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "Bernoulli's principle is a concept in fluid dynamics relating pressure, speed, and height.",
+        "A black body is an idealized opaque surface that absorbs all incident radiation."
+      ],
+      "lie": "The core of a wooden pencil is made from elemental lead mixed with clay.",
+      "explanation": "Wooden pencils have never contained the element lead; their cores use graphite, historically nicknamed black lead, blended with clay.",
+      "tags": [
+        "materials",
+        "chemistry"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Chemistry_and_materials_science",
+        "https://en.wikipedia.org/wiki/Bernoulli%27s_principle",
+        "https://en.wikipedia.org/wiki/Black-body_radiation"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "fluids",
+            "truth2": "nuclear_quantum",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 90,
+            "truth2": 80,
+            "lie": 72
+          },
+          "lengthGap": 13.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0024"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "Polarization specifies the geometrical orientation of oscillations in a transverse wave.",
+        "Although absolute zero can be approached closely, it cannot physically be reached."
+      ],
+      "lie": "A standing human can easily sink completely beneath the surface of quicksand.",
+      "explanation": "Quicksand is denser than the human body, so buoyancy prevents complete submersion, though trapped limbs remain hazardous near rising tides.",
+      "tags": [
+        "fluids",
+        "density"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Polarization_(waves)",
+        "https://en.wikipedia.org/wiki/Absolute_zero"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "thermodynamics",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 88,
+            "truth2": 82,
+            "lie": 77
+          },
+          "lengthGap": 8.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0025"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "The pressure of a fluid increases with depth because of the weight of fluid above.",
+        "Superconductors expel magnetic fields while carrying current with zero electrical resistance."
+      ],
+      "lie": "Blowing air across a drooping sheet of paper demonstrates Bernoulli's principle directly.",
+      "explanation": "Bernoulli's principle applies along streamlines inside one flow field; the curved paper rises largely because the jet pulls in surrounding air.",
+      "tags": [
+        "fluids",
+        "aerodynamics"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Buoyancy",
+        "https://en.wikipedia.org/wiki/Superconductivity"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mechanics",
+            "truth2": "electromagnetism",
+            "lie": "fluids"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 82,
+            "truth2": 93,
+            "lie": 89
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0026"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "Refraction occurs with light, sound waves, and water waves crossing between different media.",
+        "Brownian motion is the random movement of particles suspended in a liquid or gas."
+      ],
+      "lie": "Keeping a home thermostat constant always saves more energy than using temporary setbacks.",
+      "explanation": "Lower indoor-outdoor temperature differences reduce heat transfer rate, so programmable setback periods typically cut heating and cooling energy use.",
+      "tags": [
+        "thermodynamics",
+        "heat-transfer"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Refraction",
+        "https://en.wikipedia.org/wiki/Brownian_motion"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "optics",
+            "truth2": "fluids",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 92,
+            "truth2": 81,
+            "lie": 90
+          },
+          "lengthGap": 3.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "phy-0027"
+      }
+    }
+  ]
+}

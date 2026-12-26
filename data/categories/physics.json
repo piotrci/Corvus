@@ -5,7 +5,7 @@
     {
       "id": "phy-0001",
       "truths": [
-        "Sound travels faster through steel than through air.",
+        "Acoustic vibrations propagate far more rapidly through steel than air.",
         "Absolute zero is approximately -273.15 degrees Celsius."
       ],
       "lie": "Light travels faster in water than it does in a vacuum.",
@@ -35,10 +35,10 @@
     {
       "id": "phy-0003",
       "truths": [
-        "Hot water can sometimes freeze faster than cold water, known as the Mpemba effect.",
-        "Water expands when it freezes into ice."
+        "The Mpemba effect describes hot water occasionally freezing faster than cold water.",
+        "Ordinary crystalline ice is less dense than its melted phase, so it floats."
       ],
-      "lie": "Glass at room temperature is a slow-flowing liquid.",
+      "lie": "Window glass at room temperature behaves as an extremely slow-flowing liquid.",
       "explanation": "Glass is an amorphous solid, not a liquid; old cathedral windows are thicker at the bottom due to medieval manufacturing, not flow.",
       "tags": [],
       "difficulty": "medium",
@@ -155,8 +155,8 @@
     {
       "id": "phy-0011",
       "truths": [
-        "Lightning bolts can heat the surrounding air to temperatures hotter than the surface of the Sun.",
-        "Bananas contain a tiny amount of naturally radioactive potassium-40."
+        "Lightning bolts can heat nearby atmospheric gas hotter than the Sun's surface.",
+        "Bananas emit faint ionizing radiation from traces of natural potassium-40."
       ],
       "lie": "The speed of sound in air is faster than the speed of light.",
       "explanation": "Light travels nearly a million times faster than sound in air (about 300,000 km/s vs. 343 m/s).",
@@ -200,7 +200,7 @@
     {
       "id": "phy-0014",
       "truths": [
-        "Mercury is a metal that is liquid at standard room temperature.",
+        "Mercury is a pure metal with a melting point near -38.8 degrees Celsius.",
         "Polarized sunglasses reduce glare by blocking horizontally polarized light."
       ],
       "lie": "Ice sinks in liquid water because it is denser than liquid water.",
@@ -216,7 +216,7 @@
       "id": "phy-0015",
       "truths": [
         "A common example of a Doppler shift is the change of pitch heard when a vehicle approaches and recedes from an observer.",
-        "The speed of light is the speed of electromagnetic waves."
+        "Electromagnetic radiation in a vacuum always propagates at the same constant speed regardless of wavelength."
       ],
       "lie": "The heat of entry of a meteor is primarily caused by friction.",
       "explanation": "The intense heat of atmospheric entry is primarily caused by adiabatic compression of the air in front of the meteoroid, not friction.",
@@ -523,8 +523,8 @@
     {
       "id": "phy-0029",
       "truths": [
-        "The relation is specified by the Einstein field equations, a system of second-order partial differential equations.",
-        "For other approximations of c, valid for various units and size scales see the infobox."
+        "General relativity models gravity through the Einstein field equations, a system of second-order partial differential equations.",
+        "In a vacuum, light travels at an exact speed of 299,792,458 meters per second."
       ],
       "lie": "Pink Himalayan salt contains dramatically lower sodium than ordinary table salt.",
       "explanation": "Himalayan salt consists almost entirely of sodium chloride and contains essentially the same sodium level by weight as standard table salt.",
@@ -567,16 +567,16 @@
     {
       "id": "phy-0031",
       "truths": [
-        "Absolute zero is the theoretically coldest temperature, a state at which a system's internal energy, and in ideal cases entropy, reach their values.",
+        "Absolute zero is the coldest theoretical temperature, where a system's internal energy and ideal entropy reach their minimum values.",
         "A laser differs from other sources of light in that it emits light that is coherent."
       ],
-      "lie": "Ohm's law states that electrical current decreases linearly as voltage rises across a fixed resistor.",
-      "explanation": "Ohm's law states current is directly proportional to voltage (I = V/R), so higher voltage drives higher current.",
+      "lie": "Ohm's law guarantees that heating filaments and diodes maintain constant resistance at every voltage.",
+      "explanation": "Ohm's law applies only to ohmic materials under steady conditions; incandescent filaments and semiconductor diodes are non-ohmic, so their resistance varies with voltage and temperature.",
       "tags": [
         "electricity",
         "circuits"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Ohm%27s_law",
@@ -592,13 +592,13 @@
         "Nuclear fission is a reaction in which the nucleus of an atom splits into two or more smaller nuclei.",
         "In physics, refraction is the redirection of a wave as it passes from one medium to another."
       ],
-      "lie": "Like electrical charges attract each other while opposite electrical charges repel.",
-      "explanation": "By Coulomb's law, like charges repel each other and opposite charges attract.",
+      "lie": "Doubling the distance between two point charges cuts the electrostatic force between them exactly in half.",
+      "explanation": "By Coulomb's law, electrostatic force follows an inverse-square relationship with separation, so doubling the distance reduces the force to one-fourth.",
       "tags": [
         "electrostatics",
         "forces"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Coulomb%27s_law",
@@ -611,16 +611,16 @@
     {
       "id": "phy-0033",
       "truths": [
-        "Friction is the force resisting the relative motion of solid surfaces, fluid layers, and material elements sliding or grinding against each other.",
+        "Friction resists relative sliding motion between solid surfaces, fluid layers, or adjacent material elements.",
         "A classic example of Cherenkov radiation is the characteristic blue glow of an underwater nuclear reactor."
       ],
-      "lie": "Neutrons carry a strong negative electrical charge equal in magnitude to an electron.",
-      "explanation": "Neutrons are electrically neutral particles with zero net electric charge.",
+      "lie": "Free neutrons left isolated outside an atom stay permanently stable without ever decaying.",
+      "explanation": "Neutrons are stable only when bound inside certain atomic nuclei; an isolated free neutron undergoes beta decay with a half-life of about 10.2 minutes.",
       "tags": [
         "nuclear",
         "particles"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Neutron",
@@ -634,15 +634,15 @@
       "id": "phy-0034",
       "truths": [
         "The superconductivity phenomenon was discovered in 1911 by Dutch physicist Heike Kamerlingh Onnes.",
-        "Each relocation is followed by more fluctuations within the new closed volume."
+        "Brownian motion describes the erratic jitter of microscopic particles suspended in a fluid due to molecular collisions."
       ],
-      "lie": "Gamma rays have far longer wavelengths than typical AM radio waves.",
-      "explanation": "Gamma rays have the shortest wavelengths in the electromagnetic spectrum, trillions of times shorter than radio waves.",
+      "lie": "Gamma rays travel noticeably slower than visible light in a vacuum because their photons are heavier.",
+      "explanation": "Gamma rays are massless electromagnetic photons; like visible light and radio waves, they travel at the exact speed of light in a vacuum.",
       "tags": [
         "optics",
         "radiation"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Gamma_ray",
@@ -658,13 +658,13 @@
         "Helium-4 is unusual in that it has no sublimation/deposition curve and therefore no triple points where its solid phase meets its gas phase.",
         "An inductor typically consists of an insulated wire wound into a coil."
       ],
-      "lie": "Hooke's law claims a spring pulls harder the closer it returns toward equilibrium.",
-      "explanation": "Hooke's law states restoring force is proportional to displacement (F = -kx), so it vanishes at equilibrium.",
+      "lie": "Doubling the extension of an ideal spring quadruples the elastic restoring force predicted by Hooke's law.",
+      "explanation": "Elastic potential energy quadruples when stretch doubles, but Hooke's law states the restoring force scales only linearly with displacement (F = -kx).",
       "tags": [
         "mechanics",
         "springs"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Hooke%27s_law",
@@ -677,16 +677,16 @@
     {
       "id": "phy-0036",
       "truths": [
-        "In magnetism and electromagnetism, magnetic field is a physical property of space that quantifies the magnetic influence at a given location.",
-        "Similarly, the pressure at the bottom of an object submerged in a fluid is greater than at the top of the object."
+        "A magnetic field quantifies the vector force experienced by moving charges or magnetic dipoles across space.",
+        "Fluid pressure increases with depth, pushing harder on the bottom of a submerged object than on its top."
       ],
-      "lie": "The kelvin temperature scale assigns negative values to temperatures below water's freezing point.",
-      "explanation": "Zero kelvin is absolute zero; water freezes at 273.15 K, so kelvin temperatures are never negative.",
+      "lie": "A rise of one kelvin equals a larger thermal jump than a rise of one degree Celsius.",
+      "explanation": "Kelvin and Celsius share the exact same unit step size; the scales differ solely by a fixed offset of 273.15.",
       "tags": [
         "thermodynamics",
         "units"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Kelvin",
@@ -699,16 +699,16 @@
     {
       "id": "phy-0037",
       "truths": [
-        "Polarization, or polarisation, is a property of transverse waves which specifies the geometrical orientation of the oscillations.",
-        "Archimedes' principle is a law of physics fundamental to fluid mechanics."
+        "Polarization describes the geometric plane of oscillation in transverse waves such as light.",
+        "Archimedes' principle links upward buoyancy directly to the weight of displaced fluid."
       ],
-      "lie": "Standard water boils at 0 degrees Celsius and freezes at 100 degrees Celsius.",
-      "explanation": "At standard atmospheric pressure, water freezes at 0 °C and boils at 100 °C.",
+      "lie": "Anders Celsius originally set 0 °C as water's freezing point when designing his 1742 thermometer.",
+      "explanation": "Celsius's original 1742 scale ran inverted, placing 0 at boiling and 100 at freezing; it was flipped to the modern direction in 1744 after his death.",
       "tags": [
         "thermodynamics",
         "phase-changes"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Celsius",
@@ -721,16 +721,16 @@
     {
       "id": "phy-0038",
       "truths": [
-        "Under these circumstances, the electric field, electric potential, and the charge density are related without complications from magnetic effects.",
-        "The law is named after 17th-century British physicist Robert Hooke."
+        "Electrostatic charge builds up when rubbing transfers net surface charge between dry, non-metallic solids.",
+        "Robert Hooke first announced the linear elasticity law for coiled springs in a 1676 Latin anagram."
       ],
-      "lie": "Silver is a poorer electrical conductor than ordinary glass or porcelain.",
-      "explanation": "Silver has the highest electrical conductivity of any pure element, whereas glass and porcelain are insulators.",
+      "lie": "Pure gold exhibits higher electrical conductivity than copper or silver at room temperature.",
+      "explanation": "Gold ranks third behind both silver and copper in conductivity; electronics use gold plating mainly because it resists oxidation and tarnishing.",
       "tags": [
         "materials",
         "electricity"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
@@ -746,13 +746,13 @@
         "Stars are almost pure balls of plasma, and plasma dominates the rarefied intracluster medium and intergalactic medium.",
         "Bernoulli's principle is a concept in fluid dynamics that relates pressure, speed and height."
       ],
-      "lie": "Solid lead floats easily on top of liquid water under normal room conditions.",
-      "explanation": "Lead has a density roughly eleven times greater than water, so it sinks rapidly.",
+      "lie": "Solid lead ranks as the densest naturally occurring metallic element on Earth.",
+      "explanation": "Despite its reputation, lead (11.3 g/cm³) is beaten in density by gold, tungsten, uranium, mercury, and osmium (22.6 g/cm³).",
       "tags": [
         "fluids",
         "density"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Lead",
@@ -765,16 +765,16 @@
     {
       "id": "phy-0040",
       "truths": [
-        "Bicycles and motorcycles, flying discs, rifled bullets, and gyroscopes owe their useful properties to conservation of angular momentum.",
-        "The Mpemba effect was initially observed in only ice cream and water, and later in other colloids."
+        "Spinning gyroscopes, rifled bullets, and flying discs resist tumbling thanks to conservation of angular momentum.",
+        "Erasto Mpemba popularized the Mpemba effect in the 1960s after observing hot ice cream mix freeze unexpectedly fast."
       ],
-      "lie": "Sound waves travel substantially faster through dry air than through solid iron.",
-      "explanation": "Sound moves much faster in stiff solids like iron (about 5,100 m/s) than in air (about 343 m/s).",
+      "lie": "Sound waves propagate more slowly through humid air than through dry air at the same temperature.",
+      "explanation": "Water vapor has a lower molar mass than nitrogen or oxygen, reducing air's density and causing sound to travel slightly faster in humid air.",
       "tags": [
         "acoustics",
         "waves"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Speed_of_sound",
@@ -787,16 +787,16 @@
     {
       "id": "phy-0041",
       "truths": [
-        "When subjected to higher pressure, these cavities, called \"bubbles\" or \"voids\", collapse and can generate shock waves that may damage machinery.",
+        "In cavitation, collapsing vapor bubbles under rising fluid pressure unleash shock waves that pit ship propellers.",
         "Optics usually describes the behaviour of visible, ultraviolet, and infrared light."
       ],
-      "lie": "Protons orbit loosely around a compact central nucleus made of electrons.",
-      "explanation": "Protons and neutrons occupy the dense atomic nucleus, while electrons occupy surrounding quantum orbitals.",
+      "lie": "Electrons travel along fixed, crisp circular tracks around an atom's nucleus, much like orbiting planets.",
+      "explanation": "The Bohr planetary diagram is only a historical teaching sketch; electrons occupy diffuse, probabilistic quantum orbitals rather than fixed circular paths.",
       "tags": [
         "atomic",
         "particles"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Atom",
@@ -809,16 +809,16 @@
     {
       "id": "phy-0042",
       "truths": [
-        "At low velocities, the fluid tends to flow without lateral mixing, and adjacent layers slide past one another smoothly.",
-        "Conversely, those same crystals will change about 0.1% of their static dimension when an external electric field is applied."
+        "In laminar flow at low speeds, fluid moves in smooth parallel layers without lateral swirling or mixing.",
+        "Quartz crystals deform by roughly 0.1 percent in size when placed inside an external electric field."
       ],
-      "lie": "Infrared radiation sits on the higher-energy, shorter-wavelength side of ultraviolet light.",
-      "explanation": "Infrared has longer wavelengths and lower photon energy than visible light; ultraviolet has shorter wavelengths and higher energy.",
+      "lie": "Microwaves carry higher photon energy per wave packet than visible yellow or blue light.",
+      "explanation": "Microwaves sit at much lower frequencies and longer wavelengths than visible light, so each visible photon carries far more energy.",
       "tags": [
         "optics",
         "spectrum"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Electromagnetic_spectrum",
@@ -831,16 +831,16 @@
     {
       "id": "phy-0043",
       "truths": [
-        "Diffraction is the deviation of waves from straight-line propagation due to an obstacle or through an aperture, without any change in their energy.",
-        "Physics is one of the oldest academic disciplines."
+        "Diffraction bends waves around obstacles or through narrow apertures while keeping their wavelength unchanged.",
+        "Classical mechanics accurately predicts macroscopic motion until speeds rival light or scales shrink to atoms."
       ],
-      "lie": "The SI unit used to measure electrical current is called the joule.",
-      "explanation": "Electrical current is measured in amperes; the joule is the SI unit of energy.",
+      "lie": "The ampere is defined in SI units as a derived ratio calculated from volts divided by ohms.",
+      "explanation": "The ampere is one of the seven SI base units, fixed via the elementary charge; volts and ohms are derived units built from it.",
       "tags": [
         "units",
         "electricity"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Ampere",
@@ -853,16 +853,16 @@
     {
       "id": "phy-0044",
       "truths": [
-        "The photoelectric effect is the emission of electrons from a material caused by electromagnetic radiation such as ultraviolet light.",
-        "When voltage is applied, a plasma is formed within the container."
+        "The photoelectric effect ejects electrons from metals struck by ultraviolet or other high-frequency light.",
+        "Glass plasma globes glow brightly when high-voltage electrodes ionize trapped low-pressure noble gases."
       ],
-      "lie": "The SI unit used to measure physical force is called the watt.",
-      "explanation": "Force is measured in newtons; the watt measures power (energy per unit time).",
+      "lie": "One newton equals the downward pull felt by a one-kilogram mass resting at sea level on Earth.",
+      "explanation": "A one-kilogram mass weighs about 9.8 newtons on Earth; one newton is roughly the weight of a small 102-gram apple.",
       "tags": [
         "units",
         "mechanics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Newton_(unit)",
@@ -875,11 +875,11 @@
     {
       "id": "phy-0045",
       "truths": [
-        "A scenario opposite to TIR, referred to as total external reflection, occurs in the extreme ultraviolet and X-ray regimes.",
+        "Total external reflection happens when extreme ultraviolet light or X-rays glance off surfaces at shallow angles.",
         "Eddy currents flow in closed loops within conductors, in planes perpendicular to the magnetic field."
       ],
-      "lie": "Pascal's law states pressure applied to an enclosed fluid shrinks rapidly before reaching the walls.",
-      "explanation": "Pascal's law states pressure changes transmit undiminished in every direction throughout a confined incompressible fluid.",
+      "lie": "Hydraulic lifts obey Pascal's law by multiplying both upward force and overall mechanical work done.",
+      "explanation": "Hydraulic presses multiply output force using equal fluid pressure, but conservation of energy ensures total work cannot increase because distance shrinks proportionally.",
       "tags": [
         "fluids",
         "pressure"
@@ -897,16 +897,16 @@
     {
       "id": "phy-0046",
       "truths": [
-        "For objects falling through air at normal pressure, the buoyant force is usually dismissed and not taken into account, as its effects are negligible.",
+        "Air buoyancy acting on dense falling objects at normal pressure is usually tiny enough to ignore.",
         "In liquids, viscosity arises from cohesive molecular forces, while in gases it results from molecular collisions."
       ],
-      "lie": "The second law of thermodynamics states entropy inside an isolated system always drops to zero.",
-      "explanation": "The second law states total entropy in an isolated system never decreases over time.",
+      "lie": "The second law of thermodynamics forbids any localized pocket of matter from ever decreasing in entropy.",
+      "explanation": "Entropy can readily fall locally—as when water freezes into ice or a fridge cools food—provided total entropy in the surrounding isolated system increases even more.",
       "tags": [
         "thermodynamics",
         "entropy"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics",
@@ -919,7 +919,7 @@
     {
       "id": "phy-0047",
       "truths": [
-        "Boyle's law states that when the temperature of a given mass of confined gas is constant, the product of its pressure and volume is also constant.",
+        "Boyle's law states that for a fixed mass of gas at constant temperature, pressure times volume stays constant.",
         "In physics, the kinetic energy of an object is the form of energy that it possesses due to its motion."
       ],
       "lie": "A concave lens bends parallel light rays together to converge at a real focal point.",
@@ -941,8 +941,8 @@
     {
       "id": "phy-0048",
       "truths": [
-        "In electromagnetism, Faraday's law of induction describes how a changing magnetic field can induce an electric current in a circuit.",
-        "With entangled particles, such measurements affect the entangled system as a whole."
+        "Faraday's law explains how changing magnetic flux induces an electric current inside a closed circuit.",
+        "Quantum entanglement produces linked measurement results between distant particles even across light-years."
       ],
       "lie": "Static friction is typically weaker than kinetic friction for two sliding dry surfaces.",
       "explanation": "In most dry surface contacts, starting motion requires overcoming a higher static friction peak than maintaining sliding motion.",
@@ -966,13 +966,13 @@
         "An acoustically resonant object usually has more than one resonance frequency, especially at harmonics of the strongest resonance.",
         "Superfluidity is the characteristic property of a fluid with zero viscosity which therefore flows without any loss of kinetic energy."
       ],
-      "lie": "Superconductors exhibit dramatically elevated electrical resistance when cooled below critical temperatures.",
-      "explanation": "Superconductors drop to exactly zero DC electrical resistance below their critical temperature.",
+      "lie": "Superconductors remain free of resistive heat dissipation when carrying oscillating alternating current.",
+      "explanation": "DC resistance vanishes in superconductors, yet alternating current still causes heat dissipation from moving magnetic vortices and thermally excited normal electrons.",
       "tags": [
         "materials",
         "electricity"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Superconductivity",
@@ -988,13 +988,13 @@
         "In physics, electromagnetism is an interaction that occurs between particles with electric charge via electromagnetic fields.",
         "The earliest formulation of classical mechanics is often referred to as Newtonian mechanics."
       ],
-      "lie": "X-rays are mechanical compression waves that require air molecules to propagate.",
-      "explanation": "X-rays are high-frequency electromagnetic radiation and travel effortlessly through a vacuum.",
+      "lie": "Airport luggage X-ray scanners generate beams from decaying radioactive isotopes sealed inside.",
+      "explanation": "Standard X-ray machines contain no radioactive isotopes; they accelerate electrons electrically into a metal target to produce bremsstrahlung and characteristic X-rays.",
       "tags": [
         "optics",
         "radiation"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/X-ray",
@@ -1010,8 +1010,8 @@
         "Entropy is a thermodynamic state variable that quantifies the probabilistic distribution of accessible microstates in a system.",
         "Standing waves were first described scientifically by Michael Faraday in 1831."
       ],
-      "lie": "Alpha particles consist of single massless photons emitted during nuclear decay.",
-      "explanation": "An alpha particle consists of two protons and two neutrons bound together—identical to a helium-4 nucleus.",
+      "lie": "Alpha radiation easily pierces a sheet of aluminum foil that blocks beta emissions.",
+      "explanation": "Heavy, doubly charged alpha particles are stopped by paper or skin, whereas lighter beta particles penetrate much deeper and require aluminum shielding.",
       "tags": [
         "nuclear",
         "radiation"
@@ -1029,7 +1029,7 @@
     {
       "id": "phy-0052",
       "truths": [
-        "In physics, the special theory of relativity, or simply special relativity, is a scientific theory of the relationship between space and time.",
+        "Special relativity unifies space and time into a single four-dimensional geometry for non-accelerating observers.",
         "Rayleigh scattering results from the electric polarizability of the particles."
       ],
       "lie": "Beta radiation emitted in radioactive decay consists of heavy helium nuclei.",
@@ -1051,8 +1051,8 @@
     {
       "id": "phy-0053",
       "truths": [
-        "Introducing the constant of proportionality, the resistance R, this relationship can be described using the following equation: I=VR.",
-        "The law was established by French mathematician Blaise Pascal in 1653 and published in 1663."
+        "Georg Ohm showed that current I, voltage V, and constant resistance R in a linear conductor obey I = V/R.",
+        "Blaise Pascal formulated his principle of enclosed fluid pressure transmission in 1653."
       ],
       "lie": "Nuclear fusion splits heavy uranium nuclei apart into smaller daughter fragments.",
       "explanation": "Nuclear fusion combines light nuclei such as hydrogen isotopes into heavier nuclei; splitting heavy nuclei is fission.",
@@ -1073,11 +1073,11 @@
     {
       "id": "phy-0054",
       "truths": [
-        "In physics, particularly in thermodynamics, the thermal conductivity of a material is a measure of its intrinsic ability to locally conduct heat.",
-        "In a reference frame with clockwise rotation, the force acts to the left of the motion of the object."
+        "Thermal conductivity quantifies how rapidly a material transfers heat from warmer regions to cooler ones.",
+        "Inside a clockwise-rotating reference frame, the Coriolis force deflects moving paths toward the left."
       ],
-      "lie": "A capacitor stores electrical energy primarily by building up permanent magnetic fields in iron coils.",
-      "explanation": "Capacitors store energy in an electric field between conductive plates; inductors store energy in magnetic fields.",
+      "lie": "Standard capacitors store electrical energy primarily through reversible chemical reactions between electrodes.",
+      "explanation": "Unlike chemical batteries, standard capacitors store energy electrostatically in an electric field across plates separated by an insulating dielectric.",
       "tags": [
         "electricity",
         "circuits"
@@ -1095,8 +1095,8 @@
     {
       "id": "phy-0055",
       "truths": [
-        "The accompanying expansion wave may approach and eventually collide and recombine with the shock wave, creating a process of destructive interference.",
-        "The Induced current is the current generated in a wire due to change in magnetic flux."
+        "Trailing expansion waves can overtake a shock front and weaken it through destructive interference.",
+        "Lenz's law specifies that the direction of a magnetically driven flow resists the flux change producing it."
       ],
       "lie": "An inductor opposes rapid changes in electrical voltage by storing static electric charge.",
       "explanation": "Inductors store energy in magnetic fields and oppose rapid changes in electrical current.",
@@ -1118,7 +1118,7 @@
       "id": "phy-0056",
       "truths": [
         "In thermodynamic equilibrium, there are no net macroscopic flows of mass nor of energy within a system or between systems.",
-        "Fluid mechanics, especially fluid dynamics, is an active field of research, typically mathematically complex."
+        "Navier–Stokes equations describe the motion of viscous fluids by balancing momentum, pressure, and friction."
       ],
       "lie": "Snell's law predicts light rays bend away from the normal when entering denser glass from air.",
       "explanation": "Entering an optically denser medium slows light down, bending the refracted ray toward the normal line.",
@@ -1162,7 +1162,7 @@
       "id": "phy-0058",
       "truths": [
         "A resistor is a passive two-terminal electronic component that implements electrical resistance as a circuit element.",
-        "When rotating, the orientation of this axis is unaffected by tilting or rotation of the mounting, due to the conservation of angular momentum."
+        "A spinning gyroscope keeps its rotor axis pointed steadily even when its outer frame tilts."
       ],
       "lie": "Faraday's law shows a completely steady magnetic field drives continuous current through a stationary loop.",
       "explanation": "Electromagnetic induction requires a changing magnetic flux; a static magnetic field induces zero voltage in a still loop.",
@@ -1183,16 +1183,16 @@
     {
       "id": "phy-0059",
       "truths": [
-        "Magnetic force is used to counteract the effects of the gravitational force and any other forces.",
+        "Magnetic levitation suspends objects in midair by balancing upward magnetic repulsion against downward gravity.",
         "A semiconductor is a material with electrical conductivity between that of a conductor and an insulator."
       ],
-      "lie": "The triple point of water is the temperature where ice floats on boiling water at sea level.",
-      "explanation": "Water's triple point occurs near 0.01 °C and 611.65 Pa, where solid, liquid, and vapor coexist in equilibrium.",
+      "lie": "Water's triple point occurs at exact zero degrees Celsius under standard sea-level atmospheric pressure.",
+      "explanation": "Water's triple point lies at 0.01 °C and a near-vacuum pressure of 611.65 pascals—far below sea-level atmospheric pressure.",
       "tags": [
         "thermodynamics",
         "phase-changes"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Triple_point",
@@ -1206,7 +1206,7 @@
       "id": "phy-0060",
       "truths": [
         "A Tesla coil is an electrical resonant transformer device designed by inventor Nikola Tesla in 1891.",
-        "American physicist Robert J. Van de Graaff invented the generator in 1929 and first demonstrated it in 1931."
+        "Robert J. Van de Graaff built his first high-voltage electrostatic belt generator in 1929."
       ],
       "lie": "In ideal projectile motion ignoring air drag, horizontal velocity decreases steadily until landing.",
       "explanation": "Without air resistance, no horizontal force acts on a projectile, so its horizontal velocity remains constant.",
@@ -1228,7 +1228,7 @@
       "id": "phy-0061",
       "truths": [
         "In electromagnetism, Gauss's law, also known as Gauss's flux theorem or sometimes Gauss's theorem, is one of Maxwell's equations.",
-        "Polarizers are used in many optical techniques and instruments."
+        "An optical polarizer transmits light waves oscillating along one selected axis while absorbing orthogonal rays."
       ],
       "lie": "Kinetic energy scales linearly with speed, so doubling velocity exactly doubles kinetic energy.",
       "explanation": "Classical kinetic energy equals half mass times velocity squared, so doubling speed quadruples kinetic energy.",
@@ -1249,8 +1249,8 @@
     {
       "id": "phy-0062",
       "truths": [
-        "In conventional use, this also includes deviation of reflected radiation from the angle predicted by the law of reflection.",
-        "Physics is a branch of science in which the primary objects of study are matter and energy."
+        "Wave scattering deflects radiation or particles off straight paths when they hit medium irregularities.",
+        "Galileo Galilei demonstrated in the early 1600s that rolling balls accelerate uniformly down inclined planes."
       ],
       "lie": "A simple pendulum's swing period depends strongly on the mass hanging at its end.",
       "explanation": "For small angles, a simple pendulum's period depends only on string length and local gravity, not bob mass.",
@@ -1274,13 +1274,13 @@
         "Dispersion is the phenomenon in which the phase velocity of a wave depends on its frequency.",
         "An optical fiber, or optical fibre, is a flexible glass or plastic fiber that can transmit light from one end to the other."
       ],
-      "lie": "Heat transfer by convection requires solid metallic crystals and cannot occur in liquids.",
-      "explanation": "Convection transfers heat through bulk motion of fluids—both liquids and gases—not rigid solids.",
+      "lie": "Natural buoyancy-driven convection circulates warm air upward inside an unventilated microgravity cabin.",
+      "explanation": "Natural convection requires gravity so denser cool fluid sinks beneath warmer fluid; in microgravity, fans must circulate cabin air artificially.",
       "tags": [
         "thermodynamics",
         "heat-transfer"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Convection",
@@ -1294,15 +1294,15 @@
       "id": "phy-0064",
       "truths": [
         "A capacitor was originally known as a condenser, a term still encountered in a few compound names, such as the condenser microphone.",
-        "By definition, at Mach 1, the local flow velocity u is equal to the speed of sound."
+        "By definition, Mach 1 equals the local speed of sound traveling through the surrounding fluid."
       ],
-      "lie": "Heat transfer by thermal radiation stops completely inside an evacuated vacuum chamber.",
-      "explanation": "Thermal radiation travels as electromagnetic waves and transfers heat freely across empty vacuum.",
+      "lie": "A polished silver sphere emits more thermal radiation than an identical matte black sphere at the same temperature.",
+      "explanation": "By Kirchhoff's law, strong absorbers are strong emitters; matte black surfaces radiate heat far faster than shiny low-emissivity silver.",
       "tags": [
         "thermodynamics",
         "heat-transfer"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Thermal_radiation",
@@ -1316,10 +1316,10 @@
       "id": "phy-0065",
       "truths": [
         "Harmonic oscillators occur widely in nature and are exploited in many manmade devices, such as clocks and radio circuits.",
-        "Forces applied to objects may result in displacements, which are changes of an object's position relative to its environment."
+        "Newtonian mechanics breaks down at velocities approaching light speed, where special relativity takes over."
       ],
-      "lie": "Rayleigh scattering scatters red light far more efficiently than blue light in the atmosphere.",
-      "explanation": "Short-wavelength blue light scatters much more strongly than red light, making daytime skies appear blue.",
+      "lie": "Rayleigh scattering is responsible for keeping thick overcast storm clouds bright white during midday.",
+      "explanation": "Blue skies come from Rayleigh scattering by tiny gas molecules; white clouds result from Mie scattering off much larger water droplets that deflect all visible wavelengths equally.",
       "tags": [
         "optics",
         "scattering"
@@ -1337,16 +1337,16 @@
     {
       "id": "phy-0066",
       "truths": [
-        "A neutron is a subatomic particle, symbol n or n0, that has no electric charge, and a mass slightly greater than that of a proton.",
-        "Quantum mechanics can describe many systems that classical physics cannot."
+        "A neutron carries zero electric charge and has a mass slightly larger than that of a proton.",
+        "Quantum superposition lets isolated subatomic systems inhabit combined states until measurement occurs."
       ],
-      "lie": "The photoelectric effect proves faint low-frequency red light ejects faster electrons than bright UV light.",
-      "explanation": "Below a material's threshold frequency, even intense red light ejects zero electrons; photon frequency sets maximum kinetic energy.",
+      "lie": "Shining a brighter red beam below a metal's threshold frequency ejects electrons with higher kinetic energy.",
+      "explanation": "Increasing brightness raises photon count, not individual photon energy; below the threshold frequency, even intense red light ejects zero electrons.",
       "tags": [
         "quantum",
         "optics"
       ],
-      "difficulty": "hard",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Photoelectric_effect",
@@ -1359,7 +1359,7 @@
     {
       "id": "phy-0067",
       "truths": [
-        "Quantum mechanics has held up to rigorous and extremely precise tests in an extraordinarily broad range of experiments.",
+        "Quantum interpretations such as Copenhagen and many-worlds predict identical statistical outcomes.",
         "In physics, dynamics or classical dynamics is the study of forces and their effect on motion."
       ],
       "lie": "Heisenberg's uncertainty principle blames measurement fuzziness solely on clumsy laboratory instruments.",
@@ -1381,11 +1381,11 @@
     {
       "id": "phy-0068",
       "truths": [
-        "Newton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it.",
-        "Examples of such processes include chemical reactions and flows of particles and heat."
+        "Newton's three laws relate an object's motion directly to the net forces acting upon it.",
+        "Statistical mechanics derives macroscopic temperature and pressure from averages across huge particle ensembles."
       ],
-      "lie": "Diamagnetic materials such as bismuth are violently pulled toward strong permanent magnets.",
-      "explanation": "Diamagnetic substances generate weak opposing fields and are repelled slightly by strong magnetic fields.",
+      "lie": "Diamagnetic metals such as bismuth experience weak attraction toward strong permanent magnets.",
+      "explanation": "Unlike paramagnetic or ferromagnetic substances, diamagnetic materials like bismuth and water generate opposing fields and are weakly repelled by magnets.",
       "tags": [
         "magnetism",
         "materials"
@@ -1406,8 +1406,8 @@
         "In physics, Hamiltonian mechanics is a reformulation of Lagrangian mechanics that emerged in 1833.",
         "Scientific laws summarize the results of experiments or observations, usually within a certain range of application."
       ],
-      "lie": "Liquid helium stays firmly frozen solid even at absolute zero under normal atmospheric pressure.",
-      "explanation": "Quantum zero-point energy keeps liquid helium fluid at atmospheric pressure all the way down toward absolute zero.",
+      "lie": "Helium freezes into a solid crystal below one kelvin even at standard atmospheric pressure.",
+      "explanation": "Quantum zero-point motion keeps helium liquid all the way to absolute zero at 1 atm; solidifying helium requires at least about 25 atmospheres of pressure.",
       "tags": [
         "cryogenics",
         "quantum"
@@ -1426,9 +1426,9 @@
       "id": "phy-0070",
       "truths": [
         "Action and the variational principle are used in Feynman's formulation of quantum mechanics and in general relativity.",
-        "The equivalence is developed by replacing entropy with black hole horizon area and replacing temperature with black hole horizon surface gravity."
+        "Black hole thermodynamics links a black hole's entropy directly to the surface area of its event horizon."
       ],
-      "lie": "The speed of a longitudinal wave moves strictly perpendicular to the particles' oscillation direction.",
+      "lie": "In a longitudinal wave, medium particles vibrate perpendicular to the wave's direction of travel.",
       "explanation": "Particles oscillate parallel to wave travel in longitudinal waves (like sound); perpendicular oscillation defines transverse waves.",
       "tags": [
         "waves",
@@ -1448,7 +1448,7 @@
       "id": "phy-0071",
       "truths": [
         "Analytical mechanics uses scalar properties of motion representing the system as a whole—usually its kinetic energy and potential energy.",
-        "More formally it is the heat capacity of a sample of the substance divided by the mass of the sample."
+        "Specific heat capacity equals a substance's total heat capacity divided by the sample's mass."
       ],
       "lie": "Two coherent waves arriving exactly out of phase add together to double their peak amplitude.",
       "explanation": "Waves half a wavelength out of phase interfere destructively, canceling amplitude rather than reinforcing it.",
@@ -1472,8 +1472,8 @@
         "Notable branches of modern physics include quantum mechanics, special relativity, and general relativity.",
         "Melting, or fusion, is a physical process that results in the phase transition of a substance from a solid to a liquid."
       ],
-      "lie": "Mach 1 represents a universal fixed speed equal to roughly 1,000 meters per second everywhere.",
-      "explanation": "Mach 1 is the local speed of sound, which varies with medium temperature (around 343 m/s in 20 °C dry air).",
+      "lie": "Mach 1 defines a fixed constant velocity of 343 meters per second at every altitude in Earth's atmosphere.",
+      "explanation": "Mach 1 equals the local speed of sound, which falls with colder air temperature—dropping from ~343 m/s at 20 °C to ~295 m/s in the cold lower stratosphere.",
       "tags": [
         "acoustics",
         "aerodynamics"
@@ -1492,15 +1492,15 @@
       "id": "phy-0073",
       "truths": [
         "Chaos theory is a subfield of classical mechanics that was developed in its modern form in the 20th century.",
-        "Examples of physical properties include density, index of refraction, magnetization and chemical composition."
+        "Plasma forms when intense heat or electric fields strip electrons free from neutral gas atoms."
       ],
-      "lie": "Sublimation occurs when a liquid substance slowly cools and freezes directly into crystalline solid.",
-      "explanation": "Sublimation is the direct transition from solid to gas without passing through the liquid phase (like dry ice).",
+      "lie": "Sublimation describes a vapor turning directly into frost without passing through a liquid stage.",
+      "explanation": "Sublimation goes from solid directly to gas (such as dry ice vanishing); gas turning straight into frost is called deposition.",
       "tags": [
         "thermodynamics",
         "phase-changes"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Sublimation_(phase_transition)",
@@ -1513,7 +1513,7 @@
     {
       "id": "phy-0074",
       "truths": [
-        "Commonly the term is used to refer to changes among the basic states of matter: solid, liquid, and gas, and in rare cases, plasma.",
+        "Phase transitions describe shifts among solid, liquid, gas, and plasma states as energy or pressure changes.",
         "The mechanical heat pump uses electric power to transfer heat by compression."
       ],
       "lie": "Capillary action pulls mercury dramatically higher than water inside narrow glass tubes.",
@@ -1535,8 +1535,8 @@
     {
       "id": "phy-0075",
       "truths": [
-        "The second law of thermodynamics is a physical law based on universal empirical observation concerning heat and energy interconversions.",
-        "In such a case, the entropy at absolute zero will be exactly zero."
+        "The second law governs allowed directions of spontaneous heat flow and macroscopic energy conversion.",
+        "Entropy approaches an exact minimum of zero in a perfect crystal cooled toward absolute zero."
       ],
       "lie": "Adding soap to pure liquid water sharply increases the water's surface tension.",
       "explanation": "Soaps act as surfactants that dramatically lower water's surface tension, helping it spread and wet surfaces.",
@@ -1557,8 +1557,8 @@
     {
       "id": "phy-0076",
       "truths": [
-        "In the language of physics, this is when the universe reaches thermodynamic equilibrium.",
-        "Sublimation is the transition of a substance directly from the solid to the gas state, without passing through the intermediate liquid state."
+        "In a maximally entropic universe, all matter reaches thermal equilibrium and can no longer perform work.",
+        "Sublimation shifts a solid straight into a gas without forming an intermediate liquid phase."
       ],
       "lie": "An object moving steadily around a circle at constant speed experiences zero net acceleration.",
       "explanation": "Changing velocity direction constantly requires centripetal acceleration directed inward toward the center.",
@@ -1580,15 +1580,15 @@
       "id": "phy-0077",
       "truths": [
         "Non-equilibrium thermodynamics is concerned with transport processes and with the rates of chemical reactions.",
-        "The transition describes an abrupt change in the ground state of a many-body system due to its quantum fluctuations."
+        "Quantum phase transitions happen at absolute zero, driven purely by quantum fluctuations instead of heat."
       ],
-      "lie": "Special relativity allows a massive spacecraft to reach light speed with a finite fuel supply.",
-      "explanation": "As a massive body approaches light speed, required kinetic energy grows without bound, preventing it from reaching c.",
+      "lie": "Special relativity predicts astronauts aboard a near-light-speed rocket observe their own wristwatch ticking slowly.",
+      "explanation": "In your own inertial frame, local clocks always tick normally; time dilation applies only when comparing a moving clock against another observer's frame.",
       "tags": [
         "relativity",
         "mechanics"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Special_relativity",
@@ -1601,11 +1601,11 @@
     {
       "id": "phy-0078",
       "truths": [
-        "At higher temperatures, the gas comes into a supercritical phase, and so cannot be liquefied by pressure alone.",
-        "The thermodynamic definition of heat is by exclusion of other defined modes of transfer in order to ensure a strict logical distinction."
+        "Above its critical temperature, a substance enters a supercritical fluid state and cannot liquefy from pressure alone.",
+        "In thermodynamics, heat counts strictly as thermal energy transferring across a boundary between hotter and cooler zones."
       ],
-      "lie": "Positrons carry the same negative charge as electrons but weigh thousands of times more.",
-      "explanation": "A positron is the electron's antiparticle: it has the same mass as an electron but carries a positive electric charge.",
+      "lie": "Positrons carry positive charge like protons and share nearly the same mass as a hydrogen nucleus.",
+      "explanation": "A positron is the electron's antiparticle: it carries +1 positive charge but shares an electron's tiny mass, roughly 1/1,836 of a proton's.",
       "tags": [
         "particles",
         "antimatter"
@@ -1623,8 +1623,8 @@
     {
       "id": "phy-0079",
       "truths": [
-        "For many systems, L = T − V, where T and V are the kinetic and potential energy of the system, respectively.",
-        "As its name suggests, the KvN theory was developed by Bernard Koopman and John von Neumann."
+        "In Lagrangian dynamics, the Lagrangian L equals kinetic energy minus potential energy (L = T − V).",
+        "Koopman–von Neumann mechanics reformulates classical physics using Hilbert-space operators akin to quantum math."
       ],
       "lie": "Quarks are commonly isolated as free solitary particles inside standard laboratory beams.",
       "explanation": "Color confinement binds quarks inside composite hadrons like protons and neutrons, preventing free isolated quarks.",
@@ -1645,16 +1645,16 @@
     {
       "id": "phy-0080",
       "truths": [
-        "The enthalpy of fusion is the amount of energy required to convert one mole of solid into liquid.",
+        "Enthalpy of fusion is the heat needed at constant pressure to melt one mole of solid into liquid.",
         "An example of a scalar field is a weather map of surface temperatures, described by assigning a number to each point on the map."
       ],
-      "lie": "Neutrinos interact strongly with ordinary rock and are stopped effortlessly by a sheet of foil.",
-      "explanation": "Neutrinos interact only via gravity and the weak force, streaming through entire planets almost unimpeded.",
+      "lie": "Neutrinos travel at the exact speed of light in a vacuum because their rest mass is strictly zero.",
+      "explanation": "Observed neutrino oscillations prove neutrinos carry tiny nonzero masses, so they travel just shy of light speed rather than exactly at c.",
       "tags": [
         "particles",
         "nuclear"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Neutrino",
@@ -1670,13 +1670,13 @@
         "Action principles are fundamental to physics, from classical mechanics through quantum mechanics, particle physics, and general relativity.",
         "Unlike an isothermal process, an adiabatic process transfers energy to the surroundings only as work and/or as mass flow."
       ],
-      "lie": "Total internal reflection happens when light exits glass into water at steeper angles than normal.",
-      "explanation": "Total internal reflection requires light traveling from a higher-index medium toward a lower-index medium beyond the critical angle.",
+      "lie": "Total internal reflection can occur whenever light enters dense glass from air past a critical angle.",
+      "explanation": "Total internal reflection requires light traveling from a higher refractive index (like glass) toward a lower one (like air), never the reverse.",
       "tags": [
         "optics",
         "refraction"
       ],
-      "difficulty": "hard",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Total_internal_reflection",
@@ -1689,16 +1689,16 @@
     {
       "id": "phy-0082",
       "truths": [
-        "The basic model for this engine was developed by French military engineer Nicolas Léonard Sadi Carnot in 1824.",
-        "The field at any point in space and time can be regarded as a combination of an electric field and a magnetic field."
+        "Sadi Carnot conceived the theoretical Carnot heat engine cycle in 1824 to bound thermal efficiency.",
+        "An electromagnetic field combines an electric component and a magnetic component at every point in spacetime."
       ],
-      "lie": "Charles's law predicts heating a sealed flexible balloon at constant pressure causes it to shrink.",
-      "explanation": "Charles's law states gas volume increases proportionally with absolute temperature when pressure stays constant.",
+      "lie": "Charles's law states that warming a gas from 20 °C to 40 °C doubles its volume at constant pressure.",
+      "explanation": "Charles's law uses absolute kelvin temperature, not Celsius; heating gas from 20 °C (293 K) to 40 °C (313 K) raises volume by under 7 percent.",
       "tags": [
         "thermodynamics",
         "gases"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Charles%27s_law",
@@ -1714,13 +1714,13 @@
         "The electromagnetic spectrum is the full range of electromagnetic radiation, organized by frequency or wavelength.",
         "In a standing wave, the amplitude of vibration has nulls at some positions where the wave amplitude appears smaller or even zero."
       ],
-      "lie": "Specific heat capacity measures how rapidly a material conducts electrical current under voltage.",
-      "explanation": "Specific heat capacity measures the thermal energy required to raise unit mass of a substance by one degree.",
+      "lie": "Specific heat capacity measures how quickly a solid transfers heat across a wall, not energy stored.",
+      "explanation": "Specific heat capacity quantifies how much energy warms unit mass by one degree; how rapidly heat moves across a material is thermal conductivity.",
       "tags": [
         "thermodynamics",
         "materials"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Specific_heat_capacity",
@@ -1734,15 +1734,15 @@
       "id": "phy-0084",
       "truths": [
         "Light, visible light, or visible radiation is electromagnetic radiation that can be perceived by the human eye.",
-        "In physics and mathematics, wavelength or spatial period of a wave or periodic function is the distance over which the wave's shape repeats."
+        "Wavelength is the spatial distance over which a repeating periodic wave completes one full cycle."
       ],
-      "lie": "Viscosity measures a fluid's optical clarity rather than its resistance to flowing or shearing.",
-      "explanation": "Viscosity quantifies a fluid's internal resistance to flow; honey has far higher viscosity than water.",
+      "lie": "Heating a gas lowers its viscosity just as warming honey or motor oil thins out liquid.",
+      "explanation": "Unlike liquids whose cohesive bonds loosen when heated, gases grow more viscous at higher temperatures because faster molecules collide more frequently between flow layers.",
       "tags": [
         "fluids",
         "properties"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Viscosity",
@@ -1756,15 +1756,15 @@
       "id": "phy-0085",
       "truths": [
         "The first law of thermodynamics is a formulation of the law of conservation of energy in the context of thermodynamic processes.",
-        "The corresponding intensive property is the specific heat capacity, found by dividing the heat capacity of an object by its mass."
+        "Intensive thermal properties such as temperature and specific heat capacity do not depend on sample mass."
       ],
-      "lie": "The decibel scale increases linearly, so adding 10 decibels raises sound intensity by ten percent.",
-      "explanation": "Decibels are logarithmic: every 10 dB increase represents a tenfold increase in sound intensity.",
+      "lie": "The decibel scale is logarithmic, doubling sound intensity with every single 10-decibel increase.",
+      "explanation": "Every 10-decibel jump multiplies sound intensity tenfold; merely doubling intensity corresponds to about a 3-decibel increase.",
       "tags": [
         "acoustics",
         "units"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Decibel",
@@ -1778,10 +1778,10 @@
       "id": "phy-0086",
       "truths": [
         "Matter waves are a central part of the theory of quantum mechanics, being half of wave–particle duality.",
-        "The glory consists of one or more concentric, successively dimmer rings, each of which is red on the outside and bluish towards the centre."
+        "An optical glory surrounds a shadow on mist or clouds with concentric rings tinted red outside and blue inside."
       ],
-      "lie": "Piezoelectric crystals generate strong magnetic poles only when submerged in freezing brine.",
-      "explanation": "Piezoelectric materials generate electrical voltage directly when mechanically compressed, bent, or stressed.",
+      "lie": "Piezoelectric materials produce voltage only when squeezed, and never deform if voltage is applied instead.",
+      "explanation": "Piezoelectricity is reversible: applying an electric voltage mechanically deforms or vibrates the crystal, powering quartz speakers and ultrasound transducers.",
       "tags": [
         "materials",
         "electricity"
@@ -1800,10 +1800,10 @@
       "id": "phy-0087",
       "truths": [
         "In physics, coherence expresses the potential for two waves to interfere.",
-        "Atmospheric thermodynamic diagrams are used as tools in the forecasting of storm development."
+        "Meteorologists read skew-T thermodynamic diagrams to gauge atmospheric instability and storm development."
       ],
-      "lie": "Infrared imaging cameras detect visible moonlight reflecting off darkened steel surfaces.",
-      "explanation": "Thermal infrared cameras detect long-wavelength thermal radiation emitted by warm objects even in total pitch darkness.",
+      "lie": "Thermal infrared cameras reliably reveal exact internal temperatures through ordinary closed glass windows.",
+      "explanation": "Ordinary window glass blocks long-wavelength thermal infrared, so thermal cameras measure the glass's surface temperature and reflections rather than what lies behind it.",
       "tags": [
         "optics",
         "thermodynamics"
@@ -1821,10 +1821,10 @@
     {
       "id": "phy-0088",
       "truths": [
-        "In this case, a Fraunhofer diffraction pattern is created, which emanates from a single spherical wave phase center.",
+        "In Fraunhofer diffraction, light waves observed far from an aperture form a pattern governed by the aperture's Fourier transform.",
         "Particle physics or high-energy physics is the study of fundamental particles and forces that constitute matter and radiation."
       ],
-      "lie": "A transformer operates efficiently on steady direct current with no voltage pulsation.",
+      "lie": "An ordinary iron-core electrical transformer steps steady direct-current voltage up or down smoothly without pulsing.",
       "explanation": "Transformers rely on Faraday induction from changing magnetic flux and require alternating or pulsed current to transfer power.",
       "tags": [
         "electricity",
@@ -1843,11 +1843,11 @@
     {
       "id": "phy-0089",
       "truths": [
-        "The mathematical formulations of quantum mechanics are those mathematical formalisms that permit a rigorous description of quantum mechanics.",
+        "Quantum mechanics models observable quantities like momentum and spin as Hermitian operators on Hilbert space.",
         "In physics, a subatomic particle is a particle smaller than an atom."
       ],
-      "lie": "Fluorescent lamps emit light strictly by heating tungsten filaments until glowing white-hot.",
-      "explanation": "Fluorescent lamps excite mercury vapor gas to emit ultraviolet photons that a phosphor coating converts to visible light.",
+      "lie": "Fluorescent tubes rely on glowing heated argon gas to radiate visible white light directly.",
+      "explanation": "Inside a fluorescent tube, excited mercury vapor emits invisible ultraviolet photons that a phosphor coating on the glass converts into visible light.",
       "tags": [
         "optics",
         "electricity"
@@ -1865,10 +1865,10 @@
     {
       "id": "phy-0090",
       "truths": [
-        "In quantum mechanics, however, indeterminacy is of a much more fundamental nature, having nothing to do with errors or disturbance.",
-        "Anything that is composed of particles may be referred to as being particulate."
+        "Quantum indeterminacy is an intrinsic feature of physical states, unrelated to clumsy instrument disturbance.",
+        "Matter particles obey conservation rules for charge, mass-energy, and momentum during isolated collisions."
       ],
-      "lie": "A prism splits white light because different wavelengths travel at identical speeds inside glass.",
+      "lie": "A glass prism separates sunlight colors because every wavelength slows down equally inside the crystal.",
       "explanation": "Dispersion occurs because glass's refractive index varies with wavelength, bending shorter violet waves more sharply than red.",
       "tags": [
         "optics",
@@ -1890,8 +1890,8 @@
         "In quantum physics and chemistry, quantum numbers are quantities that characterize the possible states of the system.",
         "Geometrical optics, or ray optics, is a model of optics that describes light propagation in terms of rays."
       ],
-      "lie": "High-temperature superconductors currently operate stably on every kitchen counter above 200 °C.",
-      "explanation": "No ambient-pressure room-temperature superconductor has been verified; practical superconductors still require deep cooling.",
+      "lie": "High-temperature superconductors earned their name by operating comfortably above room temperature in normal air.",
+      "explanation": "\"High-temperature\" means warmer than liquid helium (4 K): practical ambient-pressure superconductors still require deep cryogenic cooling around −135 °C or colder.",
       "tags": [
         "materials",
         "cryogenics"
@@ -1909,10 +1909,10 @@
     {
       "id": "phy-0092",
       "truths": [
-        "Quantum statistical mechanics is statistical mechanics applied to quantum mechanical systems.",
+        "Quantum statistical mechanics replaces classical counting rules with Bose–Einstein or Fermi–Dirac distributions.",
         "A point particle is an appropriate representation of any object whenever its size, shape, and structure are irrelevant in a given context."
       ],
-      "lie": "In an elastic collision between billiard balls, kinetic energy is permanently destroyed as heat.",
+      "lie": "In an ideal elastic collision, total momentum is conserved while kinetic energy turns into heat.",
       "explanation": "By definition, ideal elastic collisions conserve both total linear momentum and total kinetic energy.",
       "tags": [
         "mechanics",
@@ -1953,8 +1953,8 @@
     {
       "id": "phy-0094",
       "truths": [
-        "As the speed of rotation increases the amplitude of vibration often passes through a maximum that is called a critical speed.",
-        "The history of quantum mechanics is a fundamental part of the history of modern physics."
+        "As the speed of rotation increases, the amplitude of vibration often passes through a maximum that is called a critical speed.",
+        "Max Planck launched quantum theory in 1900 by proposing black-body energy travels in discrete packets."
       ],
       "lie": "The center of mass of every rigid solid object must always lie inside its physical material.",
       "explanation": "Hollow or curved objects such as a donut or boomerang can have their center of mass sitting completely in empty space.",
@@ -1975,20 +1975,20 @@
     {
       "id": "phy-0095",
       "truths": [
-        "A 60th anniversary edition was published in 2019 with a foreword by Sir Peter Knight.",
+        "Diamond exhibits an unusually high refractive index of about 2.42, strongly bending rays that enter the crystal.",
         "Familiar examples of oscillation include a swinging pendulum and alternating current."
       ],
-      "lie": "Laser light is produced naturally by ordinary glowing incandescent tungsten bulbs.",
-      "explanation": "Incandescent bulbs radiate incoherent, broad-spectrum light; lasers produce coherent light through stimulated emission.",
+      "lie": "A laser beam stays razor-thin forever across infinite distance without ever spreading or diverging.",
+      "explanation": "Even perfectly aligned laser beams gradually widen over distance due to wave diffraction; an Earth-based laser spot widens to kilometers across by the Moon.",
       "tags": [
         "optics",
         "lasers"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Laser",
-        "https://en.wikipedia.org/wiki/Principles_of_Optics",
+        "https://en.wikipedia.org/wiki/Refractive_index",
         "https://en.wikipedia.org/wiki/Oscillation"
       ],
       "author": "wikipedia-curated",
@@ -2000,8 +2000,8 @@
         "Optical phenomena are any observable events that result from the interaction of light and matter.",
         "The speed of sound is the distance travelled per unit of time by a sound wave as it propagates through an elastic medium."
       ],
-      "lie": "Ferromagnetic metals like iron permanently lose magnetism the instant placed near any copper wire.",
-      "explanation": "Copper is weakly diamagnetic and does not erase iron's magnetic domains; exceeding iron's Curie temperature removes ferromagnetism.",
+      "lie": "Heating an iron magnet to 900 °C leaves its ferromagnetism intact until melting at 1,538 °C.",
+      "explanation": "Iron loses ferromagnetism above its Curie temperature (~770 °C), becoming paramagnetic long before reaching its 1,538 °C melting point.",
       "tags": [
         "magnetism",
         "materials"
@@ -2020,9 +2020,9 @@
       "id": "phy-0097",
       "truths": [
         "A heat exchanger is a system used to transfer heat between a source and a working fluid.",
-        "Physical oceanography is one of several sub-domains into which oceanography is divided."
+        "Physical oceanography tracks ocean currents, wave energy, thermohaline circulation, and sea temperature."
       ],
-      "lie": "Half-life describes half the total lifespan before every radioactive atom decays simultaneously.",
+      "lie": "A radioisotope's half-life equals half the total time needed before the entire sample finishes decaying.",
       "explanation": "Half-life is the time needed for half of a radioactive sample's nuclei to decay probabilistically; decay follows an exponential curve.",
       "tags": [
         "nuclear",
@@ -2041,16 +2041,16 @@
     {
       "id": "phy-0098",
       "truths": [
-        "The history of superconductivity began with Dutch physicist Heike Kamerlingh Onnes's discovery of superconductivity in mercury in 1911.",
-        "A classic example is the VIV of an underwater cylinder."
+        "BCS theory won the 1972 Nobel Prize for explaining conventional superconductivity through paired electrons.",
+        "Alternating eddies shedding behind cylindrical towers can drive rhythmic vortex-induced vibrations."
       ],
-      "lie": "A semiconductor conducts electricity far better than pure copper at ordinary room temperature.",
-      "explanation": "Semiconductors like silicon have conductivity intermediate between conductors (copper) and insulators (glass).",
+      "lie": "Pure undoped silicon loses electrical conductivity when heated, behaving just like metallic copper.",
+      "explanation": "Metals become more resistive when heated because lattice vibrations hinder electrons, whereas heating pure silicon frees more charge carriers and boosts conductivity.",
       "tags": [
         "materials",
         "electronics"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Semiconductor",
@@ -2063,8 +2063,8 @@
     {
       "id": "phy-0099",
       "truths": [
-        "A bubble is a globule of a gas substance in a liquid.",
-        "When employed appropriately, it can help to magnify small mechanical signals for practical applications."
+        "Surface tension shapes free rising gas bubbles inside liquids into nearly spherical forms.",
+        "Levers and hydraulic cylinders serve as mechanical amplifiers that trade travel distance for stronger force."
       ],
       "lie": "The Doppler effect alters a sound's physical pitch at the source itself whenever a siren moves.",
       "explanation": "The source emits a steady frequency; relative motion compresses or stretches received wavefronts observed by the listener.",
@@ -2086,15 +2086,15 @@
       "id": "phy-0100",
       "truths": [
         "Spin is quantized, and accurate models for the interaction with spin require relativistic quantum mechanics or quantum field theory.",
-        "Bjerknes forces are translational forces on bubbles in a sound wave."
+        "Acoustic Bjerknes forces push suspended gas bubbles inside fluids exposed to oscillating sound waves."
       ],
-      "lie": "Convection currents rise when warmer fluids become denser than cooler surrounding fluids.",
-      "explanation": "Thermal expansion normally lowers fluid density, causing warmer pockets to rise buoyantly above cooler, denser fluid.",
+      "lie": "Buoyant upward thrust on a submerged rock grows stronger the deeper it sinks toward the ocean floor.",
+      "explanation": "Although water pressure climbs with depth, the pressure difference between an object's top and bottom stays essentially constant, keeping buoyant force unchanged.",
       "tags": [
         "fluids",
         "thermodynamics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Buoyancy",

@@ -76,6 +76,16 @@ def display_item(item: dict, idx: int, total: int, batch_cat: str) -> None:
     subs = chk.get("subdomains")
     if subs:
         print(f"  DOMAINS: T1={subs.get('truth1', '?')}  T2={subs.get('truth2', '?')}  LIE={subs.get('lie', '?')}")
+    refl = chk.get("contentReflection")
+    if refl:
+        rstat = "PASS" if refl.get("passed") else "REVIEW"
+        print(
+            f"  REFLECT: {rstat}  meaningful={refl.get('allMeaningful')}  "
+            f"category={refl.get('allCategoryRelevant')}  noNav={refl.get('noJunkOrNav')}  "
+            f"noTaut={refl.get('noTautology')}  noDangling={refl.get('noDanglingContext')}"
+        )
+        if refl.get("issues"):
+            print(wrap_field("  RFLAGS: ", "; ".join(refl["issues"])))
     if chk.get("hardIssues"):
         print(wrap_field("  ISSUES: ", "; ".join(chk["hardIssues"])))
     if chk.get("warnings"):

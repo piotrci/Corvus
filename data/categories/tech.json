@@ -6,7 +6,7 @@
       "id": "tec-0001",
       "truths": [
         "The first computer \"bug\" logged by Grace Hopper’s team in 1947 was an actual moth.",
-        "HTML stands for HyperText Markup Language."
+        "HTML is the core HyperText Markup Language used to structure web pages."
       ],
       "lie": "Wi-Fi is an official acronym that stands for \"Wireless Fidelity.\"",
       "explanation": "Wi-Fi is a brand name coined by a marketing firm as a play on \"hi-fi\"—it was never officially an acronym.",
@@ -567,11 +567,11 @@
     {
       "id": "tec-0031",
       "truths": [
-        "Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke.",
-        "The original 10BASE5 Ethernet uses a thick coaxial cable as a shared medium."
+        "Ada Lovelace, the 19th-century computing pioneer, was the only legitimate child of poet Lord Byron.",
+        "Robert Metcalfe and David Boggs developed Ethernet at Xerox PARC during the early 1970s."
       ],
-      "lie": "HTML is a full object-oriented programming language featuring native multithreaded loops.",
-      "explanation": "HTML is a markup language defining document structure and semantics, not a general-purpose programming language.",
+      "lie": "HTML is a programming language with built-in variables, if-else branches, and for-loops.",
+      "explanation": "HTML is a markup language for structuring document content, not a programming language; logic like variables and loops requires JavaScript.",
       "tags": [
         "web",
         "languages"
@@ -590,10 +590,10 @@
       "id": "tec-0032",
       "truths": [
         "JPEG typically achieves 10:1 compression with a loss in image quality that, while perceptible, is widely agreed upon to be acceptable.",
-        "Despite the name, Moore's law describes an empirical relationship, not a scientific law."
+        "Intel co-founder Gordon Moore first predicted in 1965 that component counts per integrated circuit would double regularly."
       ],
-      "lie": "HTTP status code 404 indicates the server processed a payment successfully.",
-      "explanation": "HTTP 404 means Not Found—the server could not locate the requested resource.",
+      "lie": "HTTP status code 404 means the remote web server has crashed due to an internal software error.",
+      "explanation": "HTTP 404 is a client-error code meaning the requested resource was not found; internal server crashes return 5xx codes such as 500.",
       "tags": [
         "web",
         "protocols"
@@ -614,8 +614,8 @@
         "MP3 as a file format commonly designates files containing an elementary stream of MPEG-1 Audio or MPEG-2 Audio encoded data.",
         "Public-key cryptography, or asymmetric cryptography, is the field of cryptographic systems that use pairs of related keys."
       ],
-      "lie": "HTTPS encrypts traffic using basic unencrypted plaintext headers inside open UDP sockets.",
-      "explanation": "HTTPS wraps HTTP traffic inside TLS encryption over TCP to protect confidentiality and integrity.",
+      "lie": "HTTPS certificates are issued only after authorities verify that a website is free of phishing and malware.",
+      "explanation": "Domain-validated HTTPS certificates confirm only control of a domain name and encrypt traffic in transit; phishing and malware sites routinely use valid HTTPS.",
       "tags": [
         "security",
         "networking"
@@ -634,15 +634,15 @@
       "id": "tec-0034",
       "truths": [
         "A transistor is composed of semiconductor material, often with at least three terminals for connection to an electronic circuit.",
-        "ENIAC was completed in 1945 and first put to work for practical purposes on December 10, 1945."
+        "ENIAC was completed in 1945 and first put to practical computing work that December."
       ],
-      "lie": "IPv4 addresses use 128 bits, providing trillions of addresses for every grain of sand.",
-      "explanation": "IPv4 uses 32-bit addresses (~4.3 billion total); IPv6 introduced 128-bit addressing to relieve exhaustion.",
+      "lie": "IPv4 addresses are 128 bits long, providing far more unique addresses than the newer IPv6 standard.",
+      "explanation": "IPv4 uses 32-bit addresses (~4.3 billion total), while IPv6 uses 128-bit addressing to prevent address exhaustion.",
       "tags": [
         "networking",
         "protocols"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/IPv6",
@@ -655,16 +655,16 @@
     {
       "id": "tec-0035",
       "truths": [
-        "Version 18.0 defines 172,808 characters and 175 scripts used in various ordinary, literary, academic and technical contexts.",
-        "HTTP is a request–response protocol in the client–server model."
+        "Unicode assigns a unique numeric code point to characters from writing systems worldwide, plus symbols and emoji.",
+        "HTTP is a stateless protocol, meaning servers treat each request independently unless cookies or tokens link them."
       ],
-      "lie": "DNS servers physically store full video streams for every website worldwide.",
-      "explanation": "The Domain Name System translates human-readable domain names into IP addresses rather than hosting website media.",
+      "lie": "DNS queries and answers are always fully encrypted end to end by default on every home network.",
+      "explanation": "Traditional DNS runs in plaintext over port 53; encrypting DNS lookups requires explicitly enabling DNS over HTTPS (DoH) or DNS over TLS (DoT).",
       "tags": [
         "networking",
         "internet"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Domain_Name_System",
@@ -677,7 +677,7 @@
     {
       "id": "tec-0036",
       "truths": [
-        "The Web was invented by English computer scientist Tim Berners-Lee while at CERN in 1989 and opened to the public in 1993.",
+        "Tim Berners-Lee wrote the first web browser and server software on a NeXT workstation at CERN.",
         "The Domain Name System has been an essential component of the functionality of the Internet since 1985."
       ],
       "lie": "A solid-state drive reads data using a spinning magnetic platter and flying mechanical arm.",
@@ -699,11 +699,11 @@
     {
       "id": "tec-0037",
       "truths": [
-        "The AGC provided computation and electronic interfaces for guidance, navigation, and control of the spacecraft.",
-        "The set of available punctuation had significant impact on the syntax of computer languages and text markup."
+        "The Apollo Guidance Computer provided digital interfaces for guidance, navigation, and control of Apollo spacecraft.",
+        "Standard ASCII reserves its first 32 numerical codes for non-printing actions like line feed, carriage return, and bell."
       ],
-      "lie": "Standard volatile DRAM retains every document permanently even after cutting electrical power.",
-      "explanation": "DRAM requires continuous electrical power and periodic refresh cycles; turning power off clears its stored contents.",
+      "lie": "DRAM memory modules retain saved files and programs permanently even after electrical power is turned off.",
+      "explanation": "Dynamic RAM (DRAM) is volatile memory that loses its stored charge within milliseconds unless continuously powered and refreshed.",
       "tags": [
         "hardware",
         "memory"
@@ -722,20 +722,20 @@
       "id": "tec-0038",
       "truths": [
         "Building on the ideas of J. C. R. Licklider, Bob Taylor initiated the ARPANET project in 1966 to enable resource sharing between remote computers.",
-        "The hardware can read the instruction but the processor cannot."
+        "Standard 7-bit ASCII encodes 128 distinct control characters, digits, punctuation marks, and English letters."
       ],
-      "lie": "One kilobyte in strict binary memory convention equals exactly 10,000 bits.",
-      "explanation": "A byte is 8 bits; in binary prefixes 1 KiB is 1,024 bytes (8,192 bits), and SI 1 kB is 1,000 bytes (8,000 bits).",
+      "lie": "Under the International System of Units (SI), one kilobyte equals exactly 1,024 bytes.",
+      "explanation": "In SI units, a kilobyte (kB) is strictly 1,000 bytes; 1,024 bytes is officially called a kibibyte (KiB) under IEC binary prefixes.",
       "tags": [
         "units",
         "computing"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Kilobyte",
         "https://en.wikipedia.org/wiki/ARPANET",
-        "https://en.wikipedia.org/wiki/Write-only_memory_(engineering)"
+        "https://en.wikipedia.org/wiki/ASCII"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -743,11 +743,11 @@
     {
       "id": "tec-0039",
       "truths": [
-        "The required data is then extracted from patterns that are present in both the horizontal and the vertical components of the QR image.",
-        "The protocol is therefore also referred to as HTTP over TLS, or HTTP over SSL."
+        "QR codes include Reed–Solomon error correction, allowing them to remain readable even when partially damaged.",
+        "HTTPS layers HTTP communication inside TLS encryption to protect web traffic from eavesdropping and tampering."
       ],
-      "lie": "USB stands for Unified Serial Bridge and carries only analog audio signals.",
-      "explanation": "USB stands for Universal Serial Bus and carries digital data alongside electrical power.",
+      "lie": "All USB-C cables are required by the USB standard to support the same maximum data transfer speed.",
+      "explanation": "The USB-C shape specifies only the connector; cables range from charging-only or 480 Mbps USB 2.0 up to 40–80 Gbps USB4.",
       "tags": [
         "hardware",
         "standards"
@@ -765,11 +765,11 @@
     {
       "id": "tec-0040",
       "truths": [
-        "In many applications, GUIs are used instead of text-based UIs, which are based on typed command labels or text navigation.",
-        "The microprocessor is capable of interpreting and executing machine code and performing arithmetic operations."
+        "Graphical user interfaces (GUIs) were popularized in the 1980s using windows, icons, menus, and a pointer.",
+        "A microprocessor integrates a CPU's arithmetic, logic, and control circuits onto one or a few silicon chips."
       ],
-      "lie": "Bluetooth operates using narrow infrared laser beams requiring direct line of sight.",
-      "explanation": "Bluetooth transmits short-range UHF radio waves (around 2.4 GHz), working reliably without direct line of sight.",
+      "lie": "Bluetooth transmits audio and data using short-range infrared signals that require direct line of sight.",
+      "explanation": "Bluetooth uses short-range radio waves around 2.4 GHz, so devices stay connected through pockets and walls without line of sight.",
       "tags": [
         "wireless",
         "networking"
@@ -787,11 +787,11 @@
     {
       "id": "tec-0041",
       "truths": [
-        "A quantum computer is a computer that represents and processes information using quantum states.",
+        "Quantum computing manipulates qubits that use superposition and entanglement to tackle specific math problems.",
         "UTF-8 is a character encoding standard used for electronic communication."
       ],
-      "lie": "NFC payment taps broadcast sensitive card signals reliably across several kilometers.",
-      "explanation": "Near-field communication works only at very close range, typically within a few centimeters.",
+      "lie": "NFC contactless payments can be scanned normally from up to 30 meters away, similar to Bluetooth.",
+      "explanation": "Near-field communication (NFC) is designed for ultra-short distances of roughly 4 centimeters (1.6 inches), far shorter than Bluetooth or Wi-Fi.",
       "tags": [
         "wireless",
         "hardware"
@@ -809,11 +809,11 @@
     {
       "id": "tec-0042",
       "truths": [
-        "In both types the electrons are accelerated from the cathode to the anode by the electric field in the tube.",
-        "A botnet is a group of Internet-connected devices, each of which runs one or more bots."
+        "Vacuum tubes control electric current in a sealed vessel by moving electrons between a heated cathode and an anode.",
+        "A botnet links hijacked internet-connected devices together so an attacker can coordinate spam or DDoS attacks."
       ],
-      "lie": "GPS receivers transmit powerful radio location requests back up to every overhead satellite.",
-      "explanation": "Standard GPS receivers are purely passive listeners that triangulate timing signals broadcast by satellites.",
+      "lie": "Smartphone GPS receivers actively transmit radio location requests up to overhead satellites to find their position.",
+      "explanation": "GPS receivers are strictly passive listeners that compute position by comparing timing signals broadcast downward by satellites.",
       "tags": [
         "navigation",
         "wireless"
@@ -832,10 +832,10 @@
       "id": "tec-0043",
       "truths": [
         "Flash memory is an electronic non-volatile computer memory storage medium that can be electrically erased and reprogrammed.",
-        "Linux was originally designed as a clone of Unix and is distributed under the copyleft GPL license: specifically the GPLv2."
+        "Linux powers the vast majority of the world's top 500 supercomputers and Android mobile devices."
       ],
-      "lie": "Ethernet cables traditionally communicate using optical laser beams sent inside hollow glass.",
-      "explanation": "Standard copper twisted-pair Ethernet uses electrical signals; optical fibers are separate fiber-optic media.",
+      "lie": "Standard Cat 5e and Cat 6 Ethernet cables transmit data using pulses of light instead of electrical signals.",
+      "explanation": "Standard Cat 5e and Cat 6 Ethernet cables carry electrical signals over twisted copper pairs; optical fibers use solid glass or plastic strands to carry light.",
       "tags": [
         "networking",
         "hardware"
@@ -853,11 +853,11 @@
     {
       "id": "tec-0044",
       "truths": [
-        "Design goals of Git include speed, data integrity, and support for distributed, non-linear workflows.",
-        "The light is a form of carrier wave that is modulated to carry information."
+        "Git stores repository history as snapshots referenced by SHA-1 or SHA-256 cryptographic hashes.",
+        "Fiber-optic communication sends information by modulating pulses of light through thin glass or plastic strands."
       ],
-      "lie": "PNG image files always apply aggressive lossy compression that degrades lines each save.",
-      "explanation": "PNG uses lossless DEFLATE compression, preserving pixel data exactly; JPEG is the common lossy format.",
+      "lie": "PNG image files use lossy compression, so repeatedly opening and resaving a PNG gradually degrades image quality.",
+      "explanation": "PNG uses lossless DEFLATE compression, preserving every pixel identically across saves; JPEG is the common lossy format.",
       "tags": [
         "formats",
         "graphics"
@@ -875,7 +875,7 @@
     {
       "id": "tec-0045",
       "truths": [
-        "Until the vulnerability is remedied, threat actors can exploit it in a zero-day exploit, or zero-day attack.",
+        "A zero-day vulnerability is a software security flaw discovered and exploited before the vendor releases a patch.",
         "Human interface devices based on capacitive sensing, such as touchpads, can be used in place of a computer mouse."
       ],
       "lie": "FLAC audio compression discards high frequencies permanently to shrink music files.",
@@ -900,8 +900,8 @@
         "RAM is normally associated with volatile types of memory where stored information is lost if power is removed.",
         "Unix systems are characterized by a modular design that is sometimes called the \"Unix philosophy\"."
       ],
-      "lie": "ASCII encoding originally supported over one million characters spanning every living alphabet.",
-      "explanation": "Original 7-bit ASCII encodes only 128 characters tailored mainly to English text and control codes; Unicode handles global scripts.",
+      "lie": "Original 7-bit ASCII encoding defines over 65,000 characters to represent alphabets from around the world.",
+      "explanation": "Original 7-bit ASCII defines only 128 characters (mainly English letters, digits, and control codes); Unicode handles global writing systems.",
       "tags": [
         "encoding",
         "standards"
@@ -920,10 +920,10 @@
       "id": "tec-0047",
       "truths": [
         "A firewall typically establishes a barrier between a trusted network and an untrusted network, such as the Internet or between several VLANs.",
-        "The conversion process is referred to as assembly, as in assembling the source code."
+        "An assembler translates human-readable assembly language instructions directly into executable machine code."
       ],
-      "lie": "SHA-256 is a reversible encryption cipher designed for unlocking secrets with a password.",
-      "explanation": "SHA-256 is a one-way cryptographic hash function producing a fixed 256-bit digest, not reversible encryption.",
+      "lie": "SHA-256 is a reversible encryption algorithm that lets you decrypt stored passwords using a secret key.",
+      "explanation": "SHA-256 is a one-way cryptographic hash function producing a fixed 256-bit digest; hashes cannot be decrypted back into the original input.",
       "tags": [
         "security",
         "cryptography"
@@ -941,8 +941,8 @@
     {
       "id": "tec-0048",
       "truths": [
-        "A mathematician, philosopher, inventor and mechanical engineer, Babbage originated the concept of a digital programmable computer.",
-        "Knuth has been called the \"father of the analysis of algorithms\"."
+        "Charles Babbage, an English mathematician and inventor, originated the concept of a programmable digital computer.",
+        "Donald Knuth is widely called the \"father of the analysis of algorithms\" for his multivolume textbook series."
       ],
       "lie": "Public-key RSA encryption requires both sender and receiver to share one identical secret key.",
       "explanation": "Asymmetric cryptography uses separate paired keys—a public key to encrypt and a private key to decrypt.",
@@ -963,11 +963,11 @@
     {
       "id": "tec-0049",
       "truths": [
-        "At the University of Michigan, Shannon graduated with Bachelor of Science degrees in electrical engineering and mathematics, both in 1936.",
-        "CMOS has since remained the standard fabrication process for MOSFET semiconductor devices."
+        "Claude Shannon earned degrees in electrical engineering and mathematics in 1936 before founding information theory.",
+        "CMOS is the standard manufacturing process for modern integrated circuits, powering microprocessors and memory chips."
       ],
-      "lie": "A VPN automatically grants complete anonymity while blocking every browser phishing attack.",
-      "explanation": "VPNs encrypt transit traffic and mask your IP from destination sites, but cannot stop phishing, malware, or logged-in tracking.",
+      "lie": "Using a commercial VPN makes your online activity completely anonymous and prevents websites from tracking your logged-in account.",
+      "explanation": "A VPN encrypts traffic in transit and masks your IP address, but websites can still track you through cookies, logins, and browser fingerprinting—and your VPN provider can see your traffic.",
       "tags": [
         "security",
         "privacy"
@@ -986,10 +986,10 @@
       "id": "tec-0050",
       "truths": [
         "Developed over the 19th to 20th centuries, punched cards were widely used for data processing, the control of automated machines, and computing.",
-        "Fortran has evolved through numerous versions and dialects."
+        "Fortran, originally created by IBM in the 1950s, remains a staple of scientific simulations and weather modeling."
       ],
-      "lie": "SSH transmits administrator login passwords across networks in readable plaintext.",
-      "explanation": "Secure Shell encrypts remote sessions end to end, replacing insecure plaintext protocols like Telnet.",
+      "lie": "SSH transmits remote login credentials and terminal commands across networks in unencrypted plaintext.",
+      "explanation": "Secure Shell (SSH) encrypts remote logins and commands end to end, replacing older plaintext protocols such as Telnet.",
       "tags": [
         "security",
         "networking"
@@ -1008,7 +1008,7 @@
       "id": "tec-0051",
       "truths": [
         "Unlike conventional inorganic LEDs and LED displays, OLEDs do not employ a crystalline structure.",
-        "Graphics functions are generally independent and this lends these tasks to being implemented on separate calculation engines."
+        "GPUs contain thousands of smaller parallel cores engineered to accelerate graphics rendering and matrix math."
       ],
       "lie": "Git requires a permanent live connection to one central server to make any local commit.",
       "explanation": "Git is a distributed version control system; commits, branches, and history checks run locally offline.",
@@ -1032,8 +1032,8 @@
         "NFC offers a low-speed connection through a simple setup that can be used for the bootstrapping of capable wireless connections.",
         "An IMAP server typically listens on port number 143."
       ],
-      "lie": "Python was named after the venomous Asian rock python snake species.",
-      "explanation": "Guido van Rossum named Python after the British comedy troupe Monty Python's Flying Circus.",
+      "lie": "The Python programming language was named after the python snake species.",
+      "explanation": "Guido van Rossum named Python after the British comedy troupe Monty Python's Flying Circus, not the snake.",
       "tags": [
         "languages",
         "history"
@@ -1051,11 +1051,11 @@
     {
       "id": "tec-0053",
       "truths": [
-        "The touch panel is typically layered on the top of the electronic visual display of a device.",
-        "The size of the cache needs to be balanced with the general desire for smaller chips which cost less."
+        "A touchscreen layers a transparent touch-sensitive panel directly over an electronic display.",
+        "CPU caches hold frequently used instructions and data closer to processor cores than main system RAM."
       ],
-      "lie": "C was invented after Java specifically to build graphical smartphone apps in the 2000s.",
-      "explanation": "Dennis Ritchie created C at Bell Labs in the early 1970s, more than two decades before Java appeared.",
+      "lie": "The C programming language was created at Microsoft in 1981 to write the first version of MS-DOS.",
+      "explanation": "Dennis Ritchie created C at Bell Labs in the early 1970s to help develop Unix—nearly a decade before Microsoft released MS-DOS.",
       "tags": [
         "languages",
         "history"
@@ -1076,8 +1076,8 @@
         "Unlike Wi-Fi, which uses radio frequency via an electric voltage in an antenna to transmit data, Li-Fi uses the modulation of light intensity.",
         "C is a general-purpose programming language created in 1972 by Dennis Ritchie."
       ],
-      "lie": "COBOL was designed in 2015 solely for training consumer video-game graphics shaders.",
-      "explanation": "COBOL appeared in 1959 for business data processing and still powers critical legacy banking systems.",
+      "lie": "COBOL was officially retired in the 1990s and is no longer used by major banks or government systems.",
+      "explanation": "Created in 1959 for business data processing, COBOL remains actively maintained and still runs core banking, ATM, and government payroll systems.",
       "tags": [
         "languages",
         "history"
@@ -1095,16 +1095,16 @@
     {
       "id": "tec-0055",
       "truths": [
-        "Thompson worked at Bell Labs for most of his career where he designed and implemented the original Unix operating system.",
-        "In 2025, JavaScript was the most widely used programming language on GitHub."
+        "Ken Thompson designed and implemented the original Unix operating system while working at Bell Labs.",
+        "Brendan Eich created the first version of JavaScript at Netscape in just ten days in 1995."
       ],
-      "lie": "Fortran was created in the 1990s exclusively for formatting glossy magazine layouts.",
-      "explanation": "IBM introduced Fortran in 1957 as one of the earliest high-level languages for scientific and numeric computing.",
+      "lie": "Fortran is no longer updated and has not received an official language standard revision since 1977.",
+      "explanation": "First released by IBM in 1957, Fortran remains actively standardized—with modern revisions including Fortran 2018 and Fortran 2023—for scientific computing.",
       "tags": [
         "languages",
         "history"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Fortran",
@@ -1118,7 +1118,7 @@
       "id": "tec-0056",
       "truths": [
         "A bootstrap compiler is often a temporary compiler, used for compiling a more permanent or better optimized compiler for a language.",
-        "A hex digit represents 4 contiguous bits–known as a nibble."
+        "One hexadecimal digit represents exactly four bits, a group known as a nibble."
       ],
       "lie": "Linus Torvalds invented the entire GNU userland toolchain alongside the Linux kernel.",
       "explanation": "Torvalds wrote the Linux kernel in 1991; Richard Stallman's GNU Project created core userland tools like GCC and Bash.",
@@ -1142,13 +1142,13 @@
         "COBOL is primarily used in business, finance, and administrative systems for companies and governments.",
         "Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing."
       ],
-      "lie": "Ada Lovelace invented the modern silicon transistor at Intel during the 1970s.",
-      "explanation": "Ada Lovelace wrote the earliest published computer algorithm in the 1840s for Babbage's Analytical Engine.",
+      "lie": "Ada Lovelace designed and built the working steam-powered Analytical Engine in London in the 1840s.",
+      "explanation": "Charles Babbage designed the Analytical Engine, but it was never fully constructed; Ada Lovelace wrote pioneering notes and an algorithm for it in 1843.",
       "tags": [
         "computing-history",
         "pioneers"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Ada_Lovelace",
@@ -1162,10 +1162,10 @@
       "id": "tec-0058",
       "truths": [
         "Web browsers receive HTML documents from a web server or from local storage and render the documents into multimedia web pages.",
-        "A computer program consists primarily of sequences of machine-code instructions."
+        "Machine code consists of binary instructions that a CPU's hardware executes directly without further translation."
       ],
-      "lie": "ENIAC operated using billions of microscopic silicon transistors packed onto one chip.",
-      "explanation": "ENIAC (1945) relied on roughly 18,000 bulky glass vacuum tubes—predating the transistor's invention in 1947.",
+      "lie": "ENIAC was the first electronic computer built entirely from solid-state transistors rather than vacuum tubes.",
+      "explanation": "Completed in 1945—two years before the transistor was invented—ENIAC used roughly 18,000 vacuum tubes instead of solid-state transistors.",
       "tags": [
         "computing-history",
         "hardware"
@@ -1184,15 +1184,15 @@
       "id": "tec-0059",
       "truths": [
         "Operating systems are found on many devices that contain a computer from cellular phones and video game consoles to web servers and supercomputers.",
-        "As of 2024, 4 TB flash drives were the largest currently in production."
+        "USB flash drives retain stored files without power by trapping electrical charges inside NAND flash memory cells."
       ],
-      "lie": "Moore's law is an unbreakable law of thermodynamics enforced by quantum mechanics.",
-      "explanation": "Moore's law is an empirical industry observation about transistor counts doubling roughly every two years, not a physical law.",
+      "lie": "Moore's law predicted that CPU clock speeds would double every 18 months indefinitely.",
+      "explanation": "Gordon Moore projected roughly doubling transistor counts on integrated circuits every two years—not CPU clock speeds, which plateaued in the mid-2000s.",
       "tags": [
         "hardware",
         "history"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Moore%27s_law",
@@ -1208,13 +1208,13 @@
         "In computing, an interpreter is software that executes source code without first compiling it to machine code.",
         "CSS is a cornerstone technology of the World Wide Web, alongside HTML and JavaScript."
       ],
-      "lie": "A CPU L1 cache sits several gigabytes larger than a computer's main RAM.",
-      "explanation": "L1 cache is tiny (kilobytes per core) and ultra-fast, sitting far closer to execution units than gigabyte-scale RAM.",
+      "lie": "A CPU's L1 cache stores more data than its L2 and L3 caches, trading speed for larger capacity.",
+      "explanation": "CPU caches trade size for speed in reverse order: L1 is the smallest (tens of kilobytes per core) and fastest, while L2 and L3 are progressively larger and slower.",
       "tags": [
         "hardware",
         "architecture"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/CPU_cache",
@@ -1227,11 +1227,11 @@
     {
       "id": "tec-0061",
       "truths": [
-        "Introduced in the 1970s, SQL offered two main advantages over older read–write APIs such as ISAM or VSAM.",
+        "SQL became an ANSI standard in 1986 for querying and managing structured data in relational databases.",
         "IPv4 was the first version deployed for production on SATNET in 1982 and on the ARPANET in January 1983."
       ],
-      "lie": "GPUs were created specifically to replace solid-state hard drives inside data centers.",
-      "explanation": "Graphics processing units evolved for massively parallel rendering and excel at matrix math, not persistent storage.",
+      "lie": "GPUs rely on fewer, faster cores than CPUs to excel at running single-threaded office software.",
+      "explanation": "GPUs pack thousands of simpler cores for massively parallel math and graphics, whereas CPUs optimize fewer complex cores for fast single-threaded tasks.",
       "tags": [
         "hardware",
         "architecture"
@@ -1249,11 +1249,11 @@
     {
       "id": "tec-0062",
       "truths": [
-        "Main storage, as seen by a process or task, appears as a contiguous address space or collection of contiguous segments.",
+        "Under virtual memory, a process sees main storage as a contiguous address space rather than fragmented physical RAM.",
         "Mail servers and other message transfer agents use SMTP to send and receive mail messages."
       ],
-      "lie": "RAID 0 mirroring protects data cleanly even if every hard drive fails simultaneously.",
-      "explanation": "RAID 0 stripes data with zero redundancy—if any single drive fails, the entire array's data is lost.",
+      "lie": "RAID 0 duplicates data across two or more drives so your files survive if one drive fails.",
+      "explanation": "RAID 0 stripes data for speed with zero redundancy—if any single drive in the array fails, all data is lost. Mirroring is RAID 1.",
       "tags": [
         "storage",
         "hardware"
@@ -1271,11 +1271,11 @@
     {
       "id": "tec-0063",
       "truths": [
-        "The World Wide Web Consortium's XML 1.0 Specification of 1998 and several other related specifications—all of them free open standards—define XML.",
-        "Embedded systems control many devices in common use."
+        "The W3C published XML 1.0 in 1998 as a free, open standard for structuring machine-readable documents.",
+        "Embedded systems are dedicated computers inside appliances, cars, and industrial tools designed for specific tasks."
       ],
-      "lie": "ECC memory slows laptops down by discarding every bit of data every ten seconds.",
-      "explanation": "Error-correcting code memory stores parity bits to detect and correct silent single-bit memory flips automatically.",
+      "lie": "ECC memory keeps server data intact during sudden power outages by acting as battery-backed RAM.",
+      "explanation": "Error-correcting code (ECC) memory adds extra parity bits to detect and correct random single-bit corruption; it is still volatile and clears when power is lost.",
       "tags": [
         "hardware",
         "memory"
@@ -1296,8 +1296,8 @@
         "A local file system is a capability of an operating system that services the applications running on the same computer.",
         "A microcontroller contains one or more processor cores along with memory and programmable input/output peripherals."
       ],
-      "lie": "OLED screens require a thick rear fluorescent backlight panel to light dark pixels.",
-      "explanation": "Each OLED pixel emits its own light and turns completely off for true blacks, needing no separate backlight.",
+      "lie": "OLED displays require a separate backlight panel behind the screen to illuminate every pixel.",
+      "explanation": "Each OLED pixel generates its own light and can switch off completely for true blacks, eliminating any separate backlight layer.",
       "tags": [
         "hardware",
         "displays"
@@ -1316,10 +1316,10 @@
       "id": "tec-0065",
       "truths": [
         "Douglas Crockford originally specified the JSON format in the early 2000s, and sent the first JSON message in April 2001 with Chip Morningstar.",
-        "Data stored in ROM cannot be electronically modified after the manufacture of the memory device."
+        "Traditional mask ROM stores permanent data set during manufacturing that cannot be electronically overwritten."
       ],
-      "lie": "Modern smartphone touchscreens rely solely on resistive plastic pressure sheets requiring styluses.",
-      "explanation": "Modern smartphones predominantly use capacitive touchscreens sensing subtle electrical disruption from a finger.",
+      "lie": "Modern smartphone touchscreens detect taps using resistive pressure layers that bend beneath a fingertip.",
+      "explanation": "Modern smartphones use capacitive touchscreens that detect changes in an electrical field from a conductive finger, not mechanical pressure layers.",
       "tags": [
         "hardware",
         "displays"
@@ -1338,10 +1338,10 @@
       "id": "tec-0066",
       "truths": [
         "A kernel is a computer program at the core of a computer's operating system that usually has complete control over everything in the system.",
-        "By contrast, software is a set of written instructions that can be stored and run by hardware."
+        "Software consists of written instructions and data stored on and executed by physical hardware."
       ],
-      "lie": "HDMI cables carry strictly low-resolution composite video without any digital audio channel.",
-      "explanation": "HDMI carries uncompressed high-definition digital video and multi-channel digital audio together over one cable.",
+      "lie": "HDMI cables carry only video signals, requiring a separate audio cable for sound on home televisions.",
+      "explanation": "HDMI carries both uncompressed high-definition digital video and multi-channel digital audio together over a single cable.",
       "tags": [
         "hardware",
         "standards"
@@ -1360,10 +1360,10 @@
       "id": "tec-0067",
       "truths": [
         "The form, design, and implementation of CPUs have changed over time, but their fundamental operation remains almost unchanged.",
-        "Computer architecture also considers tradeoffs between performance, cost, power, reliability, and security."
+        "Computer architecture balances tradeoffs between performance, cost, power consumption, reliability, and security."
       ],
-      "lie": "A compiler executes source code strictly line by line without ever producing machine code.",
-      "explanation": "Compilers translate whole source programs ahead of time into lower-level object or machine code; interpreters step directly.",
+      "lie": "A compiler executes source code directly one line at a time without translating it into machine code first.",
+      "explanation": "Compilers translate source code ahead of time into lower-level object or machine code; interpreters execute source code directly step by step.",
       "tags": [
         "software",
         "languages"
@@ -1382,10 +1382,10 @@
       "id": "tec-0068",
       "truths": [
         "In December 1998, IPv6 became a Draft Standard for the IETF, which subsequently ratified it as an Internet Standard on 14 July 2017.",
-        "Numbers could also be represented in the form of digits, automatically manipulated by a mechanism."
+        "Charles Babbage's 19th-century Difference Engine was designed to compute polynomial tables mechanically without electricity."
       ],
-      "lie": "SQL databases store records exclusively inside unstructured raw JPEG image blobs.",
-      "explanation": "SQL targets relational databases organizing structured data across linked tables of rows and columns.",
+      "lie": "SQL is a proprietary database language owned by Microsoft that works only with SQL Server products.",
+      "explanation": "SQL (Structured Query Language) is an open ANSI/ISO standard used across many relational databases, including PostgreSQL, MySQL, SQLite, and Oracle—not just Microsoft SQL Server.",
       "tags": [
         "software",
         "databases"
@@ -1403,11 +1403,11 @@
     {
       "id": "tec-0069",
       "truths": [
-        "The material is arranged to form a series of parallel tracks that the bubbles can move along under the action of an external magnetic field.",
-        "A mesh refers to rich interconnection among devices or nodes."
+        "Bubble memory stores bits as tiny magnetized regions moved along thin film tracks by an external magnetic field.",
+        "In a wireless mesh network, nodes relay traffic directly between one another to extend coverage without one central hub."
       ],
-      "lie": "JSON permits unquoted comments and trailing commas strictly everywhere in RFC 8259.",
-      "explanation": "Standard JSON syntax forbids both comments and trailing commas in objects and arrays.",
+      "lie": "Standard JSON (RFC 8259) officially supports both // comments and trailing commas inside arrays and objects.",
+      "explanation": "The JSON specification (RFC 8259) forbids both comments and trailing commas; formats that allow them are non-standard extensions like JSONC or JSON5.",
       "tags": [
         "formats",
         "web"
@@ -1425,11 +1425,11 @@
     {
       "id": "tec-0070",
       "truths": [
-        "Unlike a desktop personal computer, single-board computers often do not rely on expansion slots for peripheral functions or expansion.",
-        "The design implements a 32-bit instruction set, with 32-bit registers and a 16-bit internal data bus."
+        "Single-board computers like the Raspberry Pi pack a processor, memory, and I/O ports onto a single circuit board.",
+        "The Motorola 68000 microprocessor features a 32-bit instruction set and registers paired with a 16-bit external data bus."
       ],
-      "lie": "The TCP protocol delivers packets faster than UDP by skipping all delivery acknowledgments.",
-      "explanation": "TCP guarantees ordered, reliable delivery via handshakes and acknowledgments; UDP skips them for lower latency.",
+      "lie": "TCP delivers network packets with lower latency than UDP by skipping handshakes and delivery acknowledgments.",
+      "explanation": "TCP guarantees ordered, reliable delivery using handshakes and acknowledgments; UDP skips those checks to achieve lower latency.",
       "tags": [
         "networking",
         "protocols"
@@ -1447,8 +1447,8 @@
     {
       "id": "tec-0071",
       "truths": [
-        "Semiconductor memory is a digital electronic semiconductor device used for digital data storage, such as computer memory.",
-        "Routing algorithms determine the specific choice of route."
+        "Semiconductor memory stores binary data inside integrated circuits rather than on spinning magnetic platters or optical discs.",
+        "Dynamic routing lets network routers exchange topology updates and select optimal paths for forwarding IP packets."
       ],
       "lie": "SMTP is the email protocol primarily used by clients to fetch and sync inbox folders.",
       "explanation": "SMTP handles sending and relaying outgoing mail; IMAP and POP3 retrieve emails into client inboxes.",
@@ -1472,13 +1472,13 @@
         "The history of personal computers as mass-market consumer electronic devices began with the microcomputer revolution of the 1970s.",
         "A workstation is a special computer designed for technical or scientific applications."
       ],
-      "lie": "BGP acts as the local audio driver connecting USB microphones inside laptops.",
-      "explanation": "Border Gateway Protocol routes traffic across autonomous systems forming the global backbone of the Internet.",
+      "lie": "BGP automatically chooses the fastest physical fiber path on the Internet by measuring real-time ping latency.",
+      "explanation": "Border Gateway Protocol (BGP) routes traffic between autonomous networks using administrator policies and AS-path hops, not real-time latency measurements.",
       "tags": [
         "networking",
         "internet"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Border_Gateway_Protocol",
@@ -1491,16 +1491,16 @@
     {
       "id": "tec-0073",
       "truths": [
-        "Unlike large, costly minicomputers and mainframes, time-sharing by many people at the same time is not used with personal computers.",
-        "Pascal was developed on the pattern of the ALGOL 60 language."
+        "Personal computers emerged in the 1970s for individual use, avoiding the shared terminals required by mainframes.",
+        "Niklaus Wirth designed the Pascal programming language in 1970 based on ALGOL 60 to encourage structured programming."
       ],
-      "lie": "NAT completely replaces every IPv6 header with analog telephone dial tones.",
-      "explanation": "Network Address Translation maps private local IP addresses to public addresses at a router boundary.",
+      "lie": "Network Address Translation (NAT) encrypts outbound home internet traffic before it reaches your ISP.",
+      "explanation": "NAT only maps private local IP addresses to a public address at the router; it does not encrypt traffic or inspect payloads for malware.",
       "tags": [
         "networking",
         "internet"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Network_address_translation",
@@ -1514,10 +1514,10 @@
       "id": "tec-0074",
       "truths": [
         "When connected to the network, and periodically thereafter, a client requests a set of parameters from the server using DHCP.",
-        "The predecessors to these computers, mainframes and minicomputers, were comparatively much larger and more expensive."
+        "Microcomputers emerged in the 1970s around single-chip microprocessors, making computing far cheaper than room-sized mainframes."
       ],
-      "lie": "A zero-day vulnerability refers to a software bug already patched for over ten years.",
-      "explanation": "A zero-day flaw is unknown to the vendor or lacks an available patch, leaving defenders zero days to prepare.",
+      "lie": "A zero-day vulnerability is a security flaw that software vendors are legally required to patch within 24 hours.",
+      "explanation": "The name 'zero-day' means defenders have had zero days to prepare because the flaw is unknown to the vendor or lacks an available patch.",
       "tags": [
         "security",
         "software"
@@ -1538,8 +1538,8 @@
         "The internet originated in the efforts of scientists and engineers to build and interconnect computer networks.",
         "A communication protocol is a system of rules that allows two or more entities of a communications system to transmit information."
       ],
-      "lie": "Open-source software strictly prohibits developers from viewing or inspecting its source code.",
-      "explanation": "Open-source software makes its source code publicly inspectable, modifiable, and redistributable under open licenses.",
+      "lie": "All open-source software must be distributed free of charge and cannot be sold commercially.",
+      "explanation": "Open-source licenses guarantee access to inspect, modify, and redistribute source code, and they explicitly allow commercial use and selling software.",
       "tags": [
         "software",
         "licensing"
@@ -1558,10 +1558,10 @@
       "id": "tec-0076",
       "truths": [
         "IP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers.",
-        "A wireless network is a computer network that uses wireless data connections between network nodes."
+        "Wi-Fi, Bluetooth, and cellular networks connect devices without cables by exchanging radio-frequency signals."
       ],
-      "lie": "The World Wide Web and the physical Internet are literally identical single inventions.",
-      "explanation": "The Internet packet network began in the 1960s–70s; Tim Berners-Lee invented the Web application layer atop it in 1989.",
+      "lie": "The World Wide Web and the Internet are two names for the same single system launched by CERN in 1989.",
+      "explanation": "The Internet is the global packet-switching network developed in the 1960s–70s; the World Wide Web is a hypertext application built on top of it starting in 1989.",
       "tags": [
         "internet",
         "history"
@@ -1582,13 +1582,13 @@
         "The protocol stack or network stack is an implementation of a computer networking protocol suite or protocol family.",
         "GCC is a key component of the GNU toolchain which is used for most projects related to GNU and the Linux kernel."
       ],
-      "lie": "Grace Hopper designed the original commercial iPhone touchscreen interface in 2007.",
-      "explanation": "Rear Admiral Grace Hopper pioneered early compilers and COBOL in the 1950s, decades before smartphones existed.",
+      "lie": "Grace Hopper coined the engineering term \"bug\" for a technical glitch in 1947 during work on the Harvard Mark II.",
+      "explanation": "Engineers including Thomas Edison used the word 'bug' for hardware glitches back in the 1870s; Hopper's team popularized the term when they taped a real moth into the Mark II logbook in 1947.",
       "tags": [
         "computing-history",
         "pioneers"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Grace_Hopper",
@@ -1602,10 +1602,10 @@
       "id": "tec-0078",
       "truths": [
         "Today, TCP remains a core protocol for most Internet communication, ensuring reliable data transfer across diverse networks.",
-        "Type extension is Wirth's way of inheritance reflecting the viewpoint of the parent site."
+        "Niklaus Wirth designed the Oberon programming language in the late 1980s as a minimalist successor to Modula-2."
       ],
-      "lie": "Claude Shannon invented the modern silicon microprocessor at AMD in 1985.",
-      "explanation": "Claude Shannon founded mathematical information theory in 1948, introducing the bit as the core unit of information.",
+      "lie": "Claude Shannon invented the electronic digital computer ENIAC at the University of Pennsylvania in 1945.",
+      "explanation": "John Mauchly and J. Presper Eckert designed ENIAC; Claude Shannon pioneered digital switching circuit theory and founded mathematical information theory in 1948.",
       "tags": [
         "computing-history",
         "theory"
@@ -1624,10 +1624,10 @@
       "id": "tec-0079",
       "truths": [
         "The interplanetary internet is a conceived computer network in space, consisting of a set of network nodes that can communicate with each other.",
-        "Yacc is supplied as a standard utility on BSD and AT&T Unix."
+        "Yacc is a Unix utility that automatically generates parser code from formal language grammar rules."
       ],
-      "lie": "Quantum computers solve every ordinary problem instantaneously by trying zero qubits.",
-      "explanation": "Quantum computers use qubits in superposition and interference to accelerate specific algorithms—not every task universally.",
+      "lie": "Quantum computers speed up every type of software equally by simultaneously testing every possible answer until one matches.",
+      "explanation": "Quantum computers exploit superposition and interference to accelerate only specific algorithms (like factoring or simulation)—not arbitrary software via simple brute-force checking.",
       "tags": [
         "hardware",
         "quantum"
@@ -1645,16 +1645,16 @@
     {
       "id": "tec-0080",
       "truths": [
-        "To perform computing tasks more efficiently, generally one can invest time and money in improving the software, improving the hardware, or both.",
-        "LANs facilitate the distribution of data and the sharing of network devices, such as printers."
+        "Hardware acceleration offloads tasks like video decoding or cryptography from a general CPU to specialized chips.",
+        "Local area networks (LANs) connect devices within a limited space, such as a home or office, to share data and printers."
       ],
-      "lie": "Binary arithmetic represents every value using ten standard decimal digits from 0 through 9.",
-      "explanation": "Binary uses base 2—just two digits, 0 and 1—matching digital logic high and low voltage states.",
+      "lie": "Standard binary floating-point math represents decimal fractions such as 0.1 and 0.2 with exact precision.",
+      "explanation": "IEEE 754 binary floating-point cannot represent base-10 fractions like 0.1 exactly, producing tiny rounding errors (for example, 0.1 + 0.2 equals 0.30000000000000004).",
       "tags": [
         "theory",
         "computing"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Binary_number",
@@ -1668,9 +1668,9 @@
       "id": "tec-0081",
       "truths": [
         "Within a computer network, hosts are identified by network addresses, which allow networking hardware to locate and identify hosts.",
-        "The history of software engineering begins around the 1960s."
+        "The term \"software engineering\" gained popularity after NATO convened a landmark 1968 conference on the software crisis."
       ],
-      "lie": "Hexadecimal notation uses base 8 digits ranging strictly from 0 through 7.",
+      "lie": "Hexadecimal notation uses a base-8 numbering system with digits ranging from 0 through 7.",
       "explanation": "Hexadecimal is base 16 (digits 0–9 and letters A–F); base 8 is octal.",
       "tags": [
         "theory",
@@ -1690,10 +1690,10 @@
       "id": "tec-0082",
       "truths": [
         "The internet has enabled and accelerated new forms of personal interaction through instant messaging, internet forums, and social networking services.",
-        "Edsger Dijkstra referred to these languages as machine oriented high order languages, or mohol."
+        "Systems programming languages like C and Rust provide low-level memory control for writing kernels and device drivers."
       ],
-      "lie": "MP3 audio compression stores every uncompressed acoustic sample untouched like raw WAV.",
-      "explanation": "MP3 uses lossy psychoacoustic masking to discard frequencies less noticeable to human hearing.",
+      "lie": "Converting an MP3 file into a lossless WAV file restores the original studio audio frequencies lost during compression.",
+      "explanation": "MP3 uses lossy psychoacoustic compression that permanently discards less audible frequencies; transcoding an MP3 to WAV only wraps the degraded audio in a larger file.",
       "tags": [
         "formats",
         "audio"
@@ -1714,8 +1714,8 @@
         "In a VPN, a tunneling protocol is used to transfer network messages from one network host to another.",
         "IPTV broadcasts started gaining usage during the 2000s alongside the rising use of broadband-based internet connections."
       ],
-      "lie": "QR codes were invented in Europe during 2018 solely to display restaurant menus.",
-      "explanation": "Denso Wave developed QR codes in Japan in 1994 to track automotive manufacturing parts rapidly.",
+      "lie": "QR codes were invented by Google in 2009 so Android cameras could open mobile web links rapidly.",
+      "explanation": "Denso Wave developed QR codes in Japan in 1994 to track automotive manufacturing parts, long before modern smartphones arrived.",
       "tags": [
         "formats",
         "history"
@@ -1733,11 +1733,11 @@
     {
       "id": "tec-0084",
       "truths": [
-        "A WAP and AP is differentiated from a hotspot, which can be a physical location or digital location where Wi-Fi or WAP access is available.",
-        "A municipal wireless network is a citywide wireless network."
+        "A wireless access point links Wi-Fi devices directly to a wired local network, usually inside an office or home.",
+        "Municipal broadband initiatives cover entire downtown districts or parks with public internet connectivity."
       ],
-      "lie": "Classic retail UPC barcodes store encrypted 4K video clips inside vertical stripes.",
-      "explanation": "One-dimensional barcodes encode compact numeric identifiers linked to external store inventory databases.",
+      "lie": "Standard retail UPC barcodes embed each product's price inside their black-and-white stripes.",
+      "explanation": "A standard UPC barcode encodes only a numeric product identifier (typically 12 digits); store checkout computers look up the product's name and price in a database.",
       "tags": [
         "hardware",
         "formats"
@@ -1758,13 +1758,13 @@
         "In more ambitious type systems, a variety of constructs, such as variables, expressions, functions, and modules, may be assigned types.",
         "The Racket language is a modern dialect of Lisp and a descendant of Scheme."
       ],
-      "lie": "CAPTCHA systems exist exclusively to boost video frame rates in browser games.",
-      "explanation": "CAPTCHA challenges distinguish automated bots from human users to block spam and abuse.",
+      "lie": "The acronym CAPTCHA stands for \"Computer Automated Protection Test for Checking Human Access.\"",
+      "explanation": "CAPTCHA stands for \"Completely Automated Public Turing test to tell Computers and Humans Apart,\" reflecting Alan Turing's classic test.",
       "tags": [
         "security",
         "web"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/CAPTCHA",
@@ -1777,11 +1777,11 @@
     {
       "id": "tec-0086",
       "truths": [
-        "A cross compiler is a compiler capable of creating executable code for a platform other than the one on which the compiler is running.",
+        "Cross compilers run on one host architecture while emitting executable binaries targeted at a completely different platform.",
         "Hashing is a one-directional mathematical operation which is quick to calculate, yet hard to reverse."
       ],
-      "lie": "A software firewall physically extinguishes lithium battery fires inside desktop PCs.",
-      "explanation": "A firewall filters incoming and outgoing network traffic against security policy rules.",
+      "lie": "A network firewall alone prevents malware infection even if you download and open an infected email attachment.",
+      "explanation": "A firewall filters network traffic according to port, IP, and policy rules; it cannot stop you from knowingly running malicious code inside an opened attachment.",
       "tags": [
         "security",
         "networking"
@@ -1799,16 +1799,16 @@
     {
       "id": "tec-0087",
       "truths": [
-        "Go has a simple syntax similar to C++, as well as garbage collection, structural typing, CSP-style concurrency, and a broad standard library.",
+        "Go uses a C-like syntax paired with garbage collection, structural typing, and CSP-style concurrency.",
         "The most common type of compiler-compiler is called a parser generator."
       ],
-      "lie": "Virtual memory uses solid magnetic floppy disks strictly to boost CPU clock frequencies.",
-      "explanation": "Virtual memory maps program addresses across RAM and secondary storage to isolate processes and extend usable address space.",
+      "lie": "Virtual memory permanently doubles the physical gigabytes of RAM chips installed on a motherboard.",
+      "explanation": "Virtual memory maps program addresses across RAM and secondary storage to isolate processes and extend usable address space; it does not add physical RAM chips.",
       "tags": [
         "software",
         "architecture"
       ],
-      "difficulty": "medium",
+      "difficulty": "easy",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Virtual_memory",
@@ -1824,8 +1824,8 @@
         "Rust is a general-purpose programming language that emphasizes performance, type safety, concurrency, and memory safety.",
         "Swift compiles to machine code and uses an LLVM-based compiler."
       ],
-      "lie": "NVMe solid-state drives communicate through legacy slow serial printer cables.",
-      "explanation": "NVMe connects flash storage directly over high-speed PCI Express lanes for low latency and high throughput.",
+      "lie": "NVMe solid-state drives communicate over the older SATA storage bus designed originally for spinning hard drives.",
+      "explanation": "NVMe communicates directly over high-speed PCI Express lanes rather than the legacy SATA interface, unlocking far higher throughput and lower latency.",
       "tags": [
         "hardware",
         "storage"
@@ -1846,13 +1846,13 @@
         "Zig is a general-purpose system programming language that emphasizes performance, simplicity and metaprogramming.",
         "In cryptography, encryption is the process of transforming information in a way that, ideally, only authorized parties can decode."
       ],
-      "lie": "Li-Fi transmits high-speed wireless data using low-frequency underground seismic waves.",
-      "explanation": "Li-Fi uses rapid modulation of visible or infrared LED light to transmit wireless data.",
+      "lie": "Li-Fi penetrates thick concrete walls more easily than standard 2.4 GHz Wi-Fi radio signals.",
+      "explanation": "Li-Fi transmits data by modulating visible or infrared LED light, which cannot pass through opaque walls—unlike Wi-Fi radio waves.",
       "tags": [
         "wireless",
         "optics"
       ],
-      "difficulty": "medium",
+      "difficulty": "easy",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Li-Fi",
@@ -1868,8 +1868,8 @@
         "Physical security involves deterring attackers from accessing a facility, resource, or information stored on physical media.",
         "Proton Mail is an end-to-end encrypted email hosting service."
       ],
-      "lie": "RFID tags always require bulky AA alkaline batteries to respond to readers.",
-      "explanation": "Passive RFID tags harvest operating power directly from the reader's electromagnetic signal without an internal battery.",
+      "lie": "Every RFID tag requires an internal battery to power its radio chip and answer a nearby reader.",
+      "explanation": "Passive RFID tags contain no battery; they harvest operating energy directly from the reader's electromagnetic field.",
       "tags": [
         "hardware",
         "wireless"
@@ -1888,10 +1888,10 @@
       "id": "tec-0091",
       "truths": [
         "Limbo is a programming language for writing distributed systems and is the language used to write applications for the Inferno operating system.",
-        "Fiber to the x infrastructure has been expanded rapidly in recent years."
+        "Fiber-to-the-home networks deliver broadband straight to residences using optical fiber instead of copper telephone lines."
       ],
-      "lie": "Emoji characters originated inside early IBM punched cards during the 1960s.",
-      "explanation": "Modern emoji emerged in Japan in the late 1990s on mobile carriers before entering the Unicode Standard.",
+      "lie": "Apple invented the first emoji icon set exclusively for the original iPhone release in 2007.",
+      "explanation": "Emoji originated on Japanese mobile phones in the late 1990s (notably SoftBank and NTT DoCoMo sets) nearly a decade before the first iPhone launched.",
       "tags": [
         "encoding",
         "history"
@@ -1901,7 +1901,7 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Emoji",
         "https://en.wikipedia.org/wiki/Limbo_(programming_language)",
-        "https://en.wikipedia.org/wiki/Telecommunications_in_China"
+        "https://en.wikipedia.org/wiki/Fiber_to_the_x"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1910,10 +1910,10 @@
       "id": "tec-0092",
       "truths": [
         "D, also known as dlang, is a multi-paradigm system programming language created by Walter Bright at Digital Mars and released in 2001.",
-        "The specialists who follow this topic give the estimates for Q-Day to happen in the late 2020s or 2030s."
+        "In cybersecurity, \"Q-Day\" refers to the future point when quantum computers can break widely used public-key encryption."
       ],
-      "lie": "PDF documents can only display monochrome plain ASCII text without fonts or vector art.",
-      "explanation": "Portable Document Format encapsulates formatted text, embedded fonts, vector graphics, and raster images consistently.",
+      "lie": "PDF stands for \"Printable Data Form\" and was invented by Microsoft as part of Office 97.",
+      "explanation": "PDF stands for Portable Document Format and was developed by Adobe Systems in the early 1990s to preserve layouts across devices.",
       "tags": [
         "formats",
         "software"
@@ -1931,16 +1931,16 @@
     {
       "id": "tec-0093",
       "truths": [
-        "The strong cryptography algorithms have high security strength, for practical purposes usually defined as a number of bits in the key.",
+        "Strong cryptographic algorithms measure resistance to brute-force attacks in terms of effective key length in bits.",
         "Web frameworks provide a standard way to build and deploy web applications on the World Wide Web."
       ],
-      "lie": "ZIP archive compression permanently destroys text characters to halve document size.",
-      "explanation": "ZIP uses lossless compression (commonly DEFLATE) so extracted files match original bytes identically.",
+      "lie": "Password-protecting a ZIP file with legacy ZipCrypto hides all the filenames stored inside the archive.",
+      "explanation": "Standard ZIP encryption (including legacy ZipCrypto) encrypts file contents, but leaves filenames, sizes, and timestamps readable in the archive directory.",
       "tags": [
         "formats",
         "software"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/ZIP_(file_format)",
@@ -1954,9 +1954,9 @@
       "id": "tec-0094",
       "truths": [
         "BitLocker is a full volume encryption feature included with Microsoft Windows versions starting with Windows Vista.",
-        "Originally developed by Brad Cox and Tom Love in the early 1980s, it was selected by NeXT for its NeXTSTEP operating system."
+        "Brad Cox and Tom Love created Objective-C in the early 1980s, and NeXT later adopted it for NeXTSTEP."
       ],
-      "lie": "UTF-8 requires exactly four fixed bytes to store every single English ASCII letter.",
+      "lie": "UTF-8 uses a fixed four-byte encoding for every character, even basic English ASCII letters.",
       "explanation": "UTF-8 uses variable-width encoding: standard ASCII characters take just one byte, preserving full backward compatibility.",
       "tags": [
         "encoding",
@@ -1976,10 +1976,10 @@
       "id": "tec-0095",
       "truths": [
         "Cryptography, or cryptology, is the practice and study of techniques for secure communication in the presence of adversarial behavior.",
-        "The DBMS additionally encompasses the core facilities provided to administer the database."
+        "A database management system (DBMS) provides tools to organize, query, update, and administer structured records."
       ],
-      "lie": "The Apollo Guidance Computer filled an entire multi-story warehouse building.",
-      "explanation": "Engineered with silicon ICs, the Apollo Guidance Computer occupied roughly one cubic foot and weighed about 32 kg.",
+      "lie": "The Apollo Guidance Computer relied on magnetic hard-disk drives to store its flight software during Moon landings.",
+      "explanation": "Roughly one cubic foot in size, the Apollo Guidance Computer stored flight software in hand-woven copper core-rope ROM with no spinning hard drives.",
       "tags": [
         "computing-history",
         "hardware"
@@ -1997,11 +1997,11 @@
     {
       "id": "tec-0096",
       "truths": [
-        "Modula-2 is a structured, procedural programming language developed between 1977 and 1985/8 by Niklaus Wirth at ETH Zurich.",
+        "Modula-2 is a structured programming language developed in the late 1970s by Niklaus Wirth at ETH Zurich.",
         "As an alternative to the Web storage standard, IndexedDB can provide more storage capacity."
       ],
-      "lie": "CMOS image sensors consume far more standby power than older bulky CCD arrays.",
-      "explanation": "CMOS logic and sensors are prized precisely for low static power draw and dense chip integration.",
+      "lie": "CMOS image sensors consume significantly more power during operation than comparable CCD image sensors.",
+      "explanation": "CMOS sensors integrate processing on the chip and typically draw far less power than CCD sensors, which drove their dominance in smartphones and cameras.",
       "tags": [
         "hardware",
         "electronics"
@@ -2019,16 +2019,16 @@
     {
       "id": "tec-0097",
       "truths": [
-        "All of these problems could be easily solved on a sufficiently powerful quantum computer running Shor's algorithm or possibly alternatives.",
-        "The name Atom applies to a pair of related Web standards."
+        "Post-quantum cryptography develops encryption schemes resistant to attacks by future quantum computers running Shor's algorithm.",
+        "The Atom web standards provide XML-based syndication feeds and a publishing protocol similar to RSS."
       ],
-      "lie": "DisplayPort cables are restricted exclusively to analog VGA CRT monitors.",
-      "explanation": "DisplayPort is a high-bandwidth digital display interface carrying video, audio, and packetized data.",
+      "lie": "DisplayPort cables carry only digital video signals and cannot transmit multi-channel audio alongside them.",
+      "explanation": "DisplayPort carries high-bandwidth digital video, multi-channel digital audio, and optional packetized data such as USB over one cable.",
       "tags": [
         "hardware",
         "displays"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/DisplayPort",
@@ -2042,20 +2042,20 @@
       "id": "tec-0098",
       "truths": [
         "Nim is a general-purpose, multi-paradigm, statically typed, compiled, high-level system programming language.",
-        "Additionally, developers are enabled to build interoperable content on a cohesive platform."
+        "Created by Linus Torvalds in 2005, Git tracks source-code changes across distributed repositories without needing a central server."
       ],
-      "lie": "Operating system kernels run purely as optional web browser extensions.",
-      "explanation": "The kernel is the core privileged layer managing CPU scheduling, memory, hardware drivers, and system calls.",
+      "lie": "An operating system kernel runs inside ordinary user-mode memory with the same limited privileges as a web browser.",
+      "explanation": "The kernel runs in privileged kernel mode with direct control over CPU scheduling, memory management, and hardware—isolated from restricted user-mode apps.",
       "tags": [
         "software",
         "architecture"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Kernel_(operating_system)",
         "https://en.wikipedia.org/wiki/Nim_(programming_language)",
-        "https://en.wikipedia.org/wiki/Web_platform"
+        "https://en.wikipedia.org/wiki/Git"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -2063,11 +2063,11 @@
     {
       "id": "tec-0099",
       "truths": [
-        "As digital infrastructure becomes more embedded in everyday life, cybersecurity has emerged as a critical concern.",
-        "In general, a cyber environment consists of systems that can be connected, directly or indirectly, to networks."
+        "Cybersecurity commonly follows the CIA triad of confidentiality, integrity, and availability to guide system defenses.",
+        "ISO/IEC 27001 is an international standard outlining requirements for managing organizational information security."
       ],
-      "lie": "Blockchain ledgers automatically encrypt every transaction privately without public visibility.",
-      "explanation": "Public blockchains like Bitcoin store transparent transaction histories readable by anyone on the network.",
+      "lie": "Public blockchains like Bitcoin automatically encrypt every transaction so only the sender and receiver can read amounts.",
+      "explanation": "Bitcoin and similar public blockchains record transactions in cleartext on a public ledger readable by anyone, using pseudonymous wallet addresses rather than encryption.",
       "tags": [
         "security",
         "distributed"
@@ -2085,11 +2085,11 @@
     {
       "id": "tec-0100",
       "truths": [
-        "Software testing, also known as beta testing, is the act of checking whether software meets its intended objectives and satisfies expectations.",
+        "Software testing checks whether a program behaves as intended through levels ranging from unit tests to user beta tests.",
         "A digital signature is a mathematical scheme for verifying the authenticity of digital messages or documents."
       ],
-      "lie": "Cryptocurrency mining solves advanced medical protein-folding tasks in Bitcoin's core protocol.",
-      "explanation": "Bitcoin proof-of-work mining repeatedly hashes block headers (double SHA-256) to find values below a target threshold.",
+      "lie": "Bitcoin's proof-of-work mining adjusts automatically so new blocks are mined every ten seconds regardless of hardware.",
+      "explanation": "Bitcoin adjusts mining difficulty roughly every two weeks to target an average block interval of 10 minutes—not 10 seconds.",
       "tags": [
         "security",
         "distributed"

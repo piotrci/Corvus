@@ -30,6 +30,11 @@ import re
 import sys
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+from quality_guards import check_statement_quality  # noqa: E402
+
 CAT_ID_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 PREFIX_RE = re.compile(r"^[a-z]{2,5}$")
 PUZZLE_ID_RE = re.compile(r"^([a-z]{2,5})-([0-9]{4,})$")
@@ -222,11 +227,18 @@ def validate_repo(
                         warnings.append(f"{plabel} ({pid}): truth repeats statement from '{global_truths[tn]}'")
                     else:
                         global_truths[tn] = pid
-                    if len(t.strip()) > MAX_RECOMMENDED_STATEMENT_LEN:
+                    if len(t.strip()) > MAX_RECOMMENDED_STATEMENT_LEN and status != "retired":
                         warnings.append(
                             f"{plabel} ({pid}): truth is {len(t.strip())} chars "
                             f"(recommended <= {MAX_RECOMMENDED_STATEMENT_LEN} for timed play)"
                         )
+                    if status != "retired":
+                        for iss in check_statement_quality(t, is_prose_source=False, check_meta=True):
+                            msg = f"{plabel} ({pid}): truth [{iss.code}] {iss.message}"
+                            if iss.severity == "error":
+                                errors.append(msg)
+                            else:
+                                warnings.append(msg)
 
             lie = p.get("lie")
             if not isinstance(lie, str) or len(lie.strip()) < 5:
@@ -252,11 +264,18 @@ def validate_repo(
                                 )
                                 break
                         lie_tokens.append((pid, ltoks))
-                if len(lie.strip()) > MAX_RECOMMENDED_STATEMENT_LEN:
+                if len(lie.strip()) > MAX_RECOMMENDED_STATEMENT_LEN and status != "retired":
                     warnings.append(
                         f"{plabel} ({pid}): lie is {len(lie.strip())} chars "
                         f"(recommended <= {MAX_RECOMMENDED_STATEMENT_LEN} for timed play)"
                     )
+                if status != "retired":
+                    for iss in check_statement_quality(lie, is_prose_source=False, check_meta=True):
+                        msg = f"{plabel} ({pid}): lie [{iss.code}] {iss.message}"
+                        if iss.severity == "error":
+                            errors.append(msg)
+                        else:
+                            warnings.append(msg)
 
             exp = p.get("explanation")
             if not isinstance(exp, str) or len(exp.strip()) < 5:

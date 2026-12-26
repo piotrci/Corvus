@@ -21,7 +21,7 @@
       "id": "pop-0002",
       "truths": [
         "\"Minecraft\" is the best-selling video game of all time.",
-        "Michael Jackson’s \"Thriller\" is the best-selling album of all time."
+        "Michael Jackson’s \"Thriller\" won eight Grammy Awards in a single night in 1984."
       ],
       "lie": "Walt Disney personally drew the very first Mickey Mouse cartoon all by himself.",
       "explanation": "Animator Ub Iwerks designed and drew nearly all of the first Mickey Mouse cartoon, \"Plane Crazy,\" while Walt provided the voice and direction.",
@@ -200,7 +200,7 @@
     {
       "id": "pop-0014",
       "truths": [
-        "\"Casablanca\" (1942) won Best Picture at the 16th Academy Awards.",
+        "\"Casablanca\" (1942) starred Humphrey Bogart as cynical nightclub owner Rick Blaine.",
         "The \"Super Mario Bros.\" theme was composed by Koji Kondo."
       ],
       "lie": "Charlie Chaplin won an Academy Award for Best Actor for \"Modern Times.\"",
@@ -831,16 +831,16 @@
     {
       "id": "pop-0043",
       "truths": [
-        "The Oscars are widely considered to be the most prestigious awards in the film industry, predominantly centered around films produced in Hollywood.",
-        "The script is based on a play Bong wrote in 2013."
+        "The Academy Awards, known as the Oscars, have been presented annually in Hollywood since 1929.",
+        "Bong Joon-ho drew on his own tutoring work in Seoul to craft the 2019 dark comedy \"Parasite.\""
       ],
-      "lie": "Casablanca premiered in 1972 as a silent black-and-white European documentary.",
-      "explanation": "Casablanca is a 1942 Hollywood romantic drama starring Humphrey Bogart and Ingrid Bergman.",
+      "lie": "Humphrey Bogart tells the pianist \"Play it again, Sam\" in \"Casablanca\" (1942).",
+      "explanation": "That exact line is never spoken in \"Casablanca\"; Bogart says \"Play it, Sam. Play 'As Time Goes By,'\" while Ingrid Bergman says \"Play it once, Sam.\"",
       "tags": [
         "cinema",
         "classics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Casablanca_(film)",
@@ -853,8 +853,8 @@
     {
       "id": "pop-0044",
       "truths": [
-        "The screenplay, written by Joseph Stefano, is based on the 1959 novel by Robert Bloch.",
-        "Bushnell and Atari co-founder Ted Dabney were so surprised by the quality of Alcorn's work that they decided to manufacture the game."
+        "Joseph Stefano wrote the screenplay for Alfred Hitchcock's \"Psycho\" (1960) from Robert Bloch's novel.",
+        "Atari engineer Allan Alcorn built the original 1972 \"Pong\" arcade machine as a training exercise."
       ],
       "lie": "Citizen Kane won nine Academy Awards including Best Picture at the 1942 Oscars.",
       "explanation": "Despite nine nominations, Citizen Kane won only one Oscar—Best Original Screenplay for Welles and Mankiewicz.",
@@ -876,7 +876,7 @@
       "id": "pop-0045",
       "truths": [
         "Citizen Kane is a 1941 American drama film directed, produced by, and starring Orson Welles, who co-wrote the screenplay with Herman J. Mankiewicz.",
-        "Star Wars is one of the highest-grossing media franchises of all time and has a large following."
+        "\"Star Wars\" debuted in theaters in May 1977 and grew into one of history's highest-grossing franchises."
       ],
       "lie": "Alfred Hitchcock won five competitive Best Director Academy Awards during his career.",
       "explanation": "Surprisingly, Alfred Hitchcock never won a competitive Academy Award for Best Director despite five nominations.",
@@ -897,20 +897,21 @@
     {
       "id": "pop-0046",
       "truths": [
-        "Rooted in skiffle, beat and 1950s rock 'n' roll, their sound incorporated elements of classical music and traditional pop in innovative ways.",
-        "Spielberg was born in Cincinnati, Ohio and grew up in Phoenix, Arizona."
+        "The Beatles blended skiffle, beat, and 1950s rock 'n' roll into a globally influential pop sound.",
+        "The 1962 spy thriller \"Dr. No\" introduced Sean Connery as British secret agent James Bond."
       ],
-      "lie": "Stanley Kubrick directed Jurassic Park and E.T. the Extra-Terrestrial.",
-      "explanation": "Steven Spielberg directed both Jurassic Park (1993) and E.T. (1982); Kubrick directed 2001 and The Shining.",
+      "lie": "Steven Spielberg won his first Best Director Oscar for \"Saving Private Ryan\" (1998).",
+      "explanation": "Spielberg won his first Best Director Oscar for \"Schindler's List\" (1993) at the 1994 ceremony; \"Saving Private Ryan\" brought his second in 1999.",
       "tags": [
         "cinema",
         "directors"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Steven_Spielberg",
-        "https://en.wikipedia.org/wiki/The_Beatles"
+        "https://en.wikipedia.org/wiki/The_Beatles",
+        "https://en.wikipedia.org/wiki/Dr._No_(film)"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -918,16 +919,16 @@
     {
       "id": "pop-0047",
       "truths": [
-        "Once a horizontal line of the playfield is filled with blocks, the line disappears, granting points and clearing space.",
-        "Murray Hamilton plays the town's mayor, and Lorraine Gary portrays Brody's wife."
+        "In \"Tetris,\" completing a full horizontal row of falling blocks clears the line and grants points.",
+        "Steven Spielberg's 1975 thriller \"Jaws\" featured Roy Scheider as Amity Island police chief Martin Brody."
       ],
-      "lie": "The Godfather was directed by Martin Scorsese and starred Jack Nicholson as Vito Corleone.",
-      "explanation": "Francis Ford Coppola directed The Godfather (1972), starring Marlon Brando as Vito Corleone.",
+      "lie": "Robert De Niro won Best Supporting Actor for playing Vito Corleone in the original 1972 \"The Godfather.\"",
+      "explanation": "Marlon Brando won Best Actor for Vito Corleone in 1972; De Niro won Best Supporting Actor for playing a younger Vito in \"The Godfather Part II\" (1974).",
       "tags": [
         "cinema",
         "classics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Godfather",
@@ -940,16 +941,16 @@
     {
       "id": "pop-0048",
       "truths": [
-        "The screenplay is based on Everybody Comes to Rick's, an unproduced stage play by Murray Burnett and Joan Alison.",
-        "Various studios have developed spin-offs in genres such as edutainment, puzzle, racing, and rhythm."
+        "The script of \"Casablanca\" (1942) adapted an unproduced stage play titled \"Everybody Comes to Rick's.\"",
+        "Nintendo's 1981 arcade hit \"Donkey Kong\" introduced both the giant ape and a carpenter later named Mario."
       ],
-      "lie": "Quentin Tarantino shot Pulp Fiction as a live-action silent musical starring Gene Kelly.",
-      "explanation": "Pulp Fiction (1994) is a nonlinear crime drama famous for its dialogue, soundtrack, and ensemble cast.",
+      "lie": "The glowing briefcase in \"Pulp Fiction\" (1994) is visibly opened on screen to reveal stolen diamonds.",
+      "explanation": "Quentin Tarantino never reveals the briefcase's contents on screen; the amber glow came from hidden lightbulbs rigged inside the prop.",
       "tags": [
         "cinema",
         "90s"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Pulp_Fiction",
@@ -962,16 +963,16 @@
     {
       "id": "pop-0049",
       "truths": [
-        "Filming took place in California and Hawaii from August to November 1992, followed by post-production through May 1993.",
+        "Principal photography for \"Jurassic Park\" (1993) took place primarily on the Hawaiian island of Kauai and in California.",
         "Having sold over 425 million copies worldwide, Minecraft is the best-selling video game of all time."
       ],
-      "lie": "The Matrix introduced bullet time photography in 1979 as a Star Wars prequel.",
-      "explanation": "The Wachowskis released The Matrix in 1999, revolutionizing action cinema with bullet-time visual effects.",
+      "lie": "Will Smith turned down the role of Neo in \"The Matrix\" (1999) so he could star in \"Men in Black.\"",
+      "explanation": "\"Men in Black\" had already hit theaters in 1997; Smith actually passed on \"The Matrix\" to star in the 1999 sci-fi Western \"Wild Wild West.\"",
       "tags": [
         "cinema",
         "sci-fi"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Matrix",
@@ -987,13 +988,13 @@
         "The player controls Pac-Man, who must eat all the dots inside an enclosed maze while avoiding four colored ghosts.",
         "The recorded history of chess dates back to the emergence of chaturanga in 7th-century India."
       ],
-      "lie": "Blade Runner was directed by George Lucas and premiered exclusively on VHS in 1995.",
-      "explanation": "Ridley Scott directed Blade Runner (1982), starring Harrison Ford in a dystopian sci-fi noir.",
+      "lie": "Ridley Scott's original 1982 theatrical cut of \"Blade Runner\" omitted Harrison Ford's voice-over narration.",
+      "explanation": "The 1982 theatrical release included Ford's noir voice-over narration; Scott only removed it in the 1992 Director's Cut and 2007 Final Cut.",
       "tags": [
         "cinema",
         "sci-fi"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Blade_Runner",
@@ -1006,11 +1007,11 @@
     {
       "id": "pop-0051",
       "truths": [
-        "The screenplay is credited to Noel Langley, Florence Ryerson, and Edgar Allan Woolf, but includes contributions from other writers.",
-        "The narrative is related through letters, diary entries, and newspaper articles."
+        "Noel Langley, Florence Ryerson, and Edgar Allan Woolf received screenwriting credit for \"The Wizard of Oz\" (1939).",
+        "Bram Stoker's 1897 novel \"Dracula\" opens with solicitor Jonathan Harker traveling to Transylvania."
       ],
-      "lie": "Alien (1979) starred Arnold Schwarzenegger as the lone surviving pilot of the Nostromo.",
-      "explanation": "Sigourney Weaver starred as Ellen Ripley, the iconic survivor of Ridley Scott's Alien.",
+      "lie": "James Cameron directed both the original \"Alien\" (1979) and its 1986 sequel \"Aliens.\"",
+      "explanation": "Ridley Scott directed the 1979 sci-fi horror original \"Alien,\" while James Cameron stepped in to direct the action-heavy sequel \"Aliens.\"",
       "tags": [
         "cinema",
         "sci-fi"
@@ -1029,7 +1030,7 @@
       "id": "pop-0052",
       "truths": [
         "Beethoven is widely revered as one of the greatest composers of all time, and his compositions are among the most frequently performed in the world.",
-        "Money can also be gained or lost through Chance and Community Chest cards and tax squares."
+        "In the board game \"Monopoly,\" Chance and Community Chest cards can grant bonuses or impose fines."
       ],
       "lie": "Spirited Away became the first non-English animated feature to win the Best Picture Oscar.",
       "explanation": "Spirited Away won Best Animated Feature (2003), not Best Picture; Parasite later became the first non-English Best Picture winner.",
@@ -1050,16 +1051,16 @@
     {
       "id": "pop-0053",
       "truths": [
-        "The Summer and Winter Olympics are each held every four years, and themselves occur two years apart within the four-year Olympiad.",
-        "The duo began directing separately in the 2020s."
+        "Since 1994, the Summer and Winter Olympic Games have alternated every two years on separate four-year cycles.",
+        "Brothers Joel and Ethan Coen jointly wrote and directed classics like \"Fargo\" (1996) before directing solo projects."
       ],
-      "lie": "Studio Ghibli was founded in Paris by Walt Disney in the late 1930s.",
-      "explanation": "Hayao Miyazaki, Isao Takahata, and Toshio Suzuki founded Studio Ghibli in Tokyo in 1985.",
+      "lie": "Studio Ghibli released \"Nausicaä of the Valley of the Wind\" (1984) as its first official theatrical film.",
+      "explanation": "Topcraft animated \"Nausicaä\" in 1984 before Studio Ghibli existed; Ghibli was founded in 1985 and debuted with \"Castle in the Sky\" (1986).",
       "tags": [
         "animation",
         "japan"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Studio_Ghibli",
@@ -1072,8 +1073,8 @@
     {
       "id": "pop-0054",
       "truths": [
-        "All but one are set in the Victorian or Edwardian eras between 1880 and 1914.",
-        "Born into an upper-middle-class family in Zundert, Van Gogh drew as a child and was serious, quiet and thoughtful."
+        "Arthur Conan Doyle published 56 Sherlock Holmes short stories alongside four full-length novels.",
+        "Born into an upper-middle-class family in Zundert, Vincent van Gogh began painting seriously only in his late twenties."
       ],
       "lie": "Shrek lost the inaugural Academy Award for Best Animated Feature to Finding Nemo.",
       "explanation": "Shrek won the very first Best Animated Feature Oscar in 2002; Finding Nemo won two years later in 2004.",
@@ -1094,16 +1095,16 @@
     {
       "id": "pop-0055",
       "truths": [
-        "Set in Middle-earth, the epic began as a sequel to Tolkien's 1937 children's book The Hobbit but eventually developed into a much larger work.",
-        "The advent of film as an artistic medium is not clearly defined."
+        "J. R. R. Tolkien began \"The Lord of the Rings\" as a sequel to his 1937 novel \"The Hobbit.\"",
+        "In 1895, France's Lumière brothers held a pioneering paid public screening of projected motion pictures."
       ],
-      "lie": "Back to the Future used a modified vintage tractor as its iconic time machine.",
-      "explanation": "Doc Brown converted a stainless-steel DeLorean DMC-12 sports car into the time machine.",
+      "lie": "The \"Back to the Future\" (1985) time machine was scripted as a DeLorean car starting with the earliest draft.",
+      "explanation": "Early screenplay drafts made the time machine a converted refrigerator; Robert Zemeckis switched it to a DeLorean DMC-12 partly to keep kids from climbing into fridges.",
       "tags": [
         "cinema",
         "80s"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/DeLorean_time_machine",
@@ -1116,16 +1117,16 @@
     {
       "id": "pop-0056",
       "truths": [
-        "At the age of five he was already competent on keyboard and violin, had begun to compose, and had performed before European royalty.",
+        "By age five, Wolfgang Amadeus Mozart was already performing on keyboard and violin before European royalty.",
         "The Mona Lisa is a half-length portrait painting by the Italian artist Leonardo da Vinci."
       ],
-      "lie": "Seven Samurai was directed by Akira Kurosawa in 1998 using computer-generated warriors.",
-      "explanation": "Kurosawa released Seven Samurai in 1954 as a landmark black-and-white Japanese epic.",
+      "lie": "Akira Kurosawa's \"Seven Samurai\" (1954) won the Best Foreign Language Film Oscar in 1955.",
+      "explanation": "The Honorary Foreign Language Film Oscar that year went to Teinosuke Kinugasa's \"Gate of Hell\"; \"Seven Samurai\" earned only two technical nominations and zero wins.",
       "tags": [
         "cinema",
         "classics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Seven_Samurai",
@@ -1138,16 +1139,16 @@
     {
       "id": "pop-0057",
       "truths": [
-        "The Dark Side of the Moon explores themes such as conflict, greed, time, death, and mental illness.",
-        "The trophy depicts a gilded gramophone, and the original idea was to call them the \"Gramophone Awards\"."
+        "Pink Floyd's 1973 album \"The Dark Side of the Moon\" explores themes of greed, time, death, and mental illness.",
+        "The Grammy Award statuette depicts a gilded gramophone, inspiring the trophy's original working name."
       ],
-      "lie": "The Lord of the Rings trilogy was filmed separately across fifteen different European countries.",
-      "explanation": "Peter Jackson shot all three films simultaneously across New Zealand.",
+      "lie": "Peter Jackson filmed \"The Lord of the Rings\" trilogy sequentially, releasing one movie before shooting the next.",
+      "explanation": "All three films were shot simultaneously in New Zealand during a single 438-day principal photography schedule before post-production staggered their releases.",
       "tags": [
         "cinema",
         "fantasy"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)",
@@ -1160,16 +1161,16 @@
     {
       "id": "pop-0058",
       "truths": [
-        "Paul McCartney appears as the first credited featured artist on a Jackson album.",
+        "Paul McCartney duets with Michael Jackson on \"The Girl Is Mine\" from the 1982 album \"Thriller.\"",
         "The Starry Night is an oil-on-canvas painting by the Dutch Post-Impressionist painter Vincent van Gogh."
       ],
-      "lie": "Akira (1988) was created as a stop-motion claymation children's musical from Norway.",
-      "explanation": "Katsuhiro Otomo directed Akira as a groundbreaking cyberpunk Japanese anime feature.",
+      "lie": "Katsuhiro Otomo's 1988 cyberpunk anime \"Akira\" was produced by Hayao Miyazaki's Studio Ghibli.",
+      "explanation": "Tokyo Movie Shinsha (TMS Entertainment) produced \"Akira\" for a multi-company consortium called the Akira Committee, not Studio Ghibli.",
       "tags": [
         "animation",
         "japan"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Akira_(1988_film)",
@@ -1182,16 +1183,16 @@
     {
       "id": "pop-0059",
       "truths": [
-        "Abbey Road is the eleventh studio album by the English rock band the Beatles, released on 26 September 1969 by Apple Records.",
+        "Abbey Road is the eleventh studio album by the English rock band the Beatles, issued on 26 September 1969 by Apple Records.",
         "Princess Mononoke is a 1997 Japanese animated epic historical fantasy film written and directed by Hayao Miyazaki."
       ],
-      "lie": "The original Star Wars opening crawl scrolls vertically downward in bright neon green.",
-      "explanation": "The iconic Star Wars crawl recedes diagonally away in bold yellow typography across space.",
+      "lie": "The original 1977 theatrical release of \"Star Wars\" included \"Episode IV: A New Hope\" in its opening crawl.",
+      "explanation": "George Lucas added the \"Episode IV: A New Hope\" subtitle only for the 1981 theatrical re-release after \"The Empire Strikes Back\" debuted as Episode V.",
       "tags": [
         "cinema",
         "star-wars"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Star_Wars_opening_crawl",
@@ -1205,15 +1206,15 @@
       "id": "pop-0060",
       "truths": [
         "Blade Runner is a 1982 science fiction film directed by Ridley Scott from a screenplay by Hampton Fancher and David Peoples.",
-        "Along with his friends and family, Elliott must find a way to help E.T. find his way home."
+        "In Steven Spielberg's \"E.T. the Extra-Terrestrial,\" a young Drew Barrymore plays Elliott's sister Gertie."
       ],
-      "lie": "The Beatles released Abbey Road as their very first studio debut album in 1962.",
-      "explanation": "Abbey Road (1969) was the final album recorded by The Beatles; Please Please Me was their 1963 debut.",
+      "lie": "\"Abbey Road\" (1969) was the final studio album released by The Beatles before their breakup.",
+      "explanation": "While \"Abbey Road\" was the last album the band recorded together, \"Let It Be\" was released later in May 1970—after Paul McCartney announced the split.",
       "tags": [
         "music",
         "beatles"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Abbey_Road",
@@ -1251,13 +1252,13 @@
         "Masayuki Uemura, a Nintendo engineer, designed the 16-bit SNES in response to the introduction of the Genesis and NEC's TurboGrafx-16.",
         "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis."
       ],
-      "lie": "Pink Floyd's The Dark Side of the Moon spent only two weeks on the Billboard 200 chart.",
-      "explanation": "The Dark Side of the Moon remained on the Billboard 200 for over 900 cumulative weeks, one of the longest runs ever.",
+      "lie": "Pink Floyd's \"The Dark Side of the Moon\" (1973) held number one on the Billboard 200 for fifteen consecutive weeks.",
+      "explanation": "Despite logging roughly a thousand total weeks on the Billboard 200, \"The Dark Side of the Moon\" spent just one single week at number one in April 1973.",
       "tags": [
         "music",
         "rock"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
@@ -1271,15 +1272,15 @@
       "id": "pop-0063",
       "truths": [
         "Influential in world cinema, Seven Samurai is considered to be one of the greatest films ever made.",
-        "Paramount Pictures obtained the rights to the novel for $80,000, before it gained popularity."
+        "Paramount Pictures paid $80,000 for the screen rights to Mario Puzo's novel \"The Godfather\" before it became a bestseller."
       ],
-      "lie": "Bob Dylan won the Nobel Prize in Chemistry in 2016 for songwriting experiments.",
-      "explanation": "Bob Dylan won the 2016 Nobel Prize in Literature for creating poetic expressions within the American song tradition.",
+      "lie": "Bob Dylan personally attended the December 2016 Stockholm ceremony to accept his Nobel Prize in Literature.",
+      "explanation": "Dylan skipped the December ceremony citing prior commitments, receiving his Nobel medal and diploma privately in Stockholm in April 2017.",
       "tags": [
         "music",
         "awards"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Bob_Dylan",
@@ -1314,16 +1315,16 @@
     {
       "id": "pop-0065",
       "truths": [
-        "Seeking to modernize the serial films of the early 20th century, he developed the idea further with Kaufman, who suggested the Ark as the film's goal.",
+        "Seeking to modernize early 20th-century film serials, George Lucas conceived Raiders of the Lost Ark with Philip Kaufman.",
         "Tool is an American rock band formed in Los Angeles in 1990."
       ],
-      "lie": "Miles Davis played lead electric bagpipes on the landmark jazz album Kind of Blue.",
-      "explanation": "Miles Davis was a pioneering jazz trumpeter and bandleader on Kind of Blue (1959).",
+      "lie": "Miles Davis's 1959 jazz landmark \"Kind of Blue\" featured John Coltrane on tenor sax and Charlie Parker on alto.",
+      "explanation": "Charlie Parker had died in 1955; Julian \"Cannonball\" Adderley played alto saxophone alongside Coltrane on \"Kind of Blue.\"",
       "tags": [
         "music",
         "jazz"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Kind_of_Blue",
@@ -1337,15 +1338,15 @@
       "id": "pop-0066",
       "truths": [
         "Pulp Fiction is a 1994 American crime film written and directed by Quentin Tarantino from a story he conceived with Roger Avary.",
-        "At the time of the music video, the boys were 16, 14 and 11 years old."
+        "Pop-rock trio Hanson broke out internationally with \"MMMBop\" in 1997 when drummer Zac was 11."
       ],
-      "lie": "David Bowie invented the disco genre in Nashville during the 1940s.",
-      "explanation": "Bowie rose to fame in London in the late 1960s and 1970s through glam rock personas like Ziggy Stardust.",
+      "lie": "David Bowie kept touring onstage in his Ziggy Stardust persona until retiring the character in 1979.",
+      "explanation": "Bowie dramatically retired Ziggy Stardust at London's Hammersmith Odeon in July 1973, barely a year after the album debuted.",
       "tags": [
         "music",
         "rock"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/David_Bowie",
@@ -1358,16 +1359,16 @@
     {
       "id": "pop-0067",
       "truths": [
-        "The studio's work is highly acclaimed by both critics and audiences and has been recognized with numerous awards.",
+        "Studio Ghibli's films feature hand-drawn animation and frequent musical scores by composer Joe Hisaishi.",
         "Nintendo Research & Development 1, under Gunpei Yokoi and Satoru Okada, designed the Game Boy."
       ],
-      "lie": "Nirvana's Nevermind debuted with a photo of a calm snow-covered forest on its cover.",
-      "explanation": "Nevermind (1991) features an iconic underwater photograph of a baby swimming toward a dollar bill.",
+      "lie": "Nirvana's 1991 \"Nevermind\" single \"Smells Like Teen Spirit\" reached number one on the U.S. Billboard Hot 100.",
+      "explanation": "Although the \"Nevermind\" album topped the Billboard 200, \"Smells Like Teen Spirit\" peaked at number 6 on the Hot 100 in January 1992.",
       "tags": [
         "music",
         "90s"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Nevermind",
@@ -1383,13 +1384,13 @@
         "Finding Nemo is a 2003 American animated comedy-drama film directed by Andrew Stanton, who co-wrote it with Bob Peterson and David Reynolds.",
         "Rock of Ages: The Band in Concert is a live album by the Band, released in 1972."
       ],
-      "lie": "Daft Punk performed bare-faced in acoustic country bluegrass outfits throughout their career.",
-      "explanation": "The French electronic duo famously concealed their identities in sleek futuristic robot helmets.",
+      "lie": "French electronic duo Daft Punk wore their signature robot helmets onstage starting with their 1997 debut \"Homework.\"",
+      "explanation": "During the \"Homework\" era they wore bags or Halloween masks; the iconic robot helmets debuted during their \"Discovery\" era in 2001.",
       "tags": [
         "music",
         "electronic"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Daft_Punk",
@@ -1402,11 +1403,11 @@
     {
       "id": "pop-0069",
       "truths": [
-        "The main series of controllers utilized by the PlayStation series is the DualShock, a line of vibration-feedback gamepads.",
+        "Sony introduced vibration-feedback DualShock controllers for the original PlayStation console line.",
         "The 29th Academy Awards were held on March 27, 1957, to honor the films of 1956."
       ],
-      "lie": "Led Zeppelin took their band name from a gentle lullaby written by Mozart.",
-      "explanation": "The name came from Keith Moon's joke that a supergroup would go down like a lead balloon.",
+      "lie": "Led Zeppelin officially printed \"Led Zeppelin IV\" as the title on the cover and spine of their 1971 album.",
+      "explanation": "The 1971 record carries no band name, title, or catalog number anywhere on its outer sleeve; \"Led Zeppelin IV\" is an informal nickname.",
       "tags": [
         "music",
         "rock"
@@ -1427,13 +1428,13 @@
         "Alien is a 1979 science fiction horror film directed by Ridley Scott and written by Dan O'Bannon, based on a story by O'Bannon and Ronald Shusett.",
         "Creed is an American rock band formed in Tallahassee, Florida, in 1994."
       ],
-      "lie": "Antonio Vivaldi composed The Four Seasons in New York City during the Jazz Age.",
-      "explanation": "Vivaldi wrote The Four Seasons violin concertos in Baroque Italy around 1720.",
+      "lie": "Antonio Vivaldi originally scored \"The Four Seasons\" as a single four-movement orchestral symphony.",
+      "explanation": "Published around 1725, \"The Four Seasons\" is a group of four distinct violin concertos for solo violin and string ensemble, not a symphony.",
       "tags": [
         "music",
         "classical"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
@@ -1446,16 +1447,16 @@
     {
       "id": "pop-0071",
       "truths": [
-        "The Best Picture category is traditionally the final award of the night and is widely considered the most prestigious honor of the ceremony.",
+        "The Oscars traditionally present Best Picture as the final and most prestigious award of the ceremony.",
         "Sublime is an American rock band from Long Beach, California."
       ],
-      "lie": "Tchaikovsky wrote The Nutcracker ballet exclusively as a silent trombone solo.",
-      "explanation": "The Nutcracker is a celebrated orchestral ballet featuring iconic passages like the Dance of the Sugar Plum Fairy.",
+      "lie": "Pyotr Ilyich Tchaikovsky's \"The Nutcracker\" ballet was an instant critical triumph at its 1892 St. Petersburg premiere.",
+      "explanation": "Early critics panned the ballet's plotless structure and prominent use of child dancers; it became a holiday staple only decades later.",
       "tags": [
         "music",
         "classical"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Nutcracker",
@@ -1471,13 +1472,13 @@
         "2001: A Space Odyssey is a 1968 epic science fiction film produced and directed by Stanley Kubrick, who co-wrote the screenplay with Arthur C. Clarke.",
         "Chicago is an American rock band formed in Chicago, Illinois, in 1967."
       ],
-      "lie": "Johann Sebastian Bach composed his Brandenburg Concertos for amplified electric guitars.",
-      "explanation": "Bach composed the six Brandenburg Concertos in the early 1720s for Baroque chamber ensembles.",
+      "lie": "Johann Sebastian Bach composed twelve Brandenburg Concertos, one dedicated to each month of the year.",
+      "explanation": "Bach wrote six Brandenburg Concertos (BWV 1046–1051), compiling them in 1721 as a presentation manuscript for the Margrave of Brandenburg.",
       "tags": [
         "music",
         "classical"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Brandenburg_Concertos",
@@ -1491,15 +1492,15 @@
       "id": "pop-0073",
       "truths": [
         "Fargo is a 1996 crime comedy film written, directed, produced and edited by Joel and Ethan Coen.",
-        "The ceremony was scheduled after its usual late-February date to avoid conflicting with the 2010 Winter Olympics."
+        "The 82nd Academy Awards shifted to March 2010 to avoid conflicting with that year's Winter Olympics."
       ],
-      "lie": "Nintendo originally launched in 1983 solely to manufacture home microwave ovens.",
-      "explanation": "Nintendo was founded in Kyoto in 1889 producing handmade hanafuda playing cards.",
+      "lie": "Nintendo's very first home video game console was the 1983 Famicom, known abroad as the NES.",
+      "explanation": "Six years before the Famicom launched, Nintendo entered the home console market in Japan with the Color TV-Game series starting in 1977.",
       "tags": [
         "games",
         "nintendo"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Nintendo",
@@ -1512,8 +1513,8 @@
     {
       "id": "pop-0074",
       "truths": [
-        "The sequel to 2002's The Lord of the Rings: The Two Towers, the film is the final instalment in the Lord of the Rings trilogy.",
-        "Heart is an American rock band formed in 1974 in the Pacific Northwest."
+        "Peter Jackson's \"The Return of the King\" (2003) won all eleven Academy Awards for which it was nominated.",
+        "Rock band Heart achieved stardom in the 1970s led by sisters Ann and Nancy Wilson."
       ],
       "lie": "The Legend of Zelda's green-clad playable hero is officially named Zelda.",
       "explanation": "The protagonist is Link; Princess Zelda is the royal character whose name gives the series its title.",
@@ -1534,7 +1535,7 @@
     {
       "id": "pop-0075",
       "truths": [
-        "Set in Middle-earth, the story tells of the Dark Lord Sauron, who seeks the One Ring, which contains part of his might, to return to power.",
+        "\"The Fellowship of the Ring\" (2001) follows Frodo Baggins on a quest to destroy the Dark Lord Sauron's One Ring.",
         "The Classical period was an era of classical music between roughly 1750 and 1820."
       ],
       "lie": "Tetris pieces are made from five connected square blocks called pentominoes.",
@@ -1543,7 +1544,7 @@
         "games",
         "puzzle"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Tetris",
@@ -1556,16 +1557,16 @@
     {
       "id": "pop-0076",
       "truths": [
-        "A remake of the 1925 silent film with a similar title, it was adapted from Lew Wallace's 1880 novel Ben-Hur: A Tale of the Christ.",
-        "Animated cartoons are still created for entertainment, commercial, educational and personal purposes."
+        "The 1959 epic Ben-Hur adapted Lew Wallace's 1880 novel as a sweeping remake of the 1925 silent film.",
+        "Disney's 1928 short \"Steamboat Willie\" popularized synchronized sound in American animated cartoons."
       ],
-      "lie": "Sonic the Hedgehog premiered as Sony's original flagship mascot for PlayStation.",
-      "explanation": "Sega created Sonic the Hedgehog in 1991 for the Sega Genesis to rival Nintendo's Mario.",
+      "lie": "In early 1990s Sega Genesis releases, Sonic's nemesis was known exclusively as Dr. Eggman worldwide.",
+      "explanation": "Sega of America renamed Dr. Eggman to Dr. Robotnik for Western Genesis games throughout the 1990s before later unifying both names.",
       "tags": [
         "games",
         "sega"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog",
@@ -1579,10 +1580,10 @@
       "id": "pop-0077",
       "truths": [
         "The Departed is a 2006 neo-noir crime thriller film, directed by Martin Scorsese and written by William Monahan.",
-        "Chazelle completed the script in 2013, drawing upon his experiences in a \"very competitive\" jazz band in high school."
+        "Damien Chazelle drew on his own high-school jazz drumming experience when writing \"Whiplash\" (2014)."
       ],
-      "lie": "Game Boy shipped at launch in 1989 with a vivid full-color 4K backlit OLED display.",
-      "explanation": "The original 1989 Game Boy featured a monochrome four-shade greenish dot-matrix LCD with no backlight.",
+      "lie": "Nintendo's original 1989 Game Boy shipped with a backlit grayscale screen so players could play in the dark.",
+      "explanation": "The original Game Boy used a non-backlit monochrome dot-matrix LCD; Nintendo did not ship a backlit Game Boy until the 1998 Japanese Game Boy Light.",
       "tags": [
         "games",
         "hardware"
@@ -1601,10 +1602,10 @@
       "id": "pop-0078",
       "truths": [
         "Gone with the Wind is a 1939 American historical romance film adapted from the 1936 novel by Margaret Mitchell.",
-        "The ceremony was hosted by Alan Cumming for the first time, following David Tennant's hosting position in 2024 and 2025."
+        "The British Academy's annual BAFTA awards began honoring cinema in London in 1949."
       ],
-      "lie": "Nintendo 64 adopted CD-ROM optical discs years before the original Sony PlayStation.",
-      "explanation": "Nintendo 64 stayed with ROM cartridges while the Sony PlayStation popularized CD-ROM media.",
+      "lie": "Nintendo 64 used standard CD-ROM discs instead of cartridges, just like the original PlayStation.",
+      "explanation": "Nintendo stuck with ROM cartridges for the Nintendo 64, whereas Sony's PlayStation and Sega's Saturn adopted optical CD-ROM discs.",
       "tags": [
         "games",
         "hardware"
@@ -1614,7 +1615,7 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Nintendo_64",
         "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)",
-        "https://en.wikipedia.org/wiki/79th_British_Academy_Film_Awards"
+        "https://en.wikipedia.org/wiki/British_Academy_Film_Awards"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1625,13 +1626,13 @@
         "Dune: Part Two is a 2024 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Jon Spaihts.",
         "Justice are a French electronic music duo from Paris consisting of Gaspard Augé and Xavier de Rosnay."
       ],
-      "lie": "Pong was developed in Sweden during 2005 as a multiplayer mobile puzzle app.",
-      "explanation": "Atari released Pong in 1972 as one of the earliest and most influential arcade video games.",
+      "lie": "Atari's 1972 hit \"Pong\" was the very first home video game ever released commercially.",
+      "explanation": "Ralph Baer's Magnavox Odyssey—which included a table tennis game—reached stores in September 1972, months before Atari's arcade hit and years before Home Pong.",
       "tags": [
         "games",
         "arcade"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Pong",
@@ -1645,15 +1646,15 @@
       "id": "pop-0080",
       "truths": [
         "Oppenheimer is a 2023 epic biographical drama film written, co-produced, and directed by Christopher Nolan.",
-        "Sumner, Hook and Morris were previously members of Joy Division, which had disbanded earlier in 1980 after the suicide of lead singer Ian Curtis."
+        "British band New Order formed in 1980 from the surviving members of Joy Division after Ian Curtis's death."
       ],
-      "lie": "Space Invaders first debuted on home televisions before ever reaching arcade cabinets.",
-      "explanation": "Taito launched Space Invaders in Japanese arcades in 1978 before porting it to home consoles.",
+      "lie": "Taito released \"Space Invaders\" on the Atari 2600 before porting it to Japanese arcades in 1978.",
+      "explanation": "\"Space Invaders\" launched in Japanese arcades in 1978; the blockbuster Atari 2600 home port arrived two years later in 1980.",
       "tags": [
         "games",
         "arcade"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Space_Invaders",
@@ -1666,16 +1667,16 @@
     {
       "id": "pop-0081",
       "truths": [
-        "Doctor Zhivago: The Original Sound Track Album is the soundtrack album composed by Maurice Jarre for the 1965 film Doctor Zhivago.",
-        "\"Abracadabra\" is a song by American rock group the Steve Miller Band, written by Steve Miller."
+        "Maurice Jarre composed the orchestral score for David Lean's 1965 epic film \"Doctor Zhivago.\"",
+        "The Steve Miller Band topped the Billboard Hot 100 in 1982 with the synth-driven hit \"Abracadabra.\""
       ],
-      "lie": "Doom (1993) was produced by Nintendo as a bright family kart-racing game.",
-      "explanation": "id Software released Doom in 1993 as a landmark dark first-person shooter for MS-DOS PCs.",
+      "lie": "\"Doom\" (1993) by id Software pioneered the first-person shooter genre a year before \"Wolfenstein 3D.\"",
+      "explanation": "\"Wolfenstein 3D\" launched in May 1992—nineteen months before id Software revolutionized the genre further with \"Doom\" in December 1993.",
       "tags": [
         "games",
         "pc"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
@@ -1691,13 +1692,13 @@
         "The Brutalist is a 2024 epic period drama film directed and produced by Brady Corbet, who co-wrote the screenplay with Mona Fastvold.",
         "Nintendo began developing the N64 in 1993 in collaboration with Silicon Graphics."
       ],
-      "lie": "Street Fighter II pioneered online voice-chat battle royale matches in 1991.",
-      "explanation": "Capcom's Street Fighter II popularized competitive one-on-one arcade fighting with distinct playable characters.",
+      "lie": "Capcom's original 1991 arcade \"Street Fighter II\" let players select all four Grand Master bosses.",
+      "explanation": "Balrog, Vega, Sagat, and M. Bison were unplayable CPU bosses in the 1991 original and only became playable in 1992's \"Champion Edition.\"",
       "tags": [
         "games",
         "arcade"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Street_Fighter_II",
@@ -1711,15 +1712,15 @@
       "id": "pop-0083",
       "truths": [
         "Weapons is a 2025 American supernatural mystery horror film written, produced, directed, and co-scored by Zach Cregger.",
-        "As a composer he acted as a bridge between the 19th-century tradition and the modernism of the early 20th century."
+        "Austrian composer Gustav Mahler bridged 19th-century Romanticism and early 20th-century musical modernism."
       ],
-      "lie": "Portal (2007) revolves around mining diamond blocks with wooden pickaxes underground.",
-      "explanation": "Valve's Portal is a puzzle-platformer built around creating linked spatial portals with a handheld gun.",
+      "lie": "Valve's puzzle game \"Portal\" (2007) introduced two-player online co-op starring robots Atlas and P-body.",
+      "explanation": "The original \"Portal\" is strictly single-player; the cooperative campaign featuring Atlas and P-body debuted in \"Portal 2\" (2011).",
       "tags": [
         "games",
         "pc"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Portal_(video_game)",
@@ -1732,11 +1733,11 @@
     {
       "id": "pop-0084",
       "truths": [
-        "By 1980, the band was reduced to a core trio of Ferry, Mackay and Manzanera, augmented by various backing musicians.",
+        "By 1980, British art-rock band Roxy Music centered on Bryan Ferry, Andy Mackay, and Phil Manzanera.",
         "The Academy Award for Best Animated Feature was first awarded in 2002 for films released in 2001."
       ],
-      "lie": "The Rubik's Cube was created by an American toy marketer as a two-sided flat jigsaw.",
-      "explanation": "Hungarian architecture professor Ernő Rubik invented the 3D Magic Cube in 1974 as a spatial teaching model.",
+      "lie": "Ernő Rubik invented the Rubik's Cube in 1974 specifically as a worldwide speedcubing competition toy.",
+      "explanation": "The Hungarian architecture professor built his Magic Cube as a 3D classroom teaching model to illustrate spatial geometry, not for competitive racing.",
       "tags": [
         "games",
         "toys"
@@ -1754,16 +1755,16 @@
     {
       "id": "pop-0085",
       "truths": [
-        "Mercury was a fan of Smile and encouraged them to experiment with more elaborate stage and recording techniques.",
-        "The history of video game consoles, both home and handheld, began in the 1970s."
+        "Before forming Queen, Freddie Mercury followed Brian May and Roger Taylor's earlier rock band Smile.",
+        "The Magnavox Odyssey, launched in 1972, became the world's first commercial home video game console."
       ],
-      "lie": "Dungeons & Dragons debuted inside Soviet space stations during the 1960s.",
-      "explanation": "Gary Gygax and Dave Arneson published Dungeons & Dragons in Wisconsin in 1974.",
+      "lie": "Gary Gygax created \"Dungeons & Dragons\" in 1974 completely solo without any co-designer.",
+      "explanation": "Dave Arneson co-designed \"Dungeons & Dragons\" alongside Gygax, contributing core concepts drawn from Arneson's Blackmoor tabletop campaign.",
       "tags": [
         "games",
         "tabletop"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons",
@@ -1776,16 +1777,16 @@
     {
       "id": "pop-0086",
       "truths": [
-        "In the mid-1960s, they gained recognition for backing Bob Dylan on his 1966 concert tour as his first electric band.",
-        "Dvořák displayed his musical gifts at an early age, being a talented violin student."
+        "The Canadian-American group The Band gained fame backing Bob Dylan on his electric 1966 concert tour.",
+        "Czech composer Antonín Dvořák wrote his \"New World Symphony\" while living in the United States."
       ],
-      "lie": "Scrabble awards ten points for every ordinary vowel E placed on the board.",
-      "explanation": "Common vowels like E and A score just 1 point each in English Scrabble, while Q and Z score 10.",
+      "lie": "The standard English edition of \"Scrabble\" awards ten points each for the letters J, Q, X, and Z.",
+      "explanation": "In English Scrabble, Q and Z are worth 10 points each, while J and X are worth 8 points.",
       "tags": [
         "games",
         "board-games"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Scrabble",
@@ -1798,16 +1799,16 @@
     {
       "id": "pop-0087",
       "truths": [
-        "As of 2026, the band consists of bassist/vocalist Les Claypool, guitarist Larry \"Ler\" LaLonde, and drummer John \"Hoffer\" Hoffman.",
-        "To avoid confusion with the first film, Cukor's version was originally titled The Murder in Thornton Square in the UK."
+        "Californian funk-metal band Primus is fronted by bassist and vocalist Les Claypool.",
+        "Ingrid Bergman won her first Best Actress Oscar starring in George Cukor's 1944 thriller \"Gaslight.\""
       ],
-      "lie": "Standard modern chess starts each player with twenty-four pawns arranged in three rows.",
-      "explanation": "Each player starts chess with eight pawns on the second rank plus eight back-rank pieces (16 total).",
+      "lie": "In standard chess, a pawn reaching the final rank may only be promoted into a previously captured piece.",
+      "explanation": "A player may promote a pawn to any queen, rook, bishop, or knight regardless of captures, making multiple queens on the board legal.",
       "tags": [
         "games",
         "chess"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Chess",
@@ -1820,16 +1821,16 @@
     {
       "id": "pop-0088",
       "truths": [
-        "Major centres of film production across the country include Mumbai, Hyderabad, Chennai, Kolkata, Kochi, Bengaluru, Bhubaneswar-Cuttack, and Guwahati.",
-        "Gothic fiction is a literary aesthetic of fear and haunting."
+        "India's film industry spans major regional hubs including Mumbai, Hyderabad, Chennai, and Kolkata.",
+        "Horace Walpole's 1764 novel \"The Castle of Otranto\" is widely regarded as the first Gothic novel."
       ],
-      "lie": "The classic board game Go originated inside Victorian London gentlemen's clubs.",
-      "explanation": "Go originated in ancient China over 2,500 years ago, making it one of the oldest continuously played board games.",
+      "lie": "The ancient strategy board game \"Go\" originated in Japan before spreading westward into China.",
+      "explanation": "Although widely known in the West by its Japanese name, Go originated in ancient China over 2,500 years ago as \"weiqi.\"",
       "tags": [
         "games",
         "board-games"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Go_(game)",
@@ -1842,16 +1843,16 @@
     {
       "id": "pop-0089",
       "truths": [
-        "New Line Productions, Inc., doing business as New Line Cinema, is an American film and television production company owned by Skydance.",
+        "New Line Cinema produced both \"A Nightmare on Elm Street\" and \"The Lord of the Rings\" film trilogy.",
         "The arcade version of Breakout uses a monochrome display underneath a translucent colored overlay."
       ],
-      "lie": "F. Scott Fitzgerald published The Great Gatsby in 1968 about rock festivals.",
-      "explanation": "Fitzgerald published The Great Gatsby in 1925, portraying the glittering Jazz Age of Long Island.",
+      "lie": "F. Scott Fitzgerald's \"The Great Gatsby\" became an immediate bestseller and critical smash upon release in 1925.",
+      "explanation": "The novel drew mixed reviews and sold fewer than 20,000 copies in 1925; it achieved classic status only after Fitzgerald's 1940 death.",
       "tags": [
         "literature",
         "classics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Great_Gatsby",
@@ -1864,8 +1865,8 @@
     {
       "id": "pop-0090",
       "truths": [
-        "The studio is one of Disney's three feature animation studios, alongside Pixar Animation Studios and 20th Century Animation.",
-        "The Atari VCS is a home video game console produced by affiliates of Atari, Inc."
+        "Walt Disney Animation Studios operates alongside Pixar and 20th Century Animation under Disney.",
+        "Atari released a modern retro-styled home console called the Atari VCS in 2021."
       ],
       "lie": "George Orwell wrote the dystopian novel 1984 in the year 1984.",
       "explanation": "Orwell finished and published Nineteen Eighty-Four in 1949—reversing the final two digits of the year 1948.",
@@ -1886,11 +1887,11 @@
     {
       "id": "pop-0091",
       "truths": [
-        "Announced in July 2017, this is Tarantino's first film made without producers Bob and Harvey Weinstein.",
-        "Icon is the debut studio album by American rock band Icon, released in 1984 by Capitol Records."
+        "Once Upon a Time in Hollywood was Quentin Tarantino's first film produced without Bob and Harvey Weinstein.",
+        "American heavy metal band Icon released their self-titled debut album on Capitol Records in 1984."
       ],
-      "lie": "Jane Austen authored Moby-Dick as a lighthearted comedy set in rural England.",
-      "explanation": "Herman Melville wrote Moby-Dick (1851); Jane Austen wrote novels such as Pride and Prejudice.",
+      "lie": "Herman Melville published \"Moby-Dick\" in 1851 with Captain Ahab as the sole surviving narrator.",
+      "explanation": "Captain Ahab dies tangled in a harpoon line as the Pequod sinks; Ishmael serves as the novel's narrator and sole survivor.",
       "tags": [
         "literature",
         "classics"
@@ -1908,16 +1909,16 @@
     {
       "id": "pop-0092",
       "truths": [
-        "In 1968, three of the genre's most famous pioneers – British bands Led Zeppelin, Black Sabbath, and Deep Purple – were founded.",
+        "British heavy metal pioneers Led Zeppelin, Black Sabbath, and Deep Purple were all founded in 1968.",
         "Hawksmoor is a 1985 novel by English writer Peter Ackroyd."
       ],
-      "lie": "Miguel de Cervantes wrote Don Quixote in ancient Greek on stone tablets.",
-      "explanation": "Cervantes wrote Don Quixote in Spanish, publishing the first volume in 1605.",
+      "lie": "Miguel de Cervantes published \"Don Quixote\" as a single standalone volume in 1605 with no sequel.",
+      "explanation": "Cervantes followed Part One (1605) with an official Part Two in 1615, partly in response to an unauthorized sequel by another writer.",
       "tags": [
         "literature",
         "classics"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Don_Quixote",
@@ -1930,16 +1931,16 @@
     {
       "id": "pop-0093",
       "truths": [
-        "Glass's work is associated with minimalism, being built up from repetitive phrases and shifting layers.",
+        "American composer Philip Glass is known for minimalist music built on repetitive phrases and shifting layers.",
         "The Moonstone: A Romance by Wilkie Collins is an 1868 British epistolary novel."
       ],
-      "lie": "Lewis Carroll authored The Hobbit as a prequel to Alice in Wonderland.",
-      "explanation": "J. R. R. Tolkien wrote The Hobbit (1937); Lewis Carroll wrote Alice's Adventures in Wonderland (1865).",
+      "lie": "J. R. R. Tolkien originally published \"The Hobbit\" in 1937 as the opening volume of \"The Lord of the Rings\" trilogy.",
+      "explanation": "\"The Hobbit\" appeared as a standalone children's book seventeen years before \"The Fellowship of the Ring\" launched the sequel trilogy in 1954.",
       "tags": [
         "literature",
         "fantasy"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Hobbit",
@@ -1953,20 +1954,20 @@
       "id": "pop-0094",
       "truths": [
         "Rooted in 1950s rock and roll and 1960s garage rock, punk bands rejected the overproduction and corporate nature of mainstream arena rock.",
-        "Over his seven-decade career, he has composed many of the best-known scores in film history."
+        "Directed by Steven Spielberg, the 1975 thriller Jaws became Hollywood's first modern summer blockbuster."
       ],
-      "lie": "William Shakespeare wrote exclusively silent prose novels and never authored stage plays.",
-      "explanation": "Shakespeare penned roughly 37–39 stage plays alongside 154 sonnets and narrative poems.",
+      "lie": "William Shakespeare personally published his complete collected plays in the First Folio before dying in 1616.",
+      "explanation": "The First Folio appeared in 1623—seven years after Shakespeare's death—compiled by his fellow actors John Heminges and Henry Condell.",
       "tags": [
         "literature",
         "theater"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/William_Shakespeare",
         "https://en.wikipedia.org/wiki/Punk_rock",
-        "https://en.wikipedia.org/wiki/John_Williams"
+        "https://en.wikipedia.org/wiki/Jaws_(film)"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1974,16 +1975,16 @@
     {
       "id": "pop-0095",
       "truths": [
-        "Considered to be one of the most important conductors of his time, he was the first American-born conductor to receive international acclaim.",
+        "Leonard Bernstein was the first American-born orchestral conductor to earn major international acclaim.",
         "Paperboy is a 1985 action video game developed and published by Atari Games for arcades."
       ],
-      "lie": "The Mona Lisa hangs permanently on display inside the British Museum in London.",
-      "explanation": "Leonardo da Vinci's Mona Lisa is displayed permanently inside the Louvre Museum in Paris.",
+      "lie": "Leonardo da Vinci painted the \"Mona Lisa\" on stretched linen canvas rather than on a wooden panel.",
+      "explanation": "The \"Mona Lisa\" is painted in oil on a Lombardy poplar wood panel measuring 77 by 53 centimeters, not on canvas.",
       "tags": [
         "art",
         "museums"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Mona_Lisa",
@@ -1996,16 +1997,16 @@
     {
       "id": "pop-0096",
       "truths": [
-        "In 2024, the track was certified 18-times platinum by the RIAA, surpassing all previous records to become the top-selling digital track in US history.",
-        "Five additional volumes have been published between 2002 and 2016."
+        "Journey's 1981 anthem \"Don't Stop Believin'\" earned an 18-times platinum RIAA certification in 2024.",
+        "Japanese mystery novel \"Hyouka\" launched Honobu Yonezawa's Classic Literature Club book series in 2001."
       ],
-      "lie": "Vincent van Gogh painted The Starry Night in vibrant neon spray paint in Paris.",
-      "explanation": "Van Gogh painted The Starry Night in oil on canvas in 1889 while staying in Saint-Rémy-de-Provence.",
+      "lie": "Vincent van Gogh painted \"The Starry Night\" outdoors at midnight looking over the Paris skyline.",
+      "explanation": "Van Gogh painted the canvas inside his asylum room at Saint-Rémy-de-Provence in 1889, adding an imagined village church spire from memory.",
       "tags": [
         "art",
         "paintings"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Starry_Night",
@@ -2018,16 +2019,16 @@
     {
       "id": "pop-0097",
       "truths": [
-        "Berezovsky's place of birth and his father's name are known only from verbal accounts.",
-        "Bologne was the first classical composer of African descent to attain widespread acclaim in Western music."
+        "Maxim Berezovsky wrote sacred choral concertos and Italian-style operas during the eighteenth century.",
+        "Joseph Bologne, Chevalier de Saint-Georges, was the first classical composer of African descent to gain wide European acclaim."
       ],
-      "lie": "Edvard Munch painted The Scream as a cheerful wedding portrait in Venice.",
-      "explanation": "Norwegian artist Edvard Munch created The Scream (1893) as an expressionist depiction of existential anxiety.",
+      "lie": "Edvard Munch created only one single version of \"The Scream\" during his entire career.",
+      "explanation": "Between 1893 and 1910, Munch produced four distinct versions of the motif—two paintings and two pastels—plus a lithograph stone.",
       "tags": [
         "art",
         "paintings"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/The_Scream",
@@ -2043,13 +2044,13 @@
         "\"Rock & Roll Band\" is a song by American rock band Boston written by main songwriter and guitarist Tom Scholz, with help from lead vocalist Brad Delp.",
         "Berzerk is a 1980 maze and shooter video game developed and published by Stern Electronics for arcades."
       ],
-      "lie": "Pablo Picasso painted Guernica in bright pastel watercolors celebrating summer picnics.",
-      "explanation": "Picasso painted Guernica (1937) in stark monochrome oils protesting the bombing of the Basque town.",
+      "lie": "Pablo Picasso hung \"Guernica\" in Madrid shortly after painting it in 1937 and kept it in Spain ever since.",
+      "explanation": "Picasso refused to let the painting enter Spain under Francisco Franco; it resided largely at MoMA in New York until moving to Madrid in 1981.",
       "tags": [
         "art",
         "paintings"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Guernica_(Picasso)",
@@ -2063,10 +2064,10 @@
       "id": "pop-0099",
       "truths": [
         "The Symphony No. 9 in D minor, Op. 125, is a choral symphony, the final complete symphony by Ludwig van Beethoven, composed between 1822 and 1824.",
-        "In 2018 she became one of the first two women to receive a commission from the Metropolitan Opera House."
+        "In 2018, Missy Mazzoli became one of the first two women commissioned by the Metropolitan Opera."
       ],
-      "lie": "The modern Summer Olympic Games have been staged continuously every single year since 1896.",
-      "explanation": "Modern Olympiads run on a four-year cycle and were canceled in 1916, 1940, and 1944 due to world wars.",
+      "lie": "The modern Summer Olympic Games have been held every four years since 1896 without a single cancellation.",
+      "explanation": "World Wars I and II forced the cancellation of the 1916, 1940, and 1944 Summer Games, and COVID-19 postponed the 2020 Games to 2021.",
       "tags": [
         "sports",
         "olympics"
@@ -2087,8 +2088,8 @@
         "Bengali band music is a form of modern music performed in the Bengali language that incorporates elements of Western rock, pop, jazz, and folk music.",
         "Asteroids is a 1979 multidirectional shooter video game developed and published by Atari, Inc. for arcades."
       ],
-      "lie": "The FIFA World Cup tournament is contested exclusively by amateur college basketball teams.",
-      "explanation": "The FIFA World Cup is the premier international men's association football (soccer) championship.",
+      "lie": "Brazil won the very first FIFA World Cup tournament, hosted in Rio de Janeiro in 1930.",
+      "explanation": "Uruguay hosted and won the inaugural 1930 FIFA World Cup, defeating Argentina 4–2 in the final in Montevideo.",
       "tags": [
         "sports",
         "soccer"

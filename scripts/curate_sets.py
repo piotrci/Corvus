@@ -23,14 +23,13 @@ import sys
 from pathlib import Path
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+from quality_guards import META_PHRASE_RE, check_statement_quality  # noqa: E402
+
 WORD_RE = re.compile(r"[a-z0-9]+")
 NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
-META_PHRASE_RE = re.compile(
-    r"\b(misconception|myth|commonly believed|popularly believed|contrary to|"
-    r"according to|false statement|is false|is true|no scientific evidence|"
-    r"widely believed|urban legend|actually)\b",
-    re.I,
-)
 NEGATION_RE = re.compile(r"\b(not|never|cannot|can't|doesn't|don't|didn't|no|none|neither)\b", re.I)
 SECOND_PERSON_WARNING_RE = re.compile(r"^\s*(you will|you can|if you|it is fatal|do not|never )\b", re.I)
 
@@ -291,7 +290,14 @@ def check_triple(
     if conf_12:
         hard_issues.extend([f"truth1↔truth2: {r}" for r in r_12])
 
-    # 2. Domain purity & register symmetry checks (prevents biology/history myths standing out in physics sets!)
+    # 2. Domain purity, content guardrails & register symmetry checks
+    reflection_issues: list[str] = []
+    no_junk_or_nav = True
+    no_tautology = True
+    no_dangling = True
+    guard_warn_count = 0
+    other_warn_count = 0
+
     for lbl, txt in (("truth1", t1), ("truth2", t2), ("lie", lie)):
         leak = detect_domain_leak(txt, category)
         if leak:
@@ -300,9 +306,30 @@ def check_triple(
             hard_issues.append(f"{lbl} exceeds {MAX_STATEMENT_LEN} chars ({len(txt)})")
         elif len(txt) < 20:
             hard_issues.append(f"{lbl} too short ({len(txt)} chars)")
-        m = META_PHRASE_RE.search(txt)
-        if m:
-            warnings.append(f"{lbl} contains meta-language ('{m.group(0)}')")
+
+        for iss in check_statement_quality(txt, is_prose_source=False, check_meta=True):
+            msg = f"{lbl} {iss.message}"
+            if iss.severity == "error":
+                hard_issues.append(msg)
+                reflection_issues.append(msg)
+                if iss.code in ("wiki_nav", "formatting"):
+                    no_junk_or_nav = False
+            else:
+                warnings.append(msg)
+                if iss.code == "tautology":
+                    no_tautology = False
+                    reflection_issues.append(msg)
+                    guard_warn_count += 1
+                elif iss.code == "dangling_context":
+                    no_dangling = False
+                    reflection_issues.append(msg)
+                    guard_warn_count += 1
+                elif iss.code in ("low_info", "formatting"):
+                    no_junk_or_nav = False
+                    reflection_issues.append(msg)
+                    guard_warn_count += 1
+                else:
+                    other_warn_count += 1
 
     # Reject sensational 2nd-person warning lie paired against 3rd-person factual truths
     t1_warn = bool(SECOND_PERSON_WARNING_RE.search(t1))
@@ -313,6 +340,10 @@ def check_triple(
 
     if lie_bundle.get("needsPolish"):
         warnings.append("lie/explanation drafted from prose source; polish before approving")
+        other_warn_count += 1
+
+    if truth1.get("topic") and truth1.get("topic") == truth2.get("topic"):
+        hard_issues.append(f"both truths share topic '{truth1['topic']}'")
 
     subdomains = {
         "truth1": detect_subdomain(t1, category),
@@ -320,7 +351,16 @@ def check_triple(
         "lie": detect_subdomain(lie, category),
     }
 
-    # 3. Soft quality score (0..100)
+    # Explicit category-relevance reflection
+    cat_label = category or "this category"
+    all_cat_relevant = not any("domain leak" in x for x in hard_issues)
+    if category in CATEGORY_SUBDOMAINS:
+        for lbl in ("truth1", "truth2", "lie"):
+            if subdomains[lbl] == "general":
+                all_cat_relevant = False
+                reflection_issues.append(f"{lbl} lacks clear '{category}' domain cue (subdomain='general')")
+
+    # 3. Soft quality score (0..100) — deductions only; bonuses NEVER mask penalties
     score = 100.0
     lengths = [len(t1), len(t2), len(lie)]
     avg_truth_len = (len(t1) + len(t2)) / 2
@@ -331,27 +371,47 @@ def check_triple(
             score -= (IDEAL_MIN_LEN - ln) * 0.30
         elif ln > IDEAL_MAX_LEN:
             score -= (ln - IDEAL_MAX_LEN) * 0.30
-    if truth1.get("topic") and truth1.get("topic") == truth2.get("topic"):
-        hard_issues.append(f"both truths share topic '{truth1['topic']}'")
     if category in CATEGORY_SUBDOMAINS:
-        if subdomains["lie"] != "general":
-            score += 4.0
-        if subdomains["truth1"] != "general" and subdomains["truth2"] != "general":
-            score += 2.0
-        if len(set(subdomains.values())) == 3:
-            score += 2.0
-    if lie_bundle.get("sourceUrl", "").startswith(("http://", "https://")):
-        score += 3.0
-    if truth1.get("sourceUrl", "").startswith(("http://", "https://")) and truth2.get("sourceUrl", "").startswith(("http://", "https://")):
-        score += 2.0
-    score -= len(warnings) * 6.0
+        if subdomains["lie"] == "general":
+            score -= 5.0
+        if subdomains["truth1"] == "general":
+            score -= 3.0
+        if subdomains["truth2"] == "general":
+            score -= 3.0
+    if not lie_bundle.get("sourceUrl", "").startswith(("http://", "https://")):
+        score -= 4.0
+    if not (
+        truth1.get("sourceUrl", "").startswith(("http://", "https://"))
+        and truth2.get("sourceUrl", "").startswith(("http://", "https://"))
+    ):
+        score -= 2.0
+    score -= guard_warn_count * 12.0
+    score -= other_warn_count * 6.0
     score -= (j_1l + j_2l + j_12) * 30.0
     score = max(0.0, min(100.0, round(score, 1)))
 
+    all_meaningful = no_junk_or_nav and no_tautology and no_dangling
+    reflection_passed = all_meaningful and all_cat_relevant and not hard_issues
+
     checks = {
         "antiSpoilerPassed": not hard_issues,
+        "qualityPassed": not hard_issues and all_meaningful,
         "domainPurityPassed": not any("domain leak" in x for x in hard_issues),
         "styleSymmetryPassed": not any("style mismatch" in x for x in hard_issues),
+        "contentReflection": {
+            "passed": reflection_passed,
+            "allMeaningful": all_meaningful,
+            "allCategoryRelevant": all_cat_relevant,
+            "noJunkOrNav": no_junk_or_nav,
+            "noTautology": no_tautology,
+            "noDanglingContext": no_dangling,
+            "issues": reflection_issues,
+            "prompts": [
+                "Are all 3 statements substantive, standalone facts/claims (no cross-refs, stubs, or tautologies)?",
+                f"Does every statement represent meaningful content about '{cat_label}'?",
+                "Does the lie sound like a plausible misconception rather than an obviously absurd swap?",
+            ],
+        },
         "subdomains": subdomains,
         "maxPairJaccard": round(max(j_1l, j_2l, j_12), 3),
         "statementLengths": {"truth1": len(t1), "truth2": len(t2), "lie": len(lie)},
@@ -531,6 +591,16 @@ def render_review_markdown(batch: dict) -> str:
             f"- **Anti-spoiler check:** {'PASS' if chk['antiSpoilerPassed'] else 'FAIL'} "
             f"(max Jaccard: `{chk['maxPairJaccard']}`, length gap: `{chk['lengthGap']}` chars)",
         ])
+        refl = chk.get("contentReflection")
+        if refl:
+            lines.append(
+                f"- **Content reflection:** {'PASS' if refl.get('passed') else 'REVIEW'} "
+                f"(meaningful={refl.get('allMeaningful')}, category={refl.get('allCategoryRelevant')}, "
+                f"noNav={refl.get('noJunkOrNav')}, noTautology={refl.get('noTautology')}, "
+                f"noDangling={refl.get('noDanglingContext')})"
+            )
+            if refl.get("issues"):
+                lines.append(f"- **Reflection flags:** {'; '.join(refl['issues'])}")
         if chk.get("hardIssues"):
             lines.append(f"- **Hard issues:** {'; '.join(chk['hardIssues'])}")
         if chk.get("warnings"):
@@ -805,6 +875,14 @@ def cmd_merge(args) -> int:
         if not rev.get("checks", {}).get("antiSpoilerPassed", True):
             print(f"ERROR: {item['reviewId']} failed anti-spoiler checks; fix before merging.", file=sys.stderr)
             return 1
+        if not rev.get("checks", {}).get("qualityPassed", True):
+            print(f"ERROR: {item['reviewId']} failed content quality guardrails; fix before merging.", file=sys.stderr)
+            return 1
+        for lbl, txt in (("truth1", item["truths"][0]), ("truth2", item["truths"][1]), ("lie", item["lie"])):
+            hard_q = [i.message for i in check_statement_quality(txt, is_prose_source=False, check_meta=False) if i.severity == "error"]
+            if hard_q:
+                print(f"ERROR: {item['reviewId']} {lbl} failed quality guard ({'; '.join(hard_q)}); fix before merging.", file=sys.stderr)
+                return 1
         if norm(item["lie"]) in existing_lies:
             print(f"ERROR: {item['reviewId']} lie duplicates an existing puzzle in {cat['file']}.", file=sys.stderr)
             return 1

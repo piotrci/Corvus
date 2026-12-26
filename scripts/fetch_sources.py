@@ -33,6 +33,11 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = DEFAULT_ROOT / "data" / "staging" / "candidates.json"
 USER_AGENT = "CorvusTriviaCurator/1.0 (https://github.com/piotrci/Corvus)"
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+from quality_guards import has_blocking_source_issue  # noqa: E402
+
 WORD_RE = re.compile(r"[a-z0-9]+")
 CITATION_RE = re.compile(r"\[\s*(?:\d+|citation needed|note \d+)\s*\]", re.I)
 STOPWORDS = {
@@ -432,6 +437,9 @@ def parse_wikipedia_html(
             continue
         if target_category and cat != target_category:
             continue
+        blocked, _reason = has_blocking_source_issue(item["text"], is_prose_source=True)
+        if blocked:
+            continue
         candidates.append({
             "source": "wikipedia-misconceptions",
             "license": "CC-BY-SA-4.0",
@@ -470,6 +478,11 @@ def parse_truthfulqa_csv(csv_text: str, limit: int = 50, target_category: str | 
             cat = infer_category(combined, default_cat)
         if target_category and cat != target_category:
             continue
+        b_q, _ = has_blocking_source_issue(question, is_prose_source=True)
+        b_best, _ = has_blocking_source_issue(best, is_prose_source=False)
+        clean_incorrect = [x for x in incorrect if not has_blocking_source_issue(x, is_prose_source=False)[0]]
+        if b_q or b_best or not clean_incorrect:
+            continue
         candidates.append({
             "source": "truthfulqa",
             "license": "Apache-2.0",
@@ -477,7 +490,7 @@ def parse_truthfulqa_csv(csv_text: str, limit: int = 50, target_category: str | 
             "section": raw_cat,
             "question": question,
             "bestAnswer": best,
-            "incorrectAnswers": incorrect[:4],
+            "incorrectAnswers": clean_incorrect[:4],
             "sourceUrl": primary_src,
             "relatedLinks": src_urls[1:3],
         })
@@ -502,6 +515,9 @@ def parse_bigbench_json(doc: dict, limit: int = 50, target_category: str | None 
             continue
         cat = infer_category(stmt, "general")
         if target_category and cat != target_category:
+            continue
+        blocked, _reason = has_blocking_source_issue(stmt, is_prose_source=False)
+        if blocked:
             continue
         candidates.append({
             "source": "bigbench-misconceptions",
@@ -605,6 +621,9 @@ def fetch_wiki_facts(
                     if re.search(r"\((?:pl\.|plural|pronounced|lit\.|also called|from Greek|from Latin)", sent, re.I):
                         continue
                     if len(sent.split()) < 8 or not sent.endswith("."):
+                        continue
+                    blocked, _reason = has_blocking_source_issue(sent, is_prose_source=False)
+                    if blocked:
                         continue
                     key = sent.lower()
                     if key in seen_sents:

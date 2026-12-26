@@ -71,9 +71,9 @@
       "enabled": true,
       "counts": {
         "total": 100,
-        "verified": 100,
+        "verified": 98,
         "draft": 0,
-        "retired": 0
+        "retired": 2
       }
     },
     {

@@ -567,7 +567,7 @@
     {
       "id": "his-0031",
       "truths": [
-        "The interconnected global economy of the 21st century has its origins in the expansion of trade networks during this era.",
+        "The interconnected global economy of the 21st century traces its roots to trade networks forged during the Age of Discovery.",
         "Further conquests by Selim I led the Sultans to adopt the title of caliph."
       ],
       "lie": "Benjamin Franklin formally proposed replacing the bald eagle with a wild turkey.",
@@ -898,7 +898,7 @@
       "id": "his-0046",
       "truths": [
         "The Tang dynasty was an imperial dynasty of China that ruled from 618 to 907, with an interregnum between 690 and 705.",
-        "The term acropolis is generic and there are many other acropoleis in Greece."
+        "Athens's Acropolis is an ancient fortified citadel rising on a rocky outcrop above the Greek capital."
       ],
       "lie": "Betsy Ross definitely sewed the very first official flag of the United States.",
       "explanation": "No contemporary document links Ross to the first flag; her grandson first publicized the claim nearly a century later in 1870.",
@@ -963,8 +963,8 @@
     {
       "id": "his-0049",
       "truths": [
-        "The primary intention for the Wall's construction was to prevent East German citizens from fleeing to the West.",
-        "The Black Death had far-reaching population, economic, and cultural effects."
+        "The Berlin Wall completely encircled West Berlin, isolating it inside East German territory for 28 years.",
+        "Severe labor shortages after the Black Death helped raise surviving peasants' wages across western Europe."
       ],
       "lie": "The ancient Library of Alexandria vanished entirely in a single sudden fire ordered by Julius Caesar.",
       "explanation": "Historical evidence shows the library declined gradually over centuries through funding cuts, unrest, and multiple fires.",
@@ -985,16 +985,16 @@
     {
       "id": "his-0050",
       "truths": [
-        "Output greatly increased, and the result was an unprecedented rise in population and population growth.",
-        "Short of funds, Henry reissued the charter again in 1225 in exchange for a grant of new taxes."
+        "Coal-fired steam engines rapidly expanded factory production in Lancashire during the Industrial Revolution.",
+        "Magna Carta's Runnymede clauses originally addressed feudal disputes between King John and rebel barons."
       ],
-      "lie": "Stonehenge stands on the arid sandy coastline of southern Spain.",
-      "explanation": "Stonehenge is a prehistoric megalithic monument standing on Salisbury Plain in Wiltshire, England.",
+      "lie": "Stonehenge was constructed around 200 BCE by Iron Age Celtic Druids for solstice rituals.",
+      "explanation": "Radiocarbon dating shows Stonehenge's main circle rose around 2500 BCE, more than two millennia before documented Celtic Druids appeared in Britain.",
       "tags": [
         "ancient",
         "europe"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Stonehenge",
@@ -1007,16 +1007,16 @@
     {
       "id": "his-0051",
       "truths": [
-        "The library quickly acquired many papyrus scrolls, owing largely to the Ptolemaic kings' aggressive and well-funded policies for procuring texts.",
-        "Modern radiocarbon dating places its occupation between c."
+        "Eratosthenes directed the Library of Alexandria while calculating Earth's circumference.",
+        "Radiocarbon dating places Inca occupation of Machu Picchu between roughly 1420 and 1532 CE."
       ],
-      "lie": "The Parthenon was originally erected in Rome as a Christian cathedral.",
-      "explanation": "Built in the fifth century BCE atop Athens's Acropolis, the Parthenon was a temple dedicated to Athena.",
+      "lie": "Ancient Athens left the Parthenon's marble sculptures bare and unpainted in their natural white stone.",
+      "explanation": "Traces of blue, red, and gold pigment reveal the Parthenon's sculptures and friezes were originally painted in vivid colors.",
       "tags": [
         "ancient",
         "greece"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Parthenon",
@@ -1029,16 +1029,16 @@
     {
       "id": "his-0052",
       "truths": [
-        "The cost of printed texts declined and their availability increased, facilitating higher adult literacy rates across Europe.",
-        "Like most Greek temples, the Parthenon also served as the city treasury."
+        "In Mainz, Gutenberg cast durable movable type from an alloy of lead, tin, and antimony.",
+        "Like many classical Greek temples, the Parthenon also housed Athens's official public treasury."
       ],
-      "lie": "Pompeii was buried beneath solid glacial ice during the last Ice Age.",
-      "explanation": "Mount Vesuvius buried Pompeii in volcanic ash and pumice in 79 CE, preserving Roman streets and frescoes.",
+      "lie": "In 79 CE, slow rivers of molten lava from Mount Vesuvius flooded and solidified over Pompeii.",
+      "explanation": "Mount Vesuvius buried Pompeii in falling pumice, ash, and pyroclastic surges rather than flowing liquid lava.",
       "tags": [
         "ancient",
         "rome"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Pompeii",
@@ -1052,15 +1052,15 @@
       "id": "his-0053",
       "truths": [
         "The Silk Road derives its name from the highly lucrative trade of silk textiles that were primarily produced in China.",
-        "By the late 3rd century AD, the empire had been divided many times."
+        "At its peak under Emperor Trajan in 117 CE, the Roman Empire stretched from Britain to Mesopotamia."
       ],
-      "lie": "Petra was carved out of dark black volcanic basalt atop Mount Fuji.",
-      "explanation": "The ancient Nabataean city of Petra is carved directly into rose-red sandstone cliffs in southern Jordan.",
+      "lie": "Carved by Nabataean builders, Petra's iconic Treasury facade functioned as a secure royal vault for gold coins.",
+      "explanation": "Despite its nickname, Petra's Al-Khazneh ('The Treasury') was built as a Nabataean royal tomb, not a vault storing gold.",
       "tags": [
         "ancient",
         "middle-east"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Petra",
@@ -1073,16 +1073,16 @@
     {
       "id": "his-0054",
       "truths": [
-        "The stone was carved during the Hellenistic period and is believed to have originally been displayed within a temple, possibly at Sais.",
-        "The legacy of the Roman Empire has been varied and significant."
+        "Napoleon's troops unearthed the Rosetta Stone in 1799 while repairing fortifications near the Egyptian town of Rashid.",
+        "The Roman Empire's Latin tongue evolved into modern Romance languages such as French, Spanish, and Italian."
       ],
-      "lie": "Angkor Wat began as an iron railway depot built in northern China.",
-      "explanation": "Constructed in the twelfth century in modern Cambodia, Angkor Wat is the world's largest religious monument.",
+      "lie": "Cambodia's Angkor Wat was originally constructed in the 12th century as a Theravada Buddhist monastery.",
+      "explanation": "Khmer King Suryavarman II built Angkor Wat in the 12th century as a Hindu temple dedicated to Vishnu; it shifted to Buddhism later.",
       "tags": [
         "medieval",
         "asia"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Angkor_Wat",
@@ -1095,16 +1095,16 @@
     {
       "id": "his-0055",
       "truths": [
-        "The figures, dating from approximately the late 200s BC, were discovered in 1974 by local farmers in Lintong County, outside Xi'an, Shaanxi, China.",
-        "The Inca civilisation rose from the Peruvian highlands sometime in the early 13th century."
+        "Archaeologists estimate China's Terracotta Army comprises over 8,000 life-size clay soldiers, horses, and chariots.",
+        "The Inca civilization rose from the Peruvian highlands sometime in the early 13th century."
       ],
-      "lie": "Hammurabi's Code was an ancient Roman maritime insurance charter written in English.",
-      "explanation": "Babylonian king Hammurabi issued this famous Akkadian law stele in Mesopotamia around 1750 BCE.",
+      "lie": "Hammurabi's Code is the oldest surviving written legal code ever discovered in Mesopotamia.",
+      "explanation": "Earlier Mesopotamian codes, including the Sumerian Code of Ur-Nammu (c. 2100 BCE), predate Hammurabi's Code by roughly three centuries.",
       "tags": [
         "ancient",
         "mesopotamia"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
@@ -1117,16 +1117,16 @@
     {
       "id": "his-0056",
       "truths": [
-        "The exploration created European colonial empires and marked an increased adoption of colonialism as a government policy in several European states.",
-        "The Han emperor was at the pinnacle of Han society and culture."
+        "Portuguese sailors rounded Africa's southern tip during the Age of Discovery to reach Indian Ocean spice markets.",
+        "China's Han dynasty opened an Imperial Academy in 124 BCE to train officials in Confucian classics."
       ],
-      "lie": "Sumerian cuneiform script was painted primarily with neon oil dyes on silk scrolls.",
-      "explanation": "Cuneiform signs were impressed as wedge-shaped marks into damp clay tablets using blunt reed styluses.",
+      "lie": "Ancient Sumerian cuneiform functioned as a phonetic alphabet of roughly thirty single-letter signs.",
+      "explanation": "Cuneiform was a logosyllabic script using hundreds of wedge-shaped signs for words and syllables, not a simple alphabet.",
       "tags": [
         "ancient",
         "mesopotamia"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Cuneiform",
@@ -1139,16 +1139,16 @@
     {
       "id": "his-0057",
       "truths": [
-        "The representatives of the Third Estate broke away and re-constituted themselves as a National Assembly in June.",
-        "The city is one of the New 7 Wonders of the World and a UNESCO World Heritage Site."
+        "France's Third Estate broke away from the Estates-General in June 1789 to form the National Assembly.",
+        "Rediscovered by Swiss explorer Johann Burckhardt in 1812, Petra became a UNESCO World Heritage Site in 1985."
       ],
-      "lie": "The Dead Sea Scrolls were discovered inside sunken Viking longships off Iceland.",
-      "explanation": "The Dead Sea Scrolls were found starting in the 1940s inside limestone caves at Qumran near the Dead Sea.",
+      "lie": "The Dead Sea Scrolls preserve the oldest known manuscripts of the Christian New Testament.",
+      "explanation": "Written mostly in Hebrew and Aramaic, the Dead Sea Scrolls consist of Jewish texts and Hebrew Bible books rather than New Testament writings.",
       "tags": [
         "ancient",
         "archaeology"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
@@ -1161,11 +1161,11 @@
     {
       "id": "his-0058",
       "truths": [
-        "The whole monument, now in ruins, is aligned towards the sunrise on the summer solstice and sunset on the winter solstice.",
-        "The conflict lasted between 38 and 45 minutes, marking it as the shortest recorded war in history."
+        "Stonehenge's central axis aligns with sunrise on the summer solstice and sunset on the winter solstice.",
+        "Britain bombed Zanzibar's palace during the 1896 Anglo-Zanzibar War after a disputed sultan claimed the throne."
       ],
-      "lie": "The Bayeux Tapestry is a printed 19th-century oil painting celebrating Napoleon.",
-      "explanation": "The Bayeux Tapestry is an 11th-century embroidered cloth nearly 70 meters long depicting the 1066 Norman Conquest.",
+      "lie": "The medieval Bayeux Tapestry is a true loom-woven tapestry depicting the 1066 Norman Conquest of England.",
+      "explanation": "Despite its name, the Bayeux Tapestry is an embroidery—colored wool yarn stitched onto linen panels, not woven on a loom.",
       "tags": [
         "medieval",
         "europe"
@@ -1183,11 +1183,11 @@
     {
       "id": "his-0059",
       "truths": [
-        "When completed in Paris in 1884, the statue stood in public view for 10 months before being disassembled and shipped to America in 214 wooden crates.",
-        "Alexander ascended the throne at the age of 20 after his father was assassinated."
+        "Before shipping to New York in 214 crates, the Statue of Liberty stood assembled in Paris for ten months.",
+        "Alexander the Great became king of Macedon at age 20 after King Philip II was assassinated in 336 BCE."
       ],
-      "lie": "The Moai statues of Easter Island were carved primarily by medieval European crusaders.",
-      "explanation": "Polynesian Rapa Nui artisans carved and transported the monumental volcanic-tuff Moai between roughly 1250 and 1500 CE.",
+      "lie": "Easter Island's iconic Moai monuments are standalone sculpted stone heads with no carved bodies beneath them.",
+      "explanation": "Excavations show the Moai have full carved torsos, shoulders, and hands buried beneath centuries of accumulated soil.",
       "tags": [
         "medieval",
         "oceania"
@@ -1205,16 +1205,16 @@
     {
       "id": "his-0060",
       "truths": [
-        "Historians generally regard the Tang as a high point of Chinese civilisation, and a golden age of cosmopolitan culture.",
-        "In the north, it bordered on the provinces of Epirus vetus and Macedonia."
+        "Historians regard the Tang dynasty as a golden age of Chinese civilization and cosmopolitan culture.",
+        "Roman Achaia encompassed southern Greece and bordered the provinces of Epirus Vetus and Macedonia to the north."
       ],
-      "lie": "Mansa Musa ruled the Mali Empire from a frozen tundra fortress in Siberia.",
-      "explanation": "Mansa Musa ruled the West African Mali Empire in the fourteenth century, renowned for his immense gold wealth.",
+      "lie": "Mansa Musa founded the West African Mali Empire in the early 13th century, uniting its rival kingdoms.",
+      "explanation": "Sundiata Keita founded the Mali Empire around 1235 CE; Mansa Musa became its ruler roughly eight decades later in 1312.",
       "tags": [
         "medieval",
         "africa"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Mansa_Musa",
@@ -1227,16 +1227,16 @@
     {
       "id": "his-0061",
       "truths": [
-        "From the late 13th century onward, the complex was gradually transformed into a Buddhist temple as Khmer kings adopted Buddhism.",
-        "The Seleucid Empire was a center of Hellenistic culture."
+        "From the late 13th century onward, Khmer kings gradually converted Angkor Wat into a Buddhist temple.",
+        "Following Alexander's death, General Seleucus I founded the Seleucid Empire across Syria and Persia in 312 BCE."
       ],
-      "lie": "Great Zimbabwe was constructed out of reinforced steel beams during the 1920s.",
-      "explanation": "Built between the 11th and 15th centuries, Great Zimbabwe features massive mortarless granite dry-stone walls.",
+      "lie": "Southern Africa's Great Zimbabwe ruins were built by ancient Phoenician traders rather than local Shona kingdoms.",
+      "explanation": "Archaeological excavations confirmed Great Zimbabwe was built by indigenous Shona ancestors between the 11th and 15th centuries, not Phoenicians.",
       "tags": [
         "medieval",
         "africa"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Great_Zimbabwe",
@@ -1249,11 +1249,11 @@
     {
       "id": "his-0062",
       "truths": [
-        "The empire grew rapidly under his rule and that of his descendants, who sent out invading armies in every direction.",
-        "Ancient Egyptian deities are the gods and goddesses worshipped in ancient Egypt."
+        "After Genghis Khan's death, Mongol conquests expanded into China, Persia, and eastern Europe under his heirs.",
+        "Many ancient Egyptian deities, including Horus and Anubis, were depicted with human bodies and animal heads."
       ],
-      "lie": "Chichen Itza was built by Aztec rulers along the banks of the Nile River.",
-      "explanation": "Chichen Itza is a major Maya archaeological city located on Mexico's Yucatán Peninsula.",
+      "lie": "Mexico's famous stepped pyramid at Chichen Itza was built by Aztec rulers in the late 15th century.",
+      "explanation": "Chichen Itza was constructed by the Maya civilization (with later Toltec influence) in Yucatán centuries before the Aztec Empire arose.",
       "tags": [
         "medieval",
         "americas"
@@ -1271,16 +1271,16 @@
     {
       "id": "his-0063",
       "truths": [
-        "Despite the initial conception of the empire as an alliance of three self-governed city-states, the capital Tenochtitlan became dominant militarily.",
-        "Slavery was a widely accepted practice in ancient Greece."
+        "Originating as a triple alliance of Nahua capitals, the Aztec Empire soon fell under Tenochtitlan's military dominance.",
+        "Enslaved laborers formed a major share of the workforce across classical Athens and Sparta."
       ],
-      "lie": "The Nazca lines are intricate stone aqueducts carved deep under the Andes Mountains.",
-      "explanation": "The Nazca lines are colossal shallow geoglyphs etched into southern Peru's arid desert floor.",
+      "lie": "Peru's giant Nazca Lines were etched across the coastal desert by Inca rulers in the 1400s.",
+      "explanation": "The Nazca culture created these desert geoglyphs between roughly 500 BCE and 500 CE, nearly a millennium before the Inca Empire.",
       "tags": [
         "ancient",
         "americas"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Nazca_Lines",
@@ -1293,16 +1293,16 @@
     {
       "id": "his-0064",
       "truths": [
-        "The origins of the Restoration lay in economic and political difficulties faced by the Tokugawa shogunate.",
-        "The Neo-Assyrian Empire was the fourth and penultimate stage of ancient Assyrian history."
+        "Japan's 1868 Meiji Restoration ended centuries of Tokugawa shogunate rule and launched rapid industrialization.",
+        "Centered in Nineveh, the Neo-Assyrian Empire dominated the ancient Near East from 911 to 609 BCE."
       ],
-      "lie": "Teotihuacan was established as a small coastal fishing port in southern Chile.",
-      "explanation": "Teotihuacan was a sprawling ancient metropolis in the Basin of Mexico, home to the Pyramids of the Sun and Moon.",
+      "lie": "Aztec emperors built Teotihuacan's Pyramid of the Sun as their capital fortress in central Mexico.",
+      "explanation": "Teotihuacan flourished centuries before the Aztecs arrived; later Mexica rulers found it abandoned and gave the city its name.",
       "tags": [
         "ancient",
         "americas"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Teotihuacan",
@@ -1316,15 +1316,15 @@
       "id": "his-0065",
       "truths": [
         "Carthage was one of the most important trading hubs of the Ancient Mediterranean and one of the most affluent cities of the classical world.",
-        "The medieval period is itself subdivided into the Early, High, and Late Middle Ages."
+        "Historians conventionally divide Europe's Middle Ages into the Early, High, and Late medieval periods."
       ],
-      "lie": "Constantinople served as the capital of the Western Roman Empire in modern Scotland.",
-      "explanation": "Founded by Constantine in 330 CE, Constantinople (modern Istanbul) was the capital of the Eastern Roman / Byzantine Empire.",
+      "lie": "Ottoman forces permanently captured Constantinople in 1204 during the Fourth Crusade.",
+      "explanation": "Western Crusaders sacked Constantinople in 1204; Ottoman Sultan Mehmed II conquered the city nearly 250 years later in 1453.",
       "tags": [
         "medieval",
         "byzantium"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Constantinople",
@@ -1337,11 +1337,11 @@
     {
       "id": "his-0066",
       "truths": [
-        "The stele was rediscovered in 1901 at the site of Susa in present-day Iran, where it had been taken as plunder 600 years after its creation.",
-        "Battles between the Parthian Empire and the Roman Republic began in 54 BC."
+        "Archaeologists unearthed Hammurabi's inscribed law stele in Iran in 1901, carried there centuries earlier as war plunder.",
+        "Battles between the Parthian Empire and the Roman Republic began in 54 BCE."
       ],
-      "lie": "Hagia Sophia in Istanbul was originally erected in the 19th century as a train hall.",
-      "explanation": "Completed under Emperor Justinian in 537 CE, Hagia Sophia stood for centuries as the world's largest cathedral.",
+      "lie": "Istanbul's Hagia Sophia was originally constructed by Ottoman sultans as an imperial mosque in the 1400s.",
+      "explanation": "Byzantine Emperor Justinian I completed Hagia Sophia in 537 CE as a Christian cathedral; the Ottomans converted it into a mosque after 1453.",
       "tags": [
         "medieval",
         "byzantium"
@@ -1359,16 +1359,16 @@
     {
       "id": "his-0067",
       "truths": [
-        "Having survived the fall of the Western Roman Empire in the 5th century AD, it endured until the fall of Constantinople to the Ottoman Empire in 1453.",
-        "A feature was the inflationary debasement and replacement of coins over the centuries."
+        "The Byzantine Empire survived the Western collapse in 476 CE, enduring until Constantinople fell in 1453.",
+        "Successive Roman emperors repeatedly debased silver coinage by reducing its precious-metal content, driving inflation."
       ],
-      "lie": "Hadrian's Wall spans the entire southern Mediterranean coastline from Spain to Greece.",
-      "explanation": "Built under Roman Emperor Hadrian starting in 122 CE, Hadrian's Wall crosses northern England near the Scottish border.",
+      "lie": "Hadrian's Wall follows the exact modern political border separating England and Scotland.",
+      "explanation": "Hadrian's Wall lies entirely inside northern England, running miles south of the Scottish border at both coasts.",
       "tags": [
         "ancient",
         "rome"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
@@ -1381,11 +1381,11 @@
     {
       "id": "his-0068",
       "truths": [
-        "A member of the First Triumvirate, he led the Roman armies through the Gallic Wars and defeated his political rival Pompey in Caesar's civil war.",
+        "As a member of the First Triumvirate, Julius Caesar led Roman armies through the Gallic Wars and defeated Pompey in civil war.",
         "The Counts of Montfort were an ancient German noble dynasty from Swabia."
       ],
-      "lie": "The Pantheon in Rome features a solid lead dome with zero rooftop opening.",
-      "explanation": "Rome's Pantheon boasts an unreinforced concrete dome centered around a wide open circular oculus.",
+      "lie": "Rome's Pantheon is crowned by a concrete dome completely sealed at its apex with no skylight.",
+      "explanation": "Built from unreinforced Roman concrete, the Pantheon's dome remains open to the sky through a wide central oculus.",
       "tags": [
         "ancient",
         "rome"
@@ -1403,16 +1403,16 @@
     {
       "id": "his-0069",
       "truths": [
-        "The lighthouse was severely damaged by three earthquakes between AD 956 and 1303 and became an abandoned ruin.",
-        "West Semitic includes Central Semitic, which combines the Northwest Semitic languages and Arabic."
+        "Three earthquakes between 956 and 1303 CE battered the Lighthouse of Alexandria into ruins.",
+        "Ancient Semitic-speaking peoples founded early civilizations across Mesopotamia, the Levant, and Arabia."
       ],
-      "lie": "Alexander the Great led the Mongol Empire across Japan during the 13th century.",
-      "explanation": "Alexander III of Macedon built a vast Hellenistic empire from Greece to Egypt and northwest India in the 4th century BCE.",
+      "lie": "Alexander the Great was killed in battle while leading a cavalry charge against Persian forces.",
+      "explanation": "Alexander survived every battle he fought; he died of fever or illness in Babylon in 323 BCE at age 32.",
       "tags": [
         "ancient",
         "greece"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Alexander_the_Great",
@@ -1425,20 +1425,21 @@
     {
       "id": "his-0070",
       "truths": [
-        "The fighting took place primarily on Sicily and its surrounding waters, as well as in North Africa, Corsica and Sardinia.",
-        "Celsus is buried in a crypt beneath the library in a decorated marble sarcophagus."
+        "At its height, the Persian Achaemenid Empire stretched from Egypt and Anatolia eastward to the Indus Valley.",
+        "Completed in Ephesus around 117 CE, the Library of Celsus holds a senator's marble sarcophagus inside its crypt."
       ],
-      "lie": "The Punic Wars pitted ancient China against the Aztec Empire over silk trade.",
-      "explanation": "The three Punic Wars were fought between the expanding Roman Republic and Carthage between 264 and 146 BCE.",
+      "lie": "During the Second Punic War, Hannibal's army successfully besieged and captured the city of Rome.",
+      "explanation": "Despite crushing Roman armies at Cannae and campaigning in Italy for years, Hannibal never captured the city of Rome.",
       "tags": [
         "ancient",
         "rome"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Punic_Wars",
-        "https://en.wikipedia.org/wiki/Library_of_Celsus"
+        "https://en.wikipedia.org/wiki/Library_of_Celsus",
+        "https://en.wikipedia.org/wiki/Achaemenid_Empire"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1446,16 +1447,16 @@
     {
       "id": "his-0071",
       "truths": [
-        "Hagia Sophia, officially the Hagia Sophia Grand Mosque, is a mosque and a major cultural and historical site in Istanbul, Turkey.",
-        "Two years later the Roman era began with the Corinthian defeat in the Battle of Corinth in 146 BC."
+        "Hagia Sophia's vast central dome rests on curved triangular pendentives, a breakthrough in Byzantine architecture.",
+        "Rome's destruction of Corinth in 146 BCE marked the beginning of direct Roman rule over mainland Greece."
       ],
-      "lie": "Genghis Khan founded the Ottoman Empire in Anatolia during the seventeenth century.",
-      "explanation": "Genghis Khan founded the Mongol Empire in 1206; Osman I founded the Ottoman state around 1299.",
+      "lie": "Genghis Khan personally completed the conquest of southern China's Song dynasty in the 1220s.",
+      "explanation": "Genghis Khan died in 1227; his grandson Kublai Khan finished conquering China's Song dynasty more than fifty years later in 1279.",
       "tags": [
         "medieval",
         "asia"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Mongol_Empire",
@@ -1468,16 +1469,16 @@
     {
       "id": "his-0072",
       "truths": [
-        "The civilization of Mesopotamia ranges from the earliest human occupation in the Paleolithic period up to late antiquity.",
-        "The Jagiellons reigned in several European countries between the 14th and 16th centuries."
+        "Mesopotamian cities like Ur and Uruk raised towering stepped mud-brick temples called ziggurats.",
+        "Poland and Lithuania were united under the Jagiellonian dynasty across the 14th to 16th centuries."
       ],
-      "lie": "The Forbidden City in Beijing served as a summer beach villa for British monarchs.",
-      "explanation": "Constructed during the Ming dynasty (1406–1420), the Forbidden City served as China's imperial palace complex.",
+      "lie": "Beijing's Forbidden City was originally built by Manchu Qing emperors during the late 1700s.",
+      "explanation": "The Ming dynasty's Yongle Emperor built the Forbidden City between 1406 and 1420; Qing rulers moved in after 1644.",
       "tags": [
         "early-modern",
         "china"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Forbidden_City",
@@ -1500,7 +1501,7 @@
         "india"
       ],
       "difficulty": "easy",
-      "status": "verified",
+      "status": "retired",
       "sources": [
         "https://en.wikipedia.org/wiki/Taj_Mahal",
         "https://en.wikipedia.org/wiki/Egypt%E2%80%93Mesopotamia_relations",
@@ -1513,15 +1514,15 @@
       "id": "his-0074",
       "truths": [
         "Ancient Egypt was a cradle of civilization concentrated along the lower reaches of the Nile River in the eastern part of North Africa.",
-        "The high medieval Kingdom of Hungary was a regional power in Central Europe."
+        "Founded in 1000 CE under King Stephen I, the medieval Kingdom of Hungary grew into a major Central European power."
       ],
-      "lie": "The Alhambra palace fortress overlooks the frozen fjords of northern Norway.",
-      "explanation": "The Alhambra is a historic Islamic palace and citadel crowning a hilltop in Granada, southern Spain.",
+      "lie": "Granada's Alhambra palace in southern Spain was built by Catholic Monarchs Ferdinand and Isabella after 1492.",
+      "explanation": "Granada's Muslim Nasrid dynasty built the Alhambra mainly in the 13th and 14th centuries, before Ferdinand and Isabella captured it in 1492.",
       "tags": [
         "medieval",
         "spain"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Alhambra",
@@ -1534,11 +1535,11 @@
     {
       "id": "his-0075",
       "truths": [
-        "The empire is documented through official inscriptions, found on carved monuments or late copies, administrative tablets, seals and other artefacts.",
-        "The movement began in Tuscany, centered in the city of Florence."
+        "Around 2334 BCE, Sargon of Akkad united Mesopotamian city-states to forge the Akkadian Empire.",
+        "Beginning in 14th-century Tuscany, the Italian Renaissance flourished in Florence under patrons like the Medici."
       ],
-      "lie": "The Meiji Restoration ended ancient Egyptian pharaonic rule along the Nile Valley.",
-      "explanation": "Beginning in 1868, the Meiji Restoration restored practical imperial rule and rapidly modernized Japan.",
+      "lie": "Japan's 1868 Meiji Restoration abolished the imperial throne and installed a military shogunate.",
+      "explanation": "The Meiji Restoration did the opposite: it ended centuries of Tokugawa shogunate rule and restored political authority to Emperor Meiji.",
       "tags": [
         "modern",
         "japan"
@@ -1557,9 +1558,9 @@
       "id": "his-0076",
       "truths": [
         "Mesopotamia is a historical region of West Asia situated within the Tigris–Euphrates river system, in the northern part of the Fertile Crescent.",
-        "A world map is a map of most or all of the surface of Earth."
+        "Martin Waldseemüller's 1507 world map was the first printed map to label the New World continents 'America.'"
       ],
-      "lie": "The Qin dynasty ruled China for nearly three millennia without internal conflict.",
+      "lie": "China's Qin dynasty ruled peacefully for nearly three centuries without internal conflict.",
       "explanation": "China's first unified imperial dynasty, the Qin, lasted only fifteen years (221–206 BCE) before giving way to the Han.",
       "tags": [
         "ancient",
@@ -1579,7 +1580,7 @@
       "id": "his-0077",
       "truths": [
         "The Babylonian Empire rapidly fell apart after the death of Hammurabi, and reverted to a small kingdom centered around the city of Babylon.",
-        "The academic discipline studying it is called intellectual history."
+        "Intellectual history traces how philosophical, religious, and political ideas evolved across past societies."
       ],
       "lie": "The Song dynasty collapsed before paper money or gunpowder ever existed in China.",
       "explanation": "Song-era China pioneered the world's first government-issued paper currency and widespread gunpowder weaponry.",
@@ -1600,16 +1601,16 @@
     {
       "id": "his-0078",
       "truths": [
-        "Ancient Roman philosophy is philosophy as it was practiced in the Roman Republic and its successor state, the Roman Empire.",
-        "Despite their political fragmentation, the ED city-states shared a relatively homogeneous material culture."
+        "Roman thinkers like Seneca and Marcus Aurelius adapted Greek Stoicism to civic duty and daily life.",
+        "Despite political rivalry, Mesopotamia's Early Dynastic city-states shared a largely unified material culture."
       ],
-      "lie": "The Suez Canal connects the Atlantic and Pacific Oceans across Central America.",
-      "explanation": "Egypt's Suez Canal links the Mediterranean Sea and the Red Sea; the Panama Canal crosses Central America.",
+      "lie": "Egypt's Suez Canal relies on a staircase of concrete locks to lift ships above sea level.",
+      "explanation": "Unlike the Panama Canal, Egypt's Suez Canal runs at sea level between the Mediterranean and Red Seas with no locks at all.",
       "tags": [
         "modern",
         "engineering"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Suez_Canal",
@@ -1622,21 +1623,21 @@
     {
       "id": "his-0079",
       "truths": [
-        "By the 7th century BC, the region of Persis, located in the southwestern part of the Iranian plateau, had been settled by Persian people.",
-        "A version for Wii Virtual Console released exclusively in Japan on February 19, 2008."
+        "By the 7th century BCE, the region of Persis, located in the southwestern part of the Iranian plateau, had been settled by Persian people.",
+        "Babylon's Code of Hammurabi is one of the oldest deciphered legal texts, inscribed on a tall basalt stele."
       ],
-      "lie": "The Panama Canal was finished entirely by ancient Phoenician merchants in 500 BCE.",
-      "explanation": "Completed in 1914 by the United States (following an earlier French attempt), the Panama Canal links the Atlantic and Pacific.",
+      "lie": "French engineers under Ferdinand de Lesseps completed and opened the Panama Canal in 1914.",
+      "explanation": "France's canal effort collapsed in the 1880s amid debt and disease; the United States took over in 1904 and opened the canal in 1914.",
       "tags": [
         "modern",
         "engineering"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Panama_Canal",
         "https://en.wikipedia.org/wiki/Achaemenid_Empire",
-        "https://en.wikipedia.org/wiki/The_Atlas_(video_game)"
+        "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1644,11 +1645,11 @@
     {
       "id": "his-0080",
       "truths": [
-        "The chronology of the ancient Near East is a framework of dates for various events, rulers and dynasties.",
-        "With nine regions and up to 227 inhabited islands, it has the longest coastline on the Mediterranean basin."
+        "Ancient Assyrian eclipse records and king lists help historians anchor Mesopotamian dynasties to exact dates.",
+        "Modern Greece won independence from Ottoman rule following an uprising launched in 1821."
       ],
-      "lie": "The Berlin Wall fell in 1961 only days after Germany entered World War I.",
-      "explanation": "Constructed in 1961 to divide Cold War Berlin, the wall was opened and dismantled starting in November 1989.",
+      "lie": "East Germany erected the Berlin Wall in 1945, immediately after World War II ended.",
+      "explanation": "The Berlin Wall went up in August 1961—sixteen years after World War II—to halt mass emigration through West Berlin.",
       "tags": [
         "modern",
         "cold-war"
@@ -1666,8 +1667,8 @@
     {
       "id": "his-0081",
       "truths": [
-        "The epoch that this supposed civilization existed started from the early 4th millennium BC and ended with the rise of the Akkadian Empire.",
-        "Ancient astronomers were able to make geometric observations with various instruments."
+        "Archaeologists use the term 'Kish civilization' for fourth-millennium East Semitic city-states predating the Akkadian Empire.",
+        "Hipparchus compiled one of antiquity's earliest systematic star catalogs on Rhodes in the second century BCE."
       ],
       "lie": "Ferdinand Magellan personally sailed all the way back to Spain alive in 1522.",
       "explanation": "Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano led the surviving ship Victoria home.",
@@ -1688,8 +1689,8 @@
     {
       "id": "his-0082",
       "truths": [
-        "Citizenship grants, demographic growth, and settler and military colonies rapidly increased the number of Roman citizens.",
-        "The fighting took place in modern-day southern mainland Greece, the Aegean Sea, and Asia Minor."
+        "Citizenship grants, demographic growth, and settler and military colonies sharply increased the number of Roman citizens.",
+        "Antiochus III fought the Seleucid clash across Greece, the Aegean Sea, and Asia Minor between 192 and 188 BCE."
       ],
       "lie": "The Hundred Years' War raged without a single truce for exactly one hundred years.",
       "explanation": "Fought between England and France from 1337 to 1453, it spanned 116 years interrupted by lengthy truces.",
@@ -1710,16 +1711,16 @@
     {
       "id": "his-0083",
       "truths": [
-        "By the time of the late Republic and Empire, membership in the patriciate was of only nominal significance.",
-        "Ancient Rome began as an Italic settlement, traditionally dated to 753 BC, beside the River Tiber in the Italian Peninsula."
+        "Under the early Republic, patrician families monopolized top priesthoods and magistracies before plebeians gained equal rights.",
+        "Ancient Rome began as an Italic settlement, traditionally dated to 753 BCE, beside the River Tiber in the Italian Peninsula."
       ],
-      "lie": "The Louisiana Purchase transferred Alaska from Imperial Japan to Canada in 1903.",
-      "explanation": "In 1803, the United States purchased roughly 828,000 square miles of French territory from Napoleonic France.",
+      "lie": "In 1803, the United States bought the Louisiana Territory directly from the Spanish Empire.",
+      "explanation": "Although Spain previously held the territory, President Jefferson bought Louisiana from Napoleonic France in 1803—not Spain.",
       "tags": [
         "modern",
         "united-states"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Louisiana_Purchase",
@@ -1733,15 +1734,15 @@
       "id": "his-0084",
       "truths": [
         "The last few centuries of Roman Syria, before the region's incorporation into the Rashidun Caliphate, are called Late antique Syria.",
-        "Archaeological findings from this period in ancient China and India also include evidence of money lending."
+        "Archaeological evidence from the ancient world shows money lending existed in both China and India millennia ago."
       ],
-      "lie": "The Wright brothers achieved the first sustained powered airplane flight in downtown London.",
-      "explanation": "Orville and Wilbur Wright flew the Wright Flyer near Kitty Hawk, North Carolina, in December 1903.",
+      "lie": "The Wright brothers made their first powered airplane flight over a farm field in Dayton, Ohio.",
+      "explanation": "Although the Wright brothers lived and built aircraft in Dayton, Ohio, their historic 1903 first flight occurred near Kitty Hawk, North Carolina.",
       "tags": [
         "modern",
         "aviation"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Wright_brothers",
@@ -1754,16 +1755,16 @@
     {
       "id": "his-0085",
       "truths": [
-        "Antony and his wife Cleopatra were defeated at the Battle of Actium in 31 BC, leading to the annexation of Ptolemaic Egypt.",
-        "From 1700 to 1850, agricultural productivity per labourer increased by a factor of 2.5."
+        "Antony and his wife Cleopatra were defeated at the Battle of Actium in 31 BCE, leading to the annexation of Ptolemaic Egypt.",
+        "During the British Agricultural Revolution, farm output per worker more than doubled between 1700 and 1850."
       ],
-      "lie": "The Tower of London sits directly across the Seine River from the Louvre.",
-      "explanation": "The Tower of London stands on the north bank of the River Thames in central London.",
+      "lie": "Henry VIII built the Tower of London's central White Tower in the 1500s as a Tudor royal fortress.",
+      "explanation": "William the Conqueror began the Tower of London's central White Tower in the 1070s, over four centuries before Henry VIII's reign.",
       "tags": [
         "medieval",
         "england"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Tower_of_London",
@@ -1776,16 +1777,16 @@
     {
       "id": "his-0086",
       "truths": [
-        "In this period, campaigns against the Dardani and Scordisci to the north and the Thracians to the east were nearly constant.",
-        "Arctic exploration is the physical exploration of the Arctic region of the Earth."
+        "Roman governors of Macedonia faced nearly constant frontier campaigns against Thracian, Dardani, and Scordisci tribes.",
+        "Norwegian explorer Roald Amundsen completed the first full sea transit of the Arctic Northwest Passage in 1906."
       ],
-      "lie": "The Palace of Versailles was constructed outside Madrid for Habsburg Spanish kings.",
-      "explanation": "Louis XIV transformed Versailles outside Paris into the sumptuous royal seat of the French monarchy.",
+      "lie": "King Louis XVI constructed the Palace of Versailles in the 1770s as a retreat from revolutionary Paris.",
+      "explanation": "Louis XIV expanded his father's hunting lodge into the grand Palace of Versailles in the late 1600s, a century before Louis XVI's reign.",
       "tags": [
         "early-modern",
         "france"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Palace_of_Versailles",
@@ -1808,7 +1809,7 @@
         "europe"
       ],
       "difficulty": "easy",
-      "status": "verified",
+      "status": "retired",
       "sources": [
         "https://en.wikipedia.org/wiki/Channel_Tunnel",
         "https://en.wikipedia.org/wiki/Clothing_in_ancient_Greece",
@@ -1820,16 +1821,16 @@
     {
       "id": "his-0088",
       "truths": [
-        "The name of Greece differs in Greek compared with the names used for the country in other languages and cultures, just like the names of the Greeks.",
+        "Modern Greeks call their homeland Hellas, while the English name Greece derives from the Latin Graecia.",
         "The 19th century began on 1 January 1801 and ended on 31 December 1900."
       ],
-      "lie": "Notre-Dame de Paris was completed in the 1960s using prefabricated aluminum walls.",
-      "explanation": "Construction on the Gothic cathedral of Notre-Dame de Paris began in 1163 and spanned nearly two centuries.",
+      "lie": "Notre-Dame de Paris's famous central spire survived intact from the cathedral's original medieval construction until 2019.",
+      "explanation": "The original medieval spire was dismantled starting in 1786; Eugène Viollet-le-Duc designed the rebuilt 1859 spire that burned in 2019.",
       "tags": [
         "medieval",
         "france"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
@@ -1845,18 +1846,18 @@
         "The House of Ascania is a German reigning family whose history is documented from the eleventh century onward.",
         "The name Pagan derives from the Latin word paganus, which originally meant \"country dweller\"."
       ],
-      "lie": "The Empire State Building took over thirty years to assemble from solid granite blocks.",
-      "explanation": "Built with steel framing in record speed, the Empire State Building rose in just over one year (1930–1931).",
+      "lie": "Completed before the 1929 crash, the Empire State Building opened at the peak of the Roaring Twenties boom.",
+      "explanation": "Construction began in 1930 during the Great Depression, and the skyscraper opened in May 1931—taking barely 13 months to erect.",
       "tags": [
         "modern",
         "architecture"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Empire_State_Building",
         "https://en.wikipedia.org/wiki/House_of_Ascania",
-        "https://en.wikipedia.org/wiki/Pagan_the_Butler"
+        "https://en.wikipedia.org/wiki/Paganism"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1865,15 +1866,15 @@
       "id": "his-0090",
       "truths": [
         "Under Hohenstaufen rule, the Holy Roman Empire reached its greatest territorial extent from 1155 to 1268.",
-        "Castles are buildings that combine fortifications and residence, and many were built within the borders of modern Scotland."
+        "Over a thousand stone tower houses and fortified castles were built across Scotland during the medieval period."
       ],
-      "lie": "The California Gold Rush began in 1912 after silver was found beneath Los Angeles.",
-      "explanation": "James Marshall spotted gold at Sutter's Mill near Coloma, California, in January 1848.",
+      "lie": "The California Gold Rush began in 1849 after prospectors discovered gold inside San Francisco harbor.",
+      "explanation": "James Marshall first discovered gold in January 1848 at Sutter's Mill near Coloma—roughly 130 miles northeast of San Francisco.",
       "tags": [
         "modern",
         "united-states"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/California_Gold_Rush",
@@ -1886,21 +1887,21 @@
     {
       "id": "his-0091",
       "truths": [
-        "The original motte and bailey castle was built in the late 11th century by Norman invaders on top of a 3rd-century Roman fort.",
-        "Beijing is the capital, while Shanghai is the most populous city by urban area."
+        "Norman invaders built Cardiff Castle's original motte-and-bailey fortress atop a third-century Roman fort.",
+        "China's Shang dynasty produced the earliest known corpus of Chinese writing on inscribed oracle bones around 1250 BCE."
       ],
-      "lie": "Westminster Abbey was erected inside Washington, D.C. to house American senators.",
-      "explanation": "Westminster Abbey is the historic Gothic church in London where British monarchs have been crowned since 1066.",
+      "lie": "London's Westminster Abbey serves as the official cathedral seat of the Archbishop of Canterbury.",
+      "explanation": "Westminster Abbey is not a cathedral; it is a 'Royal Peculiar' under the monarch, while Canterbury Cathedral seats the Archbishop.",
       "tags": [
         "medieval",
         "england"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Westminster_Abbey",
         "https://en.wikipedia.org/wiki/Cardiff_Castle",
-        "https://en.wikipedia.org/wiki/China"
+        "https://en.wikipedia.org/wiki/Shang_dynasty"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -1908,11 +1909,11 @@
     {
       "id": "his-0092",
       "truths": [
-        "The period is also extended to 1537, when Pavle Bakić, the last titular Despot of Serbia in Hungarian exile, fell in the Battle of Gorjani.",
-        "The History of Fredericksburg, Texas dates back to its founding in 1846."
+        "Medieval Serbia's final titular despot, Pavle Bakić, died in exile at the Battle of Gorjani in 1537.",
+        "German immigrants founded Fredericksburg in the Texas Hill Country in 1846 as part of the Adelsverein society."
       ],
-      "lie": "The Crimean War pitted Imperial Russia against Japan along the Korean Peninsula.",
-      "explanation": "Fought from 1853 to 1856, the Crimean War matched Russia against an alliance of the Ottoman Empire, Britain, France, and Sardinia.",
+      "lie": "Imperial Russia fought the 1853–1856 Crimean War primarily against Prussia and the Austrian Empire.",
+      "explanation": "Britain, France, Sardinia, and the Ottoman Empire allied against Russia in the Crimean War; Austria and Prussia remained neutral.",
       "tags": [
         "modern",
         "europe"
@@ -1930,16 +1931,16 @@
     {
       "id": "his-0093",
       "truths": [
-        "Each of the Jiménez royal lines ultimately went extinct in the male line in the 12th or 13th century.",
-        "Exploration is the process of exploring, an activity which has some expectation of discovery."
+        "Medieval Iberia's Jiménez dynasty ruled Navarre, Aragon, and Castile before its male lines ended in the 13th century.",
+        "Polynesian navigators crossed vast Pacific distances centuries before European explorers entered the ocean."
       ],
-      "lie": "Mesa Verde consists of sunken underwater shipwrecks off the coast of Florida.",
-      "explanation": "Mesa Verde protects ancient Ancestral Puebloan cliff dwellings built into sandstone alcoves in Colorado.",
+      "lie": "Colorado's Mesa Verde cliff dwellings were occupied continuously by Ancestral Puebloans until Spanish arrival in the 1500s.",
+      "explanation": "Ancestral Puebloans built the major cliff dwellings around 1190 CE and abandoned Mesa Verde by roughly 1300, centuries before Spain arrived.",
       "tags": [
         "medieval",
         "americas"
       ],
-      "difficulty": "easy",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Mesa_Verde_National_Park",
@@ -1952,16 +1953,16 @@
     {
       "id": "his-0094",
       "truths": [
-        "Situated in the Swabian Alb region of Baden-Württemberg, Germany, this castle dominates the skyline of the town of Sigmaringen.",
-        "The Portuguese Renaissance produced a plethora of poets, historians, critics, theologians, and moralists."
+        "Sigmaringen Castle rises above the Danube in southern Germany and served as a seat of the Hohenzollern dynasty.",
+        "During Portugal's Renaissance era, explorers charted sea lanes around Africa while writers like Camões flourished."
       ],
-      "lie": "Cahokia was a Viking harbor village settled along the frozen coast of Greenland.",
-      "explanation": "Cahokia was the largest urban center of the pre-Columbian Mississippian culture, located near modern St. Louis.",
+      "lie": "Cahokia reached its peak population around 1492, right before European contact disrupted North America.",
+      "explanation": "Cahokia peaked around 1100 CE with roughly 15,000–20,000 residents and was largely abandoned by 1350—well before Columbus arrived.",
       "tags": [
         "medieval",
         "americas"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Cahokia",
@@ -1975,15 +1976,15 @@
       "id": "his-0095",
       "truths": [
         "The half-Cuman monarch Ladislaus IV could not restore royal power in Hungary amid a civil war between rival baronial factions.",
-        "The history of China spans several millennia across a wide geographical area."
+        "Qin Shi Huang forged imperial China in 221 BCE, standardizing currency, axle widths, and writing."
       ],
-      "lie": "The Phoenicians were a landlocked Himalayan mountain kingdom isolated from all oceans.",
-      "explanation": "Centered in coastal Levant (modern Lebanon), the Phoenicians were renowned Mediterranean seafarers and traders who spread an alphabet.",
+      "lie": "Ancient Phoenicia functioned as a single unified empire ruled continuously by one king in Tyre.",
+      "explanation": "Phoenicia was never a unified empire; it consisted of independent maritime city-states—including Tyre, Sidon, and Byblos—sharing a language and trade network.",
       "tags": [
         "ancient",
         "mediterranean"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Phoenicia",
@@ -1997,10 +1998,10 @@
       "id": "his-0096",
       "truths": [
         "The Bronze Age is the middle principal period of the three-age system, following the Stone Age and preceding the Iron Age.",
-        "The Mac version was ported over, developed and published by Destineer's MacSoft."
+        "The ancient Kingdom of Aksum, centered in northern Ethiopia and Eritrea, minted its own gold and silver coinage by the late 3rd century CE."
       ],
-      "lie": "Ashoka ruled the Maurya Empire strictly by banning all trade, art, and Buddhism.",
-      "explanation": "After the brutal Kalinga War, Emperor Ashoka famously embraced Buddhism and promoted nonviolence across his edicts.",
+      "lie": "Emperor Ashoka founded India's Maurya Empire around 322 BCE before conquering the Kalinga region.",
+      "explanation": "Ashoka's grandfather Chandragupta Maurya founded the Maurya Empire around 322 BCE; Ashoka became its third emperor roughly fifty years later.",
       "tags": [
         "ancient",
         "india"
@@ -2010,7 +2011,7 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Ashoka",
         "https://en.wikipedia.org/wiki/Bronze_Age",
-        "https://en.wikipedia.org/wiki/Age_of_Empires_III:_The_Asian_Dynasties"
+        "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
       ],
       "author": "wikipedia-curated",
       "createdAt": "2026-12-26"
@@ -2018,16 +2019,16 @@
     {
       "id": "his-0097",
       "truths": [
-        "Religions such as Buddhism and neo-Confucianism spread in the region, while Christianity became entrenched in Europe and increasingly elsewhere.",
-        "The Information Age is a historical period that began in the mid-20th century."
+        "During the post-classical era, Buddhism spread widely across East Asia while Christianity took root across Europe.",
+        "Solid-state transistors helped launch the Information Age beginning in the mid-1900s."
       ],
-      "lie": "The Gupta Empire oversaw India's dark economic collapse with zero mathematical advances.",
-      "explanation": "Often called India's Golden Age, the Gupta period fostered pivotal advances including the decimal system and zero.",
+      "lie": "Chandragupta I established India's Gupta Empire in the fourth century BCE, shortly after Alexander the Great.",
+      "explanation": "That mixes up two rulers: Chandragupta Maurya ruled in the fourth century BCE, while Chandragupta I founded the Gupta Empire around 320 CE.",
       "tags": [
         "ancient",
         "india"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Gupta_Empire",
@@ -2040,16 +2041,16 @@
     {
       "id": "his-0098",
       "truths": [
-        "The Naumburg Cathedral and the High Medieval Cultural Landscape of the Rivers Saale and Unstrut is situated in the state of Saxony-Anhalt, Germany.",
-        "At its height, it ruled over the Chola Empire, an expansive maritime empire."
+        "Germany's medieval Naumburg Cathedral stands along the Saale and Unstrut river landscape in Saxony-Anhalt.",
+        "At its height in the 11th century, the Chola dynasty forged an expansive maritime empire spanning southern India and Southeast Asia."
       ],
-      "lie": "The Transcontinental Railroad was completed across Australia in 1945 by steamship.",
-      "explanation": "Linked at Promontory Summit, Utah, in 1869, America's First Transcontinental Railroad connected the East and West Coasts.",
+      "lie": "America's First Transcontinental Railroad ran continuously all the way from New York City to Los Angeles.",
+      "explanation": "Completed in 1869, the First Transcontinental Railroad linked Council Bluffs and Sacramento—not New York City and Los Angeles.",
       "tags": [
         "modern",
         "united-states"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/First_transcontinental_railroad",
@@ -2065,13 +2066,13 @@
         "For art historians, Renaissance art marks the transition of Europe from the medieval period to the Early Modern age.",
         "Wales in the late Middle Ages spanned the years 1282–1542, beginning with conquest and ending in union."
       ],
-      "lie": "The Thirty Years' War was a peaceful diplomatic congress held in neutral Switzerland.",
-      "explanation": "From 1618 to 1648, the Thirty Years' War devastated Central Europe until ending with the Peace of Westphalia.",
+      "lie": "During the Thirty Years' War, Catholic France fought alongside the Habsburgs against Protestant Sweden.",
+      "explanation": "To weaken Habsburg dominance, Catholic France broke religious lines by backing and fighting alongside Protestant Sweden.",
       "tags": [
         "early-modern",
         "europe"
       ],
-      "difficulty": "medium",
+      "difficulty": "hard",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
@@ -2084,16 +2085,16 @@
     {
       "id": "his-0100",
       "truths": [
-        "Stylistically, Renaissance architecture followed Gothic architecture and was succeeded by Baroque architecture and neoclassical architecture.",
-        "In the mid-18th century, artisans were inventing ways to become more productive."
+        "In European building styles, Renaissance design followed the Gothic period and preceded the Baroque era.",
+        "Britain's 18th-century textile boom saw inventions like the spinning jenny transform cottage weaving into factories."
       ],
-      "lie": "Augustus served as the final medieval pope residing inside Avignon, France.",
-      "explanation": "Augustus (Octavian) became the first Roman Emperor in 27 BCE, initiating the long era known as the Pax Romana.",
+      "lie": "Augustus, Rome's first emperor, was Julius Caesar's biological son and heir to his estate.",
+      "explanation": "Augustus (born Octavius) was Julius Caesar's great-nephew, posthumously adopted as Caesar's son and primary heir in his will.",
       "tags": [
         "ancient",
         "rome"
       ],
-      "difficulty": "easy",
+      "difficulty": "medium",
       "status": "verified",
       "sources": [
         "https://en.wikipedia.org/wiki/Augustus",

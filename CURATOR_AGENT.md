@@ -57,7 +57,19 @@ The compiler **rejects** any `(truth1, truth2, lie)` triple if:
 5. **Direct negation clue** (one statement negated while sharing a subject word with another).
 6. **Length violations** (`< 20` or `> 220` chars) or duplicate/near-duplicate lies already published in `data/categories/*.json`.
 
-Pairs passing hard checks are ranked by `pairingScore` (0–100): balanced statement length across all 3 cards, concise 45–185 char readability, verified source URLs, distinct subtopics, and absence of meta-language (`"misconception"`, `"according to"`, `"actually"`, `"myth"`, etc.).
+Pairs passing hard checks are ranked by `pairingScore` (0–100) using **deductions only** — bonuses never mask penalties (e.g., a large length gap, missing citation, missing category cue, or content warning permanently lowers the score).
+
+### Content & Junk-Text Guardrails (`scripts/quality_guards.py`)
+
+Shared across `fetch_sources.py`, `curate_sets.py`, and `validate_bank.py` to stop junk from any source:
+1. **Wiki/editorial navigation & markup (`wiki_nav`, `formatting` — hard error):** rejects inline cross-references (`"For ..., see ..."`, `"see the infobox"`), `"main article"`, `"this article/section"`, `"citation needed"`, stray markup (`{{`, `[[`, HTML tags/entities), and unbalanced parens/brackets.
+2. **Dangling / contextless fragments (`dangling_context` — blocked at fetch, flagged for review):** rejects sentences opening with unresolved pronouns/connectors (`"It ..."`, `"Additionally, ..."`, `"In astronomy, this characteristic..."`) or unresolved NPs (`"this era"`, `"this period"`, `"the former"`).
+3. **Tautological definitions (`tautology` — blocked at fetch, flagged for review):** catches circular copula openings (`"X relations were the relations..."`, `"A Mars landing is a landing..."`, `"Medieval technology is the technology..."`).
+4. **Low-info / boilerplate prose (`low_info`) & meta-language (`meta_language`):** catches stub/promotional wiki filler and trivia-framing leaks (`"misconception"`, `"according to"`, `"actually"`).
+5. **Meaningfulness & category reflection (`contentReflection`):** every compiled/checked review entry asks explicitly:
+   - Are all 3 statements substantive, standalone facts/claims?
+   - Does every statement represent meaningful content about the target category (not just lacking a foreign leak, but carrying real category signal)?
+   - Does the lie sound like a plausible misconception rather than an obviously absurd swap?
 
 ---
 

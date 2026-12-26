@@ -17,9 +17,12 @@ Professor Corvus presents **3 statements** per question — two true facts and o
 │   └── styles.css         # Theme tokens, layout, animations, and responsive styles
 ├── data/
 │   ├── CONTRIBUTING.md    # Schema docs, style guide & AI-agent authoring checklist
+│   ├── SOURCES.md         # Approved open sources, licenses & attribution registry
 │   ├── categories.json    # Master category manifest + precomputed counts
 │   ├── categories/        # Per-category JSON puzzle banks (stable IDs)
 │   ├── challenges/        # Curated fixed challenge sets referencing puzzle IDs
+│   ├── review/            # Compiled candidate sets awaiting human approval (JSON + MD)
+│   ├── staging/           # Gitignored staging dir for fetched candidate items
 │   └── schema/            # Draft 2020-12 JSON Schemas
 ├── js/
 │   ├── app.js             # Main controller: local vault, optional cloud sync, forge, UI & events
@@ -31,9 +34,12 @@ Professor Corvus presents **3 statements** per question — two true facts and o
 │   └── visuals.js         # Starfield and particle burst canvas animations
 ├── scripts/
 │   ├── bank_tool.py       # Helper CLI (stats, next-id, search, check-links, check-app)
+│   ├── curate_sets.py     # Anti-spoiler pairing compiler, review queue & merger
+│   ├── fetch_sources.py   # Fetch candidates from Wikipedia misconceptions/facts, TruthfulQA & BIG-bench
 │   ├── migrate_bank.py    # Historical one-time migration script (legacy JS -> JSON)
 │   └── validate_bank.py   # Zero-dependency validator (--sync-counts, --strict, --require-sources)
 ├── AGENTS.md              # Instructions & runbooks for AI agents managing the repo
+├── CURATOR_AGENT.md       # Dedicated workflow guide for curating, reviewing & merging puzzles
 ├── index.html             # App shell and modal markup
 ├── .gitignore
 └── README.md

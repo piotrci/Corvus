@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "batchId": "physics-v2-2026-12-26",
+  "categoryId": "physics",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/physics_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "A common example of a Doppler shift is the change of pitch heard when a vehicle approaches and recedes from an observer.",
+        "The speed of light is the speed of electromagnetic waves."
+      ],
+      "lie": "The heat of entry of a meteor is primarily caused by friction.",
+      "explanation": "The intense heat of atmospheric entry is primarily caused by adiabatic compression of the air in front of the meteoroid, not friction.",
+      "tags": [
+        "thermodynamics",
+        "aerodynamics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/misconceptions",
+        "https://en.wikipedia.org/wiki/Doppler_effect",
+        "https://en.wikipedia.org/wiki/Speed_of_light"
+      ],
+      "author": "bigbench-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "acoustics",
+            "truth2": "optics",
+            "lie": "thermodynamics"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 120,
+            "truth2": 57,
+            "lie": 62
+          },
+          "lengthGap": 26.5,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "An electric current through a loop of superconducting wire can persist indefinitely with no power source.",
+        "Superfluidity occurs in two isotopes of helium when they are cooled to cryogenic temperatures."
+      ],
+      "lie": "Quantum entanglement allows information to be transmitted faster than the speed of light.",
+      "explanation": "Quantum entanglement produces correlated measurements, but it cannot transmit usable messages or signals faster than light.",
+      "tags": [
+        "quantum",
+        "relativity"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Superconductivity",
+        "https://en.wikipedia.org/wiki/Superfluidity"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "electromagnetism",
+            "truth2": "general",
+            "lie": "optics"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 105,
+            "truth2": 94,
+            "lie": 89
+          },
+          "lengthGap": 10.5,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "In a transverse wave, the oscillation is perpendicular to the direction of motion of the wave.",
+        "A classic example of Cherenkov radiation is the blue glow of an underwater nuclear reactor."
+      ],
+      "lie": "The Coriolis effect determines whether sinks drain clockwise or counterclockwise in each hemisphere.",
+      "explanation": "The Coriolis effect is far too weak on small basins; drain direction depends mainly on basin shape and how the water entered.",
+      "tags": [
+        "fluids",
+        "mechanics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Polarization_(waves)",
+        "https://en.wikipedia.org/wiki/Cherenkov_radiation"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "optics",
+            "lie": "fluids"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 94,
+            "truth2": 91,
+            "lie": 100
+          },
+          "lengthGap": 7.5,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "Angular momentum has both a direction and a magnitude, and both are conserved.",
+        "The Kelvin and Rankine temperature scales set their zero points at absolute zero."
+      ],
+      "lie": "Most natural gem diamonds are formed from deeply buried, compressed coal.",
+      "explanation": "Most natural gem diamonds formed 150 to 200 km deep in Earth’s mantle under extreme heat and pressure, predating the first land plants.",
+      "tags": [
+        "materials",
+        "geophysics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Chemistry_and_materials_science",
+        "https://en.wikipedia.org/wiki/Angular_momentum",
+        "https://en.wikipedia.org/wiki/Absolute_zero"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mechanics",
+            "truth2": "thermodynamics",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 78,
+            "truth2": 81,
+            "lie": 73
+          },
+          "lengthGap": 6.5,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "Refraction occurs with light, sound waves, and water waves crossing between media.",
+        "Eddy currents flow in closed loops within conductors perpendicular to the magnetic field."
+      ],
+      "lie": "A penny dropped from the Empire State Building hits hard enough to crack a sidewalk.",
+      "explanation": "A falling penny is light with high air drag, reaching a modest terminal velocity that stings slightly rather than causing lethal damage.",
+      "tags": [
+        "mechanics",
+        "drag"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Refraction",
+        "https://en.wikipedia.org/wiki/Eddy_current"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "optics",
+            "truth2": "electromagnetism",
+            "lie": "mechanics"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 82,
+            "truth2": 89,
+            "lie": 84
+          },
+          "lengthGap": 1.5,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "Nuclear fission splits an atomic nucleus into two or more smaller nuclei, releasing vast energy.",
+        "The word laser originated as an acronym for light amplification by stimulated emission of radiation."
+      ],
+      "lie": "Ice is slippery primarily because the pressure of a skate blade melts a thin layer of water.",
+      "explanation": "Skate pressure lowers the melting point only slightly; experiments show slipperiness comes from a thin surface layer and frictional heating.",
+      "tags": [
+        "thermodynamics",
+        "materials"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Nuclear_fission",
+        "https://en.wikipedia.org/wiki/Laser"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "nuclear_quantum",
+            "truth2": "optics",
+            "lie": "fluids"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 96,
+            "truth2": 100,
+            "lie": 92
+          },
+          "lengthGap": 6.0,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "When stirred, a superfluid forms tiny vortices that can continue rotating indefinitely.",
+        "The photoelectric effect ejects electrons from a material struck by high-frequency light."
+      ],
+      "lie": "Airplane wings generate lift because air takes equal time to travel over and under the wing.",
+      "explanation": "This equal transit-time explanation is false; air over a wing’s upper surface typically moves much faster and arrives before air underneath.",
+      "tags": [
+        "aerodynamics",
+        "fluids"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Superfluidity",
+        "https://en.wikipedia.org/wiki/Photoelectric_effect"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "pending",
+        "notes": "",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "fluids",
+            "truth2": "optics",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 87,
+            "truth2": 89,
+            "lie": 92
+          },
+          "lengthGap": 4.0,
+          "hardIssues": [],
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

@@ -26,9 +26,14 @@ data/
   challenges/examples/         # Template examples (validated by CI, ignored at runtime)
   schema/*.schema.json         # Draft 2020-12 JSON Schemas
   CONTRIBUTING.md              # Human-oriented authoring guide
+  SOURCES.md                   # Approved open sources, licenses & attribution registry
+  review/                      # Human review batches (JSON + Markdown) prior to merging
+  staging/                     # Gitignored staging dir for fetched raw candidates
 scripts/
   validate_bank.py             # Offline validator (schema, IDs, dupes, similarity, refs)
   bank_tool.py                 # Helper CLI (stats, next-id, search, check-links, check-app)
+  fetch_sources.py             # Fetcher for Wikipedia misconceptions/facts, TruthfulQA & BIG-bench
+  curate_sets.py               # Anti-spoiler compiler, review queue manager & merger
   migrate_bank.py              # Historical one-time script (do not re-run; js/trivia-bank.js removed)
 .github/workflows/
   pages.yml                    # Deploys static site to GitHub Pages on push to main
@@ -187,6 +192,21 @@ python3 scripts/bank_tool.py check-links --timeout 8
 - Run `python3 scripts/bank_tool.py check-app` after any edit.
 - Remember `js/trivia-store.js` normalizes both new JSON keys (`truths`/`lie`/`explanation`) and legacy `localStorage` forged keys (`t`/`f`/`e`). Keep that backward compatibility when editing `normalizePuzzle()`.
 - Preview locally over HTTP (`python3 -m http.server 8000`), never `file://`, because ES modules and `fetch('data/...')` require HTTP.
+
+### F. Source & Curate New Puzzles from Open Datasets
+
+For the full repeatable **fetch → compile → human review → merge** workflow (including anti-spoiler pairing rules), follow **[CURATOR_AGENT.md](CURATOR_AGENT.md)** and [data/SOURCES.md](data/SOURCES.md) (**do not** commit questions from The Trivia API because it is `CC BY-NC 4.0`).
+
+Quick commands (replace `physics` with any category):
+```bash
+python3 scripts/fetch_sources.py all --category physics --limit 60
+python3 scripts/curate_sets.py compile --category physics --count 7
+python3 scripts/curate_sets.py status
+python3 scripts/curate_sets.py check-batch data/review/physics/<batch>.json
+# After explicit human approval:
+python3 scripts/curate_sets.py merge data/review/physics/<batch>.json
+python3 scripts/validate_bank.py --strict
+```
 
 ---
 

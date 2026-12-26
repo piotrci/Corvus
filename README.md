@@ -30,8 +30,10 @@ Professor Corvus presents **3 statements** per question — two true facts and o
 │   ├── trivia-store.js    # Async loader for JSON categories, ID map & challenge sets
 │   └── visuals.js         # Starfield and particle burst canvas animations
 ├── scripts/
-│   ├── migrate_bank.py    # One-time migration script (legacy JS -> JSON)
-│   └── validate_bank.py   # Zero-dependency validator (--sync-counts supported)
+│   ├── bank_tool.py       # Helper CLI (stats, next-id, search, check-links, check-app)
+│   ├── migrate_bank.py    # Historical one-time migration script (legacy JS -> JSON)
+│   └── validate_bank.py   # Zero-dependency validator (--sync-counts, --strict, --require-sources)
+├── AGENTS.md              # Instructions & runbooks for AI agents managing the repo
 ├── index.html             # App shell and modal markup
 ├── .gitignore
 └── README.md

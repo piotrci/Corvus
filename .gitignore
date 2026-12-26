@@ -11,3 +11,7 @@ Thumbs.db
 tmp/
 .env
 .env.*
+
+# Python cache
+__pycache__/
+*.pyc

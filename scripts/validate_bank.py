@@ -1,13 +1,30 @@
 #!/usr/bin/env python3
 """Zero-dependency validator for Corvus's JSON trivia bank and challenge sets.
 
+Checks performed:
+  - Valid JSON syntax for all files under data/ (including data/schema/*.json)
+  - Manifest consistency (data/categories.json matches data/categories/*.json)
+  - Precomputed category counts (auto-fixable with --sync-counts)
+  - Puzzle schema, immutable ID format/prefix matching, and global ID uniqueness
+  - Exactly 2 non-empty distinct truths and 1 non-empty distinct lie per puzzle
+  - Exact duplicate lie detection (error) and near-duplicate lie detection (warning)
+  - Exact duplicate truth detection across puzzles (warning)
+  - Valid calendar dates (YYYY-MM-DD), URLs, tags, difficulties, and statuses
+  - Challenge index consistency, unique challenge IDs, unique daily (date, categoryId)
+  - Challenge puzzleIds referential integrity and status checks (no retired in active)
+  - Minimum verified puzzle count per enabled category (>= 7 warning)
+  - Statement readability check (> 220 chars warning)
+
 Usage:
     python3 scripts/validate_bank.py
     python3 scripts/validate_bank.py --sync-counts
+    python3 scripts/validate_bank.py --strict
+    python3 scripts/validate_bank.py --require-sources
     python3 scripts/validate_bank.py --root /path/to/repo
 """
 
 import argparse
+import datetime
 import json
 import re
 import sys
@@ -19,6 +36,14 @@ PUZZLE_ID_RE = re.compile(r"^([a-z]{2,5})-([0-9]{4,})$")
 TAG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 CHAL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+WORD_RE = re.compile(r"[a-z0-9]+")
+
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
+    "for", "from", "has", "have", "in", "is", "it", "its", "of", "on", "or",
+    "than", "that", "the", "their", "them", "they", "this", "to", "was", "were",
+    "will", "with", "only", "all", "no", "not", "into", "over", "under",
+}
 
 VALID_DIFFICULTIES = {"easy", "medium", "hard"}
 VALID_STATUSES = {"draft", "verified", "retired"}
@@ -32,10 +57,26 @@ ALLOWED_CHAL_KEYS = {
     "schemaVersion", "id", "type", "date", "categoryId",
     "title", "description", "shuffleSeed", "puzzleIds", "createdBy",
 }
+MAX_RECOMMENDED_STATEMENT_LEN = 220
+NEAR_DUPE_JACCARD_THRESHOLD = 0.72
 
 
 def norm(text: str) -> str:
     return " ".join(str(text).lower().strip().split())
+
+
+def token_set(text: str) -> set[str]:
+    return {w for w in WORD_RE.findall(text.lower()) if len(w) > 1 and w not in STOPWORDS}
+
+
+def is_valid_date(date_str: object) -> bool:
+    if not isinstance(date_str, str) or not DATE_RE.match(date_str):
+        return False
+    try:
+        datetime.date.fromisoformat(date_str)
+        return True
+    except ValueError:
+        return False
 
 
 def load_json(path: Path, errors: list[str]):
@@ -46,7 +87,11 @@ def load_json(path: Path, errors: list[str]):
         return None
 
 
-def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], list[str]]:
+def validate_repo(
+    root: Path,
+    sync_counts: bool = False,
+    require_sources: bool = False,
+) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -57,12 +102,10 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
     chal_index_path = chals_dir / "index.json"
     schema_dir = data_dir / "schema"
 
-    # Validate schema files parse cleanly
     if schema_dir.is_dir():
         for sp in sorted(schema_dir.glob("*.json")):
             load_json(sp, errors)
 
-    # 1. Load & validate categories.json
     manifest = load_json(manifest_path, errors)
     if not isinstance(manifest, dict):
         return errors, warnings
@@ -76,8 +119,10 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
     seen_cat_ids: set[str] = set()
     seen_prefixes: set[str] = set()
     declared_files: set[Path] = set()
-    global_puzzles: dict[str, str] = {}  # puzzle_id -> cat_id
-    global_lies: dict[str, str] = {}     # norm(lie) -> puzzle_id
+    global_puzzles: dict[str, dict] = {}  # puzzle_id -> {"cat": cat_id, "status": status}
+    global_lies: dict[str, str] = {}      # norm(lie) -> puzzle_id
+    global_truths: dict[str, str] = {}    # norm(truth) -> puzzle_id
+    lie_tokens: list[tuple[str, set[str]]] = []
     manifest_dirty = False
 
     for idx, cat in enumerate(cats):
@@ -117,7 +162,6 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
             errors.append(f"{manifest_path}: category '{cid}' references missing file '{rel_file}'")
             continue
 
-        # 2. Validate category JSON file
         cat_doc = load_json(cat_path, errors)
         if not isinstance(cat_doc, dict):
             continue
@@ -154,10 +198,11 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
                 errors.append(f"{plabel}: invalid id format '{pid}' (expected <prefix>-<4+ digits>)")
             elif isinstance(prefix, str) and m.group(1) != prefix:
                 errors.append(f"{plabel}: id '{pid}' prefix '{m.group(1)}' != category prefix '{prefix}'")
+            status = p.get("status")
             if pid in global_puzzles:
-                errors.append(f"{plabel}: duplicate puzzle id '{pid}' (already in '{global_puzzles[pid]}')")
+                errors.append(f"{plabel}: duplicate puzzle id '{pid}' (already in '{global_puzzles[pid]['cat']}')")
             else:
-                global_puzzles[pid] = cid
+                global_puzzles[pid] = {"cat": cid, "status": status}
 
             truths = p.get("truths")
             if (
@@ -171,6 +216,17 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
                 truth_norms = {norm(t) for t in truths}
                 if len(truth_norms) != 2:
                     errors.append(f"{plabel} ({pid}): 'truths' contains duplicate statements")
+                for t in truths:
+                    tn = norm(t)
+                    if tn in global_truths and global_truths[tn] != pid:
+                        warnings.append(f"{plabel} ({pid}): truth repeats statement from '{global_truths[tn]}'")
+                    else:
+                        global_truths[tn] = pid
+                    if len(t.strip()) > MAX_RECOMMENDED_STATEMENT_LEN:
+                        warnings.append(
+                            f"{plabel} ({pid}): truth is {len(t.strip())} chars "
+                            f"(recommended <= {MAX_RECOMMENDED_STATEMENT_LEN} for timed play)"
+                        )
 
             lie = p.get("lie")
             if not isinstance(lie, str) or len(lie.strip()) < 5:
@@ -183,6 +239,24 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
                     errors.append(f"{plabel} ({pid}): duplicate lie text (matches '{global_lies[lie_n]}')")
                 else:
                     global_lies[lie_n] = pid
+                    ltoks = token_set(lie)
+                    if len(ltoks) >= 4:
+                        for prev_id, prev_toks in lie_tokens:
+                            union = ltoks | prev_toks
+                            if not union:
+                                continue
+                            score = len(ltoks & prev_toks) / len(union)
+                            if score >= NEAR_DUPE_JACCARD_THRESHOLD:
+                                warnings.append(
+                                    f"{plabel} ({pid}): lie looks very similar ({score:.2f}) to '{prev_id}'"
+                                )
+                                break
+                        lie_tokens.append((pid, ltoks))
+                if len(lie.strip()) > MAX_RECOMMENDED_STATEMENT_LEN:
+                    warnings.append(
+                        f"{plabel} ({pid}): lie is {len(lie.strip())} chars "
+                        f"(recommended <= {MAX_RECOMMENDED_STATEMENT_LEN} for timed play)"
+                    )
 
             exp = p.get("explanation")
             if not isinstance(exp, str) or len(exp.strip()) < 5:
@@ -198,7 +272,6 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
             if diff not in VALID_DIFFICULTIES:
                 errors.append(f"{plabel} ({pid}): invalid difficulty '{diff}'")
 
-            status = p.get("status")
             if status not in VALID_STATUSES:
                 errors.append(f"{plabel} ({pid}): invalid status '{status}'")
             else:
@@ -207,12 +280,16 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
 
             sources = p.get("sources")
             if sources is not None:
-                if not isinstance(sources, list) or not all(isinstance(s, str) and s.startswith(("http://", "https://")) for s in sources):
+                if not isinstance(sources, list) or not all(
+                    isinstance(s, str) and s.startswith(("http://", "https://")) for s in sources
+                ):
                     errors.append(f"{plabel} ({pid}): 'sources' must be an array of http(s) URLs")
+            if require_sources and status == "verified" and not sources:
+                errors.append(f"{plabel} ({pid}): verified puzzle must include at least one citation in 'sources'")
 
             created = p.get("createdAt")
-            if created is not None and (not isinstance(created, str) or not DATE_RE.match(created)):
-                errors.append(f"{plabel} ({pid}): 'createdAt' must match YYYY-MM-DD")
+            if created is not None and not is_valid_date(created):
+                errors.append(f"{plabel} ({pid}): 'createdAt' must be a valid YYYY-MM-DD calendar date")
 
         if cat.get("enabled") and counts["verified"] < 7:
             warnings.append(f"{rel_file}: only {counts['verified']} verified puzzles (need >= 7 for daily flight)")
@@ -235,7 +312,7 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
     if manifest_dirty:
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # 3. Validate challenges/index.json and challenge files
+    # Validate challenges/index.json and challenge files
     if chal_index_path.is_file():
         chal_index = load_json(chal_index_path, errors)
         if isinstance(chal_index, dict):
@@ -273,7 +350,9 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
 
                     cdoc = load_json(cpath, errors)
                     if isinstance(cdoc, dict):
-                        validate_challenge_doc(cdoc, cfile, global_puzzles, seen_cat_ids, errors)
+                        validate_challenge_doc(
+                            cdoc, cfile, global_puzzles, seen_cat_ids, errors, warnings, is_example=False
+                        )
                         if cdoc.get("id") != cid:
                             errors.append(f"{cfile}: id '{cdoc.get('id')}' != index id '{cid}'")
                         if cdoc.get("type") == "daily":
@@ -286,20 +365,31 @@ def validate_repo(root: Path, sync_counts: bool = False) -> tuple[list[str], lis
                     if fp.name == "index.json":
                         continue
                     if fp.resolve() not in indexed_files:
-                        errors.append(f"{fp.relative_to(root)}: orphan challenge file not listed in data/challenges/index.json")
+                        errors.append(
+                            f"{fp.relative_to(root)}: orphan challenge file not listed in data/challenges/index.json"
+                        )
 
-        # Also validate example challenge files if present
         examples_dir = chals_dir / "examples"
         if examples_dir.is_dir():
             for fp in sorted(examples_dir.glob("*.json")):
                 cdoc = load_json(fp, errors)
                 if isinstance(cdoc, dict):
-                    validate_challenge_doc(cdoc, str(fp.relative_to(root)), global_puzzles, seen_cat_ids, errors)
+                    validate_challenge_doc(
+                        cdoc, str(fp.relative_to(root)), global_puzzles, seen_cat_ids, errors, warnings, is_example=True
+                    )
 
     return errors, warnings
 
 
-def validate_challenge_doc(cdoc, label, global_puzzles, seen_cat_ids, errors):
+def validate_challenge_doc(
+    cdoc: dict,
+    label: str,
+    global_puzzles: dict[str, dict],
+    seen_cat_ids: set[str],
+    errors: list[str],
+    warnings: list[str],
+    is_example: bool = False,
+):
     if cdoc.get("schemaVersion") != 1:
         errors.append(f"{label}: schemaVersion must be 1")
     extra = set(cdoc.keys()) - ALLOWED_CHAL_KEYS
@@ -312,10 +402,10 @@ def validate_challenge_doc(cdoc, label, global_puzzles, seen_cat_ids, errors):
     if ctype not in VALID_CHALLENGE_TYPES:
         errors.append(f"{label}: invalid type '{ctype}'")
     date = cdoc.get("date")
-    if ctype == "daily" and (not isinstance(date, str) or not DATE_RE.match(date)):
-        errors.append(f"{label}: daily challenge requires valid YYYY-MM-DD 'date'")
-    elif date is not None and (not isinstance(date, str) or not DATE_RE.match(date)):
-        errors.append(f"{label}: invalid 'date' format '{date}'")
+    if ctype == "daily" and not is_valid_date(date):
+        errors.append(f"{label}: daily challenge requires valid YYYY-MM-DD calendar 'date'")
+    elif date is not None and not is_valid_date(date):
+        errors.append(f"{label}: invalid 'date' calendar value '{date}'")
     cat_id = cdoc.get("categoryId")
     if not isinstance(cat_id, str) or (cat_id != "mixed" and cat_id not in seen_cat_ids):
         errors.append(f"{label}: unknown categoryId '{cat_id}' (use a category id or 'mixed')")
@@ -330,24 +420,43 @@ def validate_challenge_doc(cdoc, label, global_puzzles, seen_cat_ids, errors):
     for pid in pids:
         if pid not in global_puzzles:
             errors.append(f"{label}: unknown puzzleId '{pid}'")
-        elif cat_id != "mixed" and global_puzzles[pid] != cat_id:
-            errors.append(f"{label}: puzzleId '{pid}' belongs to '{global_puzzles[pid]}', not '{cat_id}'")
+            continue
+        meta = global_puzzles[pid]
+        if cat_id != "mixed" and meta["cat"] != cat_id:
+            errors.append(f"{label}: puzzleId '{pid}' belongs to '{meta['cat']}', not '{cat_id}'")
+        if not is_example:
+            if meta["status"] == "retired":
+                errors.append(f"{label}: puzzleId '{pid}' is 'retired' and should not be scheduled in active challenges")
+            elif ctype == "daily" and meta["status"] == "draft":
+                warnings.append(f"{label}: daily challenge includes 'draft' puzzle '{pid}'")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Validate Corvus trivia bank JSON data.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--sync-counts", action="store_true", help="Update precomputed counts in data/categories.json")
+    parser.add_argument("--strict", action="store_true", help="Treat warnings as errors")
+    parser.add_argument(
+        "--require-sources",
+        action="store_true",
+        help="Require at least one source URL on every 'verified' puzzle",
+    )
     args = parser.parse_args()
 
-    errors, warnings = validate_repo(args.root, sync_counts=args.sync_counts)
+    errors, warnings = validate_repo(
+        args.root,
+        sync_counts=args.sync_counts,
+        require_sources=args.require_sources,
+    )
     for w in warnings:
         print(f"WARN: {w}", file=sys.stderr)
-    if errors:
+    if errors or (args.strict and warnings):
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
-        print(f"\nValidation FAILED with {len(errors)} error(s).", file=sys.stderr)
-        sys.exit(1)
+        total_fail = len(errors) + (len(warnings) if args.strict else 0)
+        print(f"\nValidation FAILED ({len(errors)} error(s), {len(warnings)} warning(s)).", file=sys.stderr)
+        if total_fail:
+            sys.exit(1)
     print(f"Validation PASSED ({len(warnings)} warning(s)).")
 
 

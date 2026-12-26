@@ -1,6 +1,6 @@
 # Contributing to the Corvus Trivia Bank
 
-This directory stores all built-in trivia categories, puzzles, and curated challenge sets as pure JSON so both humans and AI agents can safely expand and improve the bank.
+This directory stores all built-in trivia categories, puzzles, and curated challenge sets as pure JSON so both humans and AI agents can safely expand and improve the bank. *(AI coding agents: see [AGENTS.md](../AGENTS.md) at the repo root for full runbooks and commands.)*
 
 ## Directory Layout
 

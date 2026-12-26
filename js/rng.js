@@ -3,17 +3,17 @@
    ========================================================================= */
 export function getTodayKey() {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(now.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 
 export function getDailyPuzzleNumber() {
-  const epoch = new Date(2025, 0, 1);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return Math.max(1, Math.floor((today - epoch) / 86400000) + 1);
+  const epoch = Date.UTC(2025, 0, 1);
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.max(1, Math.floor((todayUtc - epoch) / 86400000) + 1);
 }
 
 export function hashString(str) {

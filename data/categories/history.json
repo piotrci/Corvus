@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "history",
+  "puzzles": [
+    {
+      "id": "his-0001",
+      "truths": [
+        "Oxford University began teaching before the Aztec Empire was founded.",
+        "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza."
+      ],
+      "lie": "Vikings wore horned helmets into battle.",
+      "explanation": "There is no archaeological evidence of horned Viking battle helmets; the myth came from 19th-century opera costumes.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0002",
+      "truths": [
+        "The shortest war in recorded history lasted under 45 minutes (Anglo-Zanzibar War, 1896).",
+        "The printing press with movable metal type was popularized in Europe by Johannes Gutenberg around 1440."
+      ],
+      "lie": "Napoleon Bonaparte was unusually short, standing under five feet tall.",
+      "explanation": "Napoleon was about 5’6\"–5’7\", which was actually average or slightly above average for a Frenchman of his era.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0003",
+      "truths": [
+        "The Great Wall of China was built over centuries by multiple dynasties.",
+        "The Rosetta Stone helped scholars decipher Egyptian hieroglyphs."
+      ],
+      "lie": "The Titanic was the first ship in history to send an SOS distress signal.",
+      "explanation": "Several ships used SOS before the Titanic in 1912, including the SS Slavonia in 1909.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0004",
+      "truths": [
+        "Ancient Romans used concrete that could cure and strengthen underwater.",
+        "Machu Picchu was built by the Inca Empire in the 15th century."
+      ],
+      "lie": "Christopher Columbus proved to Europeans that the Earth was round.",
+      "explanation": "Educated Europeans had known the Earth was spherical since ancient Greece; Columbus simply underestimated its circumference.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0005",
+      "truths": [
+        "The Library of Alexandria was one of the largest libraries of the ancient world.",
+        "Paper was first invented in Han Dynasty China."
+      ],
+      "lie": "The Declaration of Independence was signed by all delegates on July 4, 1776.",
+      "explanation": "The text was approved on July 4, but most delegates did not actually sign the parchment until August 2, 1776.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0006",
+      "truths": [
+        "The Wright brothers’ first powered flight in 1903 lasted 12 seconds.",
+        "Alexander the Great was tutored by the philosopher Aristotle."
+      ],
+      "lie": "Albert Einstein failed mathematics in elementary school.",
+      "explanation": "Einstein excelled at math from a young age and mastered calculus by age 15; the myth came from a misunderstood Swiss grading scale.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0007",
+      "truths": [
+        "The Silk Road connected East Asia with the Mediterranean world for centuries.",
+        "Pompeii was buried by the eruption of Mount Vesuvius in 79 CE."
+      ],
+      "lie": "Thomas Edison invented the first electric light bulb from scratch.",
+      "explanation": "Inventors like Humphry Davy and Joseph Swan made earlier incandescent bulbs; Edison perfected a long-lasting, practical commercial version.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0008",
+      "truths": [
+        "The Magna Carta was sealed in England in 1215.",
+        "Harriet Tubman guided dozens of enslaved people to freedom via the Underground Railroad."
+      ],
+      "lie": "The medieval period had an average life expectancy of 30 because almost nobody lived past 35.",
+      "explanation": "The low average was heavily skewed by high infant mortality; people who survived childhood routinely lived into their 60s and 70s.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0009",
+      "truths": [
+        "The Berlin Wall fell in November 1989.",
+        "Ancient Mesopotamia developed one of the earliest writing systems, cuneiform."
+      ],
+      "lie": "George Washington had a set of dentures carved out of wood.",
+      "explanation": "Washington’s dentures were made from ivory, metal, and animal/human teeth—never wood.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0010",
+      "truths": [
+        "The first modern Olympic Games were held in Athens in 1896.",
+        "Genghis Khan founded the Mongol Empire in the early 13th century."
+      ],
+      "lie": "The Statue of Liberty was originally gifted to the United States by Great Britain.",
+      "explanation": "The Statue of Liberty was a gift from France, dedicated in 1886.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0011",
+      "truths": [
+        "Penicillin was discovered accidentally by Alexander Fleming in 1928.",
+        "The Taj Mahal was commissioned by Mughal emperor Shah Jahan."
+      ],
+      "lie": "Paul Revere shouted \"The British are coming!\" throughout his midnight ride.",
+      "explanation": "Colonists still considered themselves British, and the ride was discreet—Revere warned that \"the Regulars are coming out.\"",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0012",
+      "truths": [
+        "The Panama Canal officially opened in 1914.",
+        "Leonardo da Vinci painted the Mona Lisa during the Italian Renaissance."
+      ],
+      "lie": "Marie Antoinette famously said \"Let them eat cake\" during the French Revolution.",
+      "explanation": "There is no reliable historical evidence she ever said it; the phrase appeared in Rousseau’s writings when she was still a child.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0013",
+      "truths": [
+        "The Apollo 11 Moon landing took place on July 20, 1969.",
+        "Samurai were the military nobility of pre-industrial Japan."
+      ],
+      "lie": "The Eiffel Tower was built as a permanent royal palace for French kings.",
+      "explanation": "It was built as a temporary entrance arch for the 1889 World’s Fair, long after France became a republic.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0014",
+      "truths": [
+        "Sumerians divided the hour into 60 minutes using a base-60 number system.",
+        "The Gutenberg Bible was one of the first major books printed with movable type in Europe."
+      ],
+      "lie": "The Great Pyramid of Giza was built by enslaved Israelites.",
+      "explanation": "Archaeological evidence shows the pyramids were built by paid, skilled Egyptian laborers and seasonal workers.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

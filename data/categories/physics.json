@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "physics",
+  "puzzles": [
+    {
+      "id": "phy-0001",
+      "truths": [
+        "Sound travels faster through steel than through air.",
+        "Absolute zero is approximately -273.15 degrees Celsius."
+      ],
+      "lie": "Light travels faster in water than it does in a vacuum.",
+      "explanation": "Light actually slows down in water (to about 75% of its speed in a vacuum) because of water’s refractive index.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0002",
+      "truths": [
+        "In a vacuum, a feather and a bowling ball fall at the same acceleration.",
+        "A compass needle aligns with Earth’s magnetic field."
+      ],
+      "lie": "An object’s mass changes depending on which planet it is on.",
+      "explanation": "Weight changes with gravity, but mass—the amount of matter in an object—stays the same everywhere.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0003",
+      "truths": [
+        "Hot water can sometimes freeze faster than cold water, known as the Mpemba effect.",
+        "Water expands when it freezes into ice."
+      ],
+      "lie": "Glass at room temperature is a slow-flowing liquid.",
+      "explanation": "Glass is an amorphous solid, not a liquid; old cathedral windows are thicker at the bottom due to medieval manufacturing, not flow.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0004",
+      "truths": [
+        "Diamonds are made almost entirely of carbon atoms.",
+        "Superconductors can conduct electricity with zero electrical resistance below a critical temperature."
+      ],
+      "lie": "Gravity is the strongest of the four fundamental forces of nature.",
+      "explanation": "Gravity is actually the weakest of the four fundamental forces—the strong nuclear force is the strongest.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0005",
+      "truths": [
+        "GPS satellites must account for Einstein’s relativity to remain accurate.",
+        "Photons have zero rest mass."
+      ],
+      "lie": "Isaac Newton invented the first working electric battery.",
+      "explanation": "Alessandro Volta invented the first true electric battery (the voltaic pile) in 1800, long after Newton’s death.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0006",
+      "truths": [
+        "A prism splits white light into colors because different wavelengths refract by different amounts.",
+        "The SI unit of electrical resistance is the ohm."
+      ],
+      "lie": "Sound waves can travel freely through the vacuum of outer space.",
+      "explanation": "Sound is a mechanical wave that requires a medium like air, water, or solid matter—it cannot travel through a vacuum.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0007",
+      "truths": [
+        "Uranium-235 is used as fuel in many nuclear fission reactors.",
+        "Helium was discovered in the Sun’s spectrum before it was found on Earth."
+      ],
+      "lie": "Water always boils at exactly 100°C regardless of atmospheric pressure.",
+      "explanation": "Boiling point depends on pressure; at high altitudes like Mount Everest, water boils at around 68°C.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0008",
+      "truths": [
+        "The Doppler effect explains why a siren sounds higher-pitched as it approaches you.",
+        "Friction converts kinetic energy into thermal energy."
+      ],
+      "lie": "Electrons carry a positive electrical charge.",
+      "explanation": "Electrons carry a negative electrical charge; protons carry a positive charge.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0009",
+      "truths": [
+        "Marie Curie won Nobel Prizes in both Physics and Chemistry.",
+        "X-rays are a form of electromagnetic radiation."
+      ],
+      "lie": "Red light has a higher frequency than violet light.",
+      "explanation": "Violet light has a higher frequency and shorter wavelength than red light.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0010",
+      "truths": [
+        "A gyroscope resists changes to its axis of rotation due to conservation of angular momentum.",
+        "Dry ice is solid carbon dioxide."
+      ],
+      "lie": "A magnetic monopole—a magnet with only a north pole—can be made by snapping a bar magnet in half.",
+      "explanation": "Snapping a bar magnet in half simply creates two smaller magnets, each with both a north and a south pole.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0011",
+      "truths": [
+        "Lightning bolts can heat the surrounding air to temperatures hotter than the surface of the Sun.",
+        "Bananas contain a tiny amount of naturally radioactive potassium-40."
+      ],
+      "lie": "The speed of sound in air is faster than the speed of light.",
+      "explanation": "Light travels nearly a million times faster than sound in air (about 300,000 km/s vs. 343 m/s).",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0012",
+      "truths": [
+        "Archimedes’ principle explains why steel ships float by displacing enough water.",
+        "Lasers produce coherent light where waves are in phase."
+      ],
+      "lie": "Copper is a poor conductor of electricity compared to rubber.",
+      "explanation": "Copper is one of the best electrical conductors, while rubber is an electrical insulator.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0013",
+      "truths": [
+        "Plasma is the most abundant state of ordinary matter in the observable universe.",
+        "The Higgs boson was confirmed at CERN’s Large Hadron Collider in 2012."
+      ],
+      "lie": "Thermodynamics allows a machine to create energy out of nothing.",
+      "explanation": "The First Law of Thermodynamics states that energy cannot be created or destroyed, only transformed.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0014",
+      "truths": [
+        "Mercury is a metal that is liquid at standard room temperature.",
+        "Polarized sunglasses reduce glare by blocking horizontally polarized light."
+      ],
+      "lie": "Ice sinks in liquid water because it is denser than liquid water.",
+      "explanation": "Ice is less dense than liquid water due to its crystalline hydrogen-bond lattice, which is why it floats.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

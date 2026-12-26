@@ -9,19 +9,29 @@ Professor Corvus presents **3 statements** per question — two true facts and o
 ```text
 .
 ├── .github/workflows/
-│   └── pages.yml          # GitHub Actions workflow to deploy to GitHub Pages
+│   ├── pages.yml          # GitHub Actions workflow to deploy to GitHub Pages
+│   └── validate-data.yml  # CI validation for data/** JSON & challenge references
 ├── assets/
 │   └── favicon.svg        # Raven icon favicon
 ├── css/
 │   └── styles.css         # Theme tokens, layout, animations, and responsive styles
+├── data/
+│   ├── CONTRIBUTING.md    # Schema docs, style guide & AI-agent authoring checklist
+│   ├── categories.json    # Master category manifest + precomputed counts
+│   ├── categories/        # Per-category JSON puzzle banks (stable IDs)
+│   ├── challenges/        # Curated fixed challenge sets referencing puzzle IDs
+│   └── schema/            # Draft 2020-12 JSON Schemas
 ├── js/
-│   ├── app.js             # Main controller: cloud/local vault, AI & archive forge, UI & events
+│   ├── app.js             # Main controller: local vault, optional cloud sync, forge, UI & events
 │   ├── audio.js           # Synthesized Web Audio sound effects (SoundFX)
 │   ├── mascot.js          # Professor Corvus animated SVG mascot generator
-│   ├── rng.js             # Deterministic daily RNG helpers (FNV-1a hash + Mulberry32)
+│   ├── rng.js             # Deterministic UTC daily RNG helpers (FNV-1a hash + Mulberry32)
 │   ├── scoring.js         # Score calculation, tiers, altitude zones, ranks, and quotes
-│   ├── trivia-bank.js     # Built-in 6 categories × 14 fact-checked starter puzzles (84 total)
+│   ├── trivia-store.js    # Async loader for JSON categories, ID map & challenge sets
 │   └── visuals.js         # Starfield and particle burst canvas animations
+├── scripts/
+│   ├── migrate_bank.py    # One-time migration script (legacy JS -> JSON)
+│   └── validate_bank.py   # Zero-dependency validator (--sync-counts supported)
 ├── index.html             # App shell and modal markup
 ├── .gitignore
 └── README.md

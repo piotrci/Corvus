@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://piotrci.github.io/Corvus/data/schema/categories.schema.json",
+  "title": "CorvusCategoriesManifest",
+  "description": "Master registry of built-in Corvus trivia categories and precomputed puzzle counts.",
+  "type": "object",
+  "required": ["schemaVersion", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "prefix", "name", "icon", "description", "file", "enabled", "counts"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "prefix": {
+            "type": "string",
+            "pattern": "^[a-z]{2,5}$",
+            "description": "Short lowercase prefix used for stable puzzle IDs (e.g. phy-0001)."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^data/categories/[a-z0-9-]+\\.json$"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "required": ["total", "verified", "draft", "retired"],
+            "additionalProperties": false,
+            "properties": {
+              "total": { "type": "integer", "minimum": 0 },
+              "verified": { "type": "integer", "minimum": 0 },
+              "draft": { "type": "integer", "minimum": 0 },
+              "retired": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "popculture",
+  "puzzles": [
+    {
+      "id": "pop-0001",
+      "truths": [
+        "\"Toy Story\" (1995) was the first fully computer-animated feature film.",
+        "The Beatles’ \"Abbey Road\" cover was photographed on a real London crosswalk."
+      ],
+      "lie": "Darth Vader says \"Luke, I am your father\" in The Empire Strikes Back.",
+      "explanation": "The actual line is \"No, I am your father\"—one of cinema’s most famous misquotes.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0002",
+      "truths": [
+        "\"Minecraft\" is the best-selling video game of all time.",
+        "Michael Jackson’s \"Thriller\" is the best-selling album of all time."
+      ],
+      "lie": "Walt Disney personally drew the very first Mickey Mouse cartoon all by himself.",
+      "explanation": "Animator Ub Iwerks designed and drew nearly all of the first Mickey Mouse cartoon, \"Plane Crazy,\" while Walt provided the voice and direction.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0003",
+      "truths": [
+        "\"Parasite\" (2019) was the first non-English language film to win Best Picture at the Oscars.",
+        "Mario’s original name in \"Donkey Kong\" (1981) was Jumpman."
+      ],
+      "lie": "The character Sherlock Holmes frequently says \"Elementary, my dear Watson\" in Arthur Conan Doyle’s novels.",
+      "explanation": "That exact phrase never appears in any of Conan Doyle’s original Sherlock Holmes stories; it was popularized by stage plays and films.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0004",
+      "truths": [
+        "\"Spirited Away\" won the Academy Award for Best Animated Feature in 2003.",
+        "Nintendo was founded in 1889 as a playing card company."
+      ],
+      "lie": "The \"Star Wars\" lightsaber sound was created using a synthesizer.",
+      "explanation": "Sound designer Ben Burtt created it by combining the hum of an old film projector motor with TV tube interference.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0005",
+      "truths": [
+        "\"The Simpsons\" is the longest-running American animated scripted TV series.",
+        "Taylor Swift’s \"Eras Tour\" became the highest-grossing concert tour in history."
+      ],
+      "lie": "Pac-Man was originally named \"Puck-Man\" in Japan because he looked like a hockey puck.",
+      "explanation": "He was named \"Pakkuman\" after the Japanese onomatopoeia \"paku-paku\" for chomping, not after a hockey puck.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0006",
+      "truths": [
+        "The iconic Wilhelm Scream has been used in over 400 films and TV shows.",
+        "J.R.R. Tolkien wrote \"The Hobbit\" before \"The Lord of the Rings.\""
+      ],
+      "lie": "Leonardo DiCaprio won his first Oscar for his role in \"Titanic.\"",
+      "explanation": "DiCaprio wasn’t even nominated for \"Titanic\"; he won his first Oscar in 2016 for \"The Revenant.\"",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0007",
+      "truths": [
+        "\"Tetris\" was created by Russian software engineer Alexey Pajitnov in 1984.",
+        "Queen’s \"Bohemian Rhapsody\" has no traditional repeating chorus."
+      ],
+      "lie": "The character of Pikachu was originally planned to be a green frog.",
+      "explanation": "Pikachu’s design was inspired by a squirrel (and daifuku mochi), not a frog.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0008",
+      "truths": [
+        "\"Jurassic Park\" (1993) combined practical animatronics with groundbreaking CGI.",
+        "The Grammy Awards honor achievements in the music industry."
+      ],
+      "lie": "The Monopoly mascot, Mr. Monopoly, wears a monocle over his right eye.",
+      "explanation": "Mr. Monopoly has never worn a monocle—this is a classic example of the Mandela Effect.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0009",
+      "truths": [
+        "\"The Legend of Zelda\" protagonist is named Link, not Zelda.",
+        "Studio Ghibli was co-founded by Hayao Miyazaki and Isao Takahata."
+      ],
+      "lie": "The movie \"Jaws\" showed its mechanical shark in the very first scene.",
+      "explanation": "Because the mechanical shark (\"Bruce\") kept malfunctioning, Spielberg hid it for most of the first hour—which made the film much scarier.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0010",
+      "truths": [
+        "\"Avatar\" (2009) held the record for highest-grossing film worldwide for nearly a decade.",
+        "The first music video aired on MTV in 1981 was \"Video Killed the Radio Star.\""
+      ],
+      "lie": "Elvis Presley wrote all of his own hit songs.",
+      "explanation": "Elvis rarely wrote songs; hits like \"Hound Dog\" and \"Jailhouse Rock\" were written by professional songwriters like Leiber and Stoller.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0011",
+      "truths": [
+        "\"Among Us\" was originally released in 2018 before going viral in 2020.",
+        "The Oscar statuette is officially named the Academy Award of Merit."
+      ],
+      "lie": "In \"The Wizard of Oz\" (1939), Dorothy’s slippers were silver just like in the original book.",
+      "explanation": "The 1939 film changed the book’s silver shoes to ruby slippers to show off Technicolor.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0012",
+      "truths": [
+        "\"Fortnite\" launched its Battle Royale mode in September 2017.",
+        "Audrey Hepburn is one of the few performers to achieve EGOT status."
+      ],
+      "lie": "The famous \"Psycho\" shower scene was filmed in color and later turned black-and-white.",
+      "explanation": "Alfred Hitchcock shot the entire film in black-and-white to keep costs low and avoid censorship over red blood.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0013",
+      "truths": [
+        "\"Dune\" (1965) was written by Frank Herbert.",
+        "The Beatles never performed a live concert together after their 1969 rooftop performance."
+      ],
+      "lie": "The PlayStation 1 was released before the Super Nintendo (SNES).",
+      "explanation": "The SNES launched in 1990 (Japan) / 1991 (US), while the original PlayStation launched in 1994.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "pop-0014",
+      "truths": [
+        "\"Casablanca\" (1942) won Best Picture at the 16th Academy Awards.",
+        "The \"Super Mario Bros.\" theme was composed by Koji Kondo."
+      ],
+      "lie": "Charlie Chaplin won an Academy Award for Best Actor for \"Modern Times.\"",
+      "explanation": "Chaplin never won a competitive acting Oscar; he received Honorary Oscars and a Best Score Oscar for \"Limelight.\"",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

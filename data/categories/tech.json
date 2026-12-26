@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "tech",
+  "puzzles": [
+    {
+      "id": "tec-0001",
+      "truths": [
+        "The first computer \"bug\" logged by Grace Hopper’s team in 1947 was an actual moth.",
+        "HTML stands for HyperText Markup Language."
+      ],
+      "lie": "Wi-Fi is an official acronym that stands for \"Wireless Fidelity.\"",
+      "explanation": "Wi-Fi is a brand name coined by a marketing firm as a play on \"hi-fi\"—it was never officially an acronym.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0002",
+      "truths": [
+        "Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN.",
+        "The first Apple computer, the Apple I, was sold as a bare circuit board in 1976."
+      ],
+      "lie": "Java and JavaScript were created by the same company as versions of the same language.",
+      "explanation": "Java (Sun Microsystems) and JavaScript (Netscape) are completely different languages; JavaScript’s name was a marketing decision.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0003",
+      "truths": [
+        "A byte consists of 8 bits.",
+        "Linux was originally created by Linus Torvalds in 1991."
+      ],
+      "lie": "The first SMS text message ever sent read \"Hello World.\"",
+      "explanation": "The first SMS text message, sent in December 1992 by Neil Papworth, actually read \"Merry Christmas.\"",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0004",
+      "truths": [
+        "Bluetooth is named after Harald Bluetooth, a 10th-century Scandinavian king.",
+        "Solid-state drives (SSDs) have no moving mechanical platters."
+      ],
+      "lie": "The QWERTY keyboard layout was designed to maximize typing speed.",
+      "explanation": "QWERTY was designed in the 1870s to prevent mechanical typewriter keys from jamming when common letter pairs were struck.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0005",
+      "truths": [
+        "The first 1GB hard drive, released by IBM in 1980, weighed over 500 pounds.",
+        "Python is named after the British comedy group Monty Python."
+      ],
+      "lie": "Email was invented after the World Wide Web.",
+      "explanation": "Networked email was sent by Ray Tomlinson in 1971—nearly 18 years before the World Wide Web was invented.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0006",
+      "truths": [
+        "Ada Lovelace wrote the first published algorithm intended for a computing machine.",
+        "HTTP status code 404 means \"Not Found.\""
+      ],
+      "lie": "Incognito mode hides your browsing activity from your Internet Service Provider (ISP).",
+      "explanation": "Incognito mode only stops your local browser from saving history; your ISP, employer, and visited websites can still see your traffic.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0007",
+      "truths": [
+        "The first website ever published is still viewable online at info.cern.ch.",
+        "QR stands for \"Quick Response.\""
+      ],
+      "lie": "A megabyte is larger than a gigabyte.",
+      "explanation": "A gigabyte is roughly 1,000 times larger than a megabyte.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0008",
+      "truths": [
+        "CAPTCHA stands for \"Completely Automated Public Turing test to tell Computers and Humans Apart.\"",
+        "The Apollo Guidance Computer had less RAM than a modern smart toaster."
+      ],
+      "lie": "Google was originally named \"SearchBox\" before rebranding in 1998.",
+      "explanation": "Google was originally nicknamed \"BackRub\" because it analyzed backlinks on the web.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0009",
+      "truths": [
+        "USB stands for Universal Serial Bus.",
+        "The first iPhone was announced by Steve Jobs in January 2007."
+      ],
+      "lie": "Fiber-optic cables transmit data using electrical pulses through copper wire.",
+      "explanation": "Fiber-optic cables transmit data as pulses of light through thin strands of glass or plastic.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0010",
+      "truths": [
+        "Git was created by Linus Torvalds to manage Linux kernel development.",
+        "Moore’s Law observed that transistor counts on chips roughly doubled every two years."
+      ],
+      "lie": "The first computer mouse was made out of molded white plastic.",
+      "explanation": "Douglas Engelbart’s 1964 prototype computer mouse had a wooden shell with two metal wheels.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0011",
+      "truths": [
+        "Domain names like .com and .org are translated into IP addresses by DNS.",
+        "The first webcam was set up at Cambridge University to monitor a coffee pot."
+      ],
+      "lie": "Bitcoin was invented by Elon Musk in 2009.",
+      "explanation": "Bitcoin was created by an anonymous person or group using the pseudonym Satoshi Nakamoto.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0012",
+      "truths": [
+        "RAM stands for Random Access Memory.",
+        "Open-source software makes its source code publicly available to inspect and modify."
+      ],
+      "lie": "Mac computers are completely immune to all forms of malware and viruses.",
+      "explanation": "While historically less targeted than Windows, macOS can still be infected by malware, spyware, and ransomware.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0013",
+      "truths": [
+        "The Atari 2600 popularized interchangeable game cartridges in 1977.",
+        "Emojis originated in Japan in the late 1990s."
+      ],
+      "lie": "More megapixels on a smartphone camera always guarantee a sharper, better photo.",
+      "explanation": "Sensor size, lens quality, and image processing matter far more than megapixel count alone.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "tec-0014",
+      "truths": [
+        "ASCII assigns numerical codes to standard English letters and symbols.",
+        "NASA’s Voyager 1 spacecraft still communicates with Earth using 1970s computing hardware."
+      ],
+      "lie": "Closing background apps on a modern smartphone dramatically doubles your battery life.",
+      "explanation": "Modern iOS and Android suspend background apps automatically; force-closing and reloading them actually uses more battery.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

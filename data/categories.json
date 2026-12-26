@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "physics",
+      "prefix": "phy",
+      "name": "Physics",
+      "icon": "⚛️",
+      "description": "Forces, light, relativity, and quantum quirks.",
+      "file": "data/categories/physics.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
+      "id": "animals",
+      "prefix": "ani",
+      "name": "Animals",
+      "icon": "🦉",
+      "description": "Wild adaptations, clever corvids, and ocean oddities.",
+      "file": "data/categories/animals.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
+      "id": "tech",
+      "prefix": "tec",
+      "name": "Tech",
+      "icon": "💻",
+      "description": "Computing history, the web, and modern hardware.",
+      "file": "data/categories/tech.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
+      "id": "popculture",
+      "prefix": "pop",
+      "name": "Pop Culture",
+      "icon": "🎬",
+      "description": "Cinema, music milestones, and iconic games.",
+      "file": "data/categories/popculture.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
+      "id": "history",
+      "prefix": "his",
+      "name": "History",
+      "icon": "🏛️",
+      "description": "Ancient empires, inventions, and turning points.",
+      "file": "data/categories/history.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
+      "id": "space",
+      "prefix": "spa",
+      "name": "Space",
+      "icon": "🪐",
+      "description": "Planets, moons, stars, and cosmic exploration.",
+      "file": "data/categories/space.json",
+      "enabled": true,
+      "counts": {
+        "total": 14,
+        "verified": 14,
+        "draft": 0,
+        "retired": 0
+      }
+    }
+  ]
+}

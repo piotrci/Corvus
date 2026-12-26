@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "animals",
+  "puzzles": [
+    {
+      "id": "ani-0001",
+      "truths": [
+        "Octopuses have three hearts and blue copper-based blood.",
+        "Ravens can recognize individual human faces for years."
+      ],
+      "lie": "Bats are completely blind and cannot see with their eyes.",
+      "explanation": "Bats are not blind at all—all bat species can see, and many fruit bats have excellent vision alongside echolocation.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0002",
+      "truths": [
+        "A group of crows is traditionally called a murder.",
+        "Cheetahs cannot roar like lions; instead they chirp and purr."
+      ],
+      "lie": "Chameleons change color primarily to blend into any background.",
+      "explanation": "Chameleons change color mainly to communicate mood, attract mates, and regulate body temperature.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0003",
+      "truths": [
+        "Honeybees communicate the direction of flowers using a \"waggle dance.\"",
+        "The blue whale is the largest animal known to have ever lived on Earth."
+      ],
+      "lie": "Goldfish only have a three-second memory span.",
+      "explanation": "Goldfish can actually remember things for months and can be trained to recognize shapes, colors, and feeding routines.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0004",
+      "truths": [
+        "Sea otters sometimes hold hands while sleeping so they do not drift apart.",
+        "Platypuses are mammals that lay eggs."
+      ],
+      "lie": "Ostriches bury their heads in the sand when threatened by predators.",
+      "explanation": "Ostriches never bury their heads in sand; they sometimes lie flat on the ground to camouflage themselves or lower their heads to turn eggs.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0005",
+      "truths": [
+        "Axolotls can regenerate lost limbs, parts of their heart, and even brain tissue.",
+        "A shrimp’s heart is located in its head (cephalothorax)."
+      ],
+      "lie": "Penguins are native to the Arctic and live alongside polar bears.",
+      "explanation": "Penguins live almost exclusively in the Southern Hemisphere, while polar bears live in the Arctic in the Northern Hemisphere.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0006",
+      "truths": [
+        "Dolphins sleep with one half of their brain awake at a time.",
+        "Koalas have fingerprints remarkably similar to human fingerprints."
+      ],
+      "lie": "Bulls become enraged specifically by the color red.",
+      "explanation": "Cattle are red-green colorblind; bulls react to the waving motion of the matador’s cape, not its color.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0007",
+      "truths": [
+        "Peregrine falcons can exceed 200 mph (320 km/h) during a hunting dive.",
+        "Elephants are the only mammals that cannot jump."
+      ],
+      "lie": "Daddy longlegs (harvestmen) are the most venomous spiders on Earth.",
+      "explanation": "Harvestmen aren’t even true spiders and have no venom glands at all.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0008",
+      "truths": [
+        "Crows and ravens belong to the Corvidae family of birds.",
+        "Male seahorses carry and give birth to the young."
+      ],
+      "lie": "Sharks have hundreds of bones in their skeletons.",
+      "explanation": "Sharks have skeletons made entirely of flexible cartilage, not bone.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0009",
+      "truths": [
+        "Tardigrades (water bears) can survive the vacuum of outer space.",
+        "Flamingos get their pink color from pigments in the food they eat."
+      ],
+      "lie": "Touching a baby bird will cause its mother to abandon it because of human scent.",
+      "explanation": "Most birds have a limited sense of smell and will not abandon their chicks just because a human touched them.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0010",
+      "truths": [
+        "Giraffes have the same number of neck vertebrae (seven) as humans.",
+        "Wombats produce cube-shaped droppings."
+      ],
+      "lie": "Snakes unhinge their jaws to swallow large prey.",
+      "explanation": "Snakes don’t unhinge their jaws; instead, their lower jaw bones are connected by stretchy ligaments that let them open extra wide.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0011",
+      "truths": [
+        "Hummingbirds are the only birds capable of sustained backward flight.",
+        "Orcas are actually the largest members of the dolphin family."
+      ],
+      "lie": "Camels store liquid water inside the humps on their backs.",
+      "explanation": "Camel humps store fatty tissue for energy, not liquid water.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0012",
+      "truths": [
+        "Archerfish shoot jets of water to knock insects off overhanging branches.",
+        "A newborn kangaroo (joey) is roughly the size of a jellybean."
+      ],
+      "lie": "Porcupines can shoot their quills across a room at predators.",
+      "explanation": "Porcupines cannot launch their quills; the quills detach easily only upon direct contact.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0013",
+      "truths": [
+        "Mantis shrimp can strike prey with the acceleration of a .22-caliber bullet.",
+        "Polar bear skin underneath their white fur is actually black."
+      ],
+      "lie": "Dogs sweat primarily through their tongues when they pant.",
+      "explanation": "Dogs cool down by evaporating moisture from their tongues when panting, but their actual sweat glands are mainly in their paw pads.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ani-0014",
+      "truths": [
+        "New Caledonian crows craft and use hooked tools to extract insects.",
+        "Sloths can hold their breath underwater longer than dolphins can."
+      ],
+      "lie": "All species of tarantulas are fatally venomous to healthy adult humans.",
+      "explanation": "No tarantula species has venom known to be fatal to healthy humans; most bites feel similar to a bee sting.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

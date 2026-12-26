@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "space",
+  "puzzles": [
+    {
+      "id": "spa-0001",
+      "truths": [
+        "A day on Venus is longer than a year on Venus.",
+        "Saturn’s average density is lower than that of liquid water."
+      ],
+      "lie": "Mercury is the hottest planet in our solar system.",
+      "explanation": "Venus is the hottest planet (around 465°C) because its thick carbon dioxide atmosphere traps heat in a runaway greenhouse effect.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0002",
+      "truths": [
+        "Footprints left by Apollo astronauts on the Moon could last millions of years.",
+        "Jupiter’s Great Red Spot is a giant storm larger than Earth."
+      ],
+      "lie": "The Great Wall of China is easily visible to the naked eye from the Moon.",
+      "explanation": "The Great Wall is far too narrow to be seen from the Moon—even from low Earth orbit it is nearly impossible to spot unaided.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0003",
+      "truths": [
+        "Sunlight takes roughly 8 minutes and 20 seconds to reach Earth.",
+        "Olympus Mons on Mars is the tallest known volcano in the solar system."
+      ],
+      "lie": "The Sun is a giant ball of burning fire fueled by oxygen.",
+      "explanation": "The Sun shines through nuclear fusion—fusing hydrogen into helium—not chemical combustion with oxygen.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0004",
+      "truths": [
+        "Neutron stars are so dense that a teaspoon of their material would weigh billions of tons.",
+        "Uranus rotates on its side compared to most other planets."
+      ],
+      "lie": "There is a permanent \"dark side\" of the Moon that never receives sunlight.",
+      "explanation": "The far side of the Moon gets just as much sunlight as the near side; it simply always faces away from Earth.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0005",
+      "truths": [
+        "Voyager 1 is the farthest human-made object from Earth.",
+        "Saturn’s moon Titan has liquid methane lakes and rivers."
+      ],
+      "lie": "A light-year is a unit used to measure time.",
+      "explanation": "A light-year measures distance—the distance light travels in one Earth year (about 9.46 trillion km).",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0006",
+      "truths": [
+        "The Milky Way and Andromeda galaxies are on a collision course in about 4.5 billion years.",
+        "Jupiter has more than 90 confirmed moons."
+      ],
+      "lie": "Astronauts float on the International Space Station because there is zero gravity there.",
+      "explanation": "Earth’s gravity at the ISS is still about 90% as strong as on the surface; astronauts float because they are in continuous free-fall around Earth.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0007",
+      "truths": [
+        "Pluto was reclassified as a dwarf planet by the IAU in 2006.",
+        "Mars appears red largely because of iron oxide (rust) on its surface."
+      ],
+      "lie": "The asteroid belt between Mars and Jupiter is so crowded that spacecraft must constantly dodge rocks.",
+      "explanation": "Asteroids in the belt are typically separated by hundreds of thousands of miles; spacecraft pass through with almost zero risk of collision.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0008",
+      "truths": [
+        "The James Webb Space Telescope observes the universe primarily in infrared light.",
+        "Halley’s Comet returns to the inner solar system roughly every 75–76 years."
+      ],
+      "lie": "Black holes are literally giant empty holes that suck in everything in the universe like a vacuum.",
+      "explanation": "Black holes are extremely dense regions of mass; far away, their gravity acts just like any other star of the same mass.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0009",
+      "truths": [
+        "Earth is slightly flattened at the poles and bulges at the equator.",
+        "Europa, a moon of Jupiter, likely harbors a vast subsurface saltwater ocean."
+      ],
+      "lie": "Shooting stars are actual stars falling out of the sky.",
+      "explanation": "Shooting stars are meteors—tiny bits of space dust or rock burning up as they enter Earth’s atmosphere.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0010",
+      "truths": [
+        "Neptune was the first planet discovered through mathematical prediction before being seen.",
+        "The International Space Station orbits Earth roughly 16 times every day."
+      ],
+      "lie": "The Moon produces its own faint silver light.",
+      "explanation": "The Moon produces no visible light of its own; it shines purely by reflecting sunlight.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0011",
+      "truths": [
+        "Venus rotates in the opposite direction to most planets, so the Sun rises in the west.",
+        "A solar eclipse happens when the Moon passes between Earth and the Sun."
+      ],
+      "lie": "Mars has two large spherical moons similar in size to Earth’s Moon.",
+      "explanation": "Mars’s two moons, Phobos and Deimos, are tiny, lumpy, potato-shaped bodies just a few miles wide.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0012",
+      "truths": [
+        "The Hubble Space Telescope was launched in 1990.",
+        "Supernovae forge many of the heavy elements found in planets and living things."
+      ],
+      "lie": "Earth is closest to the Sun during the Northern Hemisphere’s summer.",
+      "explanation": "Earth reaches perihelion (closest point to the Sun) in early January; seasons are caused by Earth’s axial tilt, not distance.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0013",
+      "truths": [
+        "Saturn is not the only planet with rings—Jupiter, Uranus, and Neptune also have ring systems.",
+        "SpaceX’s Falcon 9 was the first orbital-class rocket to land its booster for reuse."
+      ],
+      "lie": "The North Star (Polaris) is the brightest star in the entire night sky.",
+      "explanation": "Sirius is the brightest star in the night sky; Polaris is famous for its position near the north celestial pole, not its brightness.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "spa-0014",
+      "truths": [
+        "The Perseverance rover landed on Mars in February 2021 with the Ingenuity helicopter.",
+        "Cosmic microwave background radiation is the afterglow of the early universe."
+      ],
+      "lie": "If you yell in outer space, astronauts nearby can hear you through their helmets.",
+      "explanation": "Because space is a near-vacuum with no air to carry sound waves, astronauts must use radio communication.",
+      "tags": [],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [],
+      "author": "corvus-starter",
+      "createdAt": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "example-daily-physics",
+  "type": "daily",
+  "date": "2026-12-27",
+  "categoryId": "physics",
+  "title": "Sample Daily Flight — Physics",
+  "description": "Example curated fixed challenge referencing immutable puzzle IDs.",
+  "shuffleSeed": "example-daily-physics",
+  "puzzleIds": [
+    "phy-0001",
+    "phy-0003",
+    "phy-0005",
+    "phy-0007",
+    "phy-0009",
+    "phy-0011",
+    "phy-0014"
+  ],
+  "createdBy": "corvus-template"
+}

@@ -4,7 +4,16 @@ import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https
 
 import { SoundFX } from "./audio.js";
 import { renderCorvusSVG } from "./mascot.js";
-import { CATEGORIES, TRIVIA_BANK } from "./trivia-bank.js";
+import {
+  CATEGORIES,
+  starterBankByCat,
+  loadManifest,
+  loadAllCategories,
+  getStarterCount,
+  normalizePuzzle,
+  puzzleFingerprint,
+  resolveChallenge
+} from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
 import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
 import { resizeCanvases, spawnParticles, animateVisuals } from "./visuals.js";
@@ -413,7 +422,7 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
         puzzles.push({
           t: [trues[tIdx], trues[tIdx + 1]],
           f: lie,
-          e: `False statement debunked: "${lie}" is actually FALSE according to Open Trivia DB, whereas the other two statements are verified facts.`,
+          e: `This statement is false. (Open Trivia DB provides True/False verdicts without detailed explanations.)`,
           tag: catName,
           source: 'OpenTDB Live'
         });
@@ -671,9 +680,10 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
       }
 
       // Tier 2: Zero-Key Live Public Archive Forge
+      // Prefer sources that produce real explanations (Trivia API & Wikipedia) over OpenTDB (no explanations in API).
       const tier2Order = isCustom
-        ? [forgeFromWikipedia, forgeFromOpenTDB, forgeFromTriviaAPI]
-        : [forgeFromOpenTDB, forgeFromTriviaAPI, forgeFromWikipedia];
+        ? [forgeFromWikipedia, forgeFromTriviaAPI, forgeFromOpenTDB]
+        : [forgeFromTriviaAPI, forgeFromWikipedia, forgeFromOpenTDB];
 
       let collected = [];
       let lastErr = null;
@@ -726,20 +736,17 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
     function mergePuzzlesIntoLiveBank(catId, puzzles, defaultSource = 'AI-Forged') {
       if (!catId || !Array.isArray(puzzles)) return;
       if (!liveBankByCat[catId]) liveBankByCat[catId] = [];
+      const existingIds = new Set(liveBankByCat[catId].map(p => p.id).filter(Boolean));
       const existingLies = new Set(liveBankByCat[catId].map(p => (p.f || '').toLowerCase().trim()));
-      puzzles.forEach(p => {
-        if (!p || !Array.isArray(p.t) || p.t.length < 2 || !p.f) return;
-        const key = String(p.f).toLowerCase().trim();
-        if (!existingLies.has(key)) {
-          existingLies.add(key);
-          liveBankByCat[catId].push({
-            t: [String(p.t[0]), String(p.t[1])],
-            f: String(p.f),
-            e: String(p.e || 'That statement was false.'),
-            tag: p.tag || '',
-            source: p.source || defaultSource
-          });
-        }
+      puzzles.forEach(raw => {
+        const p = normalizePuzzle(raw, catId, defaultSource);
+        if (!p) return;
+        const lieKey = p.f.toLowerCase().trim();
+        if (p.id && existingIds.has(p.id)) return;
+        if (existingLies.has(lieKey)) return;
+        if (p.id) existingIds.add(p.id);
+        existingLies.add(lieKey);
+        liveBankByCat[catId].push(p);
       });
     }
 
@@ -773,6 +780,7 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
           [statements[i], statements[j]] = [statements[j], statements[i]];
         }
         return {
+          id: p.id || null,
           statements,
           lieIndex: statements.findIndex(s => s.isLie),
           explanation: p.e || 'That statement was false.',
@@ -859,14 +867,20 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
     }
 
 function pickQuestions(catId, isPractice) {
-  const sourcePool = (liveBankByCat[catId] && liveBankByCat[catId].length >= 7)
-    ? liveBankByCat[catId]
-    : (TRIVIA_BANK[catId] || []);
-  let pool = sourcePool.map((q, idx) => ({ ...q, _idx: idx }));
+  // Daily Flights strictly use the verified starter bank so every player gets curated explanations
+  // and identical questions; Endless/Practice uses the expanded live vault (starter + forged).
+  const sourcePool = isPractice
+    ? ((liveBankByCat[catId] && liveBankByCat[catId].length >= 7)
+      ? liveBankByCat[catId]
+      : (starterBankByCat[catId] || []))
+    : (starterBankByCat[catId] || []);
+  let pool = sourcePool
+    .filter(p => p.status !== 'retired' && (isPractice || p.status !== 'draft'))
+    .map((q, idx) => ({ ...q, _idx: idx }));
 
   if (isPractice) {
     // Prioritize unseen puzzles in Endless/Practice mode
-    const unseen = pool.filter(p => !seenFingerprints.has((p.f || '').toLowerCase()));
+    const unseen = pool.filter(p => !seenFingerprints.has(puzzleFingerprint(p)));
     if (unseen.length >= 7) pool = unseen;
   }
 
@@ -933,8 +947,8 @@ function saveDailyRecord(catId, record) {
   const lastDay = store.lastPlayedDay;
   if (lastDay !== today) {
     const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    const yKey = `${yesterday.getUTCFullYear()}-${String(yesterday.getUTCMonth() + 1).padStart(2, '0')}-${String(yesterday.getUTCDate()).padStart(2, '0')}`;
     store.streak = (lastDay === yKey) ? (store.streak || 0) + 1 : 1;
     store.lastPlayedDay = today;
   }
@@ -943,6 +957,8 @@ function saveDailyRecord(catId, record) {
 
 let game = {
   catId: null,
+  challengeId: null,
+  challengeTitle: null,
   isPractice: false,
   questions: [],
   qIndex: 0,
@@ -991,14 +1007,16 @@ function renderHub() {
   });
   document.getElementById('hub-total-score').textContent = `${totalToday} PTS`;
   document.getElementById('hub-live-bank').textContent = `${getTotalLiveBankCount()} PUZZLES`;
-  document.getElementById('hub-date-label').textContent = `${today} • ${completedCount}/${CATEGORIES.length} COMPLETED`;
+  document.getElementById('hub-date-label').textContent = `${today} UTC • ${completedCount}/${CATEGORIES.length} COMPLETED`;
 
   const grid = document.getElementById('category-grid');
   grid.innerHTML = '';
 
   CATEGORIES.forEach(cat => {
     const rec = todayData[cat.id];
-    const catCount = (liveBankByCat[cat.id] || TRIVIA_BANK[cat.id] || []).length;
+    const catCount = (liveBankByCat[cat.id] && liveBankByCat[cat.id].length)
+      ? liveBankByCat[cat.id].length
+      : getStarterCount(cat.id);
     const card = document.createElement('div');
     card.className = `cat-card ${rec ? 'completed' : ''}`;
     card.innerHTML = `
@@ -1079,62 +1097,56 @@ function renderRoundDots() {
   }
 }
 
-async function startFlight(catId, isPractice, archiveQuestions = null) {
-  const cat = CATEGORIES.find(c => c.id === catId);
+async function startFlight(catId, isPractice, archiveQuestions = null, challengeMeta = null) {
+  const cat = CATEGORIES.find(c => c.id === catId) || {
+    id: catId,
+    name: challengeMeta?.title || 'Mixed Challenge',
+    icon: '🐦‍⬛'
+  };
   let questionsToPlay = archiveQuestions;
+  let activeChallengeId = challengeMeta?.id || null;
+  let activeChallengeTitle = challengeMeta?.title || null;
 
   if (!questionsToPlay && !isPractice) {
-    // Daily Flight: Check shared cloud archive for today's date
-    const dailyKey = `${getTodayKey()}__${catId}`;
-    if (dailyFlightsArchive[dailyKey]?.questions?.length === 7) {
-      questionsToPlay = dailyFlightsArchive[dailyKey].questions;
-    } else {
-      // Try fetching directly from Firestore first
-      let foundCloud = false;
-      if (currentUser && db) {
-        try {
-          const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights', dailyKey));
-          if (snap.exists() && snap.data().questionsJson) {
-            questionsToPlay = JSON.parse(snap.data().questionsJson);
-            foundCloud = true;
-          }
-        } catch {}
-      }
+    const today = getTodayKey();
+    const dailyKey = `${today}__${catId}`;
 
-      // If not forged yet today, forge 7 brand-new daily puzzles via Gemini!
-      if (!foundCloud) {
-        showForgingModal(`FORGING DAILY ${cat.name.toUpperCase()}`, `Corvus is forging 7 puzzles for ${cat.name}...`);
-        try {
-          const forged = await forgePuzzlesWithGemini(cat.name, catId);
-          await persistForgedBatch(catId, forged);
-          questionsToPlay = formatPuzzlesToGameQuestions(forged, dailyKey);
-          const flightEntry = {
-            id: dailyKey, date: getTodayKey(), catId, catName: cat.name, questions: questionsToPlay
-          };
-          dailyFlightsArchive[dailyKey] = flightEntry;
-          saveLocalDailyFlight(dailyKey, flightEntry);
-          if (currentUser && db) {
-            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights', dailyKey), {
-              date: getTodayKey(),
-              catId,
-              catName: cat.name,
-              questionsJson: JSON.stringify(questionsToPlay),
-              createdAt: Date.now()
-            }).catch(() => {});
-          }
-          showToast(`Forged ${forged.length} fresh ${cat.name} puzzles for today!`);
-        } catch {
-          questionsToPlay = pickQuestions(catId, false);
-          showToast('Using offline starter vault for today’s flight.');
-        } finally {
-          hideForgingModal();
+    // 1. Highest priority: Curated fixed challenge set from data/challenges/
+    const curated = await resolveChallenge({ date: today, categoryId: catId }).catch(() => null);
+    if (curated) {
+      questionsToPlay = formatPuzzlesToGameQuestions(curated.puzzles, curated.shuffleSeed);
+      activeChallengeId = curated.id;
+      activeChallengeTitle = curated.title;
+      const flightEntry = {
+        id: curated.id,
+        date: today,
+        catId,
+        catName: cat.name,
+        challengeId: curated.id,
+        puzzleIds: curated.puzzleIds,
+        questions: questionsToPlay
+      };
+      dailyFlightsArchive[dailyKey] = flightEntry;
+    } else if (currentUser && db) {
+      // 2. Optional Firestore shared daily archive
+      try {
+        const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'corvus_daily_flights', dailyKey));
+        if (snap.exists() && snap.data().questionsJson) {
+          questionsToPlay = JSON.parse(snap.data().questionsJson);
+          activeChallengeId = snap.data().challengeId || dailyKey;
         }
-      }
+      } catch {}
+    }
+
+    // 3. Deterministic UTC pick from the verified local repo bank (same 7 + real explanations for everyone)
+    if (!questionsToPlay || !questionsToPlay.length) {
+      questionsToPlay = pickQuestions(catId, false);
+      activeChallengeId = `utc-${today}-${catId}`;
     }
   } else if (!questionsToPlay && isPractice) {
-    // Endless Mode: Auto-expand with Gemini if fewer than 7 unseen puzzles remain
-    const pool = liveBankByCat[catId] || [];
-    const unseen = pool.filter(p => !seenFingerprints.has((p.f || '').toLowerCase()));
+    // Endless Mode: Auto-expand with live forge if fewer than 7 unseen puzzles remain
+    const pool = (liveBankByCat[catId] || []).filter(p => p.status !== 'retired');
+    const unseen = pool.filter(p => !seenFingerprints.has(puzzleFingerprint(p)));
     if (unseen.length < 7) {
       showForgingModal(`EXPANDING ${cat.name.toUpperCase()} VAULT`, 'Running low on unseen puzzles—Corvus is forging +7 fresh ones...');
       try {
@@ -1152,6 +1164,8 @@ async function startFlight(catId, isPractice, archiveQuestions = null) {
 
   game = {
     catId,
+    challengeId: activeChallengeId,
+    challengeTitle: activeChallengeTitle,
     isPractice: isPractice || Boolean(archiveQuestions),
     questions: questionsToPlay,
     qIndex: 0,
@@ -1181,7 +1195,7 @@ function renderVaultModal() {
   bankPanel.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Total Live Vault: <strong style="color:var(--gold);">${getTotalLiveBankCount()} puzzles</strong> across ${CATEGORIES.length} categories. Forge +7 fresh puzzles anytime to permanently expand the database.</p>`;
   CATEGORIES.forEach(cat => {
     const list = liveBankByCat[cat.id] || [];
-    const starterCount = (TRIVIA_BANK[cat.id] || []).length;
+    const starterCount = getStarterCount(cat.id);
     const aiCount = Math.max(0, list.length - starterCount);
     const row = document.createElement('div');
     row.className = 'vault-row';
@@ -1290,8 +1304,12 @@ function renderQuestion() {
   game.remaining = TOTAL_TIME;
   game.lastUrgentSec = 6;
 
-  if (q && q.statements && q.statements[q.lieIndex]) {
-    seenFingerprints.add(q.statements[q.lieIndex].text.toLowerCase().trim());
+  if (q) {
+    if (q.id) {
+      seenFingerprints.add(q.id);
+    } else if (q.statements && q.statements[q.lieIndex]) {
+      seenFingerprints.add(q.statements[q.lieIndex].text.toLowerCase().trim());
+    }
   }
 
   document.getElementById('play-q-num').textContent = `Q ${game.qIndex + 1} / ${totalQ}`;
@@ -1468,6 +1486,9 @@ function finishFlight() {
   SoundFX.fanfare();
   const record = {
     catId: game.catId,
+    challengeId: game.challengeId || null,
+    challengeTitle: game.challengeTitle || null,
+    puzzleIds: game.questions.map(q => q.id).filter(Boolean),
     isPractice: game.isPractice,
     score: game.score,
     results: game.results,
@@ -1490,13 +1511,16 @@ function renderSummary(rec) {
   currentSummaryRecord = rec;
   showView('summary');
 
-  const cat = CATEGORIES.find(c => c.id === rec.catId);
+  const cat = CATEGORIES.find(c => c.id === rec.catId) || {
+    name: rec.challengeTitle || 'Mixed Challenge',
+    icon: '🐦‍⬛'
+  };
   const correctCount = rec.results.filter(r => r.correct).length;
   const avgSpeed = (rec.results.reduce((s, r) => s + r.timeUsed, 0) / rec.results.length).toFixed(1);
 
   document.getElementById('summary-mascot').innerHTML = renderCorvusSVG(rec.score >= 350 ? 'soaring' : 'idle', 82);
   document.getElementById('summary-meta').textContent =
-    `${rec.isPractice ? 'PRACTICE FLIGHT' : `DAILY #${String(getDailyPuzzleNumber()).padStart(3, '0')}`} • ${cat.name.toUpperCase()} ${cat.icon}`;
+    `${rec.challengeId ? rec.challengeId.toUpperCase() : (rec.isPractice ? 'PRACTICE FLIGHT' : `DAILY #${String(getDailyPuzzleNumber()).padStart(3, '0')}`)} • ${cat.name.toUpperCase()} ${cat.icon}`;
   document.getElementById('summary-rank').textContent = getOverallRank(rec.score);
 
   document.getElementById('sum-score').textContent = `${rec.score} / 700`;
@@ -1543,10 +1567,13 @@ function renderSummary(rec) {
 function copyShareResult() {
   if (!currentSummaryRecord) return;
   const rec = currentSummaryRecord;
-  const cat = CATEGORIES.find(c => c.id === rec.catId);
+  const cat = CATEGORIES.find(c => c.id === rec.catId) || {
+    name: rec.challengeTitle || 'Mixed Challenge',
+    icon: '🐦‍⬛'
+  };
   const acc = rec.results.filter(r => r.correct).length;
   const emojis = rec.results.map(r => r.emoji).join('');
-  const modeTag = rec.isPractice ? 'Practice' : `Daily #${getDailyPuzzleNumber()}`;
+  const modeTag = rec.challengeId || (rec.isPractice ? 'Practice' : `Daily #${getDailyPuzzleNumber()}`);
 
   const text = `🐦‍⬛ CORVUS ${modeTag} • ${cat.name} ${cat.icon}\nAltitude: ${(rec.score * 10).toLocaleString()}m (${rec.score}/700) | ${acc}/7\n${emojis}`;
 
@@ -1577,14 +1604,13 @@ function showToast(msg) {
    ========================================================================= */
 function updateCountdown() {
   const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
-  const diff = Math.max(0, Math.floor((midnight - now) / 1000));
+  const nextUtcMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  const diff = Math.max(0, Math.floor((nextUtcMidnight - now.getTime()) / 1000));
   const h = String(Math.floor(diff / 3600)).padStart(2, '0');
   const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
   const s = String(diff % 60).padStart(2, '0');
   const el = document.getElementById('hub-countdown');
-  if (el) el.textContent = `${h}:${m}:${s}`;
+  if (el) el.textContent = `${h}:${m}:${s} UTC`;
 }
 
 function initEvents() {
@@ -1746,17 +1772,41 @@ function initEvents() {
   window.addEventListener('resize', resizeCanvases);
 }
 
-function bootCorvus() {
-  // Seed live bank with all 84 starter puzzles + any locally forged categories/packs
-  Object.keys(TRIVIA_BANK).forEach(cid => mergePuzzlesIntoLiveBank(cid, TRIVIA_BANK[cid], 'Starter'));
-  loadLocalVault();
+async function bootCorvus() {
   resizeCanvases();
   animateVisuals();
   initEvents();
   updateCountdown();
   setInterval(updateCountdown, 1000);
-  renderHub();
+
+  try {
+    await loadManifest();
+    renderHub(); // Fast initial render with precomputed manifest counts
+    await loadAllCategories();
+    Object.keys(starterBankByCat).forEach(cid => mergePuzzlesIntoLiveBank(cid, starterBankByCat[cid], 'Starter'));
+  } catch (err) {
+    console.warn('[Corvus] Failed to load JSON trivia bank:', err);
+    showToast('Could not load trivia bank files.');
+  }
+
+  loadLocalVault();
+  refreshLiveBankUI();
   initCloud();
+
+  // Direct link support for curated fixed challenges: ?challenge=<id>
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const challengeParam = params.get('challenge');
+    if (challengeParam) {
+      const challenge = await resolveChallenge({ id: challengeParam });
+      if (challenge) {
+        const qs = formatPuzzlesToGameQuestions(challenge.puzzles, challenge.shuffleSeed);
+        startFlight(challenge.categoryId, challenge.type !== 'daily', qs, challenge);
+      } else {
+        showToast(`Challenge "${challengeParam}" not found.`);
+      }
+    }
+  } catch {}
 }
 
 if (document.readyState === 'loading') {

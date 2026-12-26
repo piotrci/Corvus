@@ -431,6 +431,534 @@
       ],
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0025",
+      "truths": [
+        "Armstrong became the first human to walk on the Moon approximately six hours after landing.",
+        "Construction of the Berlin Wall was commenced by the government of the GDR on 13 August 1961."
+      ],
+      "lie": "The stiff straight-arm salute was a standard greeting used in ancient Rome.",
+      "explanation": "No ancient Roman text or sculpture depicts that gesture; it originated in eighteenth-century paintings and later theatrical epics.",
+      "tags": [
+        "ancient",
+        "rome"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Ancient_Rome",
+        "https://en.wikipedia.org/wiki/Apollo_11",
+        "https://en.wikipedia.org/wiki/Berlin_Wall"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0026",
+      "truths": [
+        "The Black Death was a plague pandemic that occurred in Europe from 1346 to 1353.",
+        "The Great Pyramid of Giza is the largest of the Egyptian pyramids and the most famous landmark of the Giza pyramid complex in Giza, Egypt."
+      ],
+      "lie": "Medieval knights in plate armor needed cranes to hoist them onto their horses.",
+      "explanation": "Well-fitted medieval plate armor distributed weight across the body, letting trained knights mount unaided, run, and even climb ladders.",
+      "tags": [
+        "medieval",
+        "warfare"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Black_Death",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0027",
+      "truths": [
+        "Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840.",
+        "A third, wider lane of locks was constructed between September 2007 and May 2016."
+      ],
+      "lie": "Medieval cartographers routinely wrote 'Here be dragons' across uncharted map regions.",
+      "explanation": "Almost no medieval maps contain that phrase; it appears only on rare Renaissance globes and maps such as the Hunt-Lenox Globe.",
+      "tags": [
+        "medieval",
+        "maps"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Industrial_Revolution",
+        "https://en.wikipedia.org/wiki/Panama_Canal"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0028",
+      "truths": [
+        "The library was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts.",
+        "The building ceased to be used for entertainment in the early medieval era."
+      ],
+      "lie": "Christopher Columbus was the very first European explorer to reach the Americas.",
+      "explanation": "Norse voyagers including Leif Erikson established settlements in coastal North America around five centuries before Columbus sailed.",
+      "tags": [
+        "medieval",
+        "exploration"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Colosseum"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0029",
+      "truths": [
+        "The top and middle texts are in Ancient Egyptian using hieroglyphic and Demotic scripts, respectively, while the bottom is in Ancient Greek.",
+        "The Great Wall of China is a series of fortifications in China."
+      ],
+      "lie": "The Aztec population widely worshipped Hernán Cortés and his men as returning gods.",
+      "explanation": "Later Franciscan chronicles popularized the god-king story, but contemporary indigenous accounts provide little credible evidence for it.",
+      "tags": [
+        "early-modern",
+        "americas"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Early_modern",
+        "https://en.wikipedia.org/wiki/Rosetta_Stone",
+        "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0030",
+      "truths": [
+        "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "Pompeii remained largely undisturbed until its rediscovery in the late 16th century."
+      ],
+      "lie": "Those convicted of witchcraft in Salem were executed by burning at the stake.",
+      "explanation": "Nineteen convicted victims in Salem were hanged and one was pressed to death; none were burned at the stake.",
+      "tags": [
+        "early-modern",
+        "north-america"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#North_America",
+        "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "https://en.wikipedia.org/wiki/Pompeii"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0031",
+      "truths": [
+        "The interconnected global economy of the 21st century has its origins in the expansion of trade networks during this era.",
+        "Further conquests by Selim I led the Sultans to adopt the title of caliph."
+      ],
+      "lie": "Benjamin Franklin formally proposed replacing the bald eagle with a wild turkey.",
+      "explanation": "Franklin never nominated the turkey to Congress; he praised its courage only in a private letter to his daughter mocking eagle artwork.",
+      "tags": [
+        "early-modern",
+        "north-america"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#North_America",
+        "https://en.wikipedia.org/wiki/Age_of_Discovery",
+        "https://en.wikipedia.org/wiki/Ottoman_Empire"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0032",
+      "truths": [
+        "Financial crisis and widespread social distress led to the convocation of the Estates General in May 1789, its first meeting since February 1614.",
+        "Petra is an ancient city and archaeological site in southern Jordan."
+      ],
+      "lie": "Historical Japanese ninjas routinely wore all-black stealth suits during missions.",
+      "explanation": "Real shinobi disguised themselves as ordinary farmers, merchants, or monks; black stealth garb comes from Edo-period stage theater.",
+      "tags": [
+        "medieval",
+        "asia"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Asia",
+        "https://en.wikipedia.org/wiki/French_Revolution",
+        "https://en.wikipedia.org/wiki/Petra"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0033",
+      "truths": [
+        "The Roman Empire was a state that dominated the Mediterranean Sea and much of Europe, Western Asia, and North Africa during the classical period.",
+        "The alliance waged wars of conquest and expanded after its formation."
+      ],
+      "lie": "Cinco de Mayo celebrates Mexico's declaration of independence from Spanish rule.",
+      "explanation": "Cinco de Mayo marks an 1862 victory over French forces at Puebla; Mexican Independence Day falls on September 16.",
+      "tags": [
+        "modern",
+        "americas"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Modern",
+        "https://en.wikipedia.org/wiki/Roman_Empire",
+        "https://en.wikipedia.org/wiki/Aztec_Empire"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0034",
+      "truths": [
+        "Inside these are free-standing trilithons: two bulkier vertical sarsens joined by a single lintel.",
+        "The Norse-Gaels, Normans, Rus' people, Faroese, and Icelanders emerged from these Norse colonies."
+      ],
+      "lie": "Alfred Nobel omitted mathematics because a mathematician had an affair with his wife.",
+      "explanation": "Nobel never married, and historians find no evidence of a personal rivalry with mathematician Gösta Mittag-Leffler.",
+      "tags": [
+        "modern",
+        "science-history"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Modern",
+        "https://en.wikipedia.org/wiki/Stonehenge",
+        "https://en.wikipedia.org/wiki/Viking_Age"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0035",
+      "truths": [
+        "Sometimes nicknamed Lady Liberty, the statue is a figure of a classically draped woman, inspired by the Roman goddess of liberty, Libertas.",
+        "Octavian was born into an equestrian branch of the gens Octavia."
+      ],
+      "lie": "Polish cavalry bravely charged German tanks with wooden lances in September 1939.",
+      "explanation": "Polish horsemen actually skirmished with German infantry until armored cars arrived; wartime propaganda invented the tank-charge myth.",
+      "tags": [
+        "modern",
+        "world-war"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Modern",
+        "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+        "https://en.wikipedia.org/wiki/Augustus"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0036",
+      "truths": [
+        "Angkor Wat is a Theravada Buddhist temple complex, originally built as a Vaishnava Hindu temple, in Siem Reap, Cambodia.",
+        "The ascendancy of Constantinople marks the empire's \"Byzantine\" era."
+      ],
+      "lie": "Abraham Lincoln hastily drafted the Gettysburg Address on an envelope by train.",
+      "explanation": "Lincoln carefully prepared and revised his speech in Washington before traveling, carrying complete written drafts to Gettysburg.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Angkor_Wat",
+        "https://en.wikipedia.org/wiki/Constantinople"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0037",
+      "truths": [
+        "The Gutenberg Bible is revered for its high aesthetic quality and historical significance in printing.",
+        "The Meiji Restoration grew out of economic and political difficulties facing the Tokugawa shogunate."
+      ],
+      "lie": "The Emancipation Proclamation instantly freed every enslaved person in the United States.",
+      "explanation": "The 1863 proclamation applied only to rebel Confederate states; nationwide abolition required the Thirteenth Amendment in 1865.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Gutenberg_Bible",
+        "https://en.wikipedia.org/wiki/Meiji_Restoration"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0038",
+      "truths": [
+        "The Anglo-Zanzibar War was fought between the United Kingdom and the Sultanate of Zanzibar on 27 August 1896.",
+        "Today there are over 6 million Maya, who live in nearly the same area and speak more than twenty-eight Mayan languages."
+      ],
+      "lie": "The Great Chicago Fire of 1871 began when Mrs. O'Leary's cow kicked over a lantern.",
+      "explanation": "A local journalist later confessed to fabricating the cow-and-lantern story to generate sensational newspaper copy.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+        "https://en.wikipedia.org/wiki/Maya_civilization"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0039",
+      "truths": [
+        "During the early centuries of the Roman Empire, the western provinces were Latinised, but the eastern parts kept their Hellenistic culture.",
+        "The Code of Hammurabi is a Babylonian legal text composed c. 1753 BC."
+      ],
+      "lie": "Ellis Island clerks routinely changed or Americanized arriving immigrants' surnames.",
+      "explanation": "Inspectors checked names directly against ship passenger manifests written in Europe; most name changes occurred voluntarily years later.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Byzantine_Empire",
+        "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0040",
+      "truths": [
+        "Neither side stood by their commitments, and the charter was annulled by Pope Innocent III, leading to the First Barons' War.",
+        "In 1858, French diplomat Ferdinand de Lesseps formed the Compagnie de Suez to build the canal."
+      ],
+      "lie": "The iconic beaked plague doctor mask was worn widely during the Black Death.",
+      "explanation": "Beak-masked protective outfits were introduced in the seventeenth century, nearly three hundred years after the fourteenth-century Black Death.",
+      "tags": [
+        "medieval",
+        "europe"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+        "https://en.wikipedia.org/wiki/Magna_Carta",
+        "https://en.wikipedia.org/wiki/Suez_Canal"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0041",
+      "truths": [
+        "A printing press is a machine that applies pressure to transfer ink onto a surface made of paper, cloth, or a similar material.",
+        "Machu Picchu was abandoned roughly a century after construction, likely during the Spanish conquest."
+      ],
+      "lie": "Viking warriors customarily drank ale directly from the skulls of slain enemies.",
+      "explanation": "The legend came from a mistranslation of a poetic Norse phrase describing curved drinking horns, not actual human skulls.",
+      "tags": [
+        "medieval",
+        "vikings"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Vikings",
+        "https://en.wikipedia.org/wiki/Printing_press",
+        "https://en.wikipedia.org/wiki/Machu_Picchu"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0042",
+      "truths": [
+        "The Silk Road was a network of Asian trade routes active from the second century BCE until the mid-15th century.",
+        "The administrative, political, and military center of the empire was in the city of Cusco."
+      ],
+      "lie": "Emperor Shah Jahan cut off the hands of Taj Mahal builders to prevent replicas.",
+      "explanation": "No historical record supports the mutilation tale; many architects and artisans later worked on other major Mughal projects.",
+      "tags": [
+        "early-modern",
+        "architecture"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Early_modern",
+        "https://en.wikipedia.org/wiki/Silk_Road",
+        "https://en.wikipedia.org/wiki/Inca_Empire"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0043",
+      "truths": [
+        "The Terracotta Army is a collection of terracotta sculptures depicting the armies of Qin Shi Huang, the first emperor of China.",
+        "The Eiffel Tower is the most visited monument with an entrance fee in the world: 6.91 million people ascended it in 2015."
+      ],
+      "lie": "George Washington confessed to chopping down a cherry tree saying he could not lie.",
+      "explanation": "Both the cherry tree incident and the famous confession were invented by biographer Mason Locke Weems after Washington died.",
+      "tags": [
+        "early-modern",
+        "north-america"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#North_America",
+        "https://en.wikipedia.org/wiki/Terracotta_Army",
+        "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0044",
+      "truths": [
+        "The disaster drew public attention, spurred major changes in maritime safety regulations, and inspired a lasting legacy in popular culture.",
+        "The Mongol Empire was the largest contiguous empire in history."
+      ],
+      "lie": "Congress nearly made German the official U.S. language, losing by a single vote.",
+      "explanation": "No such bill ever existed; the myth distorted a 1795 House vote against translating federal laws into German.",
+      "tags": [
+        "early-modern",
+        "united-states"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#North_America",
+        "https://en.wikipedia.org/wiki/Titanic",
+        "https://en.wikipedia.org/wiki/Mongol_Empire"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0045",
+      "truths": [
+        "The Parthenon was built in the 5th century BC in thanksgiving for the Greek victory over the Persian invaders during the Greco-Persian Wars.",
+        "Alexander was born in Pella, Macedon, to King Philip II and his fifth wife, Olympias."
+      ],
+      "lie": "Napoleon's artillery troops blasted off the nose of Egypt's Great Sphinx in 1798.",
+      "explanation": "Sketches drawn decades before Napoleon's arrival already show the Great Sphinx missing its nose, likely removed centuries earlier.",
+      "tags": [
+        "modern",
+        "egypt"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Modern",
+        "https://en.wikipedia.org/wiki/Parthenon",
+        "https://en.wikipedia.org/wiki/Alexander_the_Great"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0046",
+      "truths": [
+        "The Tang dynasty was an imperial dynasty of China that ruled from 618 to 907, with an interregnum between 690 and 705.",
+        "The term acropolis is generic and there are many other acropoleis in Greece."
+      ],
+      "lie": "Betsy Ross definitely sewed the very first official flag of the United States.",
+      "explanation": "No contemporary document links Ross to the first flag; her grandson first publicized the claim nearly a century later in 1870.",
+      "tags": [
+        "early-modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Tang_dynasty",
+        "https://en.wikipedia.org/wiki/Acropolis_of_Athens"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0047",
+      "truths": [
+        "The Lighthouse of Alexandria was one of the Seven Wonders and among the tallest ancient structures.",
+        "The Han dynasty is considered a golden age in Chinese history, impacting Chinese identity in later periods."
+      ],
+      "lie": "U.S. Prohibition made privately consuming alcoholic beverages illegal nationwide.",
+      "explanation": "The Eighteenth Amendment and Volstead Act banned manufacturing, selling, and transporting alcohol, but did not criminalize simply drinking it.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria",
+        "https://en.wikipedia.org/wiki/Han_dynasty"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "his-0048",
+      "truths": [
+        "The Punic Wars were a series of wars fought between the Roman Republic and the Carthaginian Empire during the period 264 to 146 BC.",
+        "The Ming was the last imperial dynasty of China ruled by the Han people, the majority ethnic group in China."
+      ],
+      "lie": "Jonestown victims drank cyanide mixed inside branded packets of Kool-Aid powder.",
+      "explanation": "The poisoned drink at Jonestown used Flavor Aid, a cheaper rival powdered beverage, despite the enduring Kool-Aid idiom.",
+      "tags": [
+        "modern",
+        "united-states"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+        "https://en.wikipedia.org/wiki/Punic_Wars",
+        "https://en.wikipedia.org/wiki/Ming_dynasty"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

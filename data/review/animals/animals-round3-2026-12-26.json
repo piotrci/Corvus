@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "batchId": "animals-round3-2026-12-26",
+  "categoryId": "animals",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/animals_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath.",
+        "Cuttlefish, or cuttles, are marine molluscs of the family Sepiidae."
+      ],
+      "lie": "Tomato juice chemically neutralizes the foul smell of a skunk spray.",
+      "explanation": "Tomato juice merely triggers olfactory fatigue so you stop noticing the odor; effective deodorizing requires breaking down thiols chemically.",
+      "tags": [
+        "mammals",
+        "chemistry"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Blue_whale",
+        "https://en.wikipedia.org/wiki/Cuttlefish"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "",
+        "pairingScore": 98.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "marine",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 133,
+            "truth2": 67,
+            "lie": 68
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0040"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "The largest extant population lives within the Komodo National Park in Eastern Indonesia.",
+        "A raven is any of several large-bodied passerine bird species in the genus Corvus."
+      ],
+      "lie": "Wolves howl specifically toward the Moon's changing phases at night.",
+      "explanation": "Wolves howl to rally pack mates, mark territory, or raise alarms; lunar phases have no documented effect on their vocalizations.",
+      "tags": [
+        "mammals",
+        "behavior"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Mammals",
+        "https://en.wikipedia.org/wiki/Komodo_dragon",
+        "https://en.wikipedia.org/wiki/Raven"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "reptiles_amphibians",
+            "truth2": "birds",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 89,
+            "truth2": 82,
+            "lie": 68
+          },
+          "lengthGap": 17.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0025"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "The capybara is a highly social species that usually lives in groups of 10–20 individuals, but can be found in groups as large as 100.",
+        "The sea otter inhabits nearshore environments, where it dives to the sea floor to forage."
+      ],
+      "lie": "Uncooked wedding rice swells inside birds' stomachs and makes them explode.",
+      "explanation": "Birds digest grains safely and expel gas normally; many wild birds even consume rice grains as a regular staple food.",
+      "tags": [
+        "birds",
+        "diet"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Birds",
+        "https://en.wikipedia.org/wiki/Capybara",
+        "https://en.wikipedia.org/wiki/Sea_otter"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "",
+        "pairingScore": 98.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "mammals",
+            "lie": "birds"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 134,
+            "truth2": 89,
+            "lie": 75
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0041"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "The order consists of some 300 species and is grouped within the class Cephalopoda with squids, cuttlefish, and nautiloids.",
+        "The one extant family, the Manidae, has three genera: Manis, Phataginus, and Smutsia."
+      ],
+      "lie": "A duck's quack is acoustically incapable of producing an audible echo.",
+      "explanation": "A duck's quack does echo just like other sounds, though its soft rolling contour can make the reflection harder for listeners to distinguish.",
+      "tags": [
+        "birds",
+        "acoustics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Birds",
+        "https://en.wikipedia.org/wiki/Octopus",
+        "https://en.wikipedia.org/wiki/Pangolin"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "",
+        "pairingScore": 99.1,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "marine",
+            "truth2": "general",
+            "lie": "birds"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 123,
+            "truth2": 85,
+            "lie": 70
+          },
+          "lengthGap": 34.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0042"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "The unusual appearance of this egg-laying, duck-billed, beaver-tailed mammal at first baffled European naturalists.",
+        "The cheetah has tawny to creamy white or pale buff fur which is marked with evenly spaced, solid black spots."
+      ],
+      "lie": "Despite their modern reputation, extinct dodos possessed remarkably low bird intelligence.",
+      "explanation": "As large island pigeons in Columbidae, dodos likely had typical or above-average avian brain size; tameness toward humans led to their demise.",
+      "tags": [
+        "birds",
+        "extinction"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Birds",
+        "https://en.wikipedia.org/wiki/Platypus",
+        "https://en.wikipedia.org/wiki/Cheetah"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "mammals",
+            "lie": "birds"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 115,
+            "truth2": 109,
+            "lie": 90
+          },
+          "lengthGap": 22.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0026"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "A lyrebird is either of two species of ground-dwelling Australian birds that compose the genus Menura, and the family Menuridae.",
+        "A large, crow-sized falcon, it has a blue-grey back, barred white underparts and a black head."
+      ],
+      "lie": "European settlers hunted the dodo to extinction mainly because its meat tasted delicious.",
+      "explanation": "Historical accounts repeatedly described dodo flesh as tough and unpleasant; introduced predators like pigs, rats, and dogs drove its extinction.",
+      "tags": [
+        "birds",
+        "extinction"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Birds",
+        "https://en.wikipedia.org/wiki/Lyrebird",
+        "https://en.wikipedia.org/wiki/Peregrine_falcon"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "birds",
+            "truth2": "birds",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 128,
+            "truth2": 94,
+            "lie": 89
+          },
+          "lengthGap": 22.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0027"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "The narwhal is a stocky cetacean with a relatively blunt snout, a large melon, and a shallow ridge in place of a dorsal fin.",
+        "Hummingbirds are birds native to the Americas and comprise the biological family Trochilidae."
+      ],
+      "lie": "Piranhas are strict carnivores that school solely to swarm and devour humans.",
+      "explanation": "Piranhas are omnivorous, school primarily for defense against larger predators, and rarely bite humans in the wild.",
+      "tags": [
+        "fish",
+        "behavior"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Other_vertebrates",
+        "https://en.wikipedia.org/wiki/Narwhal",
+        "https://en.wikipedia.org/wiki/Hummingbird"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "",
+        "pairingScore": 98.2,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "birds",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 124,
+            "truth2": 93,
+            "lie": 77
+          },
+          "lengthGap": 31.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0043"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.",
+        "All living species are in the suborder Unipeltata, which arose around 250 million years ago."
+      ],
+      "lie": "Sharks are biologically immune to developing cancer throughout their lifetimes.",
+      "explanation": "Sharks do develop tumors and cancers; the immunity myth was popularized by a 1992 book promoting shark-cartilage supplements.",
+      "tags": [
+        "fish",
+        "marine"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Other_vertebrates",
+        "https://en.wikipedia.org/wiki/Axolotl",
+        "https://en.wikipedia.org/wiki/Mantis_shrimp"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 103,
+            "truth2": 92,
+            "lie": 79
+          },
+          "lengthGap": 18.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0028"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "Heat from the reaction brings the mixture to near the boiling point of water and produces gas that drives the ejection.",
+        "The family is small, consisting of ten species in two genera, Toxotes and Protoxotes."
+      ],
+      "lie": "Snakes are completely deaf and can only detect ground vibrations through their bellies.",
+      "explanation": "Snakes possess functional inner ears and can hear airborne low-frequency sounds, even though they lack external ear openings.",
+      "tags": [
+        "reptiles",
+        "senses"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Other_vertebrates",
+        "https://en.wikipedia.org/wiki/Bombardier_beetle",
+        "https://en.wikipedia.org/wiki/Archerfish"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 85,
+            "lie": 87
+          },
+          "lengthGap": 15.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0029"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Albatrosses depend on cold water currents for their foraging and nesting grounds.",
+        "In 1776, Italian biologist Lazzaro Spallanzani named tardigrades Tardigrada, meaning slow walkers."
+      ],
+      "lie": "Classical aerodynamics proves that bumblebees should be physically unable to fly.",
+      "explanation": "Insect flight uses unsteady vortex aerodynamics that physicists understand well; the myth stemmed from an informal napkin calculation.",
+      "tags": [
+        "insects",
+        "aerodynamics"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Albatross",
+        "https://en.wikipedia.org/wiki/Tardigrade"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "insects_arachnids"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 81,
+            "truth2": 98,
+            "lie": 81
+          },
+          "lengthGap": 8.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0030"
+      }
+    },
+    {
+      "reviewId": "rev-0011",
+      "truths": [
+        "The shark's eyes are placed one on each end of this T-shaped structure, with their small mouths directly centered and underneath.",
+        "Kiwi are flightless birds endemic to New Zealand of the order Apterygiformes."
+      ],
+      "lie": "Almost every species of bee dies immediately after stinging an attacker once.",
+      "explanation": "Only a small minority of bees, notably honey bees stinging elastic mammal skin, lose their barbed stingers; most bees can sting repeatedly.",
+      "tags": [
+        "insects",
+        "behavior"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Hammerhead_shark",
+        "https://en.wikipedia.org/wiki/Kiwi_(bird)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "marine",
+            "truth2": "birds",
+            "lie": "insects_arachnids"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 129,
+            "truth2": 77,
+            "lie": 77
+          },
+          "lengthGap": 26.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0031"
+      }
+    },
+    {
+      "reviewId": "rev-0012",
+      "truths": [
+        "Traditionally, giraffes have been thought of as one species, Giraffa camelopardalis, with nine subspecies.",
+        "The females cooperate to protect and nurse their young."
+      ],
+      "lie": "Adult houseflies typically live for only a single twenty-four-hour lifespan.",
+      "explanation": "Houseflies normally live about 20 to 30 days as adults; short one-day adult lifespans belong to certain species of mayfly instead.",
+      "tags": [
+        "insects",
+        "lifespan"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Giraffe",
+        "https://en.wikipedia.org/wiki/Sperm_whale"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 106,
+            "truth2": 55,
+            "lie": 76
+          },
+          "lengthGap": 4.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0032"
+      }
+    },
+    {
+      "reviewId": "rev-0013",
+      "truths": [
+        "Scientists have proposed dividing the global population into races, subspecies, or possibly even species.",
+        "The caudal fin has a strong lateral keel and a crescent shape."
+      ],
+      "lie": "Female praying mantises kill and consume the male during every single mating.",
+      "explanation": "Sexual cannibalism happens in only a fraction of encounters, far more often in stressed laboratory conditions than in natural settings.",
+      "tags": [
+        "insects",
+        "behavior"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Orca",
+        "https://en.wikipedia.org/wiki/Basking_shark"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 105,
+            "truth2": 62,
+            "lie": 77
+          },
+          "lengthGap": 6.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0033"
+      }
+    },
+    {
+      "reviewId": "rev-0014",
+      "truths": [
+        "The species is sexually dimorphic, as adult females are much smaller.",
+        "The two recognised subspecies, the Himalayan and the Chinese red panda, genetically diverged about 250,000 years ago."
+      ],
+      "lie": "Termites are closely related social ants known scientifically as white ants.",
+      "explanation": "Despite their nickname, termites are not ants at all; genetic studies classify them as highly specialized social cockroaches.",
+      "tags": [
+        "insects",
+        "taxonomy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Polar_bear",
+        "https://en.wikipedia.org/wiki/Red_panda"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "mammals",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 69,
+            "truth2": 117,
+            "lie": 76
+          },
+          "lengthGap": 17.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0034"
+      }
+    },
+    {
+      "reviewId": "rev-0015",
+      "truths": [
+        "Wombats are short-legged, muscular quadrupedal marsupials of the family Vombatidae that are native to Australia.",
+        "Males are larger than the females, and both sexes have long canine teeth."
+      ],
+      "lie": "Forest ticks wait high in tree branches and drop down onto passing animals.",
+      "explanation": "Ticks climb low grass or shrubs and use a questing posture to grasp passing hosts directly rather than falling or leaping from trees.",
+      "tags": [
+        "arachnids",
+        "behavior"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Wombat",
+        "https://en.wikipedia.org/wiki/Snow_leopard"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 112,
+            "truth2": 73,
+            "lie": 75
+          },
+          "lengthGap": 17.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0035"
+      }
+    },
+    {
+      "reviewId": "rev-0016",
+      "truths": [
+        "The barn owls are owls in the genus Tyto, the most widely distributed genus of owls in the world.",
+        "Tetraodontidae is a family of marine and freshwater fish in the order Tetraodontiformes."
+      ],
+      "lie": "Giant clams aggressively snap shut fast enough to trap a swimmer's leg.",
+      "explanation": "Giant clams close very slowly and cannot always seal completely shut, making diver-trapping stories fictional.",
+      "tags": [
+        "marine",
+        "invertebrates"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Invertebrates",
+        "https://en.wikipedia.org/wiki/Barn_owl",
+        "https://en.wikipedia.org/wiki/Tetraodontidae"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "",
+        "pairingScore": 98.7,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "marine",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 97,
+            "truth2": 88,
+            "lie": 71
+          },
+          "lengthGap": 21.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0044"
+      }
+    },
+    {
+      "reviewId": "rev-0017",
+      "truths": [
+        "The diet of some species consists of ants and termites, but they are not closely related to the American true anteaters or to hedgehogs.",
+        "Clownfish are omnivorous and mostly feed on plankton."
+      ],
+      "lie": "Marine reptiles like plesiosaurs and mosasaurs are classified as aquatic dinosaurs.",
+      "explanation": "Plesiosaurs, ichthyosaurs, and mosasaurs were distinct Mesozoic reptiles; dinosaurs were strictly terrestrial (apart from modern birds).",
+      "tags": [
+        "paleontology",
+        "taxonomy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Paleontology",
+        "https://en.wikipedia.org/wiki/Echidna",
+        "https://en.wikipedia.org/wiki/Clownfish"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 136,
+            "truth2": 53,
+            "lie": 83
+          },
+          "lengthGap": 11.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0036"
+      }
+    },
+    {
+      "reviewId": "rev-0018",
+      "truths": [
+        "Naked mole-rats lack pain sensitivity in their skin, and have very low metabolic and respiratory rates.",
+        "Coelacanths represent a single living genus, Latimeria, containing two described species."
+      ],
+      "lie": "Winged pterosaurs such as pterodactyls were flying members of the dinosaur group.",
+      "explanation": "Pterosaurs were close cousins of dinosaurs within archosaurs, not true dinosaurs themselves; birds are the only flying dinosaurs.",
+      "tags": [
+        "paleontology",
+        "taxonomy"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Paleontology",
+        "https://en.wikipedia.org/wiki/Naked_mole-rat",
+        "https://en.wikipedia.org/wiki/Coelacanth"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 103,
+            "truth2": 89,
+            "lie": 81
+          },
+          "lengthGap": 15.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0037"
+      }
+    },
+    {
+      "reviewId": "rev-0019",
+      "truths": [
+        "Vampire bats, members of the subfamily Desmodontinae, are leaf-nosed bats currently found in Central and South America.",
+        "Like other octopuses, it uses its chromatophores to disguise itself."
+      ],
+      "lie": "The sail-backed Dimetrodon lived alongside dinosaurs during the Jurassic era.",
+      "explanation": "Dimetrodon was a synapsid closer to mammals than dinosaurs and went extinct roughly 40 million years before the earliest dinosaurs evolved.",
+      "tags": [
+        "paleontology",
+        "evolution"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Paleontology",
+        "https://en.wikipedia.org/wiki/Vampire_bat",
+        "https://en.wikipedia.org/wiki/Mimic_octopus"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "mammals",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 119,
+            "truth2": 68,
+            "lie": 77
+          },
+          "lengthGap": 16.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0038"
+      }
+    },
+    {
+      "reviewId": "rev-0020",
+      "truths": [
+        "Sloths are considered to be most closely related to anteaters, together making up the xenarthran order Pilosa.",
+        "In life the squid's tentacles are hidden, only released when capturing prey."
+      ],
+      "lie": "Most crude petroleum deposits formed primarily from decayed dinosaur carcasses.",
+      "explanation": "Commercial petroleum derives largely from ancient marine algae and plankton buried in oxygen-poor seabed sediments millions of years ago.",
+      "tags": [
+        "paleontology",
+        "ecology"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Paleontology",
+        "https://en.wikipedia.org/wiki/Sloth",
+        "https://en.wikipedia.org/wiki/Colossal_squid"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "marine",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 110,
+            "truth2": 76,
+            "lie": 79
+          },
+          "lengthGap": 14.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "ani-0039"
+      }
+    }
+  ]
+}

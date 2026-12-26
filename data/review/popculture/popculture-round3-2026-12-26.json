@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "batchId": "popculture-round3-2026-12-26",
+  "categoryId": "popculture",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/popculture_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "The Academy Awards, more commonly known as the Oscars, are awards based on artistic and technical merit in film.",
+        "Pong is a 1972 sports video game developed and published by Atari, Inc. for arcades."
+      ],
+      "lie": "Ronald Reagan was the studio's first choice to play Rick Blaine in Casablanca.",
+      "explanation": "An early publicity item mentioned Reagan, but producers already planned to cast Humphrey Bogart long before filming began.",
+      "tags": [
+        "cinema",
+        "classics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Film_and_television",
+        "https://en.wikipedia.org/wiki/Academy_Awards",
+        "https://en.wikipedia.org/wiki/Pong"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "cinema"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 112,
+            "truth2": 84,
+            "lie": 78
+          },
+          "lengthGap": 20.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0025"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "Orson Welles wrote the screenplay for Citizen Kane alongside Herman J. Mankiewicz.",
+        "The Beatles were an English rock band formed in Liverpool in 1960."
+      ],
+      "lie": "Comedian Sinbad starred in a real 1990s genie comedy titled Shazaam.",
+      "explanation": "No such Sinbad film was ever produced; vivid memories reflect a famous Mandela effect blending Shaquille O'Neal's Kazaam with Sinbad's persona.",
+      "tags": [
+        "cinema",
+        "mandela-effect"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Film_and_television",
+        "https://en.wikipedia.org/wiki/Citizen_Kane",
+        "https://en.wikipedia.org/wiki/The_Beatles"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 82,
+            "truth2": 66,
+            "lie": 68
+          },
+          "lengthGap": 6.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0026"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Psycho is a 1960 American horror and thriller film produced and directed by Alfred Hitchcock.",
+        "In Tetris, falling pieces made up of four connected blocks, known as tetrominoes, must be arranged into a stack."
+      ],
+      "lie": "The Catholic Church strictly banned the tritone musical interval in the Middle Ages.",
+      "explanation": "Medieval Gregorian chant used the tritone openly; its devil-in-music nickname arose centuries later as a warning about awkward harmony.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
+        "https://en.wikipedia.org/wiki/Tetris"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 93,
+            "truth2": 112,
+            "lie": 84
+          },
+          "lengthGap": 18.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0027"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "Star Wars is an American media franchise created by George Lucas.",
+        "Lasseter, Stanton, and Pete Docter wrote early story treatments, which were rejected by Disney, who wanted the film's tone to be edgier."
+      ],
+      "lie": "Johann Sebastian Bach composed the famous piano piece Minuet in G major.",
+      "explanation": "Musicologists in the 1970s traced the familiar minuet to Christian Petzold's harpsichord suite, merely copied into Bach's family notebook.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/Star_Wars",
+        "https://en.wikipedia.org/wiki/Toy_Story"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "cinema",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 65,
+            "truth2": 136,
+            "lie": 72
+          },
+          "lengthGap": 28.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0028"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "As the Empire goes on the offensive, Luke trains to master the Force so he can confront the Emperor's powerful disciple, Darth Vader.",
+        "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki."
+      ],
+      "lie": "Listening to Mozart reliably produces a lasting increase in overall human IQ.",
+      "explanation": "A 1993 study found only a brief spatial-task boost; later meta-analyses showed little to no lasting IQ gain from classical music.",
+      "tags": [
+        "music",
+        "classical"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+        "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "https://en.wikipedia.org/wiki/Spirited_Away"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 98.0/100 > 95)",
+        "pairingScore": 98.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "cinema",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 133,
+            "truth2": 94,
+            "lie": 77
+          },
+          "lengthGap": 36.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0040"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "Casablanca is a 1942 American romantic drama film directed by Michael Curtiz and starring Humphrey Bogart, Ingrid Bergman, and Paul Henreid.",
+        "David Koepp wrote the final screenplay, streamlining the novel and revising several characters."
+      ],
+      "lie": "The Beatles' 1965 Shea Stadium show was America's first outdoor stadium rock concert.",
+      "explanation": "Outdoor stadium rock performances had already taken place during the 1950s, including headline concerts staged by Elvis Presley.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Casablanca_(film)",
+        "https://en.wikipedia.org/wiki/Jurassic_Park"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "literature_art",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 140,
+            "truth2": 95,
+            "lie": 85
+          },
+          "lengthGap": 32.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0029"
+      }
+    },
+    {
+      "reviewId": "rev-0007",
+      "truths": [
+        "Pac-Man, originally titled Puck Man in Japan, is a 1980 maze video game developed and published by Namco for arcades.",
+        "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer."
+      ],
+      "lie": "The Monkees outsold the Beatles and Rolling Stones combined during 1967.",
+      "explanation": "Monkees member Michael Nesmith invented that statistic as a prank in a 1977 interview, and publications repeated it for decades.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Pac-Man",
+        "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "cinema",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 117,
+            "truth2": 89,
+            "lie": 72
+          },
+          "lengthGap": 31.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0030"
+      }
+    },
+    {
+      "reviewId": "rev-0008",
+      "truths": [
+        "Jaws is a 1975 American thriller film directed by Steven Spielberg, based on the 1974 novel by Peter Benchley.",
+        "Minecraft is a sandbox video game developed and published by the Swedish company Mojang Studios."
+      ],
+      "lie": "The Rolling Stones were playing Sympathy for the Devil when Altamont turned fatal.",
+      "explanation": "The stabbing of Meredith Hunter took place during Under My Thumb; the earlier confusion arose from the sequence in the documentary film.",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Jaws_(film)",
+        "https://en.wikipedia.org/wiki/Minecraft"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 110,
+            "truth2": 96,
+            "lie": 82
+          },
+          "lengthGap": 21.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0031"
+      }
+    },
+    {
+      "reviewId": "rev-0009",
+      "truths": [
+        "The popularity of the film has led to its being re-released theatrically many times, until its home video release in the 1990s.",
+        "Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker."
+      ],
+      "lie": "Rock bands in the late 1960s invented the very first concept album format.",
+      "explanation": "Vocalists including Frank Sinatra released unified thematic concept albums throughout the 1940s and 1950s, well before psychedelic rock.",
+      "tags": [
+        "music",
+        "history"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(film)",
+        "https://en.wikipedia.org/wiki/Dracula"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "cinema",
+            "truth2": "literature_art",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 127,
+            "truth2": 67,
+            "lie": 74
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0032"
+      }
+    },
+    {
+      "reviewId": "rev-0010",
+      "truths": [
+        "Donkey Kong is a video game series and media franchise created by the Japanese game designer Shigeru Miyamoto for Nintendo.",
+        "The 2019 film Parasite follows a poor family who infiltrates the home of a wealthy family."
+      ],
+      "lie": "Phil Collins wrote In the Air Tonight about watching someone ignore a drowning.",
+      "explanation": "Collins has repeatedly explained the lyrics reflect raw personal anger after his divorce rather than witnessing a real drowning incident.",
+      "tags": [
+        "music",
+        "pop"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Donkey_Kong",
+        "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "cinema",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 123,
+            "truth2": 90,
+            "lie": 79
+          },
+          "lengthGap": 27.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0033"
+      }
+    },
+    {
+      "reviewId": "rev-0011",
+      "truths": [
+        "Directed and produced by Shigeru Miyamoto, it is the successor to the 1983 arcade game Mario Bros. and the first game in the Super Mario series.",
+        "Players collect rent from their opponents and aim to drive them into bankruptcy."
+      ],
+      "lie": "Statistical studies prove rock musicians die far more often at age twenty-seven.",
+      "explanation": "Demographic analyses show no unusual spike at age 27; the 27 Club reflects memorable coincidences among a handful of iconic stars.",
+      "tags": [
+        "music",
+        "statistics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Popular_music",
+        "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+        "https://en.wikipedia.org/wiki/Monopoly_(game)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "general",
+            "lie": "music"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 144,
+            "truth2": 80,
+            "lie": 80
+          },
+          "lengthGap": 32.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0034"
+      }
+    },
+    {
+      "reviewId": "rev-0012",
+      "truths": [
+        "Chess is a board game for two players, played on a square board consisting of 64 squares arranged in an 8×8 grid.",
+        "A seminal figure in the history of music, his style was a key driver of the transition from Classical to Romantic music."
+      ],
+      "lie": "The word golf originated as an acronym for Gentlemen Only, Ladies Forbidden.",
+      "explanation": "Golf derives from older Dutch or Scots words meaning club, such as kolf; the acronym story is a modern backronym.",
+      "tags": [
+        "sports",
+        "etymology"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Sports",
+        "https://en.wikipedia.org/wiki/Chess",
+        "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 98.2/100 > 95)",
+        "pairingScore": 98.2,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "games",
+            "truth2": "music",
+            "lie": "sports"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 113,
+            "truth2": 120,
+            "lie": 76
+          },
+          "lengthGap": 40.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0041"
+      }
+    },
+    {
+      "reviewId": "rev-0013",
+      "truths": [
+        "The Games often, but not always, substitute for any world championships during the year in which they take place.",
+        "The character Sherlock Holmes first appeared in print in 1887's A Study in Scarlet."
+      ],
+      "lie": "Abner Doubleday single-handedly invented baseball in Cooperstown, New York.",
+      "explanation": "Baseball evolved gradually from earlier bat-and-ball games like rounders; a 1907 commission wrongly credited Doubleday.",
+      "tags": [
+        "sports",
+        "history"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Sports",
+        "https://en.wikipedia.org/wiki/Olympic_Games",
+        "https://en.wikipedia.org/wiki/Sherlock_Holmes"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "literature_art",
+            "lie": "sports"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 113,
+            "truth2": 83,
+            "lie": 75
+          },
+          "lengthGap": 23.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0035"
+      }
+    },
+    {
+      "reviewId": "rev-0014",
+      "truths": [
+        "During the 1900s, Pablo Picasso shifted styles while experimenting with new artistic theories and techniques.",
+        "Thriller is the sixth studio album by the American singer Michael Jackson."
+      ],
+      "lie": "Earning a black belt in judo originally signaled total mastery of every technique.",
+      "explanation": "When introduced in the 1880s, a black belt signified solid competence in fundamental techniques rather than grandmaster status.",
+      "tags": [
+        "sports",
+        "martial-arts"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Sports",
+        "https://en.wikipedia.org/wiki/Pablo_Picasso",
+        "https://en.wikipedia.org/wiki/Thriller_(album)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "music",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 109,
+            "truth2": 74,
+            "lie": 82
+          },
+          "lengthGap": 9.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0036"
+      }
+    },
+    {
+      "reviewId": "rev-0015",
+      "truths": [
+        "The Lord of the Rings is a high fantasy novel written by the English author and scholar J. R. R. Tolkien.",
+        "Born in Salzburg, Mozart quickly emerged as a child prodigy under the training of his father Leopold, a skilled pedagogue."
+      ],
+      "lie": "India withdrew from the 1950 World Cup mainly because FIFA banned barefoot play.",
+      "explanation": "India's football federation cited travel costs, training time, and Olympic priorities rather than footwear rules as the decisive reasons.",
+      "tags": [
+        "sports",
+        "soccer"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Sports",
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings",
+        "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "music",
+            "lie": "sports"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 105,
+            "truth2": 122,
+            "lie": 80
+          },
+          "lengthGap": 33.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0037"
+      }
+    },
+    {
+      "reviewId": "rev-0016",
+      "truths": [
+        "In just over a decade he created about 2,100 artworks, including around 860 oil paintings, most of them in the last two years of his life.",
+        "Lucas conceived Raiders of the Lost Ark in the early 1970s."
+      ],
+      "lie": "An integer underflow glitch caused Civilization's Gandhi to become ultra-aggressive.",
+      "explanation": "Series designer Sid Meier confirmed the original game lacked an aggression underflow bug; the Nuclear Gandhi legend grew out of internet memes.",
+      "tags": [
+        "games",
+        "history"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Video_games",
+        "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+        "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 138,
+            "truth2": 59,
+            "lie": 84
+          },
+          "lengthGap": 14.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0038"
+      }
+    },
+    {
+      "reviewId": "rev-0017",
+      "truths": [
+        "Shakespeare remains arguably the most influential writer in the English language, and his works continue to be studied and reinterpreted.",
+        "The Game Boy is a handheld game console developed and marketed by Nintendo."
+      ],
+      "lie": "Japan passed a law banning weekday releases of Dragon Quest to stop truancy.",
+      "explanation": "Publisher Enix voluntarily shifted releases to weekends after crowded lineups; no Japanese government statute ever restricted launch days.",
+      "tags": [
+        "games",
+        "japan"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Video_games",
+        "https://en.wikipedia.org/wiki/William_Shakespeare",
+        "https://en.wikipedia.org/wiki/Game_Boy"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 98.9/100 > 95)",
+        "pairingScore": 98.9,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "literature_art",
+            "truth2": "games",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 137,
+            "truth2": 75,
+            "lie": 76
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0042"
+      }
+    },
+    {
+      "reviewId": "rev-0018",
+      "truths": [
+        "The event most associated with the name is the FIFA World Cup for association football, which dates back to 1930.",
+        "\"Bohemian Rhapsody\" is the penultimate song from British rock band Queen's fourth studio album, A Night at the Opera."
+      ],
+      "lie": "Space Invaders' arcade boom literally exhausted Japan's supply of 100-yen coins.",
+      "explanation": "Japanese mint records show no coin shortage in 1978; the story spread from a promotional campaign and a misreported 1980 article.",
+      "tags": [
+        "games",
+        "arcade"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Video_games",
+        "https://en.wikipedia.org/wiki/World_cup",
+        "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "sports",
+            "truth2": "music",
+            "lie": "games"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 113,
+            "truth2": 117,
+            "lie": 80
+          },
+          "lengthGap": 35.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "pop-0039"
+      }
+    }
+  ]
+}

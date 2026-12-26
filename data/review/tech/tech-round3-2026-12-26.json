@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tech-round3-2026-12-26",
+  "categoryId": "tech",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/tech_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "Lovelace is often considered the first computer programmer.",
+        "The resulting intelligence, known as Ultra, proved helpful in the Battle of the Atlantic."
+      ],
+      "lie": "Commercial airliners routinely dump lavatory waste mid-flight over open land.",
+      "explanation": "All aircraft toilet waste stays stored in sealed onboard tanks until emptied by ground crews; frozen blue ice forms only from accidental tank leaks.",
+      "tags": [
+        "aviation",
+        "engineering"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Transportation",
+        "https://en.wikipedia.org/wiki/Ada_Lovelace",
+        "https://en.wikipedia.org/wiki/Alan_Turing"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "computing_history",
+            "truth2": "general",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 59,
+            "truth2": 89,
+            "lie": 77
+          },
+          "lengthGap": 3.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0025"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "The Bluetooth SIG oversees the development of the specification, manages the qualification program, and protects the trademarks.",
+        "Packet switching and TCP/IP pioneered on ARPANET became the technical foundation of the Internet."
+      ],
+      "lie": "Expanding highway lanes consistently eliminates traffic congestion long term.",
+      "explanation": "Widening roads often triggers induced demand, attracting additional drivers and sometimes leaving congestion just as bad or worse.",
+      "tags": [
+        "transportation",
+        "systems"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Transportation",
+        "https://en.wikipedia.org/wiki/Bluetooth",
+        "https://en.wikipedia.org/wiki/ARPANET"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Approved by user",
+        "pairingScore": 94.4,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "networking",
+            "truth2": "networking",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 128,
+            "truth2": 97,
+            "lie": 77
+          },
+          "lengthGap": 35.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0030"
+      }
+    },
+    {
+      "reviewId": "rev-0003",
+      "truths": [
+        "Over time, Ethernet has largely replaced competing wired LAN technologies such as Token Ring, FDDI and ARCNET.",
+        "An implementation of the layers for a particular application forms a protocol stack."
+      ],
+      "lie": "The Bermuda Triangle records far more shipwrecks than comparable busy waterways.",
+      "explanation": "Maritime records and insurance studies show no unusual rate of disappearances in the Bermuda Triangle compared with other heavily traveled seas.",
+      "tags": [
+        "navigation",
+        "transportation"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Transportation",
+        "https://en.wikipedia.org/wiki/Ethernet",
+        "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "networking",
+            "truth2": "networking",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 110,
+            "truth2": 84,
+            "lie": 80
+          },
+          "lengthGap": 17.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0026"
+      }
+    },
+    {
+      "reviewId": "rev-0004",
+      "truths": [
+        "The prototype spacecraft was launched in 1978 and the ultimate constellation of 24 satellites became operational in 1993.",
+        "SSDs rely on non-volatile memory, typically NAND flash, to store data in memory cells."
+      ],
+      "lie": "A shotgun blast physically flings an adult target backward across a room.",
+      "explanation": "By conservation of momentum, bullet impact cannot deliver more backward impulse than the recoil felt by the shooter's own shoulder.",
+      "tags": [
+        "mechanics",
+        "ballistics"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Weapons",
+        "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "https://en.wikipedia.org/wiki/Solid-state_drive"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 98.7/100 > 95)",
+        "pairingScore": 98.7,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "computing_history",
+            "truth2": "hardware",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 121,
+            "truth2": 86,
+            "lie": 73
+          },
+          "lengthGap": 30.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0029"
+      }
+    },
+    {
+      "reviewId": "rev-0005",
+      "truths": [
+        "Hopper was a pioneer of computer programming and the first to devise the theory of machine-independent programming languages.",
+        "A transistor is a semiconductor device used to amplify or switch electrical signals and power."
+      ],
+      "lie": "Stepping off a pressure land mine triggers its blast after it arms beneath your foot.",
+      "explanation": "Real anti-personnel pressure mines detonate immediately upon being stepped on rather than waiting for weight to be lifted.",
+      "tags": [
+        "engineering",
+        "mechanisms"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Weapons",
+        "https://en.wikipedia.org/wiki/Grace_Hopper",
+        "https://en.wikipedia.org/wiki/Transistor"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "software_security",
+            "truth2": "hardware",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 125,
+            "truth2": 94,
+            "lie": 85
+          },
+          "lengthGap": 24.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0027"
+      }
+    },
+    {
+      "reviewId": "rev-0006",
+      "truths": [
+        "The degree of compression can be adjusted, allowing a selectable trade off between storage size and image quality.",
+        "ENIAC was Turing-complete and able to solve \"a large class of numerical problems\" through reprogramming."
+      ],
+      "lie": "Joseph-Ignace Guillotin invented the guillotine and was later executed with it.",
+      "explanation": "Guillotin opposed capital punishment and only recommended a uniform device; he neither built the machine nor died on it, passing peacefully in 1814.",
+      "tags": [
+        "inventions",
+        "history"
+      ],
+      "difficulty": "medium",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Inventions",
+        "https://en.wikipedia.org/wiki/JPEG",
+        "https://en.wikipedia.org/wiki/ENIAC"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "general",
+            "truth2": "hardware",
+            "lie": "computing_history"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 114,
+            "truth2": 104,
+            "lie": 79
+          },
+          "lengthGap": 30.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "tec-0028"
+      }
+    }
+  ]
+}

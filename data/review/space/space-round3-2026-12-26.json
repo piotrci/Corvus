@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "batchId": "space-round3-2026-12-26",
+  "categoryId": "space",
+  "createdAt": "2026-12-26",
+  "stagingFile": "data/staging/space_candidates.json",
+  "candidates": [
+    {
+      "reviewId": "rev-0001",
+      "truths": [
+        "Like the asteroid belt, it consists mainly of small bodies or remnants from when the Solar System formed.",
+        "Real-time distance and velocity data are provided by NASA and JPL."
+      ],
+      "lie": "Planetary alignments measurably govern individual human fates and personalities.",
+      "explanation": "Controlled scientific tests repeatedly find no evidence that celestial body positions exert explanatory power over human destiny or personality.",
+      "tags": [
+        "astronomy",
+        "science"
+      ],
+      "difficulty": "easy",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Kuiper_belt",
+        "https://en.wikipedia.org/wiki/Voyager_1"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "stars_galaxies",
+            "truth2": "exploration",
+            "lie": "general"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 105,
+            "truth2": 66,
+            "lie": 80
+          },
+          "lengthGap": 5.5,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0022"
+      }
+    },
+    {
+      "reviewId": "rev-0002",
+      "truths": [
+        "Mercury is the first planet from the Sun and the smallest in the Solar System.",
+        "Europa is an icy moon, and, of the three icy Galilean moons, the closest orbiting Jupiter."
+      ],
+      "lie": "A black hole exerts far stronger distant gravity than an ordinary star of equal mass.",
+      "explanation": "At distances outside the event horizon, a black hole's gravitational pull matches that of any other object possessing the exact same mass.",
+      "tags": [
+        "gravity",
+        "black-holes"
+      ],
+      "difficulty": "hard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Astronomy_and_spaceflight",
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://en.wikipedia.org/wiki/Europa_(moon)"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26",
+      "review": {
+        "decision": "approved",
+        "notes": "Auto-approved (score 100.0/100)",
+        "pairingScore": 100.0,
+        "needsPolish": false,
+        "checks": {
+          "antiSpoilerPassed": true,
+          "domainPurityPassed": true,
+          "styleSymmetryPassed": true,
+          "subdomains": {
+            "truth1": "planets_moons",
+            "truth2": "planets_moons",
+            "lie": "stars_galaxies"
+          },
+          "maxPairJaccard": 0.0,
+          "statementLengths": {
+            "truth1": 78,
+            "truth2": 90,
+            "lie": 85
+          },
+          "lengthGap": 1.0,
+          "hardIssues": [],
+          "warnings": []
+        },
+        "mergedPuzzleId": "spa-0023"
+      }
+    }
+  ]
+}

@@ -497,6 +497,72 @@
       ],
       "author": "wikipedia-misconceptions",
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0028",
+      "truths": [
+        "The Kelvin and Rankine temperature scales set their zero points at absolute zero by definition.",
+        "Newton's second law of motion states that the rate of change of a body's momentum is equal to the net force acting on it."
+      ],
+      "lie": "Gyroscopic forces are strictly required for a moving bicycle to balance upright.",
+      "explanation": "Experiments with counter-rotating wheels show neither gyroscopic forces nor geometric trail are strictly necessary for a bicycle's self-stability.",
+      "tags": [
+        "mechanics",
+        "stability"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Physics",
+        "https://en.wikipedia.org/wiki/Absolute_zero",
+        "https://en.wikipedia.org/wiki/Momentum"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0029",
+      "truths": [
+        "The relation is specified by the Einstein field equations, a system of second-order partial differential equations.",
+        "For other approximations of c, valid for various units and size scales see the infobox."
+      ],
+      "lie": "Pink Himalayan salt contains dramatically lower sodium than ordinary table salt.",
+      "explanation": "Himalayan salt consists almost entirely of sodium chloride and contains essentially the same sodium level by weight as standard table salt.",
+      "tags": [
+        "chemistry",
+        "materials"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Chemistry_and_materials_science",
+        "https://en.wikipedia.org/wiki/General_relativity",
+        "https://en.wikipedia.org/wiki/Speed_of_light"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "phy-0030",
+      "truths": [
+        "A laser is a device that emits light through a process of optical amplification based on the stimulated emission of electromagnetic radiation.",
+        "Thermodynamics governs how heat, work, temperature, and energy transform across physical systems."
+      ],
+      "lie": "Swimming pools commonly use a special dye that turns bright blue around urine.",
+      "explanation": "No chemical indicator dye exists that safely detects urine in swimming pool water; the story is an urban legend meant to discourage pool misuse.",
+      "tags": [
+        "chemistry",
+        "fluids"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Chemistry_and_materials_science",
+        "https://en.wikipedia.org/wiki/Laser",
+        "https://en.wikipedia.org/wiki/Thermodynamics"
+      ],
+      "author": "wikipedia-misconceptions",
+      "createdAt": "2026-12-26"
     }
   ]
 }

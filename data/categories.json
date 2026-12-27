@@ -90,6 +90,21 @@
         "draft": 0,
         "retired": 0
       }
+    },
+    {
+      "id": "flat-earth-science",
+      "prefix": "fes",
+      "name": "Flat Earth Science",
+      "icon": "🧭",
+      "description": "Scientific Flat Earth quiz, exposing globular lies.",
+      "file": "data/categories/flat-earth-science.json",
+      "enabled": false,
+      "counts": {
+        "total": 100,
+        "verified": 100,
+        "draft": 0,
+        "retired": 0
+      }
     }
   ]
 }

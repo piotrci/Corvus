@@ -96,9 +96,9 @@
       "prefix": "fes",
       "name": "Flat Earth Science",
       "icon": "🧭",
-      "description": "Scientific Flat Earth quiz, exposing globular lies.",
+      "description": "Scientific Flat Earth quiz, exposing globular lies. Warning: all questions are hard.",
       "file": "data/categories/flat-earth-science.json",
-      "enabled": false,
+      "enabled": true,
       "counts": {
         "total": 100,
         "verified": 100,

@@ -1229,38 +1229,82 @@ function renderHub() {
   const grid = document.getElementById('category-grid');
   grid.innerHTML = '';
 
-  CATEGORIES.forEach(cat => {
+  const SPECIAL_CHALLENGE_IDS = new Set(['flat-earth-science']);
+  const orderedCategories = [
+    ...CATEGORIES.filter(c => !SPECIAL_CHALLENGE_IDS.has(c.id)),
+    ...CATEGORIES.filter(c => SPECIAL_CHALLENGE_IDS.has(c.id))
+  ];
+
+  orderedCategories.forEach(cat => {
     const rec = todayData[cat.id];
+    const isSpecial = SPECIAL_CHALLENGE_IDS.has(cat.id);
     const catCount = (liveBankByCat[cat.id] && liveBankByCat[cat.id].length)
       ? liveBankByCat[cat.id].length
       : getStarterCount(cat.id);
     const card = document.createElement('div');
-    card.className = `cat-card ${rec ? 'completed' : ''}`;
-    card.innerHTML = `
-      <div>
-        <div class="cat-top">
-          <div class="cat-icon">${cat.icon}</div>
-          <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
-        </div>
-        <div class="cat-name" style="margin-top:12px;">${cat.name}</div>
-        <div class="cat-desc">${cat.desc}</div>
-        <span class="cat-count-chip">📚 ${catCount} IN VAULT</span>
+    card.className = `cat-card ${isSpecial ? 'cat-card--special' : ''} ${rec ? 'completed' : ''}`.trim();
+
+    const formattedDesc = isSpecial
+      ? cat.desc.replace(/(Warning:.*)$/i, '<span class="cat-warn-inline">$1</span>')
+      : cat.desc;
+
+    const actionsHtml = rec ? `
+      <div class="cat-score-bar">
+        <span>${rec.score}/700 PTS</span>
+        <span>${(rec.score * 10).toLocaleString()}m</span>
       </div>
-      ${rec ? `
-        <div class="cat-score-bar">
-          <span>${rec.score}/700 PTS</span>
-          <span>${(rec.score * 10).toLocaleString()}m</span>
-        </div>
-        <div class="cat-actions">
-          <button class="btn btn-secondary" data-action="report" data-cat="${cat.id}">FLIGHT LOG</button>
-          <button class="btn btn-violet" data-action="practice" data-cat="${cat.id}">∞ ENDLESS</button>
-        </div>
-      ` : `
-        <div class="cat-actions">
-          <button class="btn btn-primary" data-action="daily" data-cat="${cat.id}">START DAILY FLIGHT →</button>
-        </div>
-      `}
+      <div class="cat-actions">
+        <button class="btn btn-secondary" data-action="report" data-cat="${cat.id}">FLIGHT LOG</button>
+        <button class="btn btn-violet" data-action="practice" data-cat="${cat.id}">∞ ENDLESS</button>
+      </div>
+    ` : `
+      <div class="cat-actions">
+        <button class="btn ${isSpecial ? 'btn-gold' : 'btn-primary'}" data-action="daily" data-cat="${cat.id}">START ${isSpecial ? 'CHALLENGE' : 'DAILY FLIGHT'} →</button>
+      </div>
     `;
+
+    if (isSpecial) {
+      card.innerHTML = `
+        <div class="cat-special-main">
+          <div class="cat-special-header">
+            <span class="cat-special-label" aria-label="Special challenge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor" stroke="rgba(11,14,26,0.45)" stroke-width="1"/>
+              </svg>
+              <span>SPECIAL CHALLENGE</span>
+            </span>
+            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
+          </div>
+          <div class="cat-special-body">
+            <div class="cat-icon cat-icon--special">${cat.icon}</div>
+            <div>
+              <div class="cat-name cat-name--special">${cat.name}</div>
+              <div class="cat-desc cat-desc--special">${formattedDesc}</div>
+              <div class="cat-special-meta">
+                <span class="cat-count-chip">📚 ${catCount} IN VAULT</span>
+                <span class="cat-hard-chip">▲ ALL HARD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-special-side">
+          ${actionsHtml}
+        </div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div>
+          <div class="cat-top">
+            <div class="cat-icon">${cat.icon}</div>
+            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
+          </div>
+          <div class="cat-name" style="margin-top:12px;">${cat.name}</div>
+          <div class="cat-desc">${formattedDesc}</div>
+          <span class="cat-count-chip">📚 ${catCount} IN VAULT</span>
+        </div>
+        ${actionsHtml}
+      `;
+    }
     grid.appendChild(card);
   });
 

@@ -1179,7 +1179,7 @@ html, body {
 /* Full-width Featured Special Challenge Card (placed after base .cat-* rules so overrides win) */
 .cat-card--special {
   grid-column: 1 / -1;
-  margin-top: 6px;
+  margin-bottom: 6px;
   padding: 20px 22px;
   background: linear-gradient(125deg, rgba(28, 22, 42, 0.96) 0%, rgba(20, 25, 45, 0.96) 55%, rgba(44, 24, 34, 0.94) 100%);
   border: 1.5px solid rgba(245, 158, 11, 0.55);

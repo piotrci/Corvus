@@ -1231,8 +1231,8 @@ function renderHub() {
 
   const SPECIAL_CHALLENGE_IDS = new Set(['flat-earth-science']);
   const orderedCategories = [
-    ...CATEGORIES.filter(c => !SPECIAL_CHALLENGE_IDS.has(c.id)),
-    ...CATEGORIES.filter(c => SPECIAL_CHALLENGE_IDS.has(c.id))
+    ...CATEGORIES.filter(c => SPECIAL_CHALLENGE_IDS.has(c.id)),
+    ...CATEGORIES.filter(c => !SPECIAL_CHALLENGE_IDS.has(c.id))
   ];
 
   orderedCategories.forEach(cat => {

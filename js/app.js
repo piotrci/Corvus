@@ -16,6 +16,7 @@ import {
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
 import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
+import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
   resizeCanvases,
   spawnParticles,
@@ -1431,10 +1432,16 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     questionsToPlay = pickQuestions(catId, true);
   }
 
+  const flightMode = challengeMeta
+    ? (challengeMeta.type === 'daily' ? 'daily' : 'challenge')
+    : (archiveQuestions ? 'archive' : (isPractice ? 'endless' : 'daily'));
+
   game = {
     catId,
     challengeId: activeChallengeId,
     challengeTitle: activeChallengeTitle,
+    flightMode,
+    flightStartMs: Date.now(),
     isPractice: isPractice || Boolean(archiveQuestions),
     questions: questionsToPlay,
     qIndex: 0,
@@ -1449,6 +1456,12 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
   };
   clearCelebrationTimers();
   hidePerfectSplash();
+
+  trackEvent('flight_start', {
+    category: catId,
+    mode: flightMode,
+    challenge_id: activeChallengeId
+  });
 
   document.getElementById('play-cat-pill').textContent = `${cat.icon} ${cat.name}`;
   document.getElementById('play-mode-pill').textContent = archiveQuestions ? 'ARCHIVE' : 'ENDLESS';
@@ -1502,6 +1515,7 @@ function renderVaultModal() {
           try {
             const forged = await forgePuzzlesWithGemini(cat.name, cid);
             await persistForgedBatch(cid, forged);
+            trackEvent('vault_forge', { category: cid });
             hideForgingModal();
             showToast(`Added +${forged.length} new ${cat.name} puzzles to the vault!`);
             renderVaultModal();
@@ -1571,6 +1585,7 @@ async function handleCustomCategoryForge() {
         }
       }
       await persistForgedBatch(catId, forged);
+      trackEvent('custom_category_forge', { category: catId });
       input.value = '';
       hideForgingModal();
       const srcLabel = forged[0]?.source || 'Live Archive';
@@ -1814,6 +1829,21 @@ function finishFlight() {
   if (!game.isPractice) {
     saveDailyRecord(game.catId, record);
   }
+  const correctCount = game.results.filter(r => r.correct).length;
+  const durationSec = game.flightStartMs
+    ? Math.max(0, Math.round((Date.now() - game.flightStartMs) / 1000))
+    : Math.round(game.results.reduce((s, r) => s + (Number(r.timeUsed) || 0), 0));
+  recordFlightCompleted();
+  trackEvent('flight_complete', {
+    category: game.catId,
+    mode: game.flightMode || (game.isPractice ? 'endless' : 'daily'),
+    challenge_id: game.challengeId,
+    score: game.score,
+    correct: correctCount,
+    total: game.questions.length,
+    perfect: isPerfect,
+    duration_sec: durationSec
+  });
   renderSummary(record);
   if (isPerfect) {
     showPerfectSplash({ score: record.score, isPreview: false });
@@ -1907,6 +1937,11 @@ function copyShareResult() {
   ta.select();
   try {
     document.execCommand('copy');
+    trackEvent('share_result', {
+      category: rec.catId,
+      mode: rec.challengeId ? (rec.isPractice ? 'challenge' : 'daily') : (rec.isPractice ? 'endless' : 'daily'),
+      score: rec.score
+    });
     showToast('Flight result copied to clipboard!');
   } catch {
     showToast('Could not copy automatically.');
@@ -2147,6 +2182,12 @@ function initEvents() {
 }
 
 async function bootCorvus() {
+  const params = new URLSearchParams(window.location.search);
+  const testParam = (params.get('test') || '').toLowerCase();
+  const isTestMode = Boolean(testParam);
+  setAnalyticsEnabled(!isTestMode);
+  if (!isTestMode) initAnalytics();
+
   resizeCanvases();
   animateVisuals();
   initEvents();
@@ -2170,9 +2211,7 @@ async function bootCorvus() {
   // Direct link support for curated fixed challenges (?challenge=<id>)
   // and celebration preview/test modes (?test=celebrations|streak|hard|combo|perfect)
   try {
-    const params = new URLSearchParams(window.location.search);
     const challengeParam = params.get('challenge');
-    const testParam = (params.get('test') || '').toLowerCase();
     if (challengeParam) {
       const challenge = await resolveChallenge({ id: challengeParam });
       if (challenge) {

@@ -16,7 +16,14 @@ import {
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
 import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
-import { resizeCanvases, spawnParticles, animateVisuals } from "./visuals.js";
+import {
+  resizeCanvases,
+  spawnParticles,
+  spawnCelebrationBurst,
+  startConfettiShower,
+  stopConfettiShower,
+  animateVisuals
+} from "./visuals.js";
 
 /* =========================================================================
        0. CLOUD STORAGE (FIRESTORE), LOCAL VAULT & GEMINI AI ENGINE
@@ -784,6 +791,7 @@ Return a JSON object with a "questions" array of ${count} objects. Each object m
           statements,
           lieIndex: statements.findIndex(s => s.isLie),
           explanation: p.e || 'That statement was false.',
+          difficulty: p.difficulty || 'medium',
           source: p.source || 'Starter'
         };
       });
@@ -963,6 +971,7 @@ let game = {
   questions: [],
   qIndex: 0,
   results: [], // { correct, pts, timeUsed, pickedIndex, tier, emoji }
+  consecutiveCorrect: 0,
   score: 0,
   locked: false,
   startTime: 0,
@@ -970,6 +979,210 @@ let game = {
   rafId: null,
   lastUrgentSec: 6
 };
+
+/* =========================================================================
+   CELEBRATION CONTROLLER (3-in-a-Row, Hard Question, 7/7 Perfect Flight)
+   ========================================================================= */
+let celebrationTimers = [];
+let popupHideTimer = null;
+let altRevertTimer = null;
+
+function clearCelebrationTimers() {
+  celebrationTimers.forEach(id => clearTimeout(id));
+  celebrationTimers = [];
+  if (popupHideTimer) {
+    clearTimeout(popupHideTimer);
+    popupHideTimer = null;
+  }
+  if (altRevertTimer) {
+    clearTimeout(altRevertTimer);
+    altRevertTimer = null;
+  }
+}
+
+function showCelebrationPopup(title, subtitle, variant = 'streak') {
+  const popup = document.getElementById('celebration-popup');
+  const badge = document.getElementById('cel-badge');
+  const sub = document.getElementById('cel-sub');
+  if (!popup || !badge || !sub) return;
+
+  if (popupHideTimer) clearTimeout(popupHideTimer);
+  badge.textContent = title;
+  sub.textContent = subtitle;
+  popup.classList.remove('hidden', 'show', 'popup-streak', 'popup-hard');
+  popup.classList.add(variant === 'hard' ? 'popup-hard' : 'popup-streak');
+  void popup.offsetWidth; // Restart keyframe animation cleanly
+  popup.classList.add('show');
+
+  popupHideTimer = setTimeout(() => {
+    popup.classList.remove('show');
+    popup.classList.add('hidden');
+  }, 2200);
+}
+
+function triggerAltitudeCelebration(variant, { count = 3, playSound = true } = {}) {
+  const isHard = variant === 'hard';
+  const markerEl = document.getElementById('alt-raven-marker');
+  const panelEl = document.querySelector('.altitude-panel');
+  const svgState = isHard ? 'heroic' : 'streak';
+  const markerCls = isHard ? 'celebrate-hard' : 'celebrate-streak';
+  const panelCls = isHard ? 'alt-celebrate-hard' : 'alt-celebrate-streak';
+
+  if (markerEl) {
+    markerEl.innerHTML = renderCorvusSVG(svgState, 46);
+    markerEl.classList.remove('celebrate-streak', 'celebrate-hard');
+    void markerEl.offsetWidth;
+    markerEl.classList.add(markerCls);
+
+    const rect = markerEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      spawnCelebrationBurst({
+        x: rect.left + rect.width * 0.5,
+        y: rect.top + rect.height * 0.5,
+        count: 42,
+        colors: isHard
+          ? ['#a78bfa', '#38bdf8', '#fbbf24', '#e9d5ff']
+          : ['#fbbf24', '#f59e0b', '#fde68a', '#34d399'],
+        power: 6.5
+      });
+    }
+  }
+
+  if (panelEl) {
+    panelEl.classList.remove('alt-celebrate-streak', 'alt-celebrate-hard');
+    void panelEl.offsetWidth;
+    panelEl.classList.add(panelCls);
+  }
+
+  if (isHard) {
+    showCelebrationPopup('💎 HARD QUESTION!', 'MASTERFUL DEDUCTION!', 'hard');
+    if (playSound) SoundFX.hardWin();
+  } else {
+    showCelebrationPopup(`🔥 ${count} IN A ROW!`, 'UNSTOPPABLE STREAK!', 'streak');
+    if (playSound) SoundFX.streak();
+  }
+
+  if (altRevertTimer) clearTimeout(altRevertTimer);
+  altRevertTimer = setTimeout(() => {
+    if (markerEl) {
+      markerEl.classList.remove(markerCls);
+      markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
+    }
+    if (panelEl) {
+      panelEl.classList.remove(panelCls);
+    }
+    altRevertTimer = null;
+  }, 1900);
+}
+
+function showPerfectSplash({ score = 700, isPreview = false } = {}) {
+  const splash = document.getElementById('perfect-splash');
+  const mascot = document.getElementById('perfect-mascot');
+  const stats = document.getElementById('perfect-stats');
+  const quote = document.getElementById('perfect-quote');
+  const btn = document.getElementById('btn-close-perfect');
+  if (!splash) return;
+
+  if (mascot) mascot.innerHTML = renderCorvusSVG('champion', 172);
+  if (stats) {
+    const meters = (score * 10).toLocaleString();
+    stats.textContent = `${score} / 700 PTS • ${meters}m • ${getOverallRank(score)}`;
+  }
+  if (quote) {
+    quote.textContent = '"Every single lie spotted without a ruffled feather! Truly legendary, scholar!"';
+  }
+  if (btn) {
+    btn.textContent = isPreview ? 'CLOSE PREVIEW' : 'CONTINUE TO REPORT →';
+  }
+
+  splash.classList.remove('hidden');
+  startConfettiShower(4400);
+  SoundFX.perfectFlight();
+}
+
+function hidePerfectSplash() {
+  const splash = document.getElementById('perfect-splash');
+  if (splash) splash.classList.add('hidden');
+  stopConfettiShower();
+}
+
+function ensureCelebrationTestStage() {
+  if (elGame.classList.contains('hidden')) {
+    showView('game');
+    if (!game.questions.length) {
+      document.getElementById('play-cat-pill').textContent = '🧪 Celebration Preview';
+      const diffEl = document.getElementById('play-diff-pill');
+      if (diffEl) {
+        diffEl.textContent = 'HARD';
+        diffEl.classList.remove('hidden');
+      }
+      document.getElementById('play-source-pill').textContent = 'TEST MODE';
+      document.getElementById('play-q-num').textContent = 'PREVIEW';
+      document.getElementById('play-mascot').innerHTML = renderCorvusSVG('soaring', 68);
+      document.getElementById('play-corvus-msg').textContent =
+        'Use the Celebration Tester panel (bottom-left) to replay each event with sound!';
+      document.getElementById('statements-list').innerHTML =
+        `<div class="stmt-btn" style="cursor:default; opacity:0.85;"><span class="stmt-key">★</span><span class="stmt-text">Preview stage active — trigger 3-in-a-Row, Hard Question, Combo, or 7/7 Perfect Splash anytime without affecting saved scores.</span></div>`;
+      document.getElementById('feedback-box').classList.add('hidden');
+      updateAltitudeUI(Math.max(game.score, 320));
+    }
+  }
+}
+
+function toggleTestPanel(forceState = null) {
+  const panel = document.getElementById('test-celebration-panel');
+  if (!panel) return;
+  const shouldShow = forceState === null ? panel.classList.contains('hidden') : Boolean(forceState);
+  panel.classList.toggle('hidden', !shouldShow);
+}
+
+const corvusTest = {
+  streak: (count = 3) => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    triggerAltitudeCelebration('streak', { count });
+  },
+  hard: () => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    triggerAltitudeCelebration('hard');
+  },
+  combo: (count = 3) => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    triggerAltitudeCelebration('streak', { count });
+    const queued = setTimeout(() => triggerAltitudeCelebration('hard'), 1400);
+    celebrationTimers.push(queued);
+  },
+  perfect: (score = 700) => {
+    SoundFX.unlock();
+    clearCelebrationTimers();
+    showPerfectSplash({ score, isPreview: true });
+  },
+  panel: (show = null) => {
+    toggleTestPanel(show);
+  },
+  close: () => {
+    clearCelebrationTimers();
+    hidePerfectSplash();
+    const popup = document.getElementById('celebration-popup');
+    if (popup) popup.classList.add('hidden');
+    const markerEl = document.getElementById('alt-raven-marker');
+    if (markerEl) {
+      markerEl.classList.remove('celebrate-streak', 'celebrate-hard');
+      markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
+    }
+    const panelEl = document.querySelector('.altitude-panel');
+    if (panelEl) panelEl.classList.remove('alt-celebrate-streak', 'alt-celebrate-hard');
+  }
+};
+window.corvusTest = corvusTest;
 
 /* =========================================================================
    6. VIEW RENDERING
@@ -985,6 +1198,9 @@ function showView(view) {
   if (view !== 'game' && game.rafId) {
     cancelAnimationFrame(game.rafId);
     game.rafId = null;
+  }
+  if (view !== 'game') {
+    clearCelebrationTimers();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1074,7 +1290,11 @@ function updateAltitudeUI(score) {
   const bottomPct = 10 + pct * 0.78;
   if (markerEl) {
     markerEl.style.bottom = `${bottomPct}%`;
-    markerEl.innerHTML = renderCorvusSVG(score > 0 ? 'soaring' : 'idle', 42);
+    const celebrating = markerEl.classList.contains('celebrate-streak')
+      || markerEl.classList.contains('celebrate-hard');
+    if (!celebrating) {
+      markerEl.innerHTML = renderCorvusSVG(score > 0 ? 'soaring' : 'idle', 42);
+    }
   }
   if (trailEl && trackEl) {
     trailEl.style.height = `calc(${bottomPct}% - 14px)`;
@@ -1170,6 +1390,7 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     questions: questionsToPlay,
     qIndex: 0,
     results: [],
+    consecutiveCorrect: 0,
     score: 0,
     locked: false,
     startTime: 0,
@@ -1177,6 +1398,8 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     rafId: null,
     lastUrgentSec: 6
   };
+  clearCelebrationTimers();
+  hidePerfectSplash();
 
   document.getElementById('play-cat-pill').textContent = `${cat.icon} ${cat.name}`;
   document.getElementById('play-mode-pill').textContent = archiveQuestions ? 'ARCHIVE' : 'ENDLESS';
@@ -1313,6 +1536,12 @@ function renderQuestion() {
   }
 
   document.getElementById('play-q-num').textContent = `Q ${game.qIndex + 1} / ${totalQ}`;
+  const diffEl = document.getElementById('play-diff-pill');
+  if (diffEl) {
+    const isHardQ = q.difficulty === 'hard';
+    diffEl.textContent = 'HARD';
+    diffEl.classList.toggle('hidden', !isHardQ);
+  }
   const srcEl = document.getElementById('play-source-pill');
   if (srcEl) srcEl.textContent = (q.source || 'Starter').toUpperCase();
   renderRoundDots();
@@ -1440,22 +1669,44 @@ function handleAnswer(pickedIdx) {
     btn.appendChild(tag);
   });
 
-  // Update mascot, altitude, sound & particles
+  // Update altitude first so celebration SVG/classes apply cleanly on top
+  updateAltitudeUI(game.score);
+  renderRoundDots();
+
+  // Update mascot, sound, particles & special celebrations
   if (isCorrect) {
-    SoundFX.correct(pts >= 85);
-    document.getElementById('play-mascot').innerHTML = renderCorvusSVG('soaring', 68);
-    document.getElementById('play-corvus-msg').textContent = pickQuote('soaring');
+    game.consecutiveCorrect = (game.consecutiveCorrect || 0) + 1;
+    const hitStreak = game.consecutiveCorrect > 0 && game.consecutiveCorrect % 3 === 0;
+    const hitHard = q.difficulty === 'hard';
+
+    document.getElementById('play-mascot').innerHTML = renderCorvusSVG(hitHard ? 'heroic' : (hitStreak ? 'streak' : 'soaring'), 68);
+    document.getElementById('play-corvus-msg').textContent = hitStreak
+      ? `Incredible! That’s ${game.consecutiveCorrect} correct in a row!`
+      : hitHard
+        ? 'Whoa! You cracked a HARD question with ease!'
+        : pickQuote('soaring');
     if (pts >= 75) spawnParticles(tier.color);
+
+    // Trigger Altitude panel animations + celebratory jingles
+    if (hitStreak && hitHard) {
+      triggerAltitudeCelebration('streak', { count: game.consecutiveCorrect });
+      const queuedHard = setTimeout(() => triggerAltitudeCelebration('hard'), 1400);
+      celebrationTimers.push(queuedHard);
+    } else if (hitStreak) {
+      triggerAltitudeCelebration('streak', { count: game.consecutiveCorrect });
+    } else if (hitHard) {
+      triggerAltitudeCelebration('hard');
+    } else {
+      SoundFX.correct(pts >= 85);
+    }
   } else {
+    game.consecutiveCorrect = 0;
     SoundFX.wrong();
     document.getElementById('play-mascot').innerHTML = renderCorvusSVG('ruffled', 68);
     document.getElementById('play-corvus-msg').textContent = isTimeout
       ? "Time's up! Even the swiftest owl gets caught by the clock."
       : pickQuote('ruffled');
   }
-
-  updateAltitudeUI(game.score);
-  renderRoundDots();
 
   // Feedback box
   const tierEl = document.getElementById('feedback-tier');
@@ -1483,7 +1734,9 @@ function nextQuestion() {
 }
 
 function finishFlight() {
-  SoundFX.fanfare();
+  const isPerfect = game.questions.length >= 7
+    && game.results.length === game.questions.length
+    && game.results.every(r => r.correct);
   const record = {
     catId: game.catId,
     challengeId: game.challengeId || null,
@@ -1498,6 +1751,11 @@ function finishFlight() {
     saveDailyRecord(game.catId, record);
   }
   renderSummary(record);
+  if (isPerfect) {
+    showPerfectSplash({ score: record.score, isPreview: false });
+  } else {
+    SoundFX.fanfare();
+  }
 }
 
 function openSavedReport(catId) {
@@ -1758,8 +2016,52 @@ function initEvents() {
     }
   });
 
+  // Perfect Flight Splash dismiss controls
+  const perfectSplash = document.getElementById('perfect-splash');
+  const closePerfectBtn = document.getElementById('btn-close-perfect');
+  if (closePerfectBtn) {
+    closePerfectBtn.addEventListener('click', () => {
+      SoundFX.click();
+      hidePerfectSplash();
+    });
+  }
+  if (perfectSplash) {
+    perfectSplash.addEventListener('click', (e) => {
+      if (e.target === perfectSplash) hidePerfectSplash();
+    });
+  }
+
+  // Celebration Test Panel controls
+  const testPanel = document.getElementById('test-celebration-panel');
+  const testClose = document.getElementById('btn-test-close');
+  if (testClose) {
+    testClose.addEventListener('click', () => {
+      SoundFX.click();
+      toggleTestPanel(false);
+    });
+  }
+  if (testPanel) {
+    testPanel.querySelectorAll('button[data-test-event]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const evt = btn.dataset.testEvent;
+        if (evt === 'streak') corvusTest.streak(3);
+        else if (evt === 'hard') corvusTest.hard();
+        else if (evt === 'combo') corvusTest.combo(3);
+        else if (evt === 'perfect') corvusTest.perfect(700);
+      });
+    });
+  }
+
   // Keyboard Shortcuts
   window.addEventListener('keydown', (e) => {
+    const splashEl = document.getElementById('perfect-splash');
+    if (splashEl && !splashEl.classList.contains('hidden')) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hidePerfectSplash();
+      }
+      return;
+    }
     if (elGame.classList.contains('hidden')) return;
     if (!game.locked && ['1', '2', '3'].includes(e.key)) {
       handleAnswer(Number(e.key) - 1);
@@ -1793,10 +2095,12 @@ async function bootCorvus() {
   refreshLiveBankUI();
   initCloud();
 
-  // Direct link support for curated fixed challenges: ?challenge=<id>
+  // Direct link support for curated fixed challenges (?challenge=<id>)
+  // and celebration preview/test modes (?test=celebrations|streak|hard|combo|perfect)
   try {
     const params = new URLSearchParams(window.location.search);
     const challengeParam = params.get('challenge');
+    const testParam = (params.get('test') || '').toLowerCase();
     if (challengeParam) {
       const challenge = await resolveChallenge({ id: challengeParam });
       if (challenge) {
@@ -1804,6 +2108,19 @@ async function bootCorvus() {
         startFlight(challenge.categoryId, challenge.type !== 'daily', qs, challenge);
       } else {
         showToast(`Challenge "${challengeParam}" not found.`);
+      }
+    } else if (testParam) {
+      toggleTestPanel(true);
+      if (testParam === 'streak') {
+        corvusTest.streak(3);
+      } else if (testParam === 'hard') {
+        corvusTest.hard();
+      } else if (testParam === 'combo') {
+        corvusTest.combo(3);
+      } else if (testParam === 'perfect') {
+        corvusTest.perfect(700);
+      } else {
+        ensureCelebrationTestStage();
       }
     }
   } catch {}

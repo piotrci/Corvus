@@ -119,6 +119,7 @@
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span class="cat-pill" id="play-cat-pill">⚛️ Physics</span>
               <span class="mode-pill hidden" id="play-mode-pill">ENDLESS</span>
+              <span class="diff-pill hidden" id="play-diff-pill">HARD</span>
               <span class="source-pill" id="play-source-pill">STARTER</span>
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
@@ -290,6 +291,41 @@
   </div>
 
   <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <!-- Floating Celebration Popup (3-in-a-Row & Hard Question) -->
+  <div class="celebration-popup hidden" id="celebration-popup" aria-live="polite">
+    <div class="cel-badge" id="cel-badge">🔥 3 IN A ROW!</div>
+    <div class="cel-sub" id="cel-sub">UNSTOPPABLE STREAK!</div>
+  </div>
+
+  <!-- Full-Screen 7/7 Perfect Flight Splash Screen -->
+  <div class="perfect-splash hidden" id="perfect-splash" role="dialog" aria-modal="true" aria-labelledby="perfect-title">
+    <div class="perfect-rays"></div>
+    <div class="perfect-content">
+      <div class="perfect-eyebrow">★ FLAWLESS TELEMETRY ★</div>
+      <div class="perfect-mascot-ring" id="perfect-mascot"></div>
+      <div class="perfect-pill">7 / 7 PERFECT</div>
+      <h2 class="perfect-title" id="perfect-title">PERFECT FLIGHT!</h2>
+      <div class="perfect-stats" id="perfect-stats">700 / 700 PTS • 7,000m • STARLIGHT APEX</div>
+      <p class="perfect-quote" id="perfect-quote">"Every single lie spotted without a ruffled feather! Truly legendary, scholar!"</p>
+      <button class="btn btn-primary perfect-btn" id="btn-close-perfect">CONTINUE TO REPORT →</button>
+    </div>
+  </div>
+
+  <!-- Hidden-by-default Celebration Test Dock (?test=celebrations or corvusTest.panel()) -->
+  <aside class="test-panel hidden" id="test-celebration-panel" aria-label="Celebration Test Controls">
+    <div class="test-panel-head">
+      <span>🧪 CELEBRATION TESTER</span>
+      <button class="test-close" id="btn-test-close" aria-label="Close test panel">✕</button>
+    </div>
+    <div class="test-panel-buttons">
+      <button class="btn btn-primary" data-test-event="streak">🔥 3-in-a-Row</button>
+      <button class="btn btn-violet" data-test-event="hard">💎 Hard Question</button>
+      <button class="btn btn-secondary" data-test-event="combo">⚡ Combo (Both)</button>
+      <button class="btn btn-gold" data-test-event="perfect">🏆 7/7 Perfect Splash</button>
+    </div>
+    <div class="test-panel-hint">Click a button to play animation + jingle. Also available via <code>corvusTest.*</code></div>
+  </aside>
 
   <script type="module" src="js/app.js"></script>
 </body>

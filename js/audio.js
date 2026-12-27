@@ -45,7 +45,11 @@ export const SoundFX = (() => {
       return enabled;
     },
     click: () => tone(440, 0.06, 'triangle', 0.05),
-    tick: () => tone(780, 0.04, 'square', 0.03),
+    tick: (sec = 5) => {
+      if (sec <= 3) tone(960, 0.055, 'square', 0.0546);
+      else if (sec <= 6) tone(780, 0.045, 'square', 0.0442);
+      else tone(620, 0.045, 'triangle', 0.0416);
+    },
     correct: (high) => {
       tone(523.25, 0.12, 'triangle', 0.09, 0);
       tone(659.25, 0.12, 'triangle', 0.09, 0.08);

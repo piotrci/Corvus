@@ -1,11 +1,11 @@
 /* =========================================================================
    5. GAME STATE & SCORING LOGIC
    ========================================================================= */
-export const TOTAL_TIME = 25.0;
+export const TOTAL_TIME = 45.0;
 
 export function calcPoints(timeRemaining) {
   if (timeRemaining <= 0) return 0;
-  return Math.round(20 + 80 * Math.min(1, timeRemaining / 23.0));
+  return Math.round(20 + 80 * Math.min(1, timeRemaining / Math.max(1, TOTAL_TIME - 2.0)));
 }
 
 export function getTier(pts) {

@@ -2,7 +2,7 @@
 
 A zero-build static web game originally created in Gemini and migrated from Google Sites for ongoing development and GitHub Pages hosting.
 
-Professor Corvus presents **3 statements** per question — two true facts and one subtle lie. Spot the lie before the **25-second** timer drains to climb higher in altitude telemetry.
+Professor Corvus presents **3 statements** per question — two true facts and one subtle lie. Spot the lie before the **45-second** timer drains to climb higher in altitude telemetry.
 
 ## Project Structure
 

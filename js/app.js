@@ -979,7 +979,7 @@ let game = {
   startTime: 0,
   remaining: TOTAL_TIME,
   rafId: null,
-  lastUrgentSec: 6
+  lastUrgentSec: 16
 };
 
 /* =========================================================================
@@ -1452,7 +1452,7 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     startTime: 0,
     remaining: TOTAL_TIME,
     rafId: null,
-    lastUrgentSec: 6
+    lastUrgentSec: 16
   };
   clearCelebrationTimers();
   hidePerfectSplash();
@@ -1604,7 +1604,7 @@ function renderQuestion() {
   const totalQ = game.questions.length;
   game.locked = false;
   game.remaining = TOTAL_TIME;
-  game.lastUrgentSec = 6;
+  game.lastUrgentSec = 16;
 
   if (q) {
     if (q.id) {
@@ -1667,19 +1667,22 @@ function runTimer() {
   readout.classList.remove('warn', 'danger');
   fill.classList.remove('warn', 'danger');
 
-  if (game.remaining <= 6) {
-    readout.classList.add('danger');
-    fill.classList.add('danger');
+  if (game.remaining <= 15) {
     const sec = Math.ceil(game.remaining);
     if (sec < game.lastUrgentSec && sec > 0) {
       game.lastUrgentSec = sec;
-      SoundFX.tick();
+      SoundFX.tick(sec);
       if (sec === 5) {
         document.getElementById('play-mascot').innerHTML = renderCorvusSVG('urgent', 68);
         document.getElementById('play-corvus-msg').textContent = pickQuote('urgent');
       }
     }
-  } else if (game.remaining <= 12) {
+  }
+
+  if (game.remaining <= 6) {
+    readout.classList.add('danger');
+    fill.classList.add('danger');
+  } else if (game.remaining <= 15) {
     readout.classList.add('warn');
     fill.classList.add('warn');
   }

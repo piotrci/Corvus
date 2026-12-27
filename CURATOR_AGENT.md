@@ -149,7 +149,7 @@ python3 scripts/bank_tool.py check-links --timeout 8
 
 - [ ] **No spoiler coupling:** None of the 3 statements share subject nouns, numbers, or debunk each other.
 - [ ] **On-category:** Both truths and the lie clearly belong to the target category.
-- [ ] **Plausible lie:** Sounds like a real belief a smart person might pick under a 25-second timer.
+- [ ] **Plausible lie:** Sounds like a real belief a smart person might pick under a 45-second timer.
 - [ ] **Unambiguous truth values:** Zero caveats that make the lie "technically true" or a truth debatable.
 - [ ] **Balanced lengths:** All 3 statements are roughly similar length so length doesn't give away the lie.
 - [ ] **Proper explanation & citation:** Debunks the lie directly in 1–2 sentences with a real source URL.

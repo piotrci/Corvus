@@ -29,6 +29,7 @@ import {
        0. CLOUD STORAGE (FIRESTORE), LOCAL VAULT & GEMINI AI ENGINE
        ========================================================================= */
     const apiKey = ""; // Runtime-injected Gemini API key (do not validate or remove)
+    const FORGING_ENABLED = false; // Turn off UI forging triggers while preserving forge code
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'corvus-daily-app';
     let db = null;
     let auth = null;
@@ -1368,15 +1369,19 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     const pool = (liveBankByCat[catId] || []).filter(p => p.status !== 'retired');
     const unseen = pool.filter(p => !seenFingerprints.has(puzzleFingerprint(p)));
     if (unseen.length < 7) {
-      showForgingModal(`EXPANDING ${cat.name.toUpperCase()} VAULT`, 'Running low on unseen puzzles—Corvus is forging +7 fresh ones...');
-      try {
-        const forged = await forgePuzzlesWithGemini(cat.name, catId);
-        await persistForgedBatch(catId, forged);
-        showToast(`+7 fresh ${cat.name} puzzles added to the vault!`);
-      } catch {
+      if (FORGING_ENABLED) {
+        showForgingModal(`EXPANDING ${cat.name.toUpperCase()} VAULT`, 'Running low on unseen puzzles—Corvus is forging +7 fresh ones...');
+        try {
+          const forged = await forgePuzzlesWithGemini(cat.name, catId);
+          await persistForgedBatch(catId, forged);
+          showToast(`+7 fresh ${cat.name} puzzles added to the vault!`);
+        } catch {
+          seenFingerprints.clear();
+        } finally {
+          hideForgingModal();
+        }
+      } else {
         seenFingerprints.clear();
-      } finally {
-        hideForgingModal();
       }
     }
     questionsToPlay = pickQuestions(catId, true);
@@ -1415,44 +1420,55 @@ function renderVaultModal() {
   const archPanel = document.getElementById('vault-panel-archive');
 
   // 1. Live Bank & On-Demand Forge
-  bankPanel.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Total Live Vault: <strong style="color:var(--gold);">${getTotalLiveBankCount()} puzzles</strong> across ${CATEGORIES.length} categories. Forge +7 fresh puzzles anytime to permanently expand the database.</p>`;
+  bankPanel.innerHTML = FORGING_ENABLED
+    ? `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Total Live Vault: <strong style="color:var(--gold);">${getTotalLiveBankCount()} puzzles</strong> across ${CATEGORIES.length} categories. Forge +7 fresh puzzles anytime to permanently expand the database.</p>`
+    : `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Total Live Vault: <strong style="color:var(--gold);">${getTotalLiveBankCount()} puzzles</strong> across ${CATEGORIES.length} categories. Live forging is currently disabled.</p>`;
   CATEGORIES.forEach(cat => {
     const list = liveBankByCat[cat.id] || [];
     const starterCount = getStarterCount(cat.id);
     const aiCount = Math.max(0, list.length - starterCount);
+    const countsText = (FORGING_ENABLED || aiCount > 0)
+      ? `Total: <strong style="color:var(--cyan);">${list.length}</strong> (Starter: ${starterCount} • AI-Forged: <strong style="color:var(--violet);">${aiCount}</strong>)`
+      : `Total: <strong style="color:var(--cyan);">${list.length}</strong> (Curated bank: ${starterCount})`;
+    const forgeBtnHtml = FORGING_ENABLED
+      ? `<button class="btn btn-violet" data-forge-cat="${cat.id}" style="padding:8px 12px; font-size:0.72rem;">+ FORGE 7 FRESH</button>`
+      : '';
     const row = document.createElement('div');
     row.className = 'vault-row';
     row.innerHTML = `
       <div>
         <div style="font-family:var(--font-pixel); font-size:0.88rem; color:var(--text-main);">${cat.icon} ${cat.name}</div>
         <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin-top:3px;">
-          Total: <strong style="color:var(--cyan);">${list.length}</strong> (Starter: ${starterCount} • AI-Forged: <strong style="color:var(--violet);">${aiCount}</strong>)
+          ${countsText}
         </div>
       </div>
-      <button class="btn btn-violet" data-forge-cat="${cat.id}" style="padding:8px 12px; font-size:0.72rem;">+ FORGE 7 FRESH</button>
+      ${forgeBtnHtml}
     `;
     bankPanel.appendChild(row);
   });
 
-  bankPanel.querySelectorAll('button[data-forge-cat]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cid = btn.dataset.forgeCat;
-      const cat = CATEGORIES.find(c => c.id === cid);
-      const runForge = async () => {
-        showForgingModal(`FORGING ${cat.name.toUpperCase()}`, `Corvus is forging 7 puzzles for ${cat.name}...`);
-        try {
-          const forged = await forgePuzzlesWithGemini(cat.name, cid);
-          await persistForgedBatch(cid, forged);
-          hideForgingModal();
-          showToast(`Added +${forged.length} new ${cat.name} puzzles to the vault!`);
-          renderVaultModal();
-        } catch (err) {
-          showForgingError(`FORGE FAILED: ${cat.name.toUpperCase()}`, err?.message || 'Unknown error', runForge);
-        }
-      };
-      runForge();
+  if (FORGING_ENABLED) {
+    bankPanel.querySelectorAll('button[data-forge-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!FORGING_ENABLED) return;
+        const cid = btn.dataset.forgeCat;
+        const cat = CATEGORIES.find(c => c.id === cid);
+        const runForge = async () => {
+          showForgingModal(`FORGING ${cat.name.toUpperCase()}`, `Corvus is forging 7 puzzles for ${cat.name}...`);
+          try {
+            const forged = await forgePuzzlesWithGemini(cat.name, cid);
+            await persistForgedBatch(cid, forged);
+            hideForgingModal();
+            showToast(`Added +${forged.length} new ${cat.name} puzzles to the vault!`);
+            renderVaultModal();
+          } catch (err) {
+            showForgingError(`FORGE FAILED: ${cat.name.toUpperCase()}`, err?.message || 'Unknown error', runForge);
+          }
+        };
+        runForge();
+      });
     });
-  });
+  }
 
   // 2. Past Daily Flights Archive
   const entries = Object.values(dailyFlightsArchive).sort((a, b) => b.date.localeCompare(a.date));
@@ -1486,6 +1502,10 @@ function renderVaultModal() {
 }
 
 async function handleCustomCategoryForge() {
+  if (!FORGING_ENABLED) {
+    showToast('Live forging is currently disabled.');
+    return;
+  }
   const input = document.getElementById('custom-topic-input');
   const rawName = (input.value || '').trim();
   if (!rawName) {
@@ -1925,6 +1945,14 @@ function initEvents() {
     if (e.target === modal) modal.classList.remove('open');
   });
 
+  // Sync forging UI visibility from feature flag
+  const customForgeCard = document.getElementById('custom-forge-card');
+  if (customForgeCard) customForgeCard.classList.toggle('hidden', !FORGING_ENABLED);
+  const bankTabBtn = document.getElementById('tab-vault-bank');
+  if (bankTabBtn) bankTabBtn.textContent = FORGING_ENABLED ? 'LIVE BANK & FORGE' : 'LIVE BANK';
+  const apiTabBtn = document.getElementById('tab-vault-api');
+  if (apiTabBtn) apiTabBtn.classList.toggle('hidden', !FORGING_ENABLED);
+
   // Vault & Archive Modal
   const vaultModal = document.getElementById('modal-vault');
   const engineSelect = document.getElementById('forge-engine-select');
@@ -1997,7 +2025,7 @@ function initEvents() {
   // Forging Modal Retry / Cancel
   document.getElementById('btn-forge-retry').addEventListener('click', () => {
     SoundFX.click();
-    if (typeof lastForgeRetryFn === 'function') lastForgeRetryFn();
+    if (FORGING_ENABLED && typeof lastForgeRetryFn === 'function') lastForgeRetryFn();
   });
   document.getElementById('btn-forge-cancel').addEventListener('click', () => {
     SoundFX.click();

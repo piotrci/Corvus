@@ -21,6 +21,7 @@ const KNOWN_CLOUD_CATEGORIES = new Set([
   "popculture",
   "history",
   "space",
+  "aviation",
   "flat-earth-science",
   "globe-model-challenge",
   "mixed",

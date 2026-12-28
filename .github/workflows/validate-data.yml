@@ -7,6 +7,8 @@ on:
       - "scripts/**"
       - "js/**"
       - "css/**"
+      - "cloudflare/**"
+      - "tests/**"
       - "index.html"
       - ".github/workflows/**"
   push:
@@ -17,6 +19,8 @@ on:
       - "scripts/**"
       - "js/**"
       - "css/**"
+      - "cloudflare/**"
+      - "tests/**"
       - "index.html"
       - ".github/workflows/**"
   workflow_dispatch:
@@ -36,8 +40,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate JSON trivia bank & challenges
-        run: python3 scripts/validate_bank.py
+      - name: Install gjs (JS test harness for Worker/client unit tests)
+        run: sudo apt-get update && sudo apt-get install -y gjs
 
-      - name: Check static app integrity & secrets
+      - name: Validate JSON trivia bank & challenges (strict)
+        run: python3 scripts/validate_bank.py --strict
+
+      - name: Check static app integrity, secrets & category allowlists
         run: python3 scripts/bank_tool.py check-app
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v

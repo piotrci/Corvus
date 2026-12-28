@@ -92,6 +92,21 @@
       }
     },
     {
+      "id": "aviation",
+      "prefix": "avi",
+      "name": "Aviation",
+      "icon": "✈️",
+      "description": "Aerodynamics, flight history, aircraft engineering, and navigation.",
+      "file": "data/categories/aviation.json",
+      "enabled": true,
+      "counts": {
+        "total": 99,
+        "verified": 99,
+        "draft": 0,
+        "retired": 0
+      }
+    },
+    {
       "id": "flat-earth-science",
       "prefix": "fes",
       "name": "Flat Earth Science",

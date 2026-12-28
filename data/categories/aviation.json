@@ -1,0 +1,2440 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "aviation",
+  "puzzles": [
+    {
+      "id": "avi-0001",
+      "truths": [
+        "Inflatable evacuation slides deploy automatically within seconds whenever armed jetliner exits open on land.",
+        "Aviation transponders broadcast squawk code 7700 when flight crews declare an in-flight general emergency."
+      ],
+      "lie": "Encountering rough cruise turbulence means an airliner is losing lift and likely about to stall or break apart.",
+      "explanation": "Turbulence feels bumpy like a rough road, yet airliners are engineered to flex far past normal gusts and typically shift only slightly in altitude.",
+      "tags": [
+        "turbulence",
+        "flight-safety",
+        "evacuation"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aarp.org/travel/travel-tips/air-travel-myths-debunked/",
+        "https://pilotrise.com/pilot-rise/8-misconceptions-about-flying/",
+        "https://www.faa.gov/travelers/safety_tips/turbulence",
+        "https://en.wikipedia.org/wiki/Clear-air_turbulence",
+        "https://en.wikipedia.org/wiki/Evacuation_slide",
+        "https://en.wikipedia.org/wiki/Transponder_(aeronautics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0002",
+      "truths": [
+        "Painted airport runway numbers round the magnetic compass direction of landing pavement to the nearest ten degrees.",
+        "Winter ground crews spray heated orange Type I glycol to melt frost before coating wings in green Type IV gel."
+      ],
+      "lie": "Losing all engine thrust at cruise altitude causes a commercial jetliner to plummet straight downward like a stone.",
+      "explanation": "Airliner wings continue generating lift without engine power, gliding roughly 15 to 20 miles forward per mile of altitude lost, as proven by the 1983 Gimli Glider and US Airways Flight 1549.",
+      "tags": [
+        "gliding",
+        "engine-failure",
+        "runways"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://en.wikipedia.org/wiki/Gimli_Glider",
+        "https://en.wikipedia.org/wiki/US_Airways_Flight_1549",
+        "https://en.wikipedia.org/wiki/Runway",
+        "https://en.wikipedia.org/wiki/Aircraft_deicing_fluid"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0003",
+      "truths": [
+        "Reverse-thrust doors redirect jet fan airflow forward after touchdown to help wheel brakes shorten landing rolls.",
+        "A tailcone auxiliary power unit supplies electricity and cabin air on the ground before main turbines start."
+      ],
+      "lie": "Drop-down passenger oxygen masks dispense calming sedative gas rather than real oxygen during depressurization.",
+      "explanation": "Pulling down a passenger mask triggers a sodium-chlorate chemical generator (or opens pressurized bottles) that supplies breathable oxygen for at least 15 minutes during descent.",
+      "tags": [
+        "oxygen-masks",
+        "pressurization",
+        "cabin-safety"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/Emergency_oxygen_system",
+        "https://en.wikipedia.org/wiki/Thrust_reversal",
+        "https://en.wikipedia.org/wiki/Auxiliary_power_unit"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0004",
+      "truths": [
+        "Traffic collision avoidance computers track nearby transponders and issue vertical climb or descent alerts.",
+        "Emergency locator beacons transmit coded 406-megahertz distress bursts to satellites after severe impacts."
+      ],
+      "lie": "Airliner cabins recirculate stagnant, unfiltered air front-to-back across rows throughout an entire flight.",
+      "explanation": "Modern jetliners refresh cabin air every two to three minutes through hospital-grade HEPA filters (capturing 99.97% of 0.3-micron particles) using vertical top-to-bottom row airflow.",
+      "tags": [
+        "cabin-air",
+        "hepa",
+        "safety-systems"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://www.aarp.org/travel/travel-tips/air-travel-myths-debunked/",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/HEPA",
+        "https://en.wikipedia.org/wiki/Traffic_collision_avoidance_system",
+        "https://en.wikipedia.org/wiki/Emergency_locator_beacon"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0005",
+      "truths": [
+        "Cockpit head-up displays project velocity vectors and horizon cues onto clear glass ahead of the captain.",
+        "A small ram air turbine swings from the belly during total power failure to drive emergency hydraulic pumps."
+      ],
+      "lie": "Leaving one passenger smartphone switched on during cruise jams flight navigation and crashes modern airliners.",
+      "explanation": "Modern avionics are shielded against consumer electronics; the FAA permits gate-to-gate device use in airplane mode, while FCC bans keep airborne cell signals from overloading ground towers.",
+      "tags": [
+        "electronics",
+        "avionics",
+        "regulations"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://en.wikipedia.org/wiki/Airplane_mode",
+        "https://en.wikipedia.org/wiki/Head-up_display",
+        "https://en.wikipedia.org/wiki/Ram_air_turbine"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0006",
+      "truths": [
+        "Terrain warning computers compare ground clearance against elevation maps to alert crews before hillside impacts.",
+        "High-bypass turbofans duct roughly ten times more intake air around the combustion core than straight through it."
+      ],
+      "lie": "A determined traveler at cruising altitude can unlatch and push a commercial airliner cabin door open mid-flight.",
+      "explanation": "Airliner plug-type doors sit wider than their frames and are forced outward by roughly eight psi of cabin differential pressure, creating tons of sealing force impossible to overcome by hand.",
+      "tags": [
+        "cabin-doors",
+        "pressurization",
+        "airliners"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/Plug_door",
+        "https://en.wikipedia.org/wiki/Ground_proximity_warning_system",
+        "https://en.wikipedia.org/wiki/High-bypass_turbofan"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0007",
+      "truths": [
+        "Flight management computers fuse satellite fixes and inertial gyroscopes to sequence lateral route waypoints.",
+        "Airport taxiway borders use blue edge lights so nighttime crews clearly separate them from white runway edges."
+      ],
+      "lie": "On long overnight ocean crossings, both airline pilots routinely nap together while leaving the cockpit unattended.",
+      "explanation": "Two-pilot regulations require an awake, alert pilot on the flight deck at all times; augmented long-haul crews rotate into dedicated rest bunks, while regulators such as EASA and Canada allow strictly timed single-pilot controlled rest.",
+      "tags": [
+        "pilots",
+        "cockpit-rules",
+        "fatigue"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://en.wikipedia.org/wiki/Pilot_fatigue",
+        "https://en.wikipedia.org/wiki/Flight_management_system",
+        "https://en.wikipedia.org/wiki/Taxiway"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0008",
+      "truths": [
+        "Static discharger wicks mounted along wingtips dissipate accumulated electrical charge harmlessly into the sky.",
+        "Hot compressed bleed air tapped from jet compressor stages warms front wing skins in flight to prevent structural icing."
+      ],
+      "lie": "Direct lightning strikes routinely destroy electronics and bring down modern passenger jets during thunderstorms.",
+      "explanation": "Commercial airliners are struck by lightning roughly once a year on average, yet conductive aluminum or copper-mesh skins act as Faraday cages that channel current safely around the exterior.",
+      "tags": [
+        "lightning",
+        "faraday-cage",
+        "airliner-design"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://en.wikipedia.org/wiki/Faraday_cage",
+        "https://en.wikipedia.org/wiki/Static_discharger",
+        "https://en.wikipedia.org/wiki/Bleed_air"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0009",
+      "truths": [
+        "Tower controllers watch for transponder squawk code 7600 whenever onboard radios lose voice contact.",
+        "Four-letter ICAO identifiers designate airfields worldwide, beginning with K across the contiguous United States."
+      ],
+      "lie": "Modern airliner autopilots execute every takeoff, route adjustment, and landing automatically without pilot input.",
+      "explanation": "Pilots hand-fly nearly all takeoffs and most landings, and even when autopilot or specialized Category III autoland is engaged, flight crews continuously program, monitor, and manage the flight.",
+      "tags": [
+        "autopilot",
+        "flight-deck",
+        "avionics"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://en.wikipedia.org/wiki/Autopilot",
+        "https://en.wikipedia.org/wiki/Autoland",
+        "https://en.wikipedia.org/wiki/Transponder_(aeronautics)",
+        "https://en.wikipedia.org/wiki/ICAO_airport_code"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0010",
+      "truths": [
+        "Inflatable door slide-rafts convert into floating lifeboats if an airliner must evacuate onto open water.",
+        "Automated airport radio broadcasts deliver continuous weather and active runway updates under phonetic letter codes."
+      ],
+      "lie": "Commercial airlines routinely divert transatlantic routes around the Bermuda Triangle to avoid mysterious disappearances.",
+      "explanation": "The Bermuda Triangle is a busy commercial air corridor flown daily by scheduled airlines, with normal weather routing and no elevated aviation loss rate.",
+      "tags": [
+        "bermuda-triangle",
+        "air-routes",
+        "navigation"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/Bermuda_Triangle",
+        "https://en.wikipedia.org/wiki/Evacuation_slide",
+        "https://en.wikipedia.org/wiki/Automatic_terminal_information_service"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0011",
+      "truths": [
+        "Because commercial airliners lack powered wheel reverse gear, motorized airport tugs push them backward from gates.",
+        "Civilian tail registrations assign national prefixes such as N for United States aircraft and G for British fleets."
+      ],
+      "lie": "Flushing an airplane vacuum toilet while seated creates enough suction to pull a passenger into the waste system.",
+      "explanation": "Aircraft vacuum toilets rely on brief differential-pressure suction into closed tanks, and a seated body cannot form the airtight seal needed to generate dangerous downward pull.",
+      "tags": [
+        "cabin-systems",
+        "ground-ops",
+        "airliners"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/Aircraft_lavatory",
+        "https://en.wikipedia.org/wiki/Pushback",
+        "https://en.wikipedia.org/wiki/Aircraft_registration"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0012",
+      "truths": [
+        "Aviation weather offices issue SIGMET advisories whenever volcanic ash plumes or severe icing threaten sky routes.",
+        "Above eighteen thousand feet in the United States, aircraft altimeters switch to a standard 29.92-inch pressure baseline."
+      ],
+      "lie": "Frozen blue ice falling from passing jets forms when pilots deliberately vent lavatory holding tanks mid-flight.",
+      "explanation": "Airliners store toilet waste in sealed tanks emptied only on the ground; rare 'blue ice' forms when a faulty exterior service valve leaks disinfectant-dyed liquid that freezes on the fuselage.",
+      "tags": [
+        "blue-ice",
+        "lavatory",
+        "flight-operations"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://en.wikipedia.org/wiki/Blue_ice_(aviation)",
+        "https://en.wikipedia.org/wiki/Aircraft_lavatory",
+        "https://en.wikipedia.org/wiki/SIGMET",
+        "https://en.wikipedia.org/wiki/Flight_level"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0013",
+      "truths": [
+        "Instrument landing glideslopes project a radio descent beam angled roughly three degrees above runway pavement.",
+        "United States Class A airspace spans from eighteen thousand feet upward and mandates active traffic control clearances."
+      ],
+      "lie": "Modern commercial airliners cannot fly safely through dense clouds or heavy rain because pilots must see the ground.",
+      "explanation": "Certified crews and airliners operate under Instrument Flight Rules using navigation radios, weather radar, ice protection, and precision approaches without needing continuous visual ground contact.",
+      "tags": [
+        "instrument-flight",
+        "weather",
+        "airspace"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://pilotrise.com/pilot-rise/8-misconceptions-about-flying/",
+        "https://en.wikipedia.org/wiki/Instrument_flight_rules",
+        "https://en.wikipedia.org/wiki/Instrument_landing_system",
+        "https://en.wikipedia.org/wiki/Airspace_classes_(United_States)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0014",
+      "truths": [
+        "U.S. Part 121 airline rules require at least one flight attendant per fifty seats once cabin capacity exceeds nineteen passengers.",
+        "Takeoff decision speed V1 marks the point beyond which crews continue climbing even if an engine fails on the runway."
+      ],
+      "lie": "United States aviation regulations enforce a strict upper age limit barring retirees from earning a private pilot license.",
+      "explanation": "The FAA sets no upper age limit for private pilots—only medical fitness—and imposes no gender bar, while commercial Part 121 airline pilots face a mandatory retirement age of 65.",
+      "tags": [
+        "pilot-licensing",
+        "regulations",
+        "takeoff"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://pilotrise.com/pilot-rise/8-misconceptions-about-flying/",
+        "https://en.wikipedia.org/wiki/Pilot_certification_in_the_United_States",
+        "https://en.wikipedia.org/wiki/Flight_attendant",
+        "https://en.wikipedia.org/wiki/V_speeds",
+        "https://www.ecfr.gov/current/title-14/part-121/section-121.391"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0015",
+      "truths": [
+        "Airport fire rescue tenders mount extendable piercing nozzles to inject foam through metal fuselages.",
+        "Widebody jetliners store aviation fuel inside sealed wing compartments as well as central fuselage tanks."
+      ],
+      "lie": "Commercial aircraft black boxes are painted matte black for stealth and are completely indestructible on impact.",
+      "explanation": "Flight data and cockpit voice recorders are painted bright international orange for wreckage visibility and, though armored for 3,400 g impacts and 1,000 °C fires, can still be destroyed.",
+      "tags": [
+        "flight-recorders",
+        "crash-safety",
+        "fuel-tanks"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flight_recorder",
+        "https://en.wikipedia.org/wiki/Airport_crash_tender",
+        "https://en.wikipedia.org/wiki/Aircraft_fuel_system"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0016",
+      "truths": [
+        "Airport passenger boarding bridges telescope laterally and vertically to seal cabin doors directly to terminal gates.",
+        "Secondary surveillance radar tracks airborne traffic via coded transponder replies encoding altitude and identity."
+      ],
+      "lie": "Long white trails behind cruising jets are toxic chemical aerosols sprayed intentionally to modify global weather.",
+      "explanation": "Jet contrails are condensation trails formed when hot, humid engine exhaust mixes with freezing upper-tropospheric air, freezing water vapor into ice crystals that persist in humid layers.",
+      "tags": [
+        "contrails",
+        "atmosphere",
+        "radar"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chemtrail_conspiracy_theory",
+        "https://en.wikipedia.org/wiki/Contrail",
+        "https://en.wikipedia.org/wiki/Jet_bridge",
+        "https://en.wikipedia.org/wiki/Secondary_surveillance_radar"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0017",
+      "truths": [
+        "Microburst wind shear produces sudden vertical downdrafts near thunderstorms that abruptly slash airspeed on approach.",
+        "Dual-channel autopilot landings allow certified airliners to track electronic localizer beams down to touchdown."
+      ],
+      "lie": "Transatlantic flight times differ mainly because Earth spins beneath airborne jets without carrying the surrounding atmosphere along.",
+      "explanation": "Earth's atmosphere co-rotates with the planet; eastbound transatlantic flights are faster because aircraft ride high-altitude westerly polar jet stream tailwinds.",
+      "tags": [
+        "jet-stream",
+        "navigation",
+        "wind-shear"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jet_stream",
+        "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+        "https://en.wikipedia.org/wiki/Wind_shear",
+        "https://en.wikipedia.org/wiki/Autoland"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0018",
+      "truths": [
+        "Civilian airports flash alternating white and green rotating beacon lights after dusk to mark airfield locations.",
+        "Transport flight recorders carry underwater acoustic pingers that emit ultrasonic pulses for thirty days."
+      ],
+      "lie": "A supersonic jet creates just one brief sonic boom at the exact moment it accelerates past Mach one.",
+      "explanation": "Supersonic aircraft continuously trail a cone of shock waves throughout supersonic flight, sweeping a steady sonic boom across the ground track beneath them.",
+      "tags": [
+        "supersonic",
+        "sonic-boom",
+        "airfields"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sonic_boom",
+        "https://www.nasa.gov/specials/Quesst/index.html",
+        "https://en.wikipedia.org/wiki/Aerodrome_beacon",
+        "https://en.wikipedia.org/wiki/Flight_recorder"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0019",
+      "truths": [
+        "Aircraft tires are inflated with dry nitrogen instead of oxygen-rich air to curb moisture and wheel-well fires.",
+        "Modern turbofans must pass certification tests proving safe shutdown after ingesting large birds at takeoff thrust."
+      ],
+      "lie": "Official aviation rules define ETOPS as Engines Turn or Passengers Swim and cap twinjets at sixty minutes from land.",
+      "explanation": "ETOPS stands for Extended-range Twin-engine Operational Performance Standards, certifying modern twinjets to fly 180 to 330 or more minutes from diversion airports.",
+      "tags": [
+        "etops",
+        "twinjet",
+        "regulations"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/ETOPS",
+        "https://en.wikipedia.org/wiki/Aircraft_tire",
+        "https://en.wikipedia.org/wiki/Bird_strike"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0020",
+      "truths": [
+        "Primary airport surveillance radar detects aircraft positions by timing reflected radio pulses without transponder help.",
+        "Flight crew training includes Line-Oriented Flight Training scenarios simulating complete gate-to-gate line emergencies."
+      ],
+      "lie": "Pressurized commercial jet cabins maintain exact sea-level air pressure throughout high-altitude cruise.",
+      "explanation": "To limit structural fatigue on the fuselage, commercial airliners normally pressurize cabins to an equivalent altitude of roughly 6,000 to 8,000 feet during cruise.",
+      "tags": [
+        "pressurization",
+        "cabin-altitude",
+        "airliners"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cabin_pressurization",
+        "https://en.wikipedia.org/wiki/Air_traffic_control",
+        "https://en.wikipedia.org/wiki/Flight_training"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0021",
+      "truths": [
+        "Modern swept-wing transport jets mount multiple independent hydraulic circuits so single leaks leave control surfaces active.",
+        "Terminal radar approach facilities sequence dozens of arriving airliners onto parallel instrument landing runways."
+      ],
+      "lie": "Commercial jetliners burn high-octane automotive gasoline identical in volatility to standard passenger car fuel.",
+      "explanation": "Commercial turbine jets burn kerosene-based Jet A or Jet A-1 fuel, which has a higher flash point (above 38 °C) and much lower volatility than automotive or piston aviation gasoline.",
+      "tags": [
+        "jet-fuel",
+        "propulsion",
+        "engineering"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jet_fuel",
+        "https://en.wikipedia.org/wiki/Air_traffic_control",
+        "https://en.wikipedia.org/wiki/Aircraft_fuel_system"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0022",
+      "truths": [
+        "Instrument landing localizers transmit lateral radio beams guiding descending jets onto the runway centerline.",
+        "Transport-category airplane flight decks install quick-donning demand oxygen masks distinct from passenger drop masks."
+      ],
+      "lie": "The tiny pinhole in an airliner window bleeds cabin air straight outside to equalize exterior air pressure.",
+      "explanation": "The breather hole sits in the middle acrylic pane so cabin pressure presses against the thick outer structural pane while venting moisture to stop window fogging.",
+      "tags": [
+        "aircraft-windows",
+        "pressurization",
+        "engineering"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cabin_pressurization",
+        "https://en.wikipedia.org/wiki/Instrument_landing_system",
+        "https://en.wikipedia.org/wiki/Emergency_oxygen_system"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0023",
+      "truths": [
+        "Unpowered sailplanes circle tightly inside rising warm thermal columns to gain altitude using buoyant atmospheric updrafts.",
+        "Pneumatic de-icing boots along the leading edges of turboprop wings inflate with pressurized air to crack and shed accumulated ice."
+      ],
+      "lie": "Mastering a desktop flight simulator qualifies a student pilot to earn an FAA Private Pilot license without logging real aircraft hours.",
+      "explanation": "Federal rule 14 CFR 61.109 caps simulator credit for a Private Pilot certificate and requires actual dual and solo flight hours in a real aircraft.",
+      "tags": [
+        "flight-training",
+        "simulators",
+        "licensing"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.ecfr.gov/current/title-14/part-61/section-61.109",
+        "https://en.wikipedia.org/wiki/Flight_simulator",
+        "https://en.wikipedia.org/wiki/Thermal",
+        "https://en.wikipedia.org/wiki/De-icing",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0024",
+      "truths": [
+        "Modulated fuselage tailcone outflow valves regulate high-altitude cabin pressure by metering escaping air continuously.",
+        "Feathering an inoperative twin-engine propeller rotates its blades edge-on into oncoming flow to slash aerodynamic drag."
+      ],
+      "lie": "Short local visual flights in clear skies safely skip preflight weather checks because local wind and visibility stay constant.",
+      "explanation": "Sudden wind shifts, microbursts, fog, and temporary flight restrictions can develop rapidly even on short local hops, making preflight weather and NOTAM checks essential.",
+      "tags": [
+        "weather",
+        "preflight",
+        "flight-safety"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Cabin_pressurization",
+        "https://en.wikipedia.org/wiki/Propeller_(aeronautics)",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0025",
+      "truths": [
+        "Precision Approach Path Indicators display two white and two red lights side by side when an approaching jet sits on its proper glidepath.",
+        "Extending trailing-edge Fowler flaps increases both wing camber and total wing surface area to lower takeoff and landing speeds."
+      ],
+      "lie": "An airplane that flew smoothly the previous evening requires zero walk-around preflight inspection before its morning departure.",
+      "explanation": "Overnight condensation can contaminate fuel tanks, tires or struts can lose pressure, and birds can nest inside cowlings, so every flight requires a preflight check.",
+      "tags": [
+        "preflight",
+        "inspections",
+        "airworthiness"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Precision_approach_path_indicator",
+        "https://en.wikipedia.org/wiki/Flap_(aeronautics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0026",
+      "truths": [
+        "Standardized aircraft position lights glow red on the port side, green on the starboard side, and white at the tail.",
+        "Ground effect reduces wingtip vortices and induced drag whenever a fixed-wing airplane flies within roughly one wingspan of the runway."
+      ],
+      "lie": "Modern cockpit GPS receivers remain immune to signal jamming or outages, eliminating every need for backup navigation charts.",
+      "explanation": "Weak satellite navigation signals are vulnerable to jamming, spoofing, solar events, and avionics failures, so pilots rely on backup charts and ground navaids.",
+      "tags": [
+        "gps",
+        "navigation",
+        "aeronautical-charts"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Navigation_light",
+        "https://en.wikipedia.org/wiki/Ground_effect_(aerodynamics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0027",
+      "truths": [
+        "VHF Omnidirectional Range ground beacons transmit phase-compared radio signals that let aircraft measure magnetic bearings to or from stations.",
+        "American Navy dirigibles USS Akron and USS Macon carried Curtiss Sparrowhawk biplanes inside airborne hangars."
+      ],
+      "lie": "Digital glass cockpit screens completely eliminate the pitot-static blockages and electrical failure hazards of analog gauges.",
+      "explanation": "Glass Primary Flight Displays still depend on external pitot tubes, static ports, air data computers, and electrical buses, requiring standby instruments and backup batteries.",
+      "tags": [
+        "glass-cockpit",
+        "avionics",
+        "pitot-static"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://en.wikipedia.org/wiki/Glass_cockpit",
+        "https://en.wikipedia.org/wiki/Pitot%E2%80%93static_system",
+        "https://en.wikipedia.org/wiki/VHF_omnidirectional_range",
+        "https://en.wikipedia.org/wiki/USS_Macon_(ZRS-5)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0028",
+      "truths": [
+        "Aerobatic stunt biplanes install weighted flexible flop tubes inside fuel reservoirs so supply stays steady upside down.",
+        "Boeing gambled private funds on the 1954 Dash 80 jet prototype that spawned both military tankers and commercial airliners."
+      ],
+      "lie": "Losing one engine on a twin-engine propeller airplane reduces climb capability by fifty percent, leaving half the climb rate intact.",
+      "explanation": "Per the FAA Airplane Flying Handbook, losing one engine cuts available power by half but eliminates 80 to 90 percent or more of excess climb performance while creating asymmetric yaw.",
+      "tags": [
+        "multi-engine",
+        "climb-performance",
+        "vmc"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Minimum_control_speeds",
+        "https://en.wikipedia.org/wiki/Aerobatics",
+        "https://en.wikipedia.org/wiki/Boeing_367-80"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0029",
+      "truths": [
+        "Major United States hub Class B airspace expands outward in stepped circular altitude tiers shaped like an upside-down wedding cake.",
+        "Helicopters experiencing engine failure enter autorotation as upward airflow spins the main rotor blades to preserve energy for a cushioned flare."
+      ],
+      "lie": "Visual daytime flight rules allow pilots to depart carrying only enough fuel to reach their destination runway with empty tanks.",
+      "explanation": "Under 14 CFR 91.151, VFR flights must carry enough fuel to reach the intended landing point plus at least 30 minutes of reserve by day or 45 minutes at night.",
+      "tags": [
+        "fuel-planning",
+        "vfr",
+        "regulations"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://stratus.finance/debunking-common-aviation-misconceptions/",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.151",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.167",
+        "https://en.wikipedia.org/wiki/Airspace_class_(United_States)",
+        "https://en.wikipedia.org/wiki/Autorotation",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0030",
+      "truths": [
+        "Automated ADS-B transceivers broadcast satellite-derived aircraft position and velocity continuously to ground stations.",
+        "Standard uncontrolled airfield traffic patterns flow in a left-hand rectangle unless signage or charts mark right turns."
+      ],
+      "lie": "Civilian pilots must pass distance eye exams with uncorrected 20/20 vision to hold any FAA medical certificate.",
+      "explanation": "Under 14 CFR Part 67, FAA first- and second-class medicals allow 20/20 vision with corrective lenses, and third-class medicals permit 20/40 corrected.",
+      "tags": [
+        "medical-certification",
+        "vision",
+        "licensing"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-1/",
+        "https://www.ecfr.gov/current/title-14/part-67/section-67.103",
+        "https://www.ecfr.gov/current/title-14/part-67/section-67.303",
+        "https://en.wikipedia.org/wiki/Automatic_Dependent_Surveillance%E2%80%93Broadcast",
+        "https://en.wikipedia.org/wiki/Airfield_traffic_pattern"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0031",
+      "truths": [
+        "Two Douglas World Cruisers completed the first round-the-world aviation expedition over 175 days in 1924.",
+        "Aeronautical navigators define true airspeed as an aircraft's actual velocity relative to the surrounding air mass."
+      ],
+      "lie": "Most student pilots in the United States finish Private Pilot training right at the forty-hour FAA minimum.",
+      "explanation": "While 14 CFR 61.109 sets 40 hours as the legal minimum (35 under Part 141), FAA and industry records show most students average roughly 60 to 75 flight hours.",
+      "tags": [
+        "flight-training",
+        "private-pilot",
+        "flight-hours"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-2/",
+        "https://www.ecfr.gov/current/title-14/part-61/section-61.109",
+        "https://en.wikipedia.org/wiki/Douglas_World_Cruiser",
+        "https://en.wikipedia.org/wiki/True_airspeed"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0032",
+      "truths": [
+        "Visual flight rules mandate specific vertical and horizontal cloud separation distances so pilots spot nearby traffic early.",
+        "Aviation authorities issue NOTAM bulletins to alert crews about closed runways, unlit towers, or active airspace."
+      ],
+      "lie": "An airplane wing stalls solely when forward airspeed falls below a fixed minimum speed printed on the cockpit dial.",
+      "explanation": "A wing stalls whenever it exceeds its critical angle of attack, which can occur at any airspeed and attitude, especially under high G-loads during steep turns or abrupt pull-ups.",
+      "tags": [
+        "aerodynamics",
+        "stalls",
+        "angle-of-attack"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-2/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Stall_(fluid_dynamics)",
+        "https://en.wikipedia.org/wiki/Angle_of_attack",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.155",
+        "https://en.wikipedia.org/wiki/NOTAM",
+        "https://en.wikipedia.org/wiki/Visual_flight_rules"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0033",
+      "truths": [
+        "Lieutenant Jimmy Doolittle completed the first blind instrument takeoff and landing inside a hooded biplane cockpit in September 1929.",
+        "Pan Am's China Clipper flying boat inaugurated scheduled transpacific airmail service linking California and Manila in November 1935."
+      ],
+      "lie": "Federal rule 14 CFR 91.303 legally defines aerobatic flight as any maneuver exceeding sixty degrees of bank or thirty degrees of pitch.",
+      "explanation": "Those 60-degree bank and 30-degree pitch limits belong to the parachute rule in 14 CFR 91.307(c), whereas 91.303 defines acrobatic flight by intentional abrupt or abnormal attitudes and accelerations.",
+      "tags": [
+        "aerobatics",
+        "faa-regulations",
+        "parachutes"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/03/aviation-myths-part-3/",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.303",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.307",
+        "https://en.wikipedia.org/wiki/Jimmy_Doolittle",
+        "https://en.wikipedia.org/wiki/China_Clipper"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0034",
+      "truths": [
+        "France's Raymonde de Laroche became the first woman worldwide to earn an official pilot license in March 1910.",
+        "Glenn Curtiss won the Scientific American prize in July 1908 with a public kilometer flight in his June Bug biplane."
+      ],
+      "lie": "Banking a light airplane beyond thirty degrees in the landing pattern automatically triggers an aerodynamic stall or spin.",
+      "explanation": "Bank angle raises stall speed by only about 7 percent at 30 degrees (and 19 percent at 45 degrees), whereas stalls and spins happen only when the wing exceeds its critical angle of attack.",
+      "tags": [
+        "aerodynamics",
+        "traffic-pattern",
+        "bank-angle"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/03/aviation-myths-part-3/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Stall_(fluid_dynamics)",
+        "https://en.wikipedia.org/wiki/Raymonde_de_Laroche",
+        "https://en.wikipedia.org/wiki/Glenn_Curtiss"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0035",
+      "truths": [
+        "French mechanic Paul Cornu lifted a twin-rotor experimental helicopter off the ground briefly for about twenty seconds in 1907.",
+        "Lawrence Sperry amazed Paris judges in 1914 by raising both hands while an early gyroscopic autopilot steadied his biplane."
+      ],
+      "lie": "Commercial airliners routinely jettison unused jet fuel overboard before every scheduled passenger landing.",
+      "explanation": "Narrowbody jets like the Boeing 737 and Airbus A320 lack fuel-dump nozzles entirely, and widebody jets jettison fuel only during rare overweight emergencies.",
+      "tags": [
+        "fuel-dumping",
+        "airliners",
+        "flight-operations"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuel_dumping",
+        "https://www.ecfr.gov/current/title-14/part-25/section-25.1001",
+        "https://en.wikipedia.org/wiki/Paul_Cornu",
+        "https://en.wikipedia.org/wiki/Lawrence_Sperry"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0036",
+      "truths": [
+        "Henry Ford's 1920s Trimotor airliner clad its wings and fuselage in corrugated aluminum sheets for torsional stiffness.",
+        "Journalist Harriet Quimby achieved the first solo female flight over the English Channel in April 1912."
+      ],
+      "lie": "Small single-engine piston airplanes lack the service ceiling to climb above five thousand feet or cross mountain ranges.",
+      "explanation": "Standard Cessna 172S singles have a 14,000-foot service ceiling and turbocharged Cirrus SR22T aircraft reach 25,000 feet, allowing small planes to cross mountain ranges with density-altitude planning.",
+      "tags": [
+        "general-aviation",
+        "service-ceiling",
+        "mountain-flying"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.boldmethod.com/blog/lists/2017/10/10-myths-about-small-airplanes/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Ford_Trimotor",
+        "https://en.wikipedia.org/wiki/Harriet_Quimby"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0037",
+      "truths": [
+        "Pan Am Boeing 314 Clipper flying boats inaugurated scheduled commercial crossings over the North Atlantic in 1939.",
+        "Australian aviator Charles Kingsford Smith led the first transpacific crossing from California to Brisbane in 1928."
+      ],
+      "lie": "Modern single-engine general aviation airplanes routinely stow individual bailout parachutes beneath every passenger seat.",
+      "explanation": "Light general aviation planes rarely carry individual wearable parachutes outside aerobatics or gliders; instead, equipped models like Cirrus deploy one rocket-fired whole-airframe parachute.",
+      "tags": [
+        "parachutes",
+        "ballistic-recovery",
+        "general-aviation"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cirrus_Airframe_Parachute_System",
+        "https://en.wikipedia.org/wiki/Ballistic_Recovery_Systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Boeing_314_Clipper",
+        "https://en.wikipedia.org/wiki/Charles_Kingsford_Smith"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0038",
+      "truths": [
+        "Calbraith Perry Rodgers completed America's first coast-to-coast journey in 1911 piloting his Wright Model EX Vin Fiz biplane.",
+        "Igor Sikorsky's 1939 VS-300 prototype established the practical single main-rotor and anti-torque tail-rotor helicopter layout."
+      ],
+      "lie": "Controlled emergency water ditchings in light general aviation airplanes are almost always fatal, with survival under ten percent.",
+      "explanation": "NTSB and FAA safety studies show roughly 88 to 90 percent of controlled general aviation water ditchings are survivable, with post-ditching drowning or hypothermia causing most fatalities.",
+      "tags": [
+        "ditching",
+        "water-landing",
+        "flight-safety"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ditching",
+        "https://www.aopa.org/news-and-media/all-news/2011/september/23/splashdown-preparation-key-to-ditching-survival",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Calbraith_Perry_Rodgers",
+        "https://en.wikipedia.org/wiki/Vought-Sikorsky_VS-300"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0039",
+      "truths": [
+        "Standard airport fabric windsocks extend fully horizontal when surface breezes blow at roughly fifteen knots or stronger.",
+        "A sheep, a duck, and a rooster survived an eight-minute hot-air balloon ascent at Versailles in September 1783."
+      ],
+      "lie": "Filing a VFR flight plan with Flight Service automatically activates continuous ATC radar traffic advisories along the route.",
+      "explanation": "VFR flight plans exist solely for search-and-rescue alerting if an aircraft goes overdue; pilots must radio Air Traffic Control separately to request VFR flight following for radar advisories.",
+      "tags": [
+        "flight-plan",
+        "flight-following",
+        "atc"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Flight_plan",
+        "https://en.wikipedia.org/wiki/Visual_flight_rules",
+        "https://en.wikipedia.org/wiki/Windsock",
+        "https://en.wikipedia.org/wiki/Montgolfier_brothers"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0040",
+      "truths": [
+        "The United States Navy Curtiss NC-4 flying boat completed the first transatlantic crossing via stops in the Azores and Lisbon.",
+        "Airship captain Hugo Eckener commanded the rigid Graf Zeppelin on a twenty-one-day global circumnavigation in August 1929."
+      ],
+      "lie": "Disclosing any mental health counseling to an Aviation Medical Examiner results in automatic permanent FAA certificate denial.",
+      "explanation": "Official FAA Pilot Mental Fitness guidance states that most treated conditions do not disqualify pilots and only about 0.1 to 0.2 percent of applicants disclosing health issues receive final denials.",
+      "tags": [
+        "medical-certification",
+        "mental-health",
+        "faa"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/go/mentalhealth",
+        "https://www.faa.gov/licenses_certificates/medical_certification",
+        "https://en.wikipedia.org/wiki/Curtiss_NC-4",
+        "https://en.wikipedia.org/wiki/LZ_127_Graf_Zeppelin"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0041",
+      "truths": [
+        "Turboprop engines route most gas expansion through extra turbine stages to drive a reduction gearbox instead of accelerating exhaust directly.",
+        "Naval carrier jets drop forged tailhooks to snag hydraulic steel deck cables, bringing heavy landings to a halt within roughly two seconds."
+      ],
+      "lie": "Subsonic airplane wings generate lift solely from air molecules bouncing off the lower surface while the upper surface plays no role.",
+      "explanation": "NASA wind-tunnel studies confirm both upper and lower wing surfaces turn airflow downward, with low pressure above the wing contributing major lift.",
+      "tags": [
+        "aerodynamics",
+        "lift-theories",
+        "turboprop",
+        "arresting-gear"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/wrong2.html",
+        "https://en.wikipedia.org/wiki/Turboprop",
+        "https://en.wikipedia.org/wiki/Arresting_gear"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0042",
+      "truths": [
+        "Oleo-pneumatic landing gear struts combine compressed nitrogen gas springs with hydraulic oil damping to absorb touchdown shocks.",
+        "Cockpit machmeters compare pitot ram pressure against ambient static pressure to display cruise speed relative to local sound velocity."
+      ],
+      "lie": "A cambered wing generates lift by acting like half a closed Venturi nozzle that squeezes overhead airflow through a throat.",
+      "explanation": "An airfoil has no upper pipe wall to form a Venturi constriction, and air velocity decreases gradually away from the wing rather than staying uniform.",
+      "tags": [
+        "aerodynamics",
+        "venturi-myth",
+        "oleo-strut",
+        "machmeter"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/wrong3.html",
+        "https://en.wikipedia.org/wiki/Oleo_strut",
+        "https://en.wikipedia.org/wiki/Machmeter"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0043",
+      "truths": [
+        "Centrifugal compressors fling incoming airstreams radially outward from an impeller to achieve high compression ratios in a single compact stage.",
+        "Nickel-based superalloys resist thermal creep inside jet turbine sections where hot combustion gases reach eighteen hundred kelvins."
+      ],
+      "lie": "Bernoulli pressure differences and Newtonian downward flow deflection are mutually exclusive physical explanations of wing lift.",
+      "explanation": "NASA and aerodynamicists emphasize that Bernoulli's equation and Newton's laws describe the same lift field from pressure versus momentum perspectives.",
+      "tags": [
+        "aerodynamics",
+        "bernoulli",
+        "centrifugal-compressor",
+        "superalloy"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/bernnew.html",
+        "https://www.boldmethod.com/blog/lists/2022/04/four-common-aerodynamic-misconceptions/",
+        "https://en.wikipedia.org/wiki/Superalloy",
+        "https://en.wikipedia.org/wiki/Centrifugal_compressor"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0044",
+      "truths": [
+        "Piston aircraft dual magnetos generate high-voltage ignition sparks mechanically without needing battery or alternator electricity.",
+        "Hexagonal honeycomb cores bonded between carbon composite skins deliver high bending stiffness at minimal structural mass."
+      ],
+      "lie": "Ground effect floats an airplane near a runway because compressed air builds up as a solid cushion between the wing and pavement.",
+      "explanation": "Within one wingspan of the surface, the ground restricts wingtip vortices and reduces downwash, cutting induced drag rather than compressing an air cushion.",
+      "tags": [
+        "ground-effect",
+        "induced-drag",
+        "magneto",
+        "composites"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.boldmethod.com/blog/lists/2022/04/four-common-aerodynamic-misconceptions/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Ground_effect_(aerodynamics)",
+        "https://en.wikipedia.org/wiki/Ignition_magneto",
+        "https://en.wikipedia.org/wiki/Honeycomb_structure"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0045",
+      "truths": [
+        "Large transport airplanes store most of their kerosene fuel inside sealed wing boxes to save space and offset upward bending loads.",
+        "Acoustic nacelle liners inside turbofan inlets dampen compressor whine using perforated sound-absorbing cavities."
+      ],
+      "lie": "Most general aviation stall accidents occur during the base-to-final turn rather than during takeoff, climb, or approach.",
+      "explanation": "While base-to-final stalls carry an ~80% fatality rate, AOPA Air Safety Institute data shows downwind, base, and final turns account for under 4% of stalls, with takeoff and climb accounting for far more.",
+      "tags": [
+        "stall-safety",
+        "traffic-pattern",
+        "wet-wing",
+        "acoustic-liner"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.boldmethod.com/blog/lists/2022/04/four-common-aerodynamic-misconceptions/",
+        "https://www.aopa.org/training-and-safety/air-safety-institute/accident-analysis",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Wet_wing",
+        "https://en.wikipedia.org/wiki/Acoustic_liner"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0046",
+      "truths": [
+        "Distance measuring equipment transponders calculate slant-range mileage to ground beacons by timing L-band radio pulse echoes.",
+        "Frequency-modulated radar altimeters sweep transmitted microwave signals to measure exact height above terrain directly beneath the belly."
+      ],
+      "lie": "Turning an airplane from a headwind onto a downwind leg causes it to lose airspeed and lift because wind pushes from behind.",
+      "explanation": "Once airborne, an aircraft moves inside the surrounding airmass so steady wind alters groundspeed rather than airspeed; the downwind turn illusion stems from rapid visual terrain drift.",
+      "tags": [
+        "downwind-turn",
+        "airspeed",
+        "dme",
+        "radar-altimeter"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Downwind_turn",
+        "https://en.wikipedia.org/wiki/Radar_altimeter",
+        "https://en.wikipedia.org/wiki/Distance_measuring_equipment"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0047",
+      "truths": [
+        "Single-aisle jets like the Boeing 737 supply overhead passenger drop-down masks using sodium chlorate chemical oxygen generators.",
+        "Thermal fusible plugs in aircraft wheel rims melt under extreme brake heat to deflate tires safely before explosive blowouts."
+      ],
+      "lie": "Flying steadily into a strong headwind increases an airplane's cruising airspeed and lift compared with flying in calm conditions.",
+      "explanation": "Steady wind moves the entire airmass along with an airborne aircraft, reducing groundspeed while leaving true airspeed and wing lift unchanged.",
+      "tags": [
+        "headwind",
+        "airspeed",
+        "oxygen-system",
+        "fusible-plug"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Airspeed",
+        "https://en.wikipedia.org/wiki/Chemical_oxygen_generator",
+        "https://en.wikipedia.org/wiki/Aircraft_tire"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0048",
+      "truths": [
+        "Frise ailerons dip their forward edge beneath the wing when raised to add balancing drag on the descending side.",
+        "Swept jets can enter Dutch roll, an out-of-phase rolling and yawing oscillation tracing figure-eight paths."
+      ],
+      "lie": "Symmetrical airfoils have zero camber and therefore cannot generate lift even at positive angles of attack.",
+      "explanation": "Symmetrical airfoils produce zero lift only at zero angle of attack; tilting them into oncoming airflow deflects air downward and generates lift.",
+      "tags": [
+        "airfoils",
+        "symmetrical-airfoil",
+        "adverse-yaw",
+        "dutch-roll"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/shape.html",
+        "https://en.wikipedia.org/wiki/Airfoil",
+        "https://en.wikipedia.org/wiki/Adverse_yaw",
+        "https://en.wikipedia.org/wiki/Dutch_roll"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0049",
+      "truths": [
+        "Commercial hydraulic flight actuators use fire-resistant phosphate-ester fluid pressurized to roughly three thousand pounds per square inch.",
+        "Constant-speed propeller governors adjust oil-driven blade angles automatically to hold steady engine RPM across changing regimes."
+      ],
+      "lie": "Slowing an airplane below its best lift-to-drag velocity reduces total aerodynamic drag because all drag forces decrease steadily.",
+      "explanation": "Below L/Dmax, in the region of reverse command, higher angles of attack cause induced drag to climb sharply, increasing total drag as airspeed drops.",
+      "tags": [
+        "reverse-command",
+        "induced-drag",
+        "hydraulics",
+        "propeller"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Slow_flight",
+        "https://en.wikipedia.org/wiki/Skydrol",
+        "https://en.wikipedia.org/wiki/Constant-speed_propeller"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0050",
+      "truths": [
+        "Full Authority Digital Engine Control systems eliminate manual mechanical throttle cables in favor of dual redundant digital computers.",
+        "Blended winglets curve wingtips upward to diffuse vortex swirls, cutting fuel burn across long-range jet cruises."
+      ],
+      "lie": "Doubling an aircraft's gross weight cuts its maximum calm-air glide ratio in half and halves how far it can glide.",
+      "explanation": "Maximum lift-to-drag ratio depends on aerodynamic geometry rather than mass; a heavier airplane achieves the same calm-air glide distance at a higher best-glide speed.",
+      "tags": [
+        "glide-ratio",
+        "aerodynamics",
+        "fadec",
+        "winglets"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Lift-to-drag_ratio",
+        "https://en.wikipedia.org/wiki/FADEC",
+        "https://en.wikipedia.org/wiki/Wingtip_device"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0051",
+      "truths": [
+        "Ramjets contain no rotating compressors or turbines, relying on supersonic forward velocity to compress incoming intake air.",
+        "Fuel tank inerting modules pump nitrogen-enriched gas into empty ullage space to keep oxygen levels below combustion thresholds."
+      ],
+      "lie": "Wing washout twists wingtips to a higher angle of incidence than the root so outer panels stall before the inboard section.",
+      "explanation": "Washout twists wingtips to a lower incidence angle than the root so inboard sections stall first, preserving outer aileron roll authority.",
+      "tags": [
+        "washout",
+        "stall-control",
+        "ramjet",
+        "inerting-system"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Washout_(aeronautics)",
+        "https://en.wikipedia.org/wiki/Ramjet",
+        "https://en.wikipedia.org/wiki/Inerting_system"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0052",
+      "truths": [
+        "Semi-monocoque fuselages combine stressed outer skin panels with internal longitudinal stringers and circumferential bulkhead frames.",
+        "Modern widebody inertial reference units measure angular rotation using solid-state ring-laser or fiber-optic gyroscopes."
+      ],
+      "lie": "Loading an airplane's center of gravity too far forward promotes unrecoverable flat spins by making the nose pitch upward.",
+      "explanation": "An aft center of gravity reduces pitch stability and favors flat spins, whereas a forward center of gravity aids nose-down stall and spin recovery.",
+      "tags": [
+        "weight-and-balance",
+        "spin-recovery",
+        "semi-monocoque",
+        "ring-laser-gyroscope"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Spin_(aerodynamics)",
+        "https://en.wikipedia.org/wiki/Semi-monocoque",
+        "https://en.wikipedia.org/wiki/Ring_laser_gyroscope"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0053",
+      "truths": [
+        "Turbojet afterburners inject and ignite fuel downstream of the turbine inside the tailpipe to burn leftover exhaust oxygen.",
+        "Turn coordinators mount a canted gyroscopic gimbal at thirty degrees so cockpit pointers detect both roll rate and yaw rate immediately."
+      ],
+      "lie": "Accelerating to higher cruise speeds in a piston airplane quickly melts and sheds structural wing ice via air friction.",
+      "explanation": "Per FAA AC 91-74B, normal general-aviation speeds cannot generate enough ram heating to melt wing ice and instead sweep up more supercooled droplets per minute.",
+      "tags": [
+        "icing",
+        "aerodynamics",
+        "afterburner",
+        "turn-coordinator"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1028741",
+        "https://en.wikipedia.org/wiki/Atmospheric_icing",
+        "https://en.wikipedia.org/wiki/Afterburner",
+        "https://en.wikipedia.org/wiki/Turn_and_slip_indicator"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0054",
+      "truths": [
+        "Carbon-fiber-reinforced polymer fuselage panels resist moisture corrosion and eliminate metallic fatigue under cyclic pressurization.",
+        "Axial jet compressors stack alternating rotor and stator blade rows, raising pressure modestly across each consecutive stage."
+      ],
+      "lie": "Carburetor ice can form inside piston aircraft induction systems only when ambient air temperatures drop below freezing.",
+      "explanation": "Venturi pressure drops and fuel vaporization cool incoming air by up to seventy degrees Fahrenheit, allowing carburetor ice on humid days above seventy degrees.",
+      "tags": [
+        "carburetor-icing",
+        "piston-engines",
+        "cfrp",
+        "axial-compressor"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/22216",
+        "https://en.wikipedia.org/wiki/Carburetor_icing",
+        "https://en.wikipedia.org/wiki/Carbon-fiber-reinforced_polymer",
+        "https://en.wikipedia.org/wiki/Axial_compressor"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0055",
+      "truths": [
+        "Tailwheel airplanes locate their center of gravity behind main landing gear, amplifying ground-loop yaw swerves without active rudder.",
+        "Single-crystal nickel superalloy turbine blades survive scorching core streams using laser-drilled film-cooling channels."
+      ],
+      "lie": "When both a pitot tube ram inlet and its rear drain hole freeze shut, the airspeed indicator drops immediately to zero.",
+      "explanation": "Only an inlet blockage with an open drain drops indicated airspeed to zero; plugging both traps ram pressure so the gauge climbs during ascents like an altimeter.",
+      "tags": [
+        "pitot-static",
+        "flight-instruments",
+        "tailwheel",
+        "turbine-blade"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Pitot%E2%80%93static_system",
+        "https://en.wikipedia.org/wiki/Turbine_blade",
+        "https://en.wikipedia.org/wiki/Ground_loop_(aviation)",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0056",
+      "truths": [
+        "Pressurizing a cylindrical airliner fuselage generates twice as much circumferential hoop stress as axial fore-aft tension.",
+        "Cockpit attitude indicators spin a vertical-axis gyroscope to display true pitch and bank angles relative to the horizon in clouds."
+      ],
+      "lie": "Blocking an aircraft's static port causes the barometric altimeter needle to unwind steadily all the way down to zero.",
+      "explanation": "Per the FAA PHAK, plugging the static port traps ambient pressure inside the instrument case, freezing the altimeter in place while pinning the VSI at zero.",
+      "tags": [
+        "pitot-static",
+        "altimeter",
+        "hoop-stress",
+        "attitude-indicator"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Pitot%E2%80%93static_system",
+        "https://en.wikipedia.org/wiki/Cylinder_stress",
+        "https://en.wikipedia.org/wiki/Attitude_indicator"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0057",
+      "truths": [
+        "Electro-hydrostatic actuators mount self-contained local pumps beside control surfaces to eliminate long central fluid lines.",
+        "Autothrottle servo drives reposition cockpit power levers automatically to track commanded Mach numbers or descent speeds."
+      ],
+      "lie": "Flying from a warmer atmosphere into a much colder airmass without resetting the altimeter puts your true altitude higher than indicated.",
+      "explanation": "Cold air is denser and compresses pressure levels closer to terrain, putting true altitude dangerously lower than indicated—summarized as 'high to low, look out below.'",
+      "tags": [
+        "altimetry",
+        "cold-weather",
+        "actuators",
+        "autothrottle"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Altimeter",
+        "https://en.wikipedia.org/wiki/Electro-hydraulic_actuator",
+        "https://en.wikipedia.org/wiki/Autothrottle"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0058",
+      "truths": [
+        "Aircraft wheel assemblies pass certification aborted-departure stops using fully worn carbon brakes without engine reversers.",
+        "Scalloped sawtooth chevrons along turbofan nozzle rims blend fast core and cool bypass plumes smoothly to quiet jetliner climb noise."
+      ],
+      "lie": "Hot, humid summer air at high-elevation airports increases air density, giving piston engines stronger thrust and shorter takeoffs.",
+      "explanation": "High heat, elevation, and humidity all lower air density and raise density altitude, reducing wing lift, engine power, and propeller thrust.",
+      "tags": [
+        "density-altitude",
+        "weather",
+        "brakes",
+        "chevron-nozzle"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Density_altitude",
+        "https://en.wikipedia.org/wiki/Carbon%E2%80%93carbon",
+        "https://en.wikipedia.org/wiki/Chevron_(aerospace)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0059",
+      "truths": [
+        "Exhaust-driven turbochargers compress thin high-elevation atmosphere so piston engines preserve sea-level manifold pressure up to critical altitude.",
+        "Upper-wing ground spoilers pop upright upon touchdown to dump aerodynamic lift and press landing gear tires firmly onto pavement."
+      ],
+      "lie": "Standard nose-mounted airliner weather radar reliably detects dry volcanic ash clouds far ahead just like heavy rainstorms.",
+      "explanation": "Airborne weather radar relies on echoes from liquid or wet precipitation droplets; dry silicate volcanic ash particles produce no radar return.",
+      "tags": [
+        "volcanic-ash",
+        "weather-radar",
+        "turbocharger",
+        "spoilers"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.usgs.gov/volcano-watch/doppler-radar-ka-u-more-weather-radar",
+        "https://en.wikipedia.org/wiki/Volcanic_ash_and_aviation_safety",
+        "https://en.wikipedia.org/wiki/Turbocharger",
+        "https://en.wikipedia.org/wiki/Spoiler_(aeronautics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0060",
+      "truths": [
+        "Variable-sweep swing wings pivot outer panels rearward for supersonic dash efficiency while spreading outward for short runway landings.",
+        "Modern high-bypass turbofans generate most of their forward thrust from the large front ducted fan accelerating cool bypass air."
+      ],
+      "lie": "Standard FAA and ICAO racetrack holding patterns require left-hand turns unless arrival charts specify right-hand turns.",
+      "explanation": "Per FAA AIM 5-3-8, standard instrument holding patterns use right-hand turns; left-hand holding turns are nonstandard and used only when charted or cleared.",
+      "tags": [
+        "holding-pattern",
+        "ifr",
+        "variable-sweep-wing",
+        "turbofan"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Holding_(aeronautics)",
+        "https://en.wikipedia.org/wiki/Turbofan",
+        "https://en.wikipedia.org/wiki/Variable-sweep_wing"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0061",
+      "truths": [
+        "Leading-edge slats extend forward to open an aerodynamic slot that energizes upper airfoil boundary layers at slow speeds.",
+        "Whitcomb's area rule tapers jet fuselages around wing roots to smooth cross-sectional area changes and reduce transonic wave drag."
+      ],
+      "lie": "Rapidly pumping hydraulic disc brakes during a light airplane landing roll boosts stopping power and shortens ground roll.",
+      "explanation": "Per the FAA Airplane Flying Handbook, firm, steady brake pressure just shy of skidding yields shortest deceleration; pumping wastes braking distance.",
+      "tags": [
+        "braking",
+        "ground-operations",
+        "slats",
+        "area-rule"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Leading-edge_slat",
+        "https://en.wikipedia.org/wiki/Area_rule"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0062",
+      "truths": [
+        "Automatic yaw dampers sense subtle sideslip accelerations and deflect rudder surfaces continuously to suppress Dutch roll oscillations.",
+        "At extreme cruising altitudes, coffin corner narrows the gap between stall speed and critical Mach limits until margins nearly vanish."
+      ],
+      "lie": "Boeing 787 Dreamliner cabin pressurization packs tap hot bleed air straight from its main turbofan engine compressors.",
+      "explanation": "Unlike legacy jetliners, the Boeing 787 uses a bleedless architecture with dedicated external inlets and electrically driven cabin compressors.",
+      "tags": [
+        "bleed-air",
+        "boeing-787",
+        "yaw-damper",
+        "coffin-corner"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner",
+        "https://en.wikipedia.org/wiki/Bleed_air",
+        "https://en.wikipedia.org/wiki/Yaw_damper",
+        "https://en.wikipedia.org/wiki/Coffin_corner_(aerodynamics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0063",
+      "truths": [
+        "Small hinged trim tabs on trailing control edges deflect airflow to hold desired elevator attitude without steady yoke pressure.",
+        "Swept-wing fences attach chordwise vertical plates across upper skins to block outward spanwise boundary-layer drift."
+      ],
+      "lie": "Pulling sharply upward on the collective pitch lever is the standard FAA recovery from helicopter vortex ring state.",
+      "explanation": "Per the FAA Helicopter Flying Handbook, raising collective enlarges the stalled rotor core and worsens descent; standard recovery lowers collective and applies forward cyclic, while the Vuichard technique exits laterally with lateral cyclic and pedal.",
+      "tags": [
+        "helicopter",
+        "vortex-ring-state",
+        "trim-tab",
+        "wing-fence"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook",
+        "https://en.wikipedia.org/wiki/Vortex_ring_state",
+        "https://en.wikipedia.org/wiki/Trim_tab",
+        "https://en.wikipedia.org/wiki/Wing_fence"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0064",
+      "truths": [
+        "Supercritical airfoils flatten their upper curvature to weaken transonic shock waves and delay steep aerodynamic wave drag.",
+        "Upward wing dihedral stabilizes lateral roll naturally by giving a descending panel higher angle of attack during any sideslip."
+      ],
+      "lie": "Conical condensation clouds around jet aircraft form exclusively at the exact speed of Mach 1 while crossing the sound barrier.",
+      "explanation": "Vapor cones condense when rapid local pressure drops cool humid air below its dew point, occurring at high subsonic, transonic, or supersonic speeds.",
+      "tags": [
+        "vapor-cone",
+        "transonic",
+        "supercritical-airfoil",
+        "dihedral"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vapor_cone",
+        "https://en.wikipedia.org/wiki/Supercritical_airfoil",
+        "https://en.wikipedia.org/wiki/Dihedral_(aeronautics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0065",
+      "truths": [
+        "Entering airline service in 1940, the Boeing 307 Stratoliner became the first pressurized transport to cruise above weather.",
+        "Triple vertical tail fins allowed the Lockheed Constellation to roll smoothly inside existing maintenance hangars."
+      ],
+      "lie": "Joseph-Michel and Jacques-Étienne Montgolfier personally piloted the first untethered human hot-air balloon flight in 1783.",
+      "explanation": "The Montgolfier brothers designed and built the linen-and-paper balloon, but Jean-François Pilâtre de Rozier and the Marquis d'Arlandes made the first untethered human ascent on November 21, 1783.",
+      "tags": [
+        "ballooning",
+        "early-aviation",
+        "pioneers"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.loc.gov/exhibits/dreamofflight/dream-dream.html",
+        "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Pil%C3%A2tre_de_Rozier",
+        "https://en.wikipedia.org/wiki/Boeing_307_Stratoliner",
+        "https://en.wikipedia.org/wiki/Lockheed_Constellation"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0066",
+      "truths": [
+        "Introduced in 1933, the all-metal Boeing 247 combined cantilevered wings with retractable landing gear for airline routes.",
+        "Pilots initiate a missed-approach climb whenever required visual cues remain absent at an instrument decision altitude."
+      ],
+      "lie": "All passengers and crew aboard the zeppelin Hindenburg perished during its catastrophic fire at Lakehurst in 1937.",
+      "explanation": "Of the 97 people aboard the Hindenburg on May 6, 1937, 62 survived—mostly by jumping or escaping as the burning airship settled near the ground—while 35 onboard and one ground crewman died.",
+      "tags": [
+        "airships",
+        "hindenburg",
+        "aviation-history"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.museumofflight.org/Aircraft/boeing-247d",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Hindenburg_disaster",
+        "https://en.wikipedia.org/wiki/Missed_approach"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0067",
+      "truths": [
+        "German pioneer Otto Lilienthal documented over two thousand repeatable hang-glider descents near Berlin during the 1890s.",
+        "Aviation dispatchers and weather bulletins express timestamps in Coordinated Universal Time using the suffix Zulu."
+      ],
+      "lie": "Charles Lindbergh achieved the very first nonstop airplane crossing of the Atlantic Ocean when he reached Paris in 1927.",
+      "explanation": "British aviators John Alcock and Arthur Whitten Brown completed the first nonstop transatlantic airplane flight from Newfoundland to Ireland in June 1919; Lindbergh made the first solo nonstop crossing eight years later.",
+      "tags": [
+        "transatlantic-flight",
+        "pioneers",
+        "records"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://airandspace.si.edu/collection-objects/spirit-st-louis",
+        "https://en.wikipedia.org/wiki/Transatlantic_flight_of_Alcock_and_Brown",
+        "https://en.wikipedia.org/wiki/Otto_Lilienthal",
+        "https://en.wikipedia.org/wiki/Coordinated_Universal_Time"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0068",
+      "truths": [
+        "Powered by Hans von Ohain's centrifugal turbojet, Germany's Heinkel He 178 made its maiden jet-powered takeoff in 1939.",
+        "Three-engine Boeing 727 airliners built a folding rear ventral airstair into the tailcone to serve remote regional airfields."
+      ],
+      "lie": "French aviator Louis Blériot completed the very first aerial crossing of the English Channel in history aboard a monoplane.",
+      "explanation": "Jean-Pierre Blanchard and John Jeffries first crossed the English Channel by air in a hydrogen balloon in January 1785; Blériot made the first heavier-than-air airplane crossing 124 years later in July 1909.",
+      "tags": [
+        "english-channel",
+        "pioneers",
+        "aviation-history"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.museumofflight.org/Aircraft/boeing-727-100",
+        "https://en.wikipedia.org/wiki/Jean-Pierre_Blanchard",
+        "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot",
+        "https://en.wikipedia.org/wiki/Heinkel_He_178"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0069",
+      "truths": [
+        "The experimental Bell X-5 became the first jet capable of altering its wing sweep angles mid-flight across speed regimes.",
+        "Low-frequency non-directional radio beacons guide automatic direction finder needles straight toward ground stations."
+      ],
+      "lie": "Howard Hughes's giant H-4 Hercules seaplane was built mostly of spruce wood and never lifted off the water.",
+      "explanation": "Despite its Spruce Goose nickname, the H-4 Hercules was constructed primarily of laminated birch under wartime aluminum limits, and Hughes flew it about one mile at 70 feet over Long Beach Harbor on November 2, 1947.",
+      "tags": [
+        "flying-boats",
+        "aircraft-history",
+        "records"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Hughes_H-4_Hercules",
+        "https://en.wikipedia.org/wiki/Bell_X-5",
+        "https://en.wikipedia.org/wiki/Non-directional_beacon"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0070",
+      "truths": [
+        "Denied U.S. flight schooling, Bessie Coleman traveled to France in 1921 to earn an international pilot license.",
+        "In August 1961, a Douglas DC-8 prototype became the first commercial airliner to exceed Mach 1 during a controlled dive."
+      ],
+      "lie": "The Tuskegee Airmen never lost a single escorted heavy bomber to enemy fighters during World War II.",
+      "explanation": "A 2006–2007 Air Force Historical Research Agency audit documented at least 25 to 27 escorted bombers lost to enemy fighters, though that rate remained far below the Fifteenth Air Force average of 46.",
+      "tags": [
+        "tuskegee-airmen",
+        "world-war-ii",
+        "military-aviation"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.nps.gov/tuai/index.htm",
+        "https://en.wikipedia.org/wiki/Tuskegee_Airmen",
+        "https://en.wikipedia.org/wiki/Bessie_Coleman",
+        "https://en.wikipedia.org/wiki/Douglas_DC-8"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0071",
+      "truths": [
+        "Standard NATO radiotelephony spells the letter A as Alfa and the letter J as Juliett to avoid international mispronunciation.",
+        "Because of its bicycle landing gear, the high-altitude Lockheed U-2 drops detachable outrigger wheels right after liftoff."
+      ],
+      "lie": "Chuck Yeager's rocket-propelled Bell X-1 took off from a desert runway under its own power to break Mach 1.",
+      "explanation": "To conserve limited rocket propellant, the Bell X-1 was carried aloft inside a modified Boeing B-29 Superfortress bomb bay and air-launched at altitude before igniting its engine.",
+      "tags": [
+        "bell-x1",
+        "supersonic-flight",
+        "test-flights"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.si.edu/object/bell-x-1%3Anasm_A19510007000",
+        "https://en.wikipedia.org/wiki/Bell_X-1",
+        "https://en.wikipedia.org/wiki/NATO_phonetic_alphabet",
+        "https://en.wikipedia.org/wiki/Lockheed_U-2"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0072",
+      "truths": [
+        "Sir George Cayley identified lift, weight, thrust, and drag as four distinct aerodynamic forces as early as 1799.",
+        "Runway threshold lighting displays steady green beams toward arriving traffic to mark the usable landing pavement."
+      ],
+      "lie": "The sound barrier formed an impenetrable physical wall at Mach 1 that shattered any piloted craft attempting faster flight.",
+      "explanation": "The sound barrier referred to steep transonic wave-drag rise and compressibility trim shifts near Mach 1 rather than a solid wall; streamlined shapes and all-moving tailplanes solved those handling issues.",
+      "tags": [
+        "sound-barrier",
+        "supersonic-flight",
+        "aerodynamics"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Sound_barrier",
+        "https://en.wikipedia.org/wiki/George_Cayley",
+        "https://en.wikipedia.org/wiki/Runway"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0073",
+      "truths": [
+        "Supermarine Spitfire fighters featured thin elliptical wings to minimize induced drag while housing eight machine guns.",
+        "Debuting in 1988, the Airbus A320 became the first narrowbody airliner built with digital fly-by-wire flight controls."
+      ],
+      "lie": "The Boeing 707 was the very first jetliner to enter scheduled commercial passenger service worldwide in 1958.",
+      "explanation": "Britain's de Havilland Comet 1 inaugurated the world's first scheduled passenger jet service with BOAC in May 1952, more than six years before Pan Am introduced the Boeing 707.",
+      "tags": [
+        "jet-age",
+        "commercial-aviation",
+        "airliners"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/de_Havilland_Comet",
+        "https://en.wikipedia.org/wiki/Boeing_707",
+        "https://en.wikipedia.org/wiki/Supermarine_Spitfire",
+        "https://en.wikipedia.org/wiki/Airbus_A320_family"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0074",
+      "truths": [
+        "Built to haul the Soviet Buran orbiter, the six-engine Antonov An-225 Mriya was the heaviest airplane ever flown.",
+        "Aircraft flying under visual rules in North America squawk transponder code 1200 when operating without radar tracking."
+      ],
+      "lie": "Concorde became the first supersonic passenger airliner to fly when its Anglo-French prototype lifted off in 1969.",
+      "explanation": "The Soviet Tupolev Tu-144 made its maiden flight on December 31, 1968, beating Concorde's March 2, 1969 prototype flight by two months.",
+      "tags": [
+        "supersonic-transport",
+        "concorde",
+        "cold-war"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.si.edu/object/concorde-fox-alpha-air-france%3Anasm_A20030126000",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+        "https://en.wikipedia.org/wiki/Antonov_An-225_Mriya"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0075",
+      "truths": [
+        "A main forward fuel tank blocked the nose of the Spirit of St. Louis, requiring a retractable periscope to see ahead.",
+        "Master minimum equipment lists specify which secondary instruments may remain inoperative while an airliner stays legal."
+      ],
+      "lie": "Concorde kept its engine afterburners lit continuously throughout its Mach 2 transatlantic passenger cruise.",
+      "explanation": "Concorde engaged afterburners only for takeoff and transonic acceleration from Mach 0.95 to 1.7, then shut them off and supercruised dry at Mach 2.02 on its Olympus 593 turbojets.",
+      "tags": [
+        "concorde",
+        "supercruise",
+        "propulsion"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.si.edu/object/concorde-fox-alpha-air-france%3Anasm_A20030126000",
+        "https://airandspace.si.edu/collection-objects/spirit-st-louis",
+        "https://en.wikipedia.org/wiki/Supercruise",
+        "https://en.wikipedia.org/wiki/Master_minimum_equipment_list"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0076",
+      "truths": [
+        "The inverted gull wing let the Vought F4U Corsair swing a huge propeller while keeping landing gear struts short.",
+        "Solo pilots flew the classic tandem-seat Piper J-3 Cub from the rear cockpit to preserve proper weight-and-balance limits."
+      ],
+      "lie": "Boeing designed the 747's signature upper-deck hump solely to give airlines a luxury first-class cocktail lounge.",
+      "explanation": "Expecting supersonic airliners to take over passenger routes, Boeing raised the 747 cockpit so a hinged nose door could load cargo containers straight in; airlines later furnished the upper cabin behind it as a lounge.",
+      "tags": [
+        "boeing-747",
+        "widebody",
+        "aircraft-design"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.museumofflight.org/aircraft/boeing-747-121",
+        "https://en.wikipedia.org/wiki/Boeing_747",
+        "https://en.wikipedia.org/wiki/Vought_F4U_Corsair",
+        "https://en.wikipedia.org/wiki/Piper_J-3_Cub"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0077",
+      "truths": [
+        "Introduced in 1956, the four-seat Cessna 172 Skyhawk became the most widely produced airplane in aviation history.",
+        "Onboard navigation computers calculate step-climb altitudes as fuel burn gradually lightens long-haul airframes."
+      ],
+      "lie": "The Wright brothers rejected wind tunnels and shaped their Flyer's biplane wings purely through outdoor trial and error.",
+      "explanation": "After their 1901 glider underperformed, Orville and Wilbur Wright built a six-foot wind tunnel in Dayton and tested roughly 200 miniature airfoil shapes to compile accurate lift and drag tables.",
+      "tags": [
+        "wright-brothers",
+        "wind-tunnels",
+        "aerodynamics"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.nps.gov/wrbr/index.htm",
+        "https://www.si.edu/object/1903-wright-flyer%3Asirmse_205096",
+        "https://en.wikipedia.org/wiki/Cessna_172",
+        "https://en.wikipedia.org/wiki/Step_climb"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0078",
+      "truths": [
+        "Entering combat service in 1944, the swept-wing Messerschmitt Me 262 became the world's first operational jet fighter.",
+        "Britain's fast de Havilland Mosquito wartime bomber relied on lightweight laminated balsa-and-birch wood construction."
+      ],
+      "lie": "The Wright brothers' landmark 1906 patent protected the custom cast-aluminum engine mounted inside their biplane.",
+      "explanation": "U.S. Patent 821,393, granted in May 1906, covered the Wrights' three-axis aerodynamic control system linking wing warping with a movable rear rudder rather than their engine.",
+      "tags": [
+        "wright-brothers",
+        "patents",
+        "flight-controls"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nps.gov/wrbr/index.htm",
+        "https://en.wikipedia.org/wiki/Wright_brothers_patent_war",
+        "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
+        "https://en.wikipedia.org/wiki/De_Havilland_Mosquito"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0079",
+      "truths": [
+        "First flown in 1952, the eight-engine Boeing B-52 Stratofortress remains active in U.S. Air Force heavy bomber service.",
+        "Instrument runways switch white edge lights to yellow bulbs along the final two thousand feet to warn of runway ends."
+      ],
+      "lie": "Alberto Santos-Dumont's 14-bis made the earliest powered airplane flight in world history during October 1906.",
+      "explanation": "Santos-Dumont's 14-bis achieved the first publicly witnessed powered flight in Europe in 1906, nearly three years after the Wright brothers' December 1903 flights at Kitty Hawk.",
+      "tags": [
+        "santos-dumont",
+        "pioneers",
+        "early-aviation"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.si.edu/object/1903-wright-flyer%3Asirmse_205096",
+        "https://en.wikipedia.org/wiki/Santos-Dumont_14-bis",
+        "https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress",
+        "https://en.wikipedia.org/wiki/Runway"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0080",
+      "truths": [
+        "The Beechcraft Model 35 Bonanza paired a V-shaped ruddervator tail with retractable gear in 1947 for high cruise speed.",
+        "Runway visual range sensors measure horizontal visibility along touchdown zones to govern low-ceiling approaches."
+      ],
+      "lie": "Lockheed built the Mach 3 SR-71 Blackbird exclusively from domestic titanium ore mined within the United States.",
+      "explanation": "Because U.S. titanium sponge production fell far short of demand, CIA front companies covertly purchased large quantities of Soviet titanium ore to build Lockheed's A-12 and SR-71 airframes.",
+      "tags": [
+        "sr-71-blackbird",
+        "metallurgy",
+        "cold-war"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+        "https://en.wikipedia.org/wiki/Beechcraft_Bonanza",
+        "https://en.wikipedia.org/wiki/Runway_visual_range"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0081",
+      "truths": [
+        "Terminal aerodrome forecasts summarize expected winds, visibility, and cloud ceilings within five miles of an airfield.",
+        "In 1986, Dick Rutan and Jeana Yeager circled the globe nonstop without refueling aboard the composite Voyager."
+      ],
+      "lie": "Women Airforce Service Pilots received full U.S. military veteran status and benefits immediately after World War II.",
+      "explanation": "Classified as civilian civil-service employees during WWII despite ferrying combat aircraft and towing targets, the 1,074 WASP pilots were granted retroactive U.S. veteran status only in November 1977.",
+      "tags": [
+        "wasp",
+        "world-war-ii",
+        "aviation-history"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+        "https://en.wikipedia.org/wiki/Women_Airforce_Service_Pilots",
+        "https://en.wikipedia.org/wiki/Terminal_aerodrome_forecast",
+        "https://en.wikipedia.org/wiki/Rutan_Voyager"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0082",
+      "truths": [
+        "Victor airways designate low-altitude federal corridors linking surface VHF omnidirectional range radio beacons.",
+        "Igor Sikorsky's R-4 entered military service in 1944 as the world's first large-scale mass-produced helicopter."
+      ],
+      "lie": "Amelia Earhart vanished over the North Atlantic Ocean during her final 1937 round-the-world flight attempt.",
+      "explanation": "Having already crossed the Atlantic solo in 1932, Earhart and navigator Fred Noonan disappeared in the central Pacific Ocean in July 1937 while searching for tiny Howland Island after departing New Guinea.",
+      "tags": [
+        "amelia-earhart",
+        "pioneers",
+        "aviation-history"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://airandspace.si.edu/stories/editorial/amelia-earharts-lockheed-vega-5b",
+        "https://en.wikipedia.org/wiki/Amelia_Earhart",
+        "https://en.wikipedia.org/wiki/Airway_(aviation)",
+        "https://en.wikipedia.org/wiki/Sikorsky_R-4"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0083",
+      "truths": [
+        "Leaded 100LL aviation gasoline uses blue dye and tetraethyllead to prevent knocking inside high-compression piston cylinders.",
+        "Standard departure procedures publish climb gradients and altitude constraints to guide traffic safely past terrain."
+      ],
+      "lie": "Commercial airliners avoid flying over the geographic North Pole because cockpit navigation relies solely on magnetic compasses.",
+      "explanation": "Modern widebody jets cross polar routes routinely using inertial reference units and satellite navigation referenced to true north rather than unreliable high-latitude magnetic compass readings.",
+      "tags": [
+        "polar-routes",
+        "navigation",
+        "avionics"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/sites/faa.gov/files/2022-01/Polar_Operations_App_Guide.pdf",
+        "https://en.wikipedia.org/wiki/Polar_route",
+        "https://en.wikipedia.org/wiki/Avgas",
+        "https://en.wikipedia.org/wiki/Standard_instrument_departure"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0084",
+      "truths": [
+        "Sweeping wings backward postpones shock waves by lowering the perpendicular airflow component across the wing.",
+        "Minimum fuel advisories inform controllers that a flight can accept no undue delays without declaring an emergency."
+      ],
+      "lie": "An aircraft magnetic compass always points straight toward Earth's geographic North Pole regardless of position.",
+      "explanation": "A compass aligns with local geomagnetic field lines toward magnetic north, which differs from true geographic north by an angle called magnetic variation or declination.",
+      "tags": [
+        "magnetic-compass",
+        "navigation",
+        "instruments"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Magnetic_declination",
+        "https://en.wikipedia.org/wiki/Swept_wing"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0085",
+      "truths": [
+        "Standard international atmospheres model sea-level air at fifteen degrees Celsius with a steady tropospheric lapse rate.",
+        "Cyclist Bryan Allen pedaled the carbon-fiber Gossamer Albatross across the English Channel in 1979 on muscle power."
+      ],
+      "lie": "Airline routes look curved on flat Mercator maps because jets detour northward around equatorial storms rather than flying straight.",
+      "explanation": "The shortest path between two points on a spherical Earth follows a great-circle arc, which projects as a curved line on flat Mercator maps even though the jet flies the shortest distance.",
+      "tags": [
+        "great-circle",
+        "navigation",
+        "cartography"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Great-circle_navigation",
+        "https://en.wikipedia.org/wiki/Mercator_projection",
+        "https://en.wikipedia.org/wiki/MacCready_Gossamer_Albatross"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0086",
+      "truths": [
+        "Approaching supersonic speeds shifts a wing's center of lift rearward, producing a nose-down pitch tendency called Mach tuck.",
+        "Spin-recovery and landing drogue parachutes deploy from tailcones to stabilize craft or bleed excess rollout momentum."
+      ],
+      "lie": "Jet and rocket engines generate forward thrust only by pushing hot exhaust against the surrounding outside air behind them.",
+      "explanation": "By Newton's third law, engines produce thrust by accelerating exhaust mass rearward inside the nozzle rather than pushing against outside air, which allows rockets to propel spacecraft in vacuum.",
+      "tags": [
+        "propulsion",
+        "newton-third-law",
+        "aerodynamics"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/newton3.html",
+        "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rockth.html",
+        "https://en.wikipedia.org/wiki/Mach_tuck",
+        "https://en.wikipedia.org/wiki/Drogue_parachute"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0087",
+      "truths": [
+        "Ground air traffic controllers separate airborne aircraft vertically, laterally, and longitudinally inside controlled airspace.",
+        "Dead-reckoning navigation estimates position by combining magnetic heading, elapsed time, airspeed, and forecast wind drift."
+      ],
+      "lie": "Orville and Wilbur Wright's December 1903 flights immediately triggered front-page headlines worldwide and ended press doubt.",
+      "explanation": "Most major newspapers ignored or doubted reports of the 1903 Kitty Hawk flights for years until the Wright brothers stunned global audiences with public demonstrations in France and at Fort Myer in 1908.",
+      "tags": [
+        "wright-brothers",
+        "press-history",
+        "early-aviation"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.loc.gov/exhibits/dreamofflight/dream-dream.html",
+        "https://www.nps.gov/wrbr/index.htm",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Wright_brothers"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0088",
+      "truths": [
+        "Oceanic planners update North Atlantic Tracks twice daily using jet stream forecasts to optimize fuel burn across corridors.",
+        "Standard terminal arrival procedures link en-route airways down to approach fixes serving busy destination airports."
+      ],
+      "lie": "Cockpit voice recorders permanently archive every audio recording from every flight across an airliner's entire service life.",
+      "explanation": "Cockpit voice recorders record on a continuous loop that overwrites older audio after two hours—or 25 hours under newer FAA mandates for newly manufactured transport aircraft.",
+      "tags": [
+        "cockpit-voice-recorder",
+        "black-boxes",
+        "safety"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.ntsb.gov/investigations/data/Pages/cvr_fdr.aspx",
+        "https://www.ecfr.gov/current/title-14/part-121/section-121.359",
+        "https://en.wikipedia.org/wiki/Flight_recorder",
+        "https://en.wikipedia.org/wiki/North_Atlantic_Tracks"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0089",
+      "truths": [
+        "The rocket-powered North American X-15 reached Mach 6.7 in 1967, setting an enduring speed record for crewed airplanes.",
+        "Taxiway lead-off lighting alternates green and yellow bulbs where ground lanes exit sensitive precision landing zones."
+      ],
+      "lie": "The 1937 Hindenburg fire caused more fatalities than any other rigid airship disaster in aviation history.",
+      "explanation": "Four years before the Hindenburg fire killed 36 people, the 1933 storm crash of the U.S. Navy helium airship USS Akron off New Jersey killed 73 of the 76 people aboard.",
+      "tags": [
+        "uss-akron",
+        "airships",
+        "aviation-history"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/a/akron.html",
+        "https://www.nasa.gov/history/sp-4219/chapter-4.html",
+        "https://en.wikipedia.org/wiki/USS_Akron",
+        "https://en.wikipedia.org/wiki/Hindenburg_disaster"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0090",
+      "truths": [
+        "Grooved landing pavements channel heavy rainwater away so aircraft tires preserve grip against hydroplaning.",
+        "Crushable cellular concrete beds placed past runway ends safely decelerate overrunning jets without structural harm."
+      ],
+      "lie": "Scheduled commercial flying suffers a higher fatality rate per passenger-mile traveled than driving an automobile.",
+      "explanation": "Per passenger-mile traveled, scheduled commercial aviation is hundreds of times safer than driving a car, though per-journey statistics differ because airline trips cover far longer distances.",
+      "tags": [
+        "aviation-safety",
+        "statistics",
+        "runways"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.v-hr.com/blog/top-10-flying-myths-busted-by-pilots/",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://pilotrise.com/pilot-rise/8-misconceptions-about-flying/",
+        "https://en.wikipedia.org/wiki/Aviation_safety",
+        "https://en.wikipedia.org/wiki/Runway",
+        "https://en.wikipedia.org/wiki/Engineered_materials_arrestor_system"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0091",
+      "truths": [
+        "FAA sterile flight deck regulations prohibit non-essential crew conversation below ten thousand feet altitude.",
+        "Federal certification requires transport evacuation trials in darkness with half of all passenger doors blocked."
+      ],
+      "lie": "Drinking alcohol inside a pressurized cabin raises blood alcohol concentration much faster than at sea level.",
+      "explanation": "FAA Civil Aerospace Medical Institute studies showed that simulated cabin altitude does not raise blood alcohol concentration faster than sea level, though cabin dryness and mild hypoxia can amplify perceived effects.",
+      "tags": [
+        "physiology",
+        "cabin-altitude",
+        "regulations"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.aircharterservice.com/about-us/news-features/blog/aviation-mythbusters-dispelling-the-top-aviation-myths",
+        "https://www.flyingangels.com/8-myths-about-flying-people-think-are-true/",
+        "https://www.faa.gov/passengers/fly_safe",
+        "https://en.wikipedia.org/wiki/Sterile_flight_deck_rule",
+        "https://en.wikipedia.org/wiki/Evacuation_slide"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0092",
+      "truths": [
+        "Aviators set transponder squawk code 7500 silently to alert air traffic control of cockpit hijacking or interference.",
+        "Full-motion flight simulators let airline crews practice rare engine fires and hydraulic failures safely on the ground."
+      ],
+      "lie": "Aviation scholarships and student loans do not exist, forcing aspiring commercial pilots to pay all tuition out of pocket.",
+      "explanation": "While flight training carries substantial tuition, student pilots routinely fund ratings through aviation scholarships, university degree programs, military service, cadet pathways, and modular loans.",
+      "tags": [
+        "flight-training",
+        "simulators",
+        "transponders"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://pilotrise.com/pilot-rise/8-misconceptions-about-flying/",
+        "https://en.wikipedia.org/wiki/Flight_training",
+        "https://en.wikipedia.org/wiki/Transponder_(aeronautics)"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0093",
+      "truths": [
+        "Carburetor icing can choke a piston aircraft engine in clear humid air even when outside temperatures sit near seventy degrees Fahrenheit.",
+        "Downward-deflected ailerons generate extra induced drag during a roll, causing adverse yaw that pulls the nose opposite the turn direction."
+      ],
+      "lie": "FAA pilot logbook regulations prohibit logging actual instrument flight time over a dark moonless ocean unless the plane enters clouds.",
+      "explanation": "Under the FAA Chief Counsel's 1984 Carr interpretation of 14 CFR 61.51(g), pilots may log actual instrument time when darkness over unlighted terrain or water eliminates outside horizon cues.",
+      "tags": [
+        "imc",
+        "logbook",
+        "faa-regulations"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-1/",
+        "https://www.ecfr.gov/current/title-14/part-61/section-61.51",
+        "https://en.wikipedia.org/wiki/Instrument_meteorological_conditions",
+        "https://en.wikipedia.org/wiki/Carburetor_icing",
+        "https://en.wikipedia.org/wiki/Adverse_yaw"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0094",
+      "truths": [
+        "Heavy widebody jets generate their strongest trailing wake turbulence vortices when flying slowly in a clean flap-up configuration.",
+        "Electromechanical stick-shaker motors vibrate airliner control yokes rapidly to warn flight crews before an aerodynamic stall develops."
+      ],
+      "lie": "Possessing an expired paper sectional chart inside a private Part 91 cockpit automatically violates federal aviation law.",
+      "explanation": "FAA Chief Counsel policy notes that general Part 91 visual flights face no blanket mandate to carry current charts, though relying on outdated airspace or obstacle data risks enforcement under 14 CFR 91.13.",
+      "tags": [
+        "aeronautical-charts",
+        "part-91",
+        "faa-regulations"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-1/",
+        "https://www.ecfr.gov/current/title-14/part-91/section-91.103",
+        "https://en.wikipedia.org/wiki/Aeronautical_chart",
+        "https://en.wikipedia.org/wiki/Wake_turbulence",
+        "https://en.wikipedia.org/wiki/Stick_shaker"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0095",
+      "truths": [
+        "Propeller-driven single-engine aircraft experience asymmetric P-factor yaw at high angles of attack because descending blades make more thrust.",
+        "A Northern Hemisphere magnetic compass temporarily swings north during east-west acceleration because magnetic dip tilts the suspended card."
+      ],
+      "lie": "Every replacement bracket installed on a certificated American airplane must be manufactured by an FAA-approved Parts Manufacturer holder.",
+      "explanation": "Under 14 CFR 21.9(a)(5), aircraft owners may produce replacement parts for their own aircraft without PMA approval when controlling design or manufacture and obtaining Part 43 installation sign-off.",
+      "tags": [
+        "maintenance",
+        "owner-produced-parts",
+        "faa-regulations"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-1/",
+        "https://www.ecfr.gov/current/title-14/part-21/section-21.9",
+        "https://en.wikipedia.org/wiki/P-factor",
+        "https://en.wikipedia.org/wiki/Magnetic_compass"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0096",
+      "truths": [
+        "De Havilland Canada DHC-2 Beaver utility aircraft mount wheels, skis, or floats to reach short remote gravel bars.",
+        "Offsetting upper and lower biplane wings horizontally in positive or negative stagger reduces aerodynamic interference."
+      ],
+      "lie": "Only an FAA-certificated airframe and powerplant mechanic can legally change engine oil or swap tires on a private plane.",
+      "explanation": "Under 14 CFR 43.3(g) and Part 43 Appendix A, certificated private pilots and above may perform and sign off listed preventive maintenance tasks on their own non-commercial aircraft.",
+      "tags": [
+        "preventive-maintenance",
+        "part-43",
+        "faa-regulations"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-2/",
+        "https://www.ecfr.gov/current/title-14/part-43",
+        "https://en.wikipedia.org/wiki/Stagger_(aeronautics)",
+        "https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-2_Beaver"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0097",
+      "truths": [
+        "American pilot Jacqueline Cochran became the first woman to break Mach 1 when she piloted a Canadian Sabre jet in May 1953.",
+        "Standard aviation METAR weather reports summarize surface wind, visibility, cloud ceilings, and barometric altimeter settings."
+      ],
+      "lie": "Pulling piston airplane throttles back rapidly for descent routinely cracks aluminum cylinder heads through sudden shock cooling.",
+      "explanation": "Digital engine-monitor data shows normal rapid descents rarely cool cylinders faster than 30 to 50 degrees Fahrenheit per minute, far less than the thermal drop every engine experiences harmlessly after shutdown.",
+      "tags": [
+        "piston-engines",
+        "shock-cooling",
+        "engine-management"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/02/aviation-myths-part-2/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://en.wikipedia.org/wiki/Jacqueline_Cochran",
+        "https://en.wikipedia.org/wiki/METAR"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0098",
+      "truths": [
+        "Edwin Link built his pioneering 1929 flight trainer using pneumatic bellows and valves adapted from player-organ factories.",
+        "Wiley Post completed the first solo aerial circumnavigation in 1933 flying his modified Lockheed Vega monoplane Winnie Mae."
+      ],
+      "lie": "An inadvertent spin entered at a thousand-foot traffic pattern altitude is physically unrecoverable in certified light trainers.",
+      "explanation": "Certified light trainers typically lose around 500 feet during a single-turn spin and recovery, meaning an incipient spin caught immediately can be recovered within 1,000 feet despite severe time pressure.",
+      "tags": [
+        "spins",
+        "traffic-pattern",
+        "flight-safety"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.rapp.org/archives/2012/03/aviation-myths-part-3/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Spin_(aerodynamics)",
+        "https://en.wikipedia.org/wiki/Link_Trainer",
+        "https://en.wikipedia.org/wiki/Wiley_Post"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "avi-0099",
+      "truths": [
+        "Four-stroke single-row radial piston engines require an odd cylinder count so firing every second piston spaces power strokes evenly.",
+        "Small wing-mounted vortex generators stir turbulent eddies into boundary layers to delay flow separation and preserve control authority."
+      ],
+      "lie": "A light airplane's published maximum demonstrated crosswind component is a strict legal limit prohibiting landings in stronger winds.",
+      "explanation": "For most Part 91 light airplanes, maximum demonstrated crosswind is a certification test benchmark in the POH Performance section rather than a regulatory limit, unless placed in Limitations or airline OpSpecs.",
+      "tags": [
+        "crosswind",
+        "regulations",
+        "radial-engine",
+        "vortex-generator"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://en.wikipedia.org/wiki/Crosswind_landing",
+        "https://en.wikipedia.org/wiki/Radial_engine",
+        "https://en.wikipedia.org/wiki/Vortex_generator"
+      ],
+      "author": "corvus-aviation-curator",
+      "createdAt": "2026-12-28"
+    }
+  ]
+}

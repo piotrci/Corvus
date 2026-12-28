@@ -48,6 +48,7 @@ tests/
   test_review_batch.py         # Unit tests for context-audit & batch review CLI
   test_cloudflare_stats.py     # Unit tests for Worker, D1 schema & cloud stats client
   test_cloudflare_edge_cases.py # Edge-case concurrency, UTF-8, PoW & rollover tests
+  test_category_allowlists.py  # Worker vs client vs manifest category allowlist consistency
 .github/workflows/
   pages.yml                    # Deploys static site to GitHub Pages on push to main
   validate-data.yml            # CI validation on PRs/pushes touching data, scripts, or app
@@ -85,7 +86,7 @@ python3 scripts/validate_bank.py --strict
 # 4. Require every 'verified' puzzle to have at least one URL in 'sources'
 python3 scripts/validate_bank.py --require-sources
 
-# 5. Static app check (index.html refs, ES module imports/exports, CSS braces, secret scan, workflow YAML)
+# 5. Static app check (index.html refs, ES module imports/exports, CSS braces, secret scan, Worker/client/manifest category allowlist consistency, workflow YAML)
 python3 scripts/bank_tool.py check-app
 
 # 6. Unit tests (review CLI, Worker, D1 schema & cloud stats client)
@@ -271,5 +272,5 @@ python3 scripts/validate_bank.py --strict
 
 - Do **not** commit/push, change repository visibility, or enable GitHub Pages unless explicitly asked by the user.
 - GitHub Actions runs automatically on PRs/pushes:
-  - `.github/workflows/validate-data.yml` — runs `validate_bank.py` and `bank_tool.py check-app`.
-  - `.github/workflows/pages.yml` — deploys the static site to GitHub Pages on push to `main`.
+  - `.github/workflows/validate-data.yml` — runs `validate_bank.py --strict`, `bank_tool.py check-app` (incl. category allowlist consistency), and the unit tests.
+  - `.github/workflows/pages.yml` — deploys the static site to GitHub Pages on push to `main`, gated by a `validate` job running the same checks (the deploy is blocked if any fail). The live Worker is still deployed manually and is not verified by CI.

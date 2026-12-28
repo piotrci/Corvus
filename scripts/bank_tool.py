@@ -6,7 +6,7 @@ Subcommands:
     next-id <category>          Print the next unused immutable puzzle ID for a category
     search <query>              Search truths, lies, explanations, and tags to prevent duplicates
     check-links [--timeout 8]   Live HTTP check for all URLs in puzzle 'sources' arrays
-    check-app                   Static check for index.html, ES modules, secrets, and workflow YAML
+    check-app                   Static check for index.html, ES modules, secrets, category allowlists & workflow YAML
 """
 
 import argparse
@@ -162,6 +162,69 @@ def cmd_check_links(root: Path, timeout: float) -> int:
     return 1 if broken else 0
 
 
+# Pseudo-categories accepted by the stats backend that are not entries in data/categories.json.
+CLOUD_PSEUDO_CATEGORIES = frozenset({"mixed", "custom"})
+CLOUD_ALLOWLISTS = (
+    ("cloudflare/worker.js", "ALLOWED_CATEGORIES"),
+    ("js/cloud-stats.js", "KNOWN_CLOUD_CATEGORIES"),
+)
+
+
+def parse_js_string_set(text: str, const_name: str) -> set[str] | None:
+    """Extract string literals from `const NAME = new Set([...]);` in JS source."""
+    m = re.search(rf"\bconst\s+{re.escape(const_name)}\s*=\s*new\s+Set\(\s*\[(.*?)\]\s*\)", text, re.S)
+    if not m:
+        return None
+    return set(re.findall(r"['\"]([^'\"]+)['\"]", m.group(1)))
+
+
+def check_category_allowlists(root: Path) -> list[str]:
+    """Ensure the Worker and client cloud-stats allowlists match each other and the manifest.
+
+    Rules:
+      * Both allowlists must be parseable and contain identical entries.
+      * Every *enabled* category in data/categories.json must be in both lists
+        (otherwise the live Worker rejects its stats with HTTP 400).
+      * Both lists must contain the pseudo-categories 'mixed' and 'custom'.
+      * Every other entry must be a category defined in data/categories.json
+        (disabled categories may be pre-registered before launch).
+    """
+    errors: list[str] = []
+    try:
+        manifest = load_manifest(root)
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"data/categories.json: cannot load manifest for allowlist check ({exc})"]
+    all_ids = {c["id"] for c in manifest.get("categories", [])}
+    enabled_ids = {c["id"] for c in manifest.get("categories", []) if c.get("enabled")}
+
+    parsed: dict[str, set[str]] = {}
+    for rel, const_name in CLOUD_ALLOWLISTS:
+        fp = root / rel
+        if not fp.is_file():
+            errors.append(f"{rel}: missing (required for category allowlist check)")
+            continue
+        entries = parse_js_string_set(fp.read_text(encoding="utf-8"), const_name)
+        if entries is None:
+            errors.append(f"{rel}: could not find `const {const_name} = new Set([...])`")
+            continue
+        parsed[rel] = entries
+        for cid in sorted(enabled_ids - entries):
+            errors.append(f"{rel}: {const_name} is missing enabled category '{cid}'")
+        for cid in sorted(CLOUD_PSEUDO_CATEGORIES - entries):
+            errors.append(f"{rel}: {const_name} is missing pseudo-category '{cid}'")
+        for cid in sorted(entries - all_ids - CLOUD_PSEUDO_CATEGORIES):
+            errors.append(f"{rel}: {const_name} contains '{cid}', which is not defined in data/categories.json")
+
+    if len(parsed) == len(CLOUD_ALLOWLISTS):
+        (rel_a, name_a), (rel_b, name_b) = CLOUD_ALLOWLISTS
+        a, b = parsed[rel_a], parsed[rel_b]
+        for cid in sorted(a - b):
+            errors.append(f"'{cid}' is in {rel_a} {name_a} but not in {rel_b} {name_b}")
+        for cid in sorted(b - a):
+            errors.append(f"'{cid}' is in {rel_b} {name_b} but not in {rel_a} {name_a}")
+    return errors
+
+
 def cmd_check_app(root: Path) -> int:
     errors: list[str] = []
 
@@ -216,7 +279,10 @@ def cmd_check_app(root: Path) -> int:
         if css.count("{") != css.count("}"):
             errors.append(f"css/styles.css: unbalanced braces ({css.count('{')} open vs {css.count('}')} close)")
 
-    # 5. Validate GitHub Actions YAML if PyYAML is installed
+    # 5. Worker / client cloud-stats category allowlists must match each other and the manifest
+    errors.extend(check_category_allowlists(root))
+
+    # 6. Validate GitHub Actions YAML if PyYAML is installed
     try:
         import yaml  # type: ignore
         for wf in sorted((root / ".github" / "workflows").glob("*.yml")):
@@ -231,7 +297,10 @@ def cmd_check_app(root: Path) -> int:
             print(f"ERROR: {e}", file=sys.stderr)
         print(f"\nApp check FAILED with {len(errors)} error(s).", file=sys.stderr)
         return 1
-    print(f"App check PASSED ({len(js_files)} JS modules, HTML refs, CSS braces, secret scan).")
+    print(
+        f"App check PASSED ({len(js_files)} JS modules, HTML refs, CSS braces, secret scan, "
+        "category allowlists)."
+    )
     return 0
 
 

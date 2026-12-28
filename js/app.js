@@ -2619,7 +2619,7 @@ function updateCountdown() {
   const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
   const s = String(diff % 60).padStart(2, '0');
   const el = document.getElementById('hub-countdown');
-  if (el) el.textContent = `${h}:${m}:${s} UTC`;
+  if (el) el.textContent = `${h}:${m}:${s}`;
 }
 
 function initEvents() {

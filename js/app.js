@@ -15,7 +15,7 @@ import {
   resolveChallenge
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
-import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
+import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
   setCloudStatsEnabled,
@@ -1044,6 +1044,29 @@ const ALT_PANEL_CLASSES = [
   'alt-celebrate-hard'
 ];
 
+function hideDisappointedBubble() {
+  const bubbleEl = document.getElementById('alt-raven-bubble');
+  if (!bubbleEl) return;
+  bubbleEl.classList.add('hidden');
+  bubbleEl.classList.remove('show', 'bubble-below');
+}
+
+function showDisappointedBubble(text = '') {
+  const bubbleEl = document.getElementById('alt-raven-bubble');
+  const markerEl = document.getElementById('alt-raven-marker');
+  if (!bubbleEl) return;
+  const rawBottom = markerEl ? parseFloat(markerEl.style.bottom) : 10;
+  const bottomPct = Number.isFinite(rawBottom) ? rawBottom : 10;
+  bubbleEl.style.setProperty('--marker-bottom', `${bottomPct}%`);
+  bubbleEl.textContent = text || pickDisappointedBubble();
+  bubbleEl.classList.remove('hidden', 'show', 'bubble-below');
+  if (bottomPct >= 62) {
+    bubbleEl.classList.add('bubble-below');
+  }
+  void bubbleEl.offsetWidth;
+  bubbleEl.classList.add('show');
+}
+
 function clearCorvusAnimState() {
   const markerEl = document.getElementById('alt-raven-marker');
   const playEl = document.getElementById('play-mascot');
@@ -1055,6 +1078,7 @@ function clearCorvusAnimState() {
   if (markerEl) markerEl.classList.remove(...CORVUS_ANIM_CLASSES);
   if (playEl) playEl.classList.remove(...CORVUS_ANIM_CLASSES);
   if (panelEl) panelEl.classList.remove(...ALT_PANEL_CLASSES);
+  hideDisappointedBubble();
 }
 
 function triggerCorvusAnswerAnimation(variant, { count = 3, playSound = true, burst = true } = {}) {
@@ -1142,6 +1166,12 @@ function triggerCorvusAnswerAnimation(variant, { count = 3, playSound = true, bu
         });
       }
     });
+  }
+
+  if (variant === 'wrong') {
+    showDisappointedBubble(pickDisappointedBubble());
+  } else {
+    hideDisappointedBubble();
   }
 
   if (variant === 'hard') {

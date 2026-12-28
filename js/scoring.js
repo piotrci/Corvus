@@ -55,7 +55,33 @@ export const QUOTES = {
   ]
 };
 
+export const DISAPPOINTED_BUBBLES = [
+  'Professor Corvus is disappointed.',
+  'Professor Corvus sighs softly behind his spectacles.',
+  'Professor Corvus expected sharper eyes on that one.',
+  'Professor Corvus is quietly ruffling his feathers.',
+  'Professor Corvus adjusts his glasses in dismay.',
+  'Professor Corvus lowers his beak in sorrow.',
+  'Professor Corvus mourns the lost altitude.',
+  'Professor Corvus gives a gentle, disappointed hoot.',
+  'Professor Corvus stares mournfully into the clouds.',
+  'Professor Corvus notes this setback in his ledger.',
+  'Professor Corvus hides a tiny tear beneath his wing.',
+  'Professor Corvus shakes his head with scholarly regret.'
+];
+
 export function pickQuote(type) {
   const arr = QUOTES[type];
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+let lastDisappointedIdx = -1;
+export function pickDisappointedBubble() {
+  if (DISAPPOINTED_BUBBLES.length <= 1) return DISAPPOINTED_BUBBLES[0] || '';
+  let idx = Math.floor(Math.random() * DISAPPOINTED_BUBBLES.length);
+  if (idx === lastDisappointedIdx) {
+    idx = (idx + 1 + Math.floor(Math.random() * (DISAPPOINTED_BUBBLES.length - 1))) % DISAPPOINTED_BUBBLES.length;
+  }
+  lastDisappointedIdx = idx;
+  return DISAPPOINTED_BUBBLES[idx];
 }

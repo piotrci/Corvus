@@ -67,7 +67,7 @@ html, body {
   z-index: 2;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 16px 16px 48px;
+  padding: 16px 16px 20px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -2023,7 +2023,7 @@ html, body {
 
 @media (max-width: 639px) {
   .app-shell {
-    padding: 8px 10px 28px;
+    padding: 8px 10px 14px;
   }
 
   /* Responsive compact topbar so 4 action buttons never overflow */
@@ -2623,6 +2623,68 @@ html, body {
   .raven-sparkles,
   .raven-crown {
     animation: none !important;
+  }
+}
+
+/* Global Version Footer */
+.site-footer {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  padding: 12px 10px 2px;
+  border-top: 1px solid rgba(42, 51, 86, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(148, 163, 184, 0.85);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.site-footer-label {
+  color: rgba(148, 163, 184, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.site-footer-sha,
+.site-footer-time {
+  color: rgba(148, 163, 184, 0.92);
+}
+
+.site-footer-sep {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.site-footer-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(148, 163, 184, 0.45);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus-visible {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+  outline: none;
+}
+
+@media (max-width: 639px) {
+  .site-footer {
+    padding-top: 18px;
+  }
+
+  .site-footer-inner {
+    font-size: 0.66rem;
+    padding: 10px 6px 2px;
   }
 }
 

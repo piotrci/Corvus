@@ -2491,6 +2491,53 @@ function initEvents() {
   window.addEventListener('resize', resizeCanvases);
 }
 
+async function loadBuildVersion() {
+  const shaEl = document.getElementById('build-sha');
+  const timeEl = document.getElementById('build-timestamp');
+  if (!shaEl || !timeEl) return;
+
+  try {
+    const res = await fetch('version.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return;
+
+    const rawSha = typeof data.sha === 'string' ? data.sha.trim() : '';
+    const shortSha = typeof data.shortSha === 'string' && data.shortSha.trim()
+      ? data.shortSha.trim()
+      : (rawSha ? rawSha.slice(0, 7) : 'local');
+
+    shaEl.textContent = '';
+    if (/^[0-9a-f]{7,40}$/i.test(rawSha)) {
+      const link = document.createElement('a');
+      link.className = 'site-footer-link';
+      link.href = `https://github.com/piotrci/Corvus/commit/${rawSha}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = `Commit ${rawSha}`;
+      link.textContent = shortSha;
+      shaEl.appendChild(link);
+    } else {
+      shaEl.textContent = shortSha;
+    }
+
+    const rawBuiltAt = typeof data.builtAt === 'string' ? data.builtAt.trim() : '';
+    const parsedMs = rawBuiltAt ? Date.parse(rawBuiltAt) : NaN;
+    if (Number.isFinite(parsedMs)) {
+      const iso = new Date(parsedMs).toISOString().replace('.000Z', 'Z');
+      timeEl.dateTime = iso;
+      timeEl.textContent = `${iso.slice(0, 19).replace('T', ' ')} UTC`;
+      timeEl.title = `Deployed ${iso}`;
+    } else {
+      timeEl.removeAttribute('datetime');
+      timeEl.textContent = rawBuiltAt || 'dev';
+      timeEl.removeAttribute('title');
+    }
+  } catch {
+    // Keep default local/dev footer text silently when offline or unavailable.
+  }
+}
+
 async function bootCorvus() {
   const params = new URLSearchParams(window.location.search);
   const testParam = (params.get('test') || '').toLowerCase();
@@ -2505,6 +2552,7 @@ async function bootCorvus() {
   initEvents();
   updateCountdown();
   setInterval(updateCountdown, 1000);
+  loadBuildVersion();
 
   try {
     await loadManifest();

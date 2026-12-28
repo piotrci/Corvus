@@ -1030,59 +1030,147 @@ function showCelebrationPopup(title, subtitle, variant = 'streak') {
   }, 2200);
 }
 
-function triggerAltitudeCelebration(variant, { count = 3, playSound = true } = {}) {
-  const isHard = variant === 'hard';
+const CORVUS_ANIM_CLASSES = [
+  'corvus-anim-correct',
+  'corvus-anim-wrong',
+  'corvus-anim-streak',
+  'corvus-anim-hard'
+];
+
+const ALT_PANEL_CLASSES = [
+  'alt-react-correct',
+  'alt-react-wrong',
+  'alt-celebrate-streak',
+  'alt-celebrate-hard'
+];
+
+function clearCorvusAnimState() {
   const markerEl = document.getElementById('alt-raven-marker');
+  const playEl = document.getElementById('play-mascot');
   const panelEl = document.querySelector('.altitude-panel');
-  const svgState = isHard ? 'heroic' : 'streak';
-  const markerCls = isHard ? 'celebrate-hard' : 'celebrate-streak';
-  const panelCls = isHard ? 'alt-celebrate-hard' : 'alt-celebrate-streak';
+  if (altRevertTimer) {
+    clearTimeout(altRevertTimer);
+    altRevertTimer = null;
+  }
+  if (markerEl) markerEl.classList.remove(...CORVUS_ANIM_CLASSES);
+  if (playEl) playEl.classList.remove(...CORVUS_ANIM_CLASSES);
+  if (panelEl) panelEl.classList.remove(...ALT_PANEL_CLASSES);
+}
 
-  if (markerEl) {
-    markerEl.innerHTML = renderCorvusSVG(svgState, 46);
-    markerEl.classList.remove('celebrate-streak', 'celebrate-hard');
-    void markerEl.offsetWidth;
-    markerEl.classList.add(markerCls);
+function triggerCorvusAnswerAnimation(variant, { count = 3, playSound = true, burst = true } = {}) {
+  const markerEl = document.getElementById('alt-raven-marker');
+  const playEl = document.getElementById('play-mascot');
+  const panelEl = document.querySelector('.altitude-panel');
 
-    const rect = markerEl.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      spawnCelebrationBurst({
-        x: rect.left + rect.width * 0.5,
-        y: rect.top + rect.height * 0.5,
-        count: 42,
-        colors: isHard
-          ? ['#a78bfa', '#38bdf8', '#fbbf24', '#e9d5ff']
-          : ['#fbbf24', '#f59e0b', '#fde68a', '#34d399'],
-        power: 6.5
-      });
+  const configMap = {
+    correct: {
+      svgState: 'soaring',
+      animCls: 'corvus-anim-correct',
+      panelCls: 'alt-react-correct',
+      revertMs: 1200,
+      burstCount: 24,
+      burstPower: 5.0,
+      colors: ['#34d399', '#38bdf8', '#fbbf24', '#a7f3d0']
+    },
+    wrong: {
+      svgState: 'ruffled',
+      animCls: 'corvus-anim-wrong',
+      panelCls: 'alt-react-wrong',
+      revertMs: null, // Hold sad pose until next question or explicit reset
+      burstCount: 0,
+      burstPower: 0,
+      colors: []
+    },
+    streak: {
+      svgState: 'streak',
+      animCls: 'corvus-anim-streak',
+      panelCls: 'alt-celebrate-streak',
+      revertMs: 1900,
+      burstCount: 42,
+      burstPower: 6.5,
+      colors: ['#fbbf24', '#f59e0b', '#fde68a', '#34d399']
+    },
+    hard: {
+      svgState: 'heroic',
+      animCls: 'corvus-anim-hard',
+      panelCls: 'alt-celebrate-hard',
+      revertMs: 1900,
+      burstCount: 42,
+      burstPower: 6.5,
+      colors: ['#a78bfa', '#38bdf8', '#fbbf24', '#e9d5ff']
     }
+  };
+
+  const cfg = configMap[variant] || configMap.correct;
+  const targets = [
+    markerEl ? { el: markerEl, size: 46 } : null,
+    playEl ? { el: playEl, size: 68 } : null
+  ].filter(Boolean);
+
+  if (altRevertTimer) {
+    clearTimeout(altRevertTimer);
+    altRevertTimer = null;
   }
 
+  // Update both SVGs and clear old classes first so both animations start on the exact same frame
+  targets.forEach(({ el, size }) => {
+    el.innerHTML = renderCorvusSVG(cfg.svgState, size);
+    el.classList.remove(...CORVUS_ANIM_CLASSES);
+  });
   if (panelEl) {
-    panelEl.classList.remove('alt-celebrate-streak', 'alt-celebrate-hard');
-    void panelEl.offsetWidth;
-    panelEl.classList.add(panelCls);
+    panelEl.classList.remove(...ALT_PANEL_CLASSES);
   }
 
-  if (isHard) {
+  // Force a single reflow across both icons and the panel before adding the synchronized classes
+  if (markerEl) void markerEl.offsetWidth;
+  if (playEl) void playEl.offsetWidth;
+  if (panelEl) void panelEl.offsetWidth;
+
+  targets.forEach(({ el }) => el.classList.add(cfg.animCls));
+  if (panelEl) panelEl.classList.add(cfg.panelCls);
+
+  if (burst && cfg.burstCount > 0) {
+    targets.forEach(({ el }) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        spawnCelebrationBurst({
+          x: rect.left + rect.width * 0.5,
+          y: rect.top + rect.height * 0.5,
+          count: cfg.burstCount,
+          colors: cfg.colors,
+          power: cfg.burstPower
+        });
+      }
+    });
+  }
+
+  if (variant === 'hard') {
     showCelebrationPopup('💎 HARD QUESTION!', 'MASTERFUL DEDUCTION!', 'hard');
     if (playSound) SoundFX.hardWin();
-  } else {
+  } else if (variant === 'streak') {
     showCelebrationPopup(`🔥 ${count} IN A ROW!`, 'UNSTOPPABLE STREAK!', 'streak');
     if (playSound) SoundFX.streak();
   }
 
-  if (altRevertTimer) clearTimeout(altRevertTimer);
-  altRevertTimer = setTimeout(() => {
-    if (markerEl) {
-      markerEl.classList.remove(markerCls);
-      markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
-    }
-    if (panelEl) {
-      panelEl.classList.remove(panelCls);
-    }
-    altRevertTimer = null;
-  }, 1900);
+  if (cfg.revertMs !== null) {
+    altRevertTimer = setTimeout(() => {
+      if (markerEl) {
+        markerEl.classList.remove(...CORVUS_ANIM_CLASSES);
+        markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
+      }
+      if (playEl) {
+        playEl.classList.remove(...CORVUS_ANIM_CLASSES);
+      }
+      if (panelEl) {
+        panelEl.classList.remove(...ALT_PANEL_CLASSES);
+      }
+      altRevertTimer = null;
+    }, cfg.revertMs);
+  }
+}
+
+function triggerAltitudeCelebration(variant, options = {}) {
+  return triggerCorvusAnswerAnimation(variant, options);
 }
 
 function showPerfectSplash({ score = 700, isPreview = false } = {}) {
@@ -1132,7 +1220,7 @@ function ensureCelebrationTestStage() {
       document.getElementById('play-corvus-msg').textContent =
         'Use the Celebration Tester panel (bottom-left) to replay each event with sound!';
       document.getElementById('statements-list').innerHTML =
-        `<div class="stmt-btn" style="cursor:default; opacity:0.85;"><span class="stmt-key">★</span><span class="stmt-text">Preview stage active — trigger 3-in-a-Row, Hard Question, Combo, or 7/7 Perfect Splash anytime without affecting saved scores.</span></div>`;
+        `<div class="stmt-btn" style="cursor:default; opacity:0.85;"><span class="stmt-key">★</span><span class="stmt-text">Preview stage active — trigger Correct, Wrong, 3-in-a-Row, Hard Question, Combo, or 7/7 Perfect Splash anytime without affecting saved scores.</span></div>`;
       document.getElementById('feedback-box').classList.add('hidden');
       updateAltitudeUI(Math.max(game.score, 320));
     }
@@ -1252,6 +1340,26 @@ function buildSampleSummaryRecord(opts = {}) {
 }
 
 const corvusTest = {
+  correct: () => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    const msgEl = document.getElementById('play-corvus-msg');
+    if (msgEl) msgEl.textContent = pickQuote('soaring');
+    SoundFX.correct(true);
+    triggerCorvusAnswerAnimation('correct', { playSound: false });
+  },
+  wrong: () => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    const msgEl = document.getElementById('play-corvus-msg');
+    if (msgEl) msgEl.textContent = pickQuote('ruffled');
+    SoundFX.wrong();
+    triggerCorvusAnswerAnimation('wrong', { playSound: false });
+  },
   streak: (count = 3) => {
     SoundFX.unlock();
     hidePerfectSplash();
@@ -1303,16 +1411,18 @@ const corvusTest = {
   },
   close: () => {
     clearCelebrationTimers();
+    clearCorvusAnimState();
     hidePerfectSplash();
     const popup = document.getElementById('celebration-popup');
     if (popup) popup.classList.add('hidden');
     const markerEl = document.getElementById('alt-raven-marker');
     if (markerEl) {
-      markerEl.classList.remove('celebrate-streak', 'celebrate-hard');
       markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
     }
-    const panelEl = document.querySelector('.altitude-panel');
-    if (panelEl) panelEl.classList.remove('alt-celebrate-streak', 'alt-celebrate-hard');
+    const playEl = document.getElementById('play-mascot');
+    if (playEl) {
+      playEl.innerHTML = renderCorvusSVG('thinking', 68);
+    }
   }
 };
 window.corvusTest = corvusTest;
@@ -1721,9 +1831,8 @@ function updateAltitudeUI(score) {
   const bottomPct = 10 + pct * 0.78;
   if (markerEl) {
     markerEl.style.bottom = `${bottomPct}%`;
-    const celebrating = markerEl.classList.contains('celebrate-streak')
-      || markerEl.classList.contains('celebrate-hard');
-    if (!celebrating) {
+    const animating = CORVUS_ANIM_CLASSES.some(cls => markerEl.classList.contains(cls));
+    if (!animating) {
       markerEl.innerHTML = renderCorvusSVG(score > 0 ? 'soaring' : 'idle', 42);
     }
   }
@@ -2011,6 +2120,9 @@ function renderQuestion() {
   if (srcEl) srcEl.textContent = (q.source || 'Starter').toUpperCase();
   renderRoundDots();
 
+  clearCorvusAnimState();
+  const markerEl = document.getElementById('alt-raven-marker');
+  if (markerEl) markerEl.innerHTML = renderCorvusSVG(game.score > 0 ? 'soaring' : 'idle', 42);
   document.getElementById('play-mascot').innerHTML = renderCorvusSVG('thinking', 68);
   document.getElementById('play-corvus-msg').textContent = pickQuote('thinking');
   document.getElementById('feedback-box').classList.add('hidden');
@@ -2141,13 +2253,12 @@ function handleAnswer(pickedIdx) {
   updateAltitudeUI(game.score);
   renderRoundDots();
 
-  // Update mascot, sound, particles & special celebrations
+  // Update mascot, sound, particles & special celebrations (both left & center Corvus synced)
   if (isCorrect) {
     game.consecutiveCorrect = (game.consecutiveCorrect || 0) + 1;
     const hitStreak = game.consecutiveCorrect > 0 && game.consecutiveCorrect % 3 === 0;
     const hitHard = q.difficulty === 'hard';
 
-    document.getElementById('play-mascot').innerHTML = renderCorvusSVG(hitHard ? 'heroic' : (hitStreak ? 'streak' : 'soaring'), 68);
     document.getElementById('play-corvus-msg').textContent = hitStreak
       ? `Incredible! That’s ${game.consecutiveCorrect} correct in a row!`
       : hitHard
@@ -2155,25 +2266,26 @@ function handleAnswer(pickedIdx) {
         : pickQuote('soaring');
     if (pts >= 75) spawnParticles(tier.color);
 
-    // Trigger Altitude panel animations + celebratory jingles
+    // Trigger synchronized left + center Corvus animations + celebratory jingles
     if (hitStreak && hitHard) {
-      triggerAltitudeCelebration('streak', { count: game.consecutiveCorrect });
-      const queuedHard = setTimeout(() => triggerAltitudeCelebration('hard'), 1400);
+      triggerCorvusAnswerAnimation('streak', { count: game.consecutiveCorrect });
+      const queuedHard = setTimeout(() => triggerCorvusAnswerAnimation('hard'), 1400);
       celebrationTimers.push(queuedHard);
     } else if (hitStreak) {
-      triggerAltitudeCelebration('streak', { count: game.consecutiveCorrect });
+      triggerCorvusAnswerAnimation('streak', { count: game.consecutiveCorrect });
     } else if (hitHard) {
-      triggerAltitudeCelebration('hard');
+      triggerCorvusAnswerAnimation('hard');
     } else {
       SoundFX.correct(pts >= 85);
+      triggerCorvusAnswerAnimation('correct', { playSound: false });
     }
   } else {
     game.consecutiveCorrect = 0;
     SoundFX.wrong();
-    document.getElementById('play-mascot').innerHTML = renderCorvusSVG('ruffled', 68);
     document.getElementById('play-corvus-msg').textContent = isTimeout
       ? "Time's up! Even the swiftest owl gets caught by the clock."
       : pickQuote('ruffled');
+    triggerCorvusAnswerAnimation('wrong', { playSound: false });
   }
 
   // Feedback box
@@ -2608,7 +2720,9 @@ function initEvents() {
     testPanel.querySelectorAll('button[data-test-event]').forEach(btn => {
       btn.addEventListener('click', () => {
         const evt = btn.dataset.testEvent;
-        if (evt === 'streak') corvusTest.streak(3);
+        if (evt === 'correct') corvusTest.correct();
+        else if (evt === 'wrong') corvusTest.wrong();
+        else if (evt === 'streak') corvusTest.streak(3);
         else if (evt === 'hard') corvusTest.hard();
         else if (evt === 'combo') corvusTest.combo(3);
         else if (evt === 'perfect') corvusTest.perfect(700);
@@ -2727,7 +2841,11 @@ async function bootCorvus() {
         ? (panelParam === '1' || panelParam === 'true')
         : (panelParam !== '0' && panelParam !== 'false');
       toggleTestPanel(showPanel);
-      if (testParam === 'streak') {
+      if (testParam === 'correct') {
+        corvusTest.correct();
+      } else if (testParam === 'wrong' || testParam === 'incorrect') {
+        corvusTest.wrong();
+      } else if (testParam === 'streak') {
         corvusTest.streak(3);
       } else if (testParam === 'hard') {
         corvusTest.hard();

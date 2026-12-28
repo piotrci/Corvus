@@ -7,6 +7,7 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
     : '';
 
   const isCelebration = state === 'streak' || state === 'heroic' || state === 'champion';
+  const isHappy = isCelebration || state === 'soaring';
 
   const aura = state === 'streak'
     ? `<circle class="raven-aura" cx="50" cy="52" r="42" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85"/>`
@@ -27,9 +28,11 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
     : '';
 
   const sparkles = state === 'soaring'
-    ? `<g fill="#fbbf24">
-         <polygon points="14,20 16,25 21,27 16,29 14,34 12,29 7,27 12,25"/>
-         <polygon points="86,16 88,20 92,22 88,24 86,28 84,24 80,22 84,20"/>
+    ? `<g class="raven-sparkles" fill="#34d399">
+         <polygon points="14,18 16,23 21,25 16,27 14,32 12,27 7,25 12,23" fill="#fbbf24"/>
+         <polygon points="86,15 88,19 92,21 88,23 86,27 84,23 80,21 84,19" fill="#38bdf8"/>
+         <polygon points="15,74 17,77 20,79 17,81 15,84 13,81 10,79 13,77" fill="#34d399"/>
+         <polygon points="85,73 87,76 90,78 87,80 85,83 83,80 80,78 83,76" fill="#fde68a"/>
        </g>`
     : state === 'streak'
     ? `<g class="raven-sparkles" fill="#fbbf24">
@@ -53,13 +56,27 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
        </g>`
     : '';
 
+  const tear = state === 'ruffled'
+    ? `<path class="raven-tear" d="M36 44 C36 44 39.2 49 36.8 51.4 C34.5 53.5 32.5 50.2 36 44 Z" fill="#60a5fa" opacity="0.92"/>`
+    : '';
+
+  const sigh = state === 'ruffled'
+    ? `<g class="raven-sigh" stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8">
+         <path d="M77 22 Q82 18 80 12"/>
+         <path d="M84 26 Q89 22 87 16"/>
+         <path d="M18 16 L18 22 M24 12 L24 18" stroke="#60a5fa" opacity="0.7"/>
+       </g>`
+    : '';
+
   const eyes = state === 'ruffled'
-    ? `<line x1="36" y1="39" x2="45" y2="41" stroke="#eef2ff" stroke-width="2.5" stroke-linecap="round"/>
-       <line x1="64" y1="39" x2="55" y2="41" stroke="#eef2ff" stroke-width="2.5" stroke-linecap="round"/>`
+    ? `<line x1="36" y1="40.5" x2="45" y2="37.5" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+       <line x1="64" y1="40.5" x2="55" y2="37.5" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M37 43 Q41 45 45 43" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+       <path d="M55 43 Q59 45 63 43" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>`
     : state === 'urgent'
     ? `<circle cx="41" cy="40" r="4.5" fill="#ffffff"/><circle cx="41" cy="40" r="2" fill="#0b0e1a"/>
        <circle cx="59" cy="40" r="4.5" fill="#ffffff"/><circle cx="59" cy="40" r="2" fill="#0b0e1a"/>`
-    : isCelebration
+    : isHappy
     ? `<path d="M36 42 Q41 35 46 42" fill="none" stroke="#eef2ff" stroke-width="2.4" stroke-linecap="round"/>
        <path d="M54 42 Q59 35 64 42" fill="none" stroke="#eef2ff" stroke-width="2.4" stroke-linecap="round"/>`
     : `<circle cx="41" cy="40" r="3.2" fill="#eef2ff"/><circle cx="42" cy="39" r="1.2" fill="#0b0e1a"/>
@@ -71,12 +88,17 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
     ? '#a78bfa'
     : state === 'champion'
     ? '#fde68a'
+    : state === 'soaring'
+    ? '#34d399'
+    : state === 'ruffled'
+    ? '#64748b'
     : '#38bdf8';
 
   return `
     <svg class="raven-svg raven-state-${state}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="Professor Corvus">
       ${aura}
       ${sparkles}
+      ${sigh}
       <g class="raven-body-group">
         <!-- Wings -->
         <path class="raven-wing-left" d="M35 54 C18 52 12 66 20 76 C26 72 32 68 37 64 Z" fill="#1e243d" stroke="${wingStroke}" stroke-width="1.6"/>
@@ -106,6 +128,7 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
             <path d="M36 37 L39 35" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
             <path d="M54 37 L57 35" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
           </g>
+          ${tear}
           <!-- Beak -->
           <polygon points="46,46 54,46 50,55" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
           ${sweat}

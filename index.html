@@ -216,6 +216,8 @@
           <div class="log-list hidden" id="summary-log" style="margin-top:12px;"></div>
         </div>
       </div>
+
+      <div id="summary-stats-slot" class="summary-stats-slot"></div>
     </section>
 
     <!-- VIEW: CLOUD STATISTICS -->
@@ -236,7 +238,9 @@
           </div>
         </div>
 
-        <div class="stats-section-card" id="stats-personal-section">
+        <div id="stats-panels-slot">
+          <div class="stats-shell" id="shared-stats-panels">
+            <div class="stats-section-card" id="stats-personal-section">
           <div class="stats-section-head">
             <h2 class="stats-section-title">PERSONAL STATISTICS</h2>
             <span class="stats-section-sub" id="stats-personal-sub">YOUR CLOUD RECORD</span>
@@ -346,6 +350,8 @@
                 <tbody id="stats-global-daily-sets-body"></tbody>
               </table>
             </div>
+          </div>
+        </div>
           </div>
         </div>
       </div>
@@ -467,6 +473,7 @@
       <button class="btn btn-violet" data-test-event="hard">💎 Hard Question</button>
       <button class="btn btn-secondary" data-test-event="combo">⚡ Combo (Both)</button>
       <button class="btn btn-gold" data-test-event="perfect">🏆 7/7 Perfect Splash</button>
+      <button class="btn btn-secondary" data-test-event="summary">📊 Flight Summary</button>
     </div>
     <div class="test-panel-hint">Click a button to play animation + jingle. Also available via <code>corvusTest.*</code></div>
   </aside>

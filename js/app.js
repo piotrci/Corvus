@@ -1286,8 +1286,11 @@ function renderStatsView(statsData, identity) {
     } else {
       userCategories.forEach(row => {
         const tr = document.createElement('tr');
+        const totalF = Number(row.flightsCount) || 0;
+        const dailyF = Number(row.dailyFlights) || 0;
+        const endlessF = Number(row.endlessFlights) || 0;
         tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
-        tr.appendChild(createTableCell((Number(row.flightsCount) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(`${totalF.toLocaleString()} (${dailyF}/${endlessF})`, 'num'));
         tr.appendChild(createTableCell((Number(row.totalScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
@@ -1320,9 +1323,12 @@ function renderStatsView(statsData, identity) {
         const metaLine = document.createElement('div');
         metaLine.className = 'stats-activity-meta';
         const flights = Number(entry.flightsCount) || 0;
+        const dailyF = Number(entry.dailyFlights) || 0;
+        const endlessF = Number(entry.endlessFlights) || 0;
+        const splitTag = (dailyF || endlessF) ? ` (${dailyF}D/${endlessF}E)` : '';
         const best = Number(entry.bestScore) || 0;
         const acc = (Number(entry.accuracyPct) || 0).toFixed(1);
-        metaLine.textContent = `${flights} flight${flights === 1 ? '' : 's'} • Best ${best} • ${acc}%`;
+        metaLine.textContent = `${flights} flight${flights === 1 ? '' : 's'}${splitTag} • Best ${best} • ${acc}%`;
 
         card.appendChild(dateLine);
         card.appendChild(metaLine);
@@ -1354,12 +1360,41 @@ function renderStatsView(statsData, identity) {
     } else {
       globalCats.forEach(row => {
         const tr = document.createElement('tr');
+        const totalF = Number(row.flightsCount) || 0;
+        const dailyF = Number(row.dailyFlights) || 0;
+        const endlessF = Number(row.endlessFlights) || 0;
+        tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
+        tr.appendChild(createTableCell(`${totalF.toLocaleString()} (${dailyF}/${endlessF})`, 'num'));
+        tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        gBody.appendChild(tr);
+      });
+    }
+  }
+
+  const globalDailySets = Array.isArray(global.dailySets) ? global.dailySets : [];
+  const dsBody = document.getElementById('stats-global-daily-sets-body');
+  if (dsBody) {
+    dsBody.replaceChildren();
+    if (!globalDailySets.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.className = 'stats-empty-cell';
+      td.textContent = 'No fixed daily question sets recorded yet.';
+      tr.appendChild(td);
+      dsBody.appendChild(tr);
+    } else {
+      globalDailySets.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.appendChild(createTableCell(row.challengeId || `${row.playedDateUtc || ''}-${row.categoryId || ''}`));
         tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
         tr.appendChild(createTableCell((Number(row.flightsCount) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
-        gBody.appendChild(tr);
+        dsBody.appendChild(tr);
       });
     }
   }
@@ -2083,7 +2118,8 @@ function finishFlight() {
     sessionId: game.sessionId,
     categoryId: game.catId,
     mode: cloudMode,
-    challengeId: game.challengeId || null,
+    challengeId: cloudMode === 'endless' ? null : (game.challengeId || null),
+    puzzleIds: record.puzzleIds,
     score: game.score,
     maxScore: game.questions.length * 100,
     correctCount,

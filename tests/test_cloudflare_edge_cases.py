@@ -483,6 +483,115 @@ export default async function(h) {{
         self.assertEqual(res["globalRow"], {"total_flights": 2, "unique_users": 1})
         self.assertEqual(res["countryRow"], {"flights_count": 2, "unique_users": 1})
 
+    def test_daily_set_correlation_and_endless_separation(self):
+        """Daily flights correlate to shared daily set IDs & puzzleIds; endless mode stays excluded."""
+        res = run_gjs_script(
+            f"""
+{WORKER_HELPERS}
+export default async function(h) {{
+  const db = h.createD1Database(":memory:", {json.dumps(str(SCHEMA_PATH))});
+  const env = {{ DB: db, ALLOWED_ORIGINS: "https://corvus.expert" }};
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const expectedSetId = `utc-${{todayUtc}}-physics`;
+  const pids = ["phy-0001", "phy-0002", "phy-0003", "phy-0004", "phy-0005", "phy-0006", "phy-0007"];
+
+  const u1 = crypto.randomUUID();
+  const u2 = crypto.randomUUID();
+
+  // 1. User 1 plays default daily with challengeId omitted -> server derives utc-YYYY-MM-DD-physics
+  const d1 = await postSession(env, await buildSignedPayload({{
+    userId: u1,
+    mode: "daily",
+    categoryId: "physics",
+    challengeId: null,
+    puzzleIds: pids,
+    score: 600,
+    correctCount: 7,
+    maxStreak: 7
+  }}));
+  h.assertEqual(d1.status, 201);
+  h.assertEqual(d1.json.challengeId, expectedSetId);
+
+  // 2. User 2 plays the exact same daily set
+  const d2 = await postSession(env, await buildSignedPayload({{
+    userId: u2,
+    mode: "daily",
+    categoryId: "physics",
+    challengeId: expectedSetId,
+    puzzleIds: pids,
+    score: 400,
+    correctCount: 5,
+    maxStreak: 3
+  }}));
+  h.assertEqual(d2.status, 201);
+
+  // 3. User 1 plays endless (even passing a bogus challengeId -> forced to null & excluded from daily sets)
+  await db.prepare("UPDATE users SET last_flight_at = last_flight_at - 30000 WHERE user_id = ?").bind(u1).run();
+  const e1 = await postSession(env, await buildSignedPayload({{
+    userId: u1,
+    mode: "endless",
+    categoryId: "physics",
+    challengeId: expectedSetId,
+    puzzleIds: ["phy-0010", "phy-0011", "phy-0012", "phy-0013", "phy-0014", "phy-0015", "phy-0016"],
+    score: 300,
+    correctCount: 4,
+    maxStreak: 2
+  }}));
+  h.assertEqual(e1.status, 201);
+  h.assertEqual(e1.json.challengeId, null);
+
+  // 4. Invalid puzzleIds rejected with 400
+  const bad = await postSession(env, await buildSignedPayload({{
+    userId: u2,
+    mode: "endless",
+    categoryId: "physics",
+    puzzleIds: ["BAD ID!"]
+  }}));
+  h.assertEqual(bad.status, 400);
+
+  const statsRes = await worker.fetch(
+    new Request(`https://corvus-stats.corvus-expert.workers.dev/api/stats?userId=${{u1}}`, {{ headers: {{ Origin: "https://corvus.expert" }} }}),
+    env,
+    {{}}
+  );
+  const stats = await statsRes.json();
+
+  print(JSON.stringify({{
+    expectedSetId,
+    userCat: stats.userCategories[0],
+    globalCat: stats.global.categories[0],
+    dailySets: stats.global.dailySets,
+    userDailySets: stats.userDailySets,
+    heatmap: stats.userHeatmap[0],
+    badStatus: bad.status
+  }}));
+}}
+"""
+        )
+        self.assertEqual(res["badStatus"], 400)
+        self.assertEqual(res["userCat"]["flightsCount"], 2)
+        self.assertEqual(res["userCat"]["dailyFlights"], 1)
+        self.assertEqual(res["userCat"]["endlessFlights"], 1)
+        self.assertEqual(res["userCat"]["dailyTotalScore"], 600)
+        self.assertEqual(res["userCat"]["endlessTotalScore"], 300)
+        self.assertEqual(res["globalCat"]["flightsCount"], 3)
+        self.assertEqual(res["globalCat"]["dailyFlights"], 2)
+        self.assertEqual(res["globalCat"]["endlessFlights"], 1)
+        self.assertEqual(res["globalCat"]["dailyTotalScore"], 1000)
+        self.assertEqual(res["globalCat"]["endlessTotalScore"], 300)
+        self.assertEqual(len(res["dailySets"]), 1)
+        ds = res["dailySets"][0]
+        self.assertEqual(ds["challengeId"], res["expectedSetId"])
+        self.assertEqual(ds["flightsCount"], 2)
+        self.assertEqual(ds["avgScore"], 500)
+        self.assertEqual(ds["bestScore"], 600)
+        self.assertEqual(ds["perfectFlights"], 1)
+        self.assertEqual(len(ds["puzzleIds"]), 7)
+        self.assertEqual(len(res["userDailySets"]), 1)
+        self.assertEqual(res["userDailySets"][0]["score"], 600)
+        self.assertEqual(res["heatmap"]["dailyFlights"], 1)
+        self.assertEqual(res["heatmap"]["endlessFlights"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,6 +12,7 @@ const STATS_CACHE_KEY = "corvus_cloud_stats_cache_v1";
 const UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const USERNAME_RE = /^[A-Za-z0-9 #-]{3,40}$/;
 const CHALLENGE_ID_RE = /^[a-zA-Z0-9_-]{1,80}$/;
+const PUZZLE_ID_RE = /^[a-z]{2,5}-[0-9]{4,}$/;
 
 const KNOWN_CLOUD_CATEGORIES = new Set([
   "physics",
@@ -349,7 +350,17 @@ export async function buildSessionPayload(flightSummary = {}, identity = null) {
   const mode = VALID_MODES.has(rawMode) ? rawMode : "daily";
 
   const rawChallengeId = typeof flightSummary.challengeId === "string" ? flightSummary.challengeId.trim() : "";
-  const challengeId = rawChallengeId && CHALLENGE_ID_RE.test(rawChallengeId) ? rawChallengeId : null;
+  const challengeId = mode === "endless"
+    ? null
+    : (rawChallengeId && CHALLENGE_ID_RE.test(rawChallengeId) ? rawChallengeId : null);
+
+  let puzzleIds = null;
+  if (Array.isArray(flightSummary.puzzleIds) && flightSummary.puzzleIds.length > 0 && flightSummary.puzzleIds.length <= 20) {
+    const cleaned = flightSummary.puzzleIds
+      .map(id => (typeof id === "string" ? id.trim() : ""))
+      .filter(id => PUZZLE_ID_RE.test(id));
+    if (cleaned.length > 0) puzzleIds = cleaned;
+  }
 
   const totalQuestions = Math.min(20, Math.max(1, Math.round(Number(flightSummary.totalQuestions) || 7)));
   const maxScore = totalQuestions * 100;
@@ -396,6 +407,7 @@ export async function buildSessionPayload(flightSummary = {}, identity = null) {
     categoryId,
     mode,
     challengeId,
+    puzzleIds,
     score,
     maxScore,
     correctCount,

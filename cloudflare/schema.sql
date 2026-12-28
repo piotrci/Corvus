@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS flight_sessions (
   mode TEXT NOT NULL,
   category_id TEXT NOT NULL,
   challenge_id TEXT,
+  puzzle_ids TEXT,
   score INTEGER NOT NULL,
   max_score INTEGER NOT NULL,
   correct_count INTEGER NOT NULL,
@@ -65,6 +66,8 @@ CREATE TABLE IF NOT EXISTS user_category_stats (
   daily_flights INTEGER NOT NULL DEFAULT 0,
   endless_flights INTEGER NOT NULL DEFAULT 0,
   total_score INTEGER NOT NULL DEFAULT 0,
+  daily_total_score INTEGER NOT NULL DEFAULT 0,
+  endless_total_score INTEGER NOT NULL DEFAULT 0,
   total_possible_score INTEGER NOT NULL DEFAULT 0,
   best_score INTEGER NOT NULL DEFAULT 0,
   total_correct INTEGER NOT NULL DEFAULT 0,
@@ -81,7 +84,11 @@ CREATE TABLE IF NOT EXISTS user_daily_category_activity (
   played_date_utc TEXT NOT NULL,
   category_id TEXT NOT NULL,
   flights_count INTEGER NOT NULL DEFAULT 0,
+  daily_flights INTEGER NOT NULL DEFAULT 0,
+  endless_flights INTEGER NOT NULL DEFAULT 0,
   total_score INTEGER NOT NULL DEFAULT 0,
+  daily_total_score INTEGER NOT NULL DEFAULT 0,
+  endless_total_score INTEGER NOT NULL DEFAULT 0,
   best_score INTEGER NOT NULL DEFAULT 0,
   total_correct INTEGER NOT NULL DEFAULT 0,
   total_questions INTEGER NOT NULL DEFAULT 0,
@@ -108,6 +115,26 @@ VALUES (1, datetime('now'));
 CREATE TABLE IF NOT EXISTS global_category_stats (
   category_id TEXT PRIMARY KEY NOT NULL,
   flights_count INTEGER NOT NULL DEFAULT 0,
+  daily_flights INTEGER NOT NULL DEFAULT 0,
+  endless_flights INTEGER NOT NULL DEFAULT 0,
+  total_score INTEGER NOT NULL DEFAULT 0,
+  daily_total_score INTEGER NOT NULL DEFAULT 0,
+  endless_total_score INTEGER NOT NULL DEFAULT 0,
+  total_possible_score INTEGER NOT NULL DEFAULT 0,
+  total_correct INTEGER NOT NULL DEFAULT 0,
+  total_questions INTEGER NOT NULL DEFAULT 0,
+  best_score INTEGER NOT NULL DEFAULT 0,
+  perfect_flights INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS global_daily_set_stats (
+  challenge_id TEXT PRIMARY KEY NOT NULL,
+  set_type TEXT NOT NULL DEFAULT 'daily',
+  played_date_utc TEXT NOT NULL,
+  category_id TEXT NOT NULL,
+  puzzle_ids TEXT,
+  flights_count INTEGER NOT NULL DEFAULT 0,
   total_score INTEGER NOT NULL DEFAULT 0,
   total_possible_score INTEGER NOT NULL DEFAULT 0,
   total_correct INTEGER NOT NULL DEFAULT 0,
@@ -116,6 +143,9 @@ CREATE TABLE IF NOT EXISTS global_category_stats (
   perfect_flights INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS idx_global_daily_sets_date
+  ON global_daily_set_stats(played_date_utc DESC, category_id ASC);
 
 CREATE TABLE IF NOT EXISTS global_country_stats (
   country TEXT PRIMARY KEY NOT NULL,

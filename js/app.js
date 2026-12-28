@@ -2202,6 +2202,13 @@ function renderQuestion() {
   }
   const srcEl = document.getElementById('play-source-pill');
   if (srcEl) srcEl.textContent = (q.source || 'Starter').toUpperCase();
+  const idRowEl = document.getElementById('play-puzzle-id-row');
+  const idValEl = document.getElementById('play-puzzle-id');
+  if (idRowEl && idValEl) {
+    const puzzleId = typeof q?.id === 'string' ? q.id.trim() : '';
+    idValEl.textContent = puzzleId;
+    idRowEl.classList.toggle('hidden', !puzzleId);
+  }
   renderRoundDots();
 
   clearCorvusAnimState();

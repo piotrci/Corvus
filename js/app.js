@@ -2507,18 +2507,11 @@ async function loadBuildVersion() {
       ? data.shortSha.trim()
       : (rawSha ? rawSha.slice(0, 7) : 'local');
 
-    shaEl.textContent = '';
+    shaEl.textContent = shortSha;
     if (/^[0-9a-f]{7,40}$/i.test(rawSha)) {
-      const link = document.createElement('a');
-      link.className = 'site-footer-link';
-      link.href = `https://github.com/piotrci/Corvus/commit/${rawSha}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.title = `Commit ${rawSha}`;
-      link.textContent = shortSha;
-      shaEl.appendChild(link);
+      shaEl.title = `Commit ${rawSha}`;
     } else {
-      shaEl.textContent = shortSha;
+      shaEl.removeAttribute('title');
     }
 
     const rawBuiltAt = typeof data.builtAt === 'string' ? data.builtAt.trim() : '';

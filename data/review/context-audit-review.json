@@ -349,7 +349,7 @@
         "createdAt": "2026-12-28",
         "truths": [
           "Catalytic carbon-nitrogen-oxygen loops dominate energy generation inside luminous suns exceeding 1.3 solar masses.",
-          "Steep sixteenth-power temperature sensitivity drives convective central mixing inside heavy blue dwarfs."
+          "The CNO cycle's steep sixteenth-power temperature scaling drives convective mixing in massive O- and B-type central zones."
         ],
         "lie": "Every main-sequence star burns hydrogen exclusively via direct proton-proton chains regardless of core weight.",
         "explanation": "While low-mass stars like the Sun rely mostly on the proton-proton chain, stars above ~1.3 solar masses burn hydrogen primarily through the temperature-sensitive CNO cycle.",
@@ -365,9 +365,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:37:01Z",
-          "notes": ""
+          "notes": "Named the CNO cycle explicitly, replaced misleading \"heavy blue dwarfs\" with accurate \"massive O- and B-type central zones\" (avoiding stem overlap with lie), verified against cited CNO_cycle and Nobel Prize Bethe sources."
         }
       }
     ]

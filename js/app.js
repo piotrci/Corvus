@@ -1519,7 +1519,15 @@ function formatSyncTimestamp(isoStr) {
   try {
     const d = new Date(isoStr);
     if (Number.isNaN(d.getTime())) return '';
-    return `${d.toISOString().replace('T', ' ').slice(0, 19)} UTC`;
+    return d.toLocaleString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZoneName: 'short'
+    });
   } catch {
     return '';
   }

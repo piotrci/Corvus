@@ -1,6 +1,6 @@
 # Corvus Cloud Statistics — Cloudflare Worker & D1
 
-Zero-secret, free-tier cloud telemetry and statistics backend for **Corvus** (`https://corvus.expert`), deployed to Cloudflare Workers (`https://corvus-expert.workers.dev`) with Cloudflare D1 (`corvus-stats`, ID `4c596860-9b84-421d-8085-d46db16689b4`).
+Zero-secret, free-tier cloud telemetry and statistics backend for **Corvus** (`https://corvus.expert`), deployed to Cloudflare Workers (`https://corvus-stats.corvus-expert.workers.dev`) with Cloudflare D1 (`corvus-stats`, ID `4c596860-9b84-421d-8085-d46db16689b4`).
 
 ## Files
 
@@ -43,13 +43,13 @@ Prerequisites: Node.js + Wrangler (`npm install -g wrangler` or `npx wrangler`).
    wrangler d1 execute corvus-stats --remote --command="SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
    wrangler d1 execute corvus-stats --remote --command="SELECT * FROM global_stats;"
    ```
-5. Deploy the Worker (`corvus-expert.workers.dev`):
+5. Deploy the Worker (`corvus-stats.corvus-expert.workers.dev`):
    ```bash
    wrangler deploy --config cloudflare/wrangler.toml
    ```
 6. Smoke-test the live endpoints:
    ```bash
-   curl -sS https://corvus-expert.workers.dev/api/health
+   curl -sS https://corvus-stats.corvus-expert.workers.dev/api/health
    # Expected: {"ok":true,"service":"corvus-stats"}
    ```
 

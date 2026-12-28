@@ -1,6 +1,12 @@
-name = "corvus-expert"
+name = "corvus-stats"
 main = "worker.js"
-compatibility_date = "2025-12-01"
+compatibility_date = "2026-12-27"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
 
 [[d1_databases]]
 binding = "DB"

@@ -3,7 +3,7 @@
    Zero-build ES module compatible with GitHub Pages and scripts/bank_tool.py.
    ========================================================================= */
 
-export const CLOUD_STATS_ENDPOINT = "https://corvus-expert.workers.dev";
+export const CLOUD_STATS_ENDPOINT = "https://corvus-stats.corvus-expert.workers.dev";
 
 const UID_STORAGE_KEY = "corvus_cloud_uid_v1";
 const USERNAME_STORAGE_KEY = "corvus_cloud_username_v1";

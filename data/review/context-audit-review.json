@@ -42,9 +42,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:30:02Z",
-          "notes": ""
+          "notes": "Researched against Wikipedia Bombardier_beetle; named species, reactants, and catalytic enzymes (distinct from ani-0046 T2 abdomen glands)."
         }
       }
     ],
@@ -80,9 +80,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:30:18Z",
-          "notes": ""
+          "notes": "Researched against Wikipedia The_Empire_Strikes_Back; named film title, year, Yoda, and Dagobah."
         }
       }
     ],
@@ -122,9 +122,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:30:36Z",
-          "notes": ""
+          "notes": "Researched against Wikipedia Stonehenge and Viking_Age; resolved both dangling \"these\" references with named subjects."
         }
       },
       {
@@ -192,9 +192,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:31:05Z",
-          "notes": ""
+          "notes": "Researched against Wikipedia Magna_Carta; replaced duplicate Pope Innocent III annulment (already in his-0019) with Langton drafting context."
         }
       }
     ],
@@ -228,9 +228,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:31:12Z",
-          "notes": ""
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #22 and Wikipedia Red Bull Stratos; added full name, year, and jump context."
         }
       },
       {
@@ -262,9 +262,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:31:18Z",
-          "notes": ""
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #123; specified Earth-Sun distance estimates with Copernicus and Mayer figures."
         }
       },
       {
@@ -295,9 +295,9 @@
           }
         ],
         "review": {
-          "status": "research",
+          "status": "approved",
           "reviewedAt": "2026-12-28T09:31:37Z",
-          "notes": ""
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #87 and Wikipedia St Botolph's Church, Boston; disambiguated Lincolnshire, England and fixed \"inland\" to \"away\"."
         }
       },
       {
@@ -365,8 +365,8 @@
           }
         ],
         "review": {
-          "status": "pending",
-          "reviewedAt": null,
+          "status": "research",
+          "reviewedAt": "2026-12-28T09:37:01Z",
           "notes": ""
         }
       }

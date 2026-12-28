@@ -26,6 +26,7 @@ const ALLOWED_CATEGORIES = new Set([
   'history',
   'space',
   'flat-earth-science',
+  'globe-model-challenge',
   'mixed',
   'custom'
 ]);

@@ -22,6 +22,7 @@ const KNOWN_CLOUD_CATEGORIES = new Set([
   "history",
   "space",
   "flat-earth-science",
+  "globe-model-challenge",
   "mixed",
   "custom"
 ]);

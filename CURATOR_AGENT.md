@@ -59,17 +59,30 @@ The compiler **rejects** any `(truth1, truth2, lie)` triple if:
 
 Pairs passing hard checks are ranked by `pairingScore` (0–100) using **deductions only** — bonuses never mask penalties (e.g., a large length gap, missing citation, missing category cue, or content warning permanently lowers the score).
 
-### Content & Junk-Text Guardrails (`scripts/quality_guards.py`)
+### Content & Junk-Text Guardrails (`scripts/quality_guards.py` & `scripts/fetch_sources.py`)
 
 Shared across `fetch_sources.py`, `curate_sets.py`, and `validate_bank.py` to stop junk from any source:
 1. **Wiki/editorial navigation & markup (`wiki_nav`, `formatting` — hard error):** rejects inline cross-references (`"For ..., see ..."`, `"see the infobox"`), `"main article"`, `"this article/section"`, `"citation needed"`, stray markup (`{{`, `[[`, HTML tags/entities), and unbalanced parens/brackets.
-2. **Dangling / contextless fragments (`dangling_context` — blocked at fetch, flagged for review):** rejects sentences opening with unresolved pronouns/connectors (`"It ..."`, `"Additionally, ..."`, `"In astronomy, this characteristic..."`) or unresolved NPs (`"this era"`, `"this period"`, `"the former"`).
-3. **Tautological definitions (`tautology` — blocked at fetch, flagged for review):** catches circular copula openings (`"X relations were the relations..."`, `"A Mars landing is a landing..."`, `"Medieval technology is the technology..."`).
-4. **Low-info / boilerplate prose (`low_info`) & meta-language (`meta_language`):** catches stub/promotional wiki filler and trivia-framing leaks (`"misconception"`, `"according to"`, `"actually"`).
-5. **Meaningfulness & category reflection (`contentReflection`):** every compiled/checked review entry asks explicitly:
+2. **Dangling / contextless fragments (`dangling_context` — blocked at fetch, flagged for review):** rejects sentences opening with unresolved pronouns/connectors (`"It ..."`, `"Additionally, ..."`, `"In astronomy, this characteristic..."`), multi-clause trailing pronouns (`"In November 2006, after six months of aerobraking, it ..."`), or unresolved NPs (`"this era"`, `"this period"`, `"the former"`).
+3. **Truncated abbreviations & incomplete punctuation (`formatting` — blocked at fetch, flagged for review):** catches sentences cut off mid-phrase (e.g., ending with `B. m.`, `c.`, `ca.`, `e.g.`, `,`, `;`, or `:`). Case-sensitive so units like `°C.` are not falsely flagged.
+4. **Tautological definitions (`tautology` — blocked at fetch, flagged for review):** catches circular copula openings (`"X relations were the relations..."`, `"A Mars landing is a landing..."`, `"Medieval technology is the technology..."`).
+5. **Low-info / boilerplate prose (`low_info`) & meta-language (`meta_language`):** catches stub/promotional wiki filler and trivia-framing leaks (`"misconception"`, `"according to"`, `"actually"`).
+6. **Topic-mention requirement (`mentions_topic()` in `scripts/fetch_sources.py`):** every scraped Wikipedia intro sentence must explicitly name a distinctive token from its article title (ignoring trailing disambiguation parentheticals like `(planet)` or `(1960 film)` and generic words like `law`/`canal`/`empire`). This prevents mid-paragraph fragments like `"A third, wider lane of locks was constructed between September 2007 and May 2016."` (missing `"Panama Canal"`).
+7. **Meaningfulness & category reflection (`contentReflection`):** every compiled/checked review entry asks explicitly:
    - Are all 3 statements substantive, standalone facts/claims?
    - Does every statement represent meaningful content about the target category (not just lacking a foreign leak, but carrying real category signal)?
    - Does the lie sound like a plausible misconception rather than an obviously absurd swap?
+
+### Lessons Learned from Prior Bank Audits (Apply Manually Every Time!)
+
+Automated regexes cannot catch every defect. During Stage 3 polish and review, explicitly check every puzzle for:
+- **Unresolved definite/indefinite subjects:** Wikipedia sentence-2 scrapes like `"The film..."`, `"The empire..."`, `"The spacecraft..."`, `"The stone..."`, or `"A third, wider lane of locks..."` pass pronoun checks but make no sense alone. Always name the subject (e.g., `his-0027`, `his-0034`, `pop-0040`).
+- **Undefined acronyms & corrupted formulas:** Expand obscure acronyms (`ED city-states`, `VIV`) and watch for stripped math slashes or symbols from HTML scraping (e.g., Ohm's law `I=VR` instead of `I = V/R` caught in `phy-0053`).
+- **Wrong-category & promotional facts:** Reject off-topic search hits (e.g., video games in `history`, TV cartoons or aquarium promos in `animals`, book-edition blurbs in `physics`, modern geography in `history`).
+- **Paraphrased cross-bank duplicates:** `validate_bank.py` catches exact duplicate truths and near-duplicate lies (`Jaccard >= 0.72`), so run `bank_tool.py search "<topic>"` to catch paraphrased duplicates across the whole bank (e.g., `his-0040` duplicating `his-0019` on Magna Carta).
+- **No absurd/cartoonish lies to hit a quota:** When misconception lists run thin, **never** pad with preposterous swaps (*"Angkor Wat was an iron railway depot in China"*, *"Tchaikovsky wrote The Nutcracker as a silent trombone solo"*). Every lie must be a believable misconception a knowledgeable player might pick under a 45-second timer—with zero caveats that make it "technically true".
+- **Verify every claim and URL:** Never guess or fabricate source URLs or missing context. Check dates, numbers, and scientific terminology directly against the cited source (e.g., catching `"heavy blue dwarfs"` vs. massive O-/B-type central zones in `gmc-0076`).
+- **No auto-approving on raw score alone:** Even with deductions-only scoring, `pairingScore >= 95` does **not** guarantee semantic quality or plausibility—human review or explicit source-grounded inspection is always required.
 
 ---
 
@@ -140,17 +153,70 @@ python3 scripts/curate_sets.py merge data/review/physics/physics-YYYY-MM-DD.json
 Finish by running full validation:
 ```bash
 python3 scripts/validate_bank.py --strict
+python3 scripts/validate_bank.py --strict --require-sources   # verify 0 citation errors in new/edited sets
 python3 scripts/bank_tool.py check-links --timeout 8
 ```
 
 ---
 
+## Stage 5 — Post-Publication Context Audit & Interactive Review (`--audit`)
+
+When auditing already-published puzzles for missing standalone context, incomplete fragments, or ambiguous statements:
+
+1. Store uncertain/ambiguous findings grouped by category in `data/review/context-audit-review.json` (`reviewType: "context-audit"`), marking each flagged statement (`truths[0]`, `truths[1]`, `lie`), `issueType`, and `reason`.
+2. Auto-fix **only** unambiguous cases verified directly against cited `sources` or authoritative references (preserving immutable IDs). Never guess.
+3. Let the human review flagged items interactively:
+   ```bash
+   python3 scripts/review_batch.py --audit
+   python3 scripts/review_batch.py --audit --category <id>
+   python3 scripts/review_batch.py --audit --include-reviewed
+   ```
+   Controls in `--audit` mode (flagged statements highlighted with `>> [FLAGGED]`):
+   - `[a]` Approve as is (keeps puzzle active)
+   - `[r]` Retire immediately (sets `status: "retired"` in category JSON, preserves ID, syncs `data/categories.json`, warns if referenced by active challenges)
+   - `[f]` Mark for future research (persists `status: "research"` in `context-audit-review.json`)
+   - `[n]` Note / `[s]` Skip / `[q]` Quit & save
+4. When resolving `[f]` (`research`) items in a later session:
+   - Read the actual cited/primary source (local corpus or authoritative reference) before rewriting.
+   - Confirm zero stem/number/Jaccard overlap with the other two statements via `curate_sets.check_triple()` and zero paraphrased duplicates across the bank.
+   - Update `review.status` to `"approved"` with a concise source-grounded note only when fully confident; otherwise leave `"pending"` for human review.
+   - Run `python3 scripts/validate_bank.py --strict`, `python3 scripts/bank_tool.py check-app`, and `python3 -m unittest tests/test_review_batch.py -v`.
+
+---
+
+## Creating a Brand-New Category (End-to-End Checklist)
+
+Use this checklist when starting a fresh session with any model to build a new category:
+
+1. **Branch & hygiene:** Work on a dedicated local branch when requested. Keep all raw source packs, OCR outputs, and one-off scraping/generation scripts **outside** the git repo (never commit intermediate artifacts).
+2. **Manifest registration:** Add `<id>` (slug, unique 2–5 letter `prefix`, `name`, `icon`, `description`, `file`, `counts` all `0`, **`"enabled": false`**) to `data/categories.json` and create an empty `data/categories/<id>.json`. Do not add extra keys outside `data/schema/categories.schema.json`.
+3. **Define the premise & difficulty:** State clearly whether the category uses standard mainstream facts or a deliberate inverted/special-challenge premise, and whether all items share a difficulty (e.g., `"hard"`). Ensure `0` theme bleed or duplicate/near-duplicate overlap with existing categories.
+4. **Build the review batch (`data/review/<id>/<batch-id>.json` + `.md`):**
+   - Author or curate original, standalone, <= 220-char statements with balanced lengths (`lengthGap <= 30` chars ideally), crisp 1–2 sentence `explanation`s debunking the lie, specific lowercase hyphenated `tags`, and verbatim authoritative `https://` `sources` (never copy from `CC BY-NC 4.0` sources like The Trivia API).
+   - Run `python3 scripts/curate_sets.py check-batch data/review/<id>/<batch-id>.json` until `0` hard issues and `0` warnings remain.
+   - Run manual inspection for standalone context, scientific/factual accuracy, acronyms/equations, paraphrased cross-bank dupes, and lie plausibility.
+   - Hold any uncertain or lower-scoring items as `pending` for human review.
+5. **Human review & merge:** Only after explicit user approval, run `curate_sets.py decide` (if needed) and `curate_sets.py merge <batch.json>` (add `--mark-verified` only when explicitly approved). Flip `"enabled": true` in `data/categories.json` once `>= 7` verified puzzles exist.
+6. **App & cloud stats integration (ask or check scope):**
+   - Add `<id>` to `ALLOWED_CATEGORIES` in `cloudflare/worker.js` and `KNOWN_CLOUD_CATEGORIES` in `js/cloud-stats.js` if it should track separately instead of `"custom"`. **Deploy the Worker before or with the frontend change** (preserving live Worker variables).
+   - Add `<id>` to `SPECIAL_CHALLENGE_ORDER` in `js/app.js` only if it should render as a full-width Special Challenge banner (ending description with `"Warning: all questions are hard."`).
+7. **Final verification gate:**
+   - `python3 scripts/validate_bank.py --sync-counts --strict` (`0` errors, `0` warnings)
+   - `python3 scripts/validate_bank.py --strict --require-sources` (`0` errors on the new category)
+   - `python3 scripts/bank_tool.py check-app`
+   - `python3 -m unittest discover -s tests -p "test_*.py" -v`
+   - `python3 scripts/curate_sets.py status`
+
+---
+
 ## Quality Bar Checklist (Per Puzzle)
 
-- [ ] **No spoiler coupling:** None of the 3 statements share subject nouns, numbers, or debunk each other.
-- [ ] **On-category:** Both truths and the lie clearly belong to the target category.
-- [ ] **Plausible lie:** Sounds like a real belief a smart person might pick under a 45-second timer.
-- [ ] **Unambiguous truth values:** Zero caveats that make the lie "technically true" or a truth debatable.
-- [ ] **Balanced lengths:** All 3 statements are roughly similar length so length doesn't give away the lie.
-- [ ] **Proper explanation & citation:** Debunks the lie directly in 1–2 sentences with a real source URL.
-- [ ] **Attribution intact:** `author` credits `wikipedia-misconceptions`, `truthfulqa`, or `bigbench-misconceptions` (never import from The Trivia API / `CC BY-NC 4.0`).
+- [ ] **No spoiler coupling:** None of the 3 statements share subject nouns, numbers, or debunk each other (`check_triple()` passes with `0` hard issues).
+- [ ] **Standalone context:** Every statement names its subject clearly (zero dangling pronouns, `"this period"`, `"the film"`, or mid-paragraph fragments like `his-0027`).
+- [ ] **On-category:** Both truths and the lie clearly belong to the target category (no promo venues, book blurbs, or wrong-domain search hits).
+- [ ] **Plausible lie:** Sounds like a real belief a smart person might pick under a 45-second timer (never cartoonish/absurd swaps).
+- [ ] **Unambiguous truth values & accurate notation:** Zero caveats making the lie "technically true", no undefined acronyms, and intact formulas/units (e.g., `I = V/R`, not `I=VR`).
+- [ ] **Balanced lengths:** All 3 statements are roughly similar length (`<= 220` chars; `lengthGap` ideally `<= 30` chars) so length doesn't give away the lie.
+- [ ] **Proper explanation & real citation:** Debunks the lie directly in 1–2 sentences with verified, non-fabricated `http(s)` URLs.
+- [ ] **Cross-bank uniqueness:** No exact or paraphrased duplicates against existing categories.
+- [ ] **Attribution intact:** `author` credits the actual dataset/origin (never import from The Trivia API / `CC BY-NC 4.0`).

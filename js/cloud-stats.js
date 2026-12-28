@@ -482,7 +482,20 @@ export function clearCachedCloudStats() {
   removeStorageItem(STATS_CACHE_KEY);
 }
 
-export async function fetchCloudStats({ forceRefresh = false } = {}) {
+export const STATS_REFRESH_COOLDOWN_MS = 30_000;
+
+export function getStatsRefreshCooldownRemainingMs(userId, nowMs = Date.now(), minIntervalMs = STATS_REFRESH_COOLDOWN_MS) {
+  if (!userId || !(minIntervalMs > 0)) return 0;
+  const cached = getCachedCloudStats(userId);
+  if (!cached || typeof cached.fetchedAt !== "string") return 0;
+  const fetchedMs = Date.parse(cached.fetchedAt);
+  if (!Number.isFinite(fetchedMs)) return 0;
+  const elapsedMs = nowMs - fetchedMs;
+  if (elapsedMs < 0 || elapsedMs >= minIntervalMs) return 0;
+  return minIntervalMs - elapsedMs;
+}
+
+export async function fetchCloudStats({ forceRefresh = false, minIntervalMs = 0 } = {}) {
   const { userId } = getOrCreateClientIdentity();
 
   if (!forceRefresh) {
@@ -492,6 +505,19 @@ export async function fetchCloudStats({ forceRefresh = false } = {}) {
         ...cached.data,
         ok: true,
         fromCache: true,
+        fetchedAt: cached.fetchedAt
+      };
+    }
+  } else if (minIntervalMs > 0) {
+    const cached = getCachedCloudStats(userId);
+    const remainingMs = getStatsRefreshCooldownRemainingMs(userId, Date.now(), minIntervalMs);
+    if (cached && remainingMs > 0) {
+      return {
+        ...cached.data,
+        ok: true,
+        fromCache: true,
+        cooldownActive: true,
+        retryAfterMs: remainingMs,
         fetchedAt: cached.fetchedAt
       };
     }

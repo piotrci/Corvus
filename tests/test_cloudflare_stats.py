@@ -834,6 +834,70 @@ export default async function(h) {{
         res = run_gjs_script(script)
         self.assertEqual(res["calls"], 2)
 
+    def test_fetch_cloud_stats_30s_cooldown_and_reload_persistence(self):
+        script = f"""
+import * as cs from {json.dumps(CLOUD_STATS_PATH.resolve().as_uri())};
+
+export default async function(h) {{
+  let serverCalls = 0;
+  h.setFetchHandler(async (url) => {{
+    serverCalls += 1;
+    const u = new URL(url);
+    return Response.json({{
+      ok: true,
+      generatedAt: new Date().toISOString(),
+      user: {{ userId: u.searchParams.get("userId"), username: "Astro Crow #17", totalFlights: serverCalls, location: {{ country: "US", region: "Texas", city: "Austin" }} }},
+      userCategories: [],
+      userHeatmap: [],
+      global: {{ totalFlights: 100 + serverCalls, categories: [] }}
+    }}, {{ status: 200 }});
+  }});
+
+  cs.setCloudStatsEnabled(true);
+  const id = cs.getOrCreateClientIdentity();
+  h.assertEqual(cs.STATS_REFRESH_COOLDOWN_MS, 30000);
+
+  // First read hits the network
+  const r1 = await cs.fetchCloudStats({{ forceRefresh: true, minIntervalMs: cs.STATS_REFRESH_COOLDOWN_MS }});
+  h.assertEqual(h.getFetchCalls().length, 1, "first read must hit network");
+  h.assertEqual(Boolean(r1.cooldownActive), false);
+
+  // Immediate refresh within 30s is blocked and returns cached data
+  const r2 = await cs.fetchCloudStats({{ forceRefresh: true, minIntervalMs: cs.STATS_REFRESH_COOLDOWN_MS }});
+  h.assertEqual(h.getFetchCalls().length, 1, "refresh within 30s must not hit network");
+  h.assertEqual(r2.fromCache, true);
+  h.assertEqual(r2.cooldownActive, true);
+  h.assertEqual(r2.retryAfterMs > 0 && r2.retryAfterMs <= 30000, true);
+  h.assertEqual(r2.user.totalFlights, 1);
+
+  // Simulated reload still honors persisted fetchedAt cooldown
+  const csReloaded = await import({json.dumps(CLOUD_STATS_PATH.resolve().as_uri())} + "?cooldown=1");
+  csReloaded.setCloudStatsEnabled(true);
+  const r3 = await csReloaded.fetchCloudStats({{ forceRefresh: true, minIntervalMs: csReloaded.STATS_REFRESH_COOLDOWN_MS }});
+  h.assertEqual(h.getFetchCalls().length, 1, "reload within 30s must stay blocked");
+  h.assertEqual(r3.cooldownActive, true);
+
+  // Future timestamp (clock skew) does not permanently lock refreshes
+  const futureCache = JSON.parse(globalThis.localStorage.getItem("corvus_cloud_stats_cache_v1"));
+  futureCache.fetchedAt = new Date(Date.now() + 600000).toISOString();
+  globalThis.localStorage.setItem("corvus_cloud_stats_cache_v1", JSON.stringify(futureCache));
+  h.assertEqual(csReloaded.getStatsRefreshCooldownRemainingMs(id.userId), 0, "future timestamp must not lock out");
+
+  // Once 31s have elapsed, refresh hits the network again
+  const staleCache = JSON.parse(globalThis.localStorage.getItem("corvus_cloud_stats_cache_v1"));
+  staleCache.fetchedAt = new Date(Date.now() - 31000).toISOString();
+  globalThis.localStorage.setItem("corvus_cloud_stats_cache_v1", JSON.stringify(staleCache));
+  const r4 = await csReloaded.fetchCloudStats({{ forceRefresh: true, minIntervalMs: csReloaded.STATS_REFRESH_COOLDOWN_MS }});
+  h.assertEqual(h.getFetchCalls().length, 2, "refresh after 30s must hit network");
+  h.assertEqual(Boolean(r4.cooldownActive), false);
+  h.assertEqual(r4.user.totalFlights, 2);
+
+  print(JSON.stringify({{ ok: true, calls: h.getFetchCalls().length }}));
+}}
+"""
+        res = run_gjs_script(script)
+        self.assertEqual(res["calls"], 2)
+
     def test_end_to_end_client_worker_d1_roundtrip(self):
         script = f"""
 import * as cs from {json.dumps(CLOUD_STATS_PATH.resolve().as_uri())};

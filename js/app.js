@@ -18,11 +18,13 @@ import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng
 import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
+  STATS_REFRESH_COOLDOWN_MS,
   setCloudStatsEnabled,
   getOrCreateClientIdentity,
   submitFlightToCloud,
   fetchCloudStats,
-  getCachedCloudStats
+  getCachedCloudStats,
+  getStatsRefreshCooldownRemainingMs
 } from "./cloud-stats.js";
 import {
   resizeCanvases,
@@ -1484,6 +1486,9 @@ function showView(view) {
   if (view === 'summary' || view === 'stats') {
     mountStatsPanels(view);
   }
+  if (view !== 'stats') {
+    stopStatsCooldownTimer();
+  }
   if (view !== 'game' && game.rafId) {
     cancelAnimationFrame(game.rafId);
     game.rafId = null;
@@ -1677,7 +1682,44 @@ function renderStatsView(statsData, identity) {
   }
 }
 
-async function syncCloudStatsPanels({ forceRefresh = true, afterSubmitPromise = null } = {}) {
+let statsCooldownTimer = null;
+
+function stopStatsCooldownTimer() {
+  if (statsCooldownTimer) {
+    clearInterval(statsCooldownTimer);
+    statsCooldownTimer = null;
+  }
+}
+
+function updateStatsRefreshCooldownUI(identity) {
+  stopStatsCooldownTimer();
+  const refreshBtn = document.getElementById('btn-stats-refresh');
+  if (!refreshBtn || !identity || !identity.userId) return;
+
+  const paint = () => {
+    const remMs = getStatsRefreshCooldownRemainingMs(identity.userId, Date.now(), STATS_REFRESH_COOLDOWN_MS);
+    if (remMs > 0) {
+      const secs = Math.ceil(remMs / 1000);
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = `↻ REFRESH (${secs}s)`;
+      return true;
+    }
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = '↻ REFRESH';
+    stopStatsCooldownTimer();
+    return false;
+  };
+
+  if (paint() && elStats && !elStats.classList.contains('hidden')) {
+    statsCooldownTimer = setInterval(paint, 1000);
+  }
+}
+
+async function syncCloudStatsPanels({
+  forceRefresh = true,
+  afterSubmitPromise = null,
+  minIntervalMs = STATS_REFRESH_COOLDOWN_MS
+} = {}) {
   const identity = getOrCreateClientIdentity();
   const syncEl = document.getElementById('stats-sync-status');
   const refreshBtn = document.getElementById('btn-stats-refresh');
@@ -1689,8 +1731,15 @@ async function syncCloudStatsPanels({ forceRefresh = true, afterSubmitPromise = 
     renderStatsView(null, identity);
   }
 
+  const effectiveMinInterval = afterSubmitPromise ? 0 : minIntervalMs;
+  const preRemainingMs = (forceRefresh && effectiveMinInterval > 0)
+    ? getStatsRefreshCooldownRemainingMs(identity.userId, Date.now(), effectiveMinInterval)
+    : 0;
+
   if (syncEl) {
-    syncEl.textContent = forceRefresh ? 'Refreshing from cloud...' : 'Loading statistics...';
+    syncEl.textContent = preRemainingMs > 0
+      ? 'Showing recent cloud stats...'
+      : (forceRefresh ? 'Refreshing from cloud...' : 'Loading statistics...');
   }
   if (refreshBtn) refreshBtn.disabled = true;
 
@@ -1698,14 +1747,19 @@ async function syncCloudStatsPanels({ forceRefresh = true, afterSubmitPromise = 
     if (afterSubmitPromise) {
       await afterSubmitPromise.catch(() => {});
     }
-    const res = await fetchCloudStats({ forceRefresh });
+    const res = await fetchCloudStats({ forceRefresh, minIntervalMs: effectiveMinInterval });
     if (res && res.ok) {
       renderStatsView(res, identity);
       const ts = formatSyncTimestamp(res.fetchedAt);
       if (syncEl) {
-        syncEl.textContent = res.fromCache
-          ? `Cached (${ts || 'local'}) — click Refresh for latest`
-          : `Synced from cloud (${ts || 'just now'})`;
+        if (res.cooldownActive) {
+          const secs = Math.max(1, Math.ceil((res.retryAfterMs || 0) / 1000));
+          syncEl.textContent = `Synced recently (${ts || 'just now'}) — next refresh in ${secs}s`;
+        } else {
+          syncEl.textContent = res.fromCache
+            ? `Cached (${ts || 'local'}) — click Refresh for latest`
+            : `Synced from cloud (${ts || 'just now'})`;
+        }
       }
     } else if (res && res.fallback && res.fallback.data) {
       renderStatsView(res.fallback.data, identity);
@@ -1720,13 +1774,13 @@ async function syncCloudStatsPanels({ forceRefresh = true, afterSubmitPromise = 
       }
     }
   } finally {
-    if (refreshBtn) refreshBtn.disabled = false;
+    updateStatsRefreshCooldownUI(identity);
   }
 }
 
 async function openStatsView({ forceRefresh = true } = {}) {
   showView('stats');
-  return syncCloudStatsPanels({ forceRefresh });
+  return syncCloudStatsPanels({ forceRefresh, minIntervalMs: STATS_REFRESH_COOLDOWN_MS });
 }
 
 function renderHub() {
@@ -2448,7 +2502,11 @@ let currentSummaryRecord = null;
 function renderSummary(rec, { pendingSubmit = null } = {}) {
   currentSummaryRecord = rec;
   showView('summary');
-  syncCloudStatsPanels({ forceRefresh: true, afterSubmitPromise: pendingSubmit });
+  syncCloudStatsPanels({
+    forceRefresh: true,
+    afterSubmitPromise: pendingSubmit,
+    minIntervalMs: pendingSubmit ? 0 : STATS_REFRESH_COOLDOWN_MS
+  });
 
   const cat = CATEGORIES.find(c => c.id === rec.catId) || {
     name: rec.challengeTitle || 'Mixed Challenge',

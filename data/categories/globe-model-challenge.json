@@ -1,0 +1,2206 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "globe-model-challenge",
+  "puzzles": [
+    {
+      "id": "gmc-0001",
+      "truths": [
+        "Reference model WGS84 specifies a polar flattening of approximately 0.00335 driven by equatorial rotational bulging.",
+        "Deep mantle density anomalies south of India pull sea levels nearly 106 meters below standard smooth geometry."
+      ],
+      "lie": "Earth's global geoid forms an exact mathematical spheroid lacking regional equipotential bumps or depressions.",
+      "explanation": "Earth's geoid is an irregular equipotential surface that deviates by roughly plus or minus 100 meters from the idealized WGS84 ellipsoid because mass is distributed unevenly inside the crust and mantle.",
+      "tags": [
+        "geodesy",
+        "geoid",
+        "gravity"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/geoid.html",
+        "https://en.wikipedia.org/wiki/Geoid"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0002",
+      "truths": [
+        "Newton's shell theorem demonstrates that a uniform spherical crust exerts zero net force on any mass enclosed within its cavity.",
+        "Seismic PREM profiles indicate downward attraction peaks near 10.7 meters per second squared atop the outer metallic core."
+      ],
+      "lie": "Gravitational acceleration increases steadily all the way inward to reach its maximum right at Earth's exact geometric center.",
+      "explanation": "Because Earth's core is much denser than the mantle, gravity peaks at the core-mantle boundary (~10.7 m/s²) and then falls toward zero at the exact center where surrounding mass pulls equally in all directions.",
+      "tags": [
+        "gravity",
+        "geophysics",
+        "earths-interior"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Preliminary_reference_Earth_model",
+        "https://en.wikipedia.org/wiki/Shell_theorem"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0003",
+      "truths": [
+        "North-south grid lines converge steadily toward rotational axes, shrinking east-west linear spacing proportionally to cosine latitude.",
+        "Oblate geometry stretches meridian increments slightly longer near Arctic circles than across equatorial oceans."
+      ],
+      "lie": "One degree of longitude spans an identical 111-kilometer surface arc along every parallel from the equator to the poles.",
+      "explanation": "While a degree of latitude stays close to 111 km everywhere, longitude parallels shrink in radius as cos(latitude), dropping from ~111.3 km at the equator to zero at the poles.",
+      "tags": [
+        "geodesy",
+        "coordinates",
+        "oblateness"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.usgs.gov/faqs/how-much-distance-does-a-degree-minute-and-second-cover-your-maps",
+        "https://en.wikipedia.org/wiki/Longitude"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0004",
+      "truths": [
+        "Inertial oscillation planes hold steady orientations in distant starlight while planetary spin turns underlying museum tiles.",
+        "Precession angular velocity scales directly with the trigonometric sine of geographic latitude and vanishes along the equator."
+      ],
+      "lie": "Every Foucault pendulum completes a full 360-degree clockwise rotation in exactly twenty-four hours regardless of hemisphere.",
+      "explanation": "A Foucault pendulum's apparent precession period equals 24 hours divided by sin(latitude), taking over 24 hours at mid-latitudes, stopping completely at the equator, and turning counterclockwise in the Southern Hemisphere.",
+      "tags": [
+        "rotational-mechanics",
+        "foucault-pendulum",
+        "reference-frames"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Foucault_pendulum",
+        "https://www.si.edu/spotlight/foucault-pendulum"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0005",
+      "truths": [
+        "Synoptic cyclones exhibit low Rossby numbers because planetary rotation periods dominate over large-scale storm travel times.",
+        "Geostrophic flow balances horizontal pressure gradients against apparent inertial forces so winds blow parallel to isobars."
+      ],
+      "lie": "Coriolis deflection curves mid-latitude air currents exclusively because air physically drags behind Earth's spinning rocky crust.",
+      "explanation": "The Coriolis effect is a purely kinematic inertial deflection observed in a rotating coordinate frame, acting even on frictionless projectiles or upper-tropospheric flows independent of surface drag.",
+      "tags": [
+        "coriolis",
+        "atmospheric-dynamics",
+        "rotational-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://oceanservice.noaa.gov/education/tutorial_coriolis/",
+        "https://en.wikipedia.org/wiki/Geostrophic_wind"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0006",
+      "truths": [
+        "Oblate mass redistribution accounts for roughly one-third of the pole-to-equator decrease in local terrestrial weight.",
+        "Combined spin and flattening lower effective downward pull by approximately half a percent between Arctic sea level and Quito."
+      ],
+      "lie": "Equatorial surface gravity measures weaker than polar acceleration solely due to outward centrifugal force without any shape effect.",
+      "explanation": "Rotational centrifugal acceleration accounts for about two-thirds of the ~0.53% drop in apparent g from poles to equator, while Earth's oblate equatorial bulge contributes the remaining third via greater radial distance.",
+      "tags": [
+        "gravity",
+        "rotational-mechanics",
+        "geodesy"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gravity_of_Earth",
+        "https://www.nist.gov/pml/weights-and-measures"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0007",
+      "truths": [
+        "Moving eastward adds to planetary surface velocity, slightly raising vertical centrifugal lift via the Eötvös effect.",
+        "Shipboard bathymetry surveys must log heading and trajectory vectors to strip kinematic biases from seafloor gravity maps."
+      ],
+      "lie": "Eastbound and westbound ships cruising at identical ocean speeds register identical apparent weights on precision marine gravimeters.",
+      "explanation": "Under the Eötvös effect, traveling eastward adds to Earth's rotational tangential speed and increases outward centrifugal acceleration, making eastbound vessels weigh measurably less than identical westbound vessels.",
+      "tags": [
+        "eotvos-effect",
+        "gravimetry",
+        "rotational-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/E%C3%B6tv%C3%B6s_effect",
+        "https://en.wikipedia.org/wiki/Gravimetry"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0008",
+      "truths": [
+        "Coriolis forcing and coastline boundaries twist marine waves into rotary systems circling zero-amplitude amphidromic nodes.",
+        "Sun and Moon gravitational gradients align during syzygy every fortnight to amplify spring-range coastal oscillations."
+      ],
+      "lie": "Ocean high tides crest directly beneath the sub-lunar point everywhere around Earth regardless of continental shelves or basin depth.",
+      "explanation": "Because continents block tidal bulges and finite ocean depths limit shallow-water wave speeds, real tides lag significantly behind the Moon and circulate as Kelvin-like waves around amphidromic points.",
+      "tags": [
+        "tides",
+        "oceanography",
+        "amphidromic-points"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://oceanservice.noaa.gov/education/tutorial_tides/",
+        "https://en.wikipedia.org/wiki/Amphidromic_point"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0009",
+      "truths": [
+        "Lunar laser ranging reflectors reveal the satellite's semi-major axis expanding by nearly 3.8 centimeters annually.",
+        "Marine bottom drag dissipates rotational energy as heat, lengthening terrestrial solar days by about two milliseconds per century."
+      ],
+      "lie": "Tidal friction transfers planetary spin angular momentum outward by steadily accelerating the Moon's linear orbital velocity.",
+      "explanation": "Adding angular momentum to the Moon's orbit boosts its semi-major axis and potential energy, which by Kepler's laws actually reduces its linear orbital speed even as angular momentum rises.",
+      "tags": [
+        "tides",
+        "lunar-recession",
+        "angular-momentum"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/",
+        "https://en.wikipedia.org/wiki/Tidal_acceleration"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0010",
+      "truths": [
+        "Barometric scale height governs exponential pressure decay, dropping column compression roughly by e every 8,500 meters.",
+        "Hydrogen atoms in the tenuous exosphere follow ballistic trajectories and bleed gradually into interplanetary solar plasma."
+      ],
+      "lie": "Earth's gaseous atmosphere ends abruptly at the sixty-two-mile Kármán line where air density drops cleanly to an absolute vacuum.",
+      "explanation": "The Kármán line is a conventional aeronautics boundary rather than a physical cliff; atmospheric density declines roughly exponentially with altitude and extends thousands of kilometers as the tenuous exosphere.",
+      "tags": [
+        "atmosphere",
+        "scale-height",
+        "exosphere"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Scale_height",
+        "https://science.nasa.gov/earth/earth-atmosphere/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0011",
+      "truths": [
+        "Vertical density gradients increase air's refractive index close to sea level, curving grazing solar rays concave-downward.",
+        "Differential optical deflection elevates the Sun's bottom limb more strongly than its upper edge, visibly squashing setting disks vertically."
+      ],
+      "lie": "Standard atmospheric refraction bends incoming starlight upward so stars near the horizon appear slightly lower than geometric position.",
+      "explanation": "Because air grows denser toward the surface, starlight curves downward toward Earth, making celestial objects near the horizon appear roughly 34 arcminutes higher than their true geometric altitude.",
+      "tags": [
+        "refraction",
+        "atmosphere",
+        "optics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Atmospheric_refraction",
+        "https://en.wikipedia.org/wiki/Astronomical_refraction"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0012",
+      "truths": [
+        "Polyatomic trace gases absorb outgoing thermal infrared flux and re-emit radiation upward from colder upper tropospheric layers.",
+        "Without radiative trapping, Stefan-Boltzmann balance would set global effective emission temperature near 255 kelvins."
+      ],
+      "lie": "Earth's atmospheric greenhouse effect heats the planet strictly by blocking warm rising air currents beneath a physical lid.",
+      "explanation": "Unlike an actual glass greenhouse that suppresses convection, planetary greenhouse warming works radiatively by absorbing surface infrared emission and shifting the effective radiating layer to colder high altitudes.",
+      "tags": [
+        "greenhouse-effect",
+        "radiative-transfer",
+        "atmosphere"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/",
+        "https://en.wikipedia.org/wiki/Greenhouse_effect"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0013",
+      "truths": [
+        "Spherical tangent geometry forces viewing range to scale with the square root of viewer altitude.",
+        "Standard terrestrial refraction extends optical reach by roughly eight percent, matching an effective 7/6 curvature radius."
+      ],
+      "lie": "Geometric distance to an unobstructed sea horizon increases strictly linearly with an observer's vertical elevation above water.",
+      "explanation": "By the Pythagorean theorem on a sphere, geometric horizon distance grows with the square root of observer height (roughly 3.57 times sqrt(h in meters) km), so quadrupling height only doubles the distance.",
+      "tags": [
+        "geodesy",
+        "horizon",
+        "refraction"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Horizon",
+        "https://en.wikipedia.org/wiki/Terrestrial_refraction"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0014",
+      "truths": [
+        "Measuring gnomon noon tilts across three or more separated latitudes breaks flat-ground trigonometry with nearby light sources.",
+        "Clairaut's theorem links planetary flattening mathematically to surface gravity gradients between equatorial and polar sites."
+      ],
+      "lie": "Eratosthenes rigorously eliminated every planar local-sun hypothesis using solely his famous two-city shadow angle ratio.",
+      "explanation": "Two shadow measurements alone can be fitted by either a sphere under parallel rays or a flat plane under a close Sun; three or more collinear latitude measurements are needed to reject the flat-plane model.",
+      "tags": [
+        "geodesy",
+        "eratosthenes",
+        "clairauts-theorem"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_geodesy",
+        "https://en.wikipedia.org/wiki/Clairaut%27s_theorem_(gravity)"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0015",
+      "truths": [
+        "Friedrich Bessel achieved the first confirmed heliocentric distance measurement in 1838 by tracking binary system 61 Cygni.",
+        "One parsec defines the baseline separation at which a single astronomical unit subtends an angle of exactly one arcsecond."
+      ],
+      "lie": "Annual trigonometric parallax causes every nearby star to trace an identical straight line perpendicular to Earth's ecliptic plane.",
+      "explanation": "Parallax projects Earth's orbital ellipse onto the sky, so stars at high ecliptic latitudes trace nearly circular ellipses while only stars lying directly on the ecliptic plane oscillate along straight lines.",
+      "tags": [
+        "parallax",
+        "heliocentrism",
+        "astrometry"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stellar_parallax",
+        "https://en.wikipedia.org/wiki/Parsec"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0016",
+      "truths": [
+        "James Bradley deduced in 1728 that orbital velocity tilts incoming starlight with a 20.5-arcsecond semi-major amplitude.",
+        "Finite light speed combines vectorially with terrestrial motion around the Sun, shifting apparent coordinates regardless of depth."
+      ],
+      "lie": "Annual stellar aberration scales inversely with a star's distance in exactly the same manner as trigonometric parallax.",
+      "explanation": "Unlike parallax, which shrinks inversely with distance, stellar aberration depends only on the ratio of Earth's orbital speed to light speed (v/c), shifting all stars equally regardless of how far away they lie.",
+      "tags": [
+        "aberration-of-light",
+        "heliocentrism",
+        "astrometry"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aberration_(astronomy)",
+        "https://en.wikipedia.org/wiki/James_Bradley"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0017",
+      "truths": [
+        "Inner planets lap outer neighbors near opposition, creating an optical projection loop against background constellations.",
+        "Ptolemaic epicycles reproduced angular sky positions geometrically yet lacked any coherent dynamical force law."
+      ],
+      "lie": "Apparent retrograde motion happens when Mars physically decelerates and reverses travel along its heliocentric ellipse.",
+      "explanation": "Mars continues moving prograde around the Sun at all times; it only appears to drift backward against distant stars when faster-moving Earth overtakes it on the inside orbital lane.",
+      "tags": [
+        "retrograde-motion",
+        "heliocentrism",
+        "planetary-orbits"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apparent_retrograde_motion",
+        "https://en.wikipedia.org/wiki/Deferent_and_epicycle"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0018",
+      "truths": [
+        "Venus shrinks nearly sixfold in apparent angular diameter as it moves from inferior conjunction to full illumination behind the Sun.",
+        "Tycho Brahe's geo-heliocentric hybrid reproduced Venusian crescents identically, leaving only dynamics and aberration to break degeneracy."
+      ],
+      "lie": "Galileo's telescope confirmed heliocentrism because Mars exhibits every shape from slender sickle to completely lit disk.",
+      "explanation": "Because Mars orbits outside Earth's path, it always appears full or gibbous from Earth; it was Venus's complete crescent-to-full phase cycle that disproved the purely geocentric Ptolemaic arrangement.",
+      "tags": [
+        "heliocentrism",
+        "venus-phases",
+        "astronomy-history"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Phases_of_Venus",
+        "https://en.wikipedia.org/wiki/Tychonic_system"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0019",
+      "truths": [
+        "Eccentricity parameters quantify the offset displacement between a gravitational focus and the trajectory midpoint.",
+        "Earth reaches perihelion roughly two weeks after December solstice, moving fastest near 30.3 kilometers per second."
+      ],
+      "lie": "Kepler's first law positions the Sun squarely at the geometric center of every planet's elliptical orbit.",
+      "explanation": "Kepler's first law places the Sun at one of the two foci of each planetary ellipse, not at its geometric center, producing distinct perihelion and aphelion distances.",
+      "tags": [
+        "keplers-laws",
+        "orbital-mechanics",
+        "ellipses"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/resource/orbits-and-keplers-laws/",
+        "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0020",
+      "truths": [
+        "Central gravity exerts zero torque, keeping specific angular momentum conserved throughout every closed orbit.",
+        "Radius vectors sweep out identical geometric areas across equal elapsed time intervals anywhere around an ellipse."
+      ],
+      "lie": "Planets maintain constant linear speed along elliptical paths even while radial distance to their host star fluctuates.",
+      "explanation": "By Kepler's second law (conservation of angular momentum), orbital speed must increase near perihelion and slow down near aphelion so the radius vector sweeps equal areas in equal times.",
+      "tags": [
+        "keplers-laws",
+        "angular-momentum",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion",
+        "https://science.nasa.gov/resource/orbits-and-keplers-laws/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0021",
+      "truths": [
+        "Newtonian dynamics modifies Kepler's harmonic ratio by dividing inversely through the summed two-body mass.",
+        "Astronomers weigh distant exoplanets by combining transit timing periods with Doppler radial-velocity amplitudes."
+      ],
+      "lie": "Planetary year squared scales directly with mean orbital radius cubed regardless of how heavy the central star is.",
+      "explanation": "In Newton's generalization of Kepler's third law, P² = 4π²a³ / G(M₁ + M₂), so the proportionality constant depends inversely on the combined mass of the star and orbiting body.",
+      "tags": [
+        "keplers-laws",
+        "exoplanets",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Orbital_period",
+        "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0022",
+      "truths": [
+        "Vis-viva conservation forces higher concentric trajectories to travel at slower tangential velocities than inner paths.",
+        "Hohmann transfers use two prograde burns: first raising apogee, then circularizing half a revolution later."
+      ],
+      "lie": "Firing thrusters forward in circular low orbit lifts a spacecraft directly into a higher circle without changing speed.",
+      "explanation": "A single forward burn transforms a circular orbit into an ellipse peaking higher on the opposite side; reaching a higher circular orbit requires a second burn at apogee, resulting in a lower final orbital speed.",
+      "tags": [
+        "orbital-mechanics",
+        "hohmann-transfer",
+        "spaceflight"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hohmann_transfer_orbit",
+        "https://en.wikipedia.org/wiki/Vis-viva_equation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0023",
+      "truths": [
+        "Jupiter's huge mass shifts the Jovian-solar barycenter slightly beyond the photosphere.",
+        "Astrometric observatories like Gaia detect hidden companions by charting tiny cyclic stellar paths across the sky."
+      ],
+      "lie": "Every planet orbits the Sun's stationary geometric center without imparting any reflex wobble to the star itself.",
+      "explanation": "Two gravitationally bound bodies both orbit their shared center of mass (barycenter); Jupiter alone pulls the Sun's barycenter just outside the solar surface.",
+      "tags": [
+        "barycenter",
+        "astrometry",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://spaceplace.nasa.gov/barycenter/en/",
+        "https://en.wikipedia.org/wiki/Barycenter"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0024",
+      "truths": [
+        "Inclined geosynchronous relays trace figure-eight analemma loops across local skies instead of staying fixed.",
+        "True geostationary stations match Earth's sidereal rotation period strictly along the equatorial plane."
+      ],
+      "lie": "Any spacecraft orbiting at 35,786 kilometers altitude hovers motionless above a single ground longitude regardless of tilt.",
+      "explanation": "Matching Earth's sidereal day at 35,786 km altitude produces a geosynchronous orbit, but zero inclination over the equator is additionally required to eliminate north-south analemma drift.",
+      "tags": [
+        "geostationary-orbit",
+        "satellites",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Geostationary_orbit",
+        "https://earthobservatory.nasa.gov/features/OrbitsCatalog"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0025",
+      "truths": [
+        "Slingshot maneuvers steal tiny fractions of a host world's orbital momentum through Sun-frame vector addition.",
+        "Rocket burns executed deepest inside a potential well maximize propulsive kinetic yield via the Oberth effect."
+      ],
+      "lie": "Spacecraft gain net heliocentric energy during planetary flybys purely from falling down and climbing out of static gravity.",
+      "explanation": "In a planet's own rest frame, an unpowered flyby preserves speed symmetrically; net heliocentric acceleration occurs only because the planet itself moves around the Sun, transferring orbital momentum during deflection.",
+      "tags": [
+        "gravity-assist",
+        "oberth-effect",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/",
+        "https://en.wikipedia.org/wiki/Gravity_assist"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0026",
+      "truths": [
+        "Axial obliquity and elliptical speed asymmetry combine to form the sixteen-minute swings of the equation of time.",
+        "Photographing midday solar positions across twelve months traces an asymmetric figure-eight analemma curve."
+      ],
+      "lie": "Well-aligned sundials match civil clock noon every single day once corrected strictly for the observer's longitude.",
+      "explanation": "Even on a standard meridian, true solar noon shifts by up to 16 minutes ahead or behind mean clock noon across the year because of Earth's 23.4-degree axial tilt and orbital eccentricity.",
+      "tags": [
+        "analemma",
+        "equation-of-time",
+        "timekeeping"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Equation_of_time",
+        "https://en.wikipedia.org/wiki/Analemma"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0027",
+      "truths": [
+        "Lunisolar gravitational torque on the equatorial bulge swings the spin pole around a steady 23.4-degree cone.",
+        "Backward drift of the vernal equinox causes the tropical calendar year to finish twenty minutes ahead of one sidereal orbit."
+      ],
+      "lie": "Earth's 25,772-year axial precession flips the tilt angle back and forth by forty-seven degrees every cycle.",
+      "explanation": "Axial precession sweeps Earth's spin axis around a cone of nearly constant ~23.4-degree radius (47-degree full cone diameter) without flipping the planet; true obliquity only oscillates between 22.1 and 24.5 degrees.",
+      "tags": [
+        "axial-precession",
+        "equinoxes",
+        "rotational-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Axial_precession",
+        "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0028",
+      "truths": [
+        "Obliquity oscillates between 22.1 and 24.5 degrees every 41,000 years, redistributing polar summer sunlight.",
+        "Ice-albedo feedback amplifies tiny high-latitude insolation changes into continental glaciation cycles."
+      ],
+      "lie": "Milankovitch orbital shifts vary Earth's total annual solar energy income by over thirty percent between glacial epochs.",
+      "explanation": "Milankovitch eccentricity changes alter total annual global insolation by less than 0.2 percent; they trigger ice ages primarily by redistributing summer sunlight across northern high latitudes where ice sheets grow.",
+      "tags": [
+        "milankovitch-cycles",
+        "climate-physics",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Milankovitch_cycles",
+        "https://climate.nasa.gov/news/2948/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0029",
+      "truths": [
+        "Prograde revolution shifts the Sun nearly one degree eastward daily, setting stellar return periods at 23.93 hours.",
+        "Irregular core coupling and lunar braking force international timekeepers to insert occasional UTC leap seconds."
+      ],
+      "lie": "One sidereal rotation takes four minutes longer than a mean solar day because planetary spin outpaces orbital motion.",
+      "explanation": "A sidereal day (~23h 56m 4s) is roughly four minutes shorter than a 24-hour mean solar day because Earth must rotate an extra degree after completing one inertial turn to face the Sun again.",
+      "tags": [
+        "sidereal-day",
+        "timekeeping",
+        "rotational-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sidereal_time",
+        "https://www.nist.gov/pml/time-and-frequency-division/time-realization/leap-seconds"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0030",
+      "truths": [
+        "Earth's satellite follows a path tilted 5.14 degrees, restricting alignments to brief nodal crossing windows.",
+        "Matching synodic, anomalistic, and draconic months restores nearly identical shadow tracks once per 18-year Saros cycle."
+      ],
+      "lie": "Solar and lunar eclipses occur every new and full moon because both orbits sit strictly inside one flat ecliptic plane.",
+      "explanation": "Because the Moon's orbital plane is tilted 5.14 degrees to the ecliptic, its shadow usually passes above or below Earth unless syzygy coincides with a lunar node.",
+      "tags": [
+        "eclipses",
+        "saros-cycle",
+        "orbital-mechanics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html",
+        "https://en.wikipedia.org/wiki/Saros_(astronomy)"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0031",
+      "truths": [
+        "Long-wavelength copper sunlight bends inward through Earth's lower air shell to illuminate the umbral shadow cone.",
+        "Penumbral outer fringes leave only subtle shading across bright craters before deep core immersion begins."
+      ],
+      "lie": "Total lunar eclipses plunge the Moon into pitch-black darkness because terrestrial rock blocks every solar photon.",
+      "explanation": "During totality, Earth's atmosphere refracts sunlight around the limb into the umbra while Rayleigh scattering strips short blue wavelengths, bathing the eclipsed Moon in coppery red light.",
+      "tags": [
+        "lunar-eclipse",
+        "umbra",
+        "refraction"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/eclipses/lunar-eclipses/",
+        "https://en.wikipedia.org/wiki/Lunar_eclipse"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0032",
+      "truths": [
+        "Apogee alignments shrink lunar visual width below the Sun's bright rim, leaving a blazing annular ring of fire.",
+        "Complete photospheric blocking lasts briefly along narrow tracks, revealing the tenuous million-kelvin outer corona."
+      ],
+      "lie": "Central solar eclipses always produce total darkness because the Moon keeps an unchanging apparent angular diameter.",
+      "explanation": "The Moon's elliptical orbit varies its apparent angular size between roughly 29.4 and 33.5 arcminutes; when a central eclipse happens near apogee, the smaller disk leaves an annular ring visible.",
+      "tags": [
+        "solar-eclipse",
+        "annular-eclipse",
+        "corona"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/eclipses/types/",
+        "https://en.wikipedia.org/wiki/Solar_eclipse"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0033",
+      "truths": [
+        "Elliptical orbital speed variations outpace steady axial spin, exposing eastern and western limbs through longitudinal libration.",
+        "Roughly 6.7 degrees of polar tilt nod north and south caps inward, bringing cumulative visible terrain near 59 percent."
+      ],
+      "lie": "Synchronous tidal locking permanently restricts terrestrial telescopes to viewing exactly half of the lunar globe.",
+      "explanation": "Although the Moon is tidally locked, eccentricity (longitudinal libration), orbital inclination (latitudinal libration), and Earth's radius (diurnal libration) allow observers to see ~59% of its surface over time.",
+      "tags": [
+        "libration",
+        "tidal-locking",
+        "moon"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Libration",
+        "https://svs.gsfc.nasa.gov/4993/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0034",
+      "truths": [
+        "Positive Gaussian curvature adds spherical excess proportional to enclosed area divided by squared planetary radius.",
+        "Legendre's theorem corrects small arc networks by subtracting one-third of the angular surplus equally from each vertex."
+      ],
+      "lie": "Continental geodetic triangles surveyed across curved terrain still obey planar Euclidean geometry with angles totaling 180 degrees.",
+      "explanation": "On a positively curved sphere, the interior angles of a geodesic triangle always exceed 180 degrees by an amount (spherical excess) equal to the enclosed surface area divided by R².",
+      "tags": [
+        "geodesy",
+        "spherical-geometry",
+        "curvature"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spherical_trigonometry",
+        "https://en.wikipedia.org/wiki/Legendre%27s_theorem_on_spherical_triangles"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0035",
+      "truths": [
+        "Conformal cylindrical wrapping exaggerates polar territory sizes proportionally to secant-squared latitude.",
+        "Gauss's Theorema Egregium proves flat sheets cannot unfold a spherical shell without introducing metric distortion."
+      ],
+      "lie": "Standard Mercator world charts preserve accurate compass bearings alongside exact continental surface areas simultaneously.",
+      "explanation": "By Gauss's Theorema Egregium, no flat map of a curved sphere can preserve both angles and areas; the conformal Mercator projection keeps local bearings true at the expense of inflating high-latitude areas by sec²(latitude).",
+      "tags": [
+        "cartography",
+        "mercator-projection",
+        "differential-geometry"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mercator_projection",
+        "https://en.wikipedia.org/wiki/Theorema_Egregium"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0036",
+      "truths": [
+        "Geodesic great-circle arcs minimize travel length yet require continuous bearing adjustments outside equatorial or meridian paths.",
+        "Oblate spheroids follow Clairaut's relation, keeping parallel radius times azimuth sine invariant along optimal trajectories."
+      ],
+      "lie": "Constant-heading rhumb lines trace the shortest surface distance between transoceanic harbors on a spherical globe.",
+      "explanation": "Except along the equator or meridians, a constant-compass rhumb line spirals across parallels and is longer than the geodesic great-circle arc connecting two harbors.",
+      "tags": [
+        "geodesy",
+        "great-circle",
+        "navigation"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Great-circle_distance",
+        "https://en.wikipedia.org/wiki/Rhumb_line"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0037",
+      "truths": [
+        "Planetary spin fractures meridional flow into three distinct Hadley, Ferrel, and Polar overturning cells per hemisphere.",
+        "Steep mid-latitude thermal gradients drive meandering Rossby waves along upper-level westerly jet streams."
+      ],
+      "lie": "Earth's troposphere circulates within a single unbroken convection loop carrying warm air straight from equator to poles.",
+      "explanation": "While a slowly rotating world could sustain one pole-to-equator Hadley cell, Earth's rapid rotation deflects poleward flow and breaks each hemisphere into three main circulation cells.",
+      "tags": [
+        "atmospheric-circulation",
+        "hadley-cell",
+        "rossby-waves"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.weather.gov/jetstream/global",
+        "https://en.wikipedia.org/wiki/Atmospheric_circulation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0038",
+      "truths": [
+        "Temperatures exceeding iron's Curie threshold destroy permanent ferromagnetism throughout deep planetary interiors.",
+        "Convecting liquid alloy in the outer shell sustains a self-exciting geodynamo capable of reversing polarity."
+      ],
+      "lie": "Earth's dipole magnetic field originates from a permanently magnetized solid crystal bar locked inside the inner core.",
+      "explanation": "Core temperatures around 5,000–6,000 K far exceed iron's ~1,043 K Curie point, so permanent magnetization is impossible; Earth's field is actively generated by fluid dynamo convection in the liquid outer core.",
+      "tags": [
+        "geomagnetism",
+        "geodynamo",
+        "earths-interior"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.usgs.gov/faqs/how-does-earths-core-generate-a-magnetic-field",
+        "https://en.wikipedia.org/wiki/Dynamo_theory"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0039",
+      "truths": [
+        "Transverse seismic shear waves propagate smoothly across 2,900 kilometers of solid silicate rock, ruling out global melting.",
+        "Continental mountain roots sink deeper into ductile asthenosphere layers through Airy isostatic buoyancy equilibrium."
+      ],
+      "lie": "Earth's rocky mantle forms an entirely molten liquid magma ocean supporting rigid tectonic plates afloat on top.",
+      "explanation": "Because shear (S) seismic waves cannot traverse liquids yet pass cleanly through the mantle, geologists know the mantle is overwhelmingly solid rock that creeps plastically over millions of years.",
+      "tags": [
+        "geophysics",
+        "plate-tectonics",
+        "seismology"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.usgs.gov/programs/earthquake-hazards/science/inside-earth",
+        "https://en.wikipedia.org/wiki/Mantle_(geology)"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0040",
+      "truths": [
+        "Gas giants hold nearly 98 percent of planetary revolution budget through wide outer path radii.",
+        "Protostellar magnetic braking transferred central rotational torque outward through early ionized accretion disks."
+      ],
+      "lie": "Our Sun carries virtually all of the Solar System's combined orbital and axial angular momentum.",
+      "explanation": "Although the Sun holds 99.86% of the Solar System's mass, it carries under 4% of the total angular momentum; Jupiter and the outer planets hold over 96% due to their huge orbital distances.",
+      "tags": [
+        "angular-momentum",
+        "solar-system",
+        "astrophysics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Angular_momentum_problem",
+        "https://en.wikipedia.org/wiki/Solar_System"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0041",
+      "truths": [
+        "JWST executes periodic halo trajectories around saddle-unstable L2 using small thruster corrections every few weeks.",
+        "Trojan stability at equilateral L4 and L5 nodes requires a primary-to-secondary mass ratio exceeding 24.96."
+      ],
+      "lie": "All five Lagrange points occur where two giant bodies exert equal opposite gravitational attraction with zero net acceleration.",
+      "explanation": "In an inertial frame, a spacecraft at any Lagrange point accelerates centripetally around the barycenter; only in the co-rotating frame does centrifugal pseudoforce balance gravity, and L2 through L5 do not even lie between the two primaries.",
+      "tags": [
+        "lagrange-points",
+        "orbital-mechanics",
+        "stability"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/solar-system/resources/faq/what-are-lagrange-points/",
+        "https://en.wikipedia.org/wiki/Lagrange_point"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0042",
+      "truths": [
+        "Io, Europa, and Ganymede lock into a stable 1:2:4 Laplace resonance that pumps continuous tidal volcanism.",
+        "Jovian perturbations clear Kirkwood gaps across the main asteroid belt wherever period ratios destabilize eccentricity."
+      ],
+      "lie": "Integer orbital resonances between moons or planets invariably trigger chaos and eject smaller bodies immediately.",
+      "explanation": "While some mean-motion resonances like asteroid Kirkwood gaps destabilize orbits, others—such as the 1:2:4 Laplace resonance of Jupiter's Galilean moons or Neptune-Pluto's 3:2 lock—actively stabilize configurations.",
+      "tags": [
+        "orbital-resonance",
+        "solar-system",
+        "tidal-heating"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Orbital_resonance",
+        "https://en.wikipedia.org/wiki/Kirkwood_gap"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0043",
+      "truths": [
+        "Laboratory torsion balances struggle with shielding weak forces, leaving big-G uncertain beyond roughly four significant figures.",
+        "Planetary ephemerides constrain standard Keplerian products GM millions of times tighter than benchtop G alone."
+      ],
+      "lie": "Newton's gravitational constant G is known to more decimal digits of precision than light speed or elementary charge.",
+      "explanation": "Because gravity is far weaker than electromagnetism and cannot be shielded, G is the least precisely known fundamental constant in physics, with relative uncertainty around 22 parts per million.",
+      "tags": [
+        "gravitational-constant",
+        "metrology",
+        "gravity"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+        "https://en.wikipedia.org/wiki/Gravitational_constant"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0044",
+      "truths": [
+        "Medium-Earth altitude weakens spacetime curvature, accelerating onboard cesium ticks by forty-five microseconds daily.",
+        "Uncorrected timing offsets would accumulate roughly eleven kilometers of horizontal positioning drift every twenty-four hours."
+      ],
+      "lie": "GPS atomic clocks skip relativistic adjustments because orbital velocity dilation cancels height blueshift completely.",
+      "explanation": "GPS satellite speed slows onboard clocks by ~7 microseconds per day while weaker gravity at 20,200 km altitude speeds them up by ~45 microseconds per day, leaving a net +38 microsecond daily offset that must be corrected.",
+      "tags": [
+        "gps",
+        "general-relativity",
+        "time-dilation"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System",
+        "https://www.gps.gov/systems/gps/space/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0045",
+      "truths": [
+        "Friedmann equations link cosmic expansion rates directly to total energy density and spatial curvature.",
+        "Homogeneous isotropic cosmological models feature zero preferred center across expanding comoving grids."
+      ],
+      "lie": "The Big Bang started as an ordinary point explosion erupting inside pre-existing empty outer space.",
+      "explanation": "Big Bang cosmology describes metric expansion of spacetime itself everywhere simultaneously rather than debris blasting outward from a central point into empty void.",
+      "tags": [
+        "cosmology",
+        "big-bang",
+        "flrw-metric"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/universe/overview/",
+        "https://map.gsfc.nasa.gov/universe/bb_concepts.html"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0046",
+      "truths": [
+        "Spacetime metric stretching separates distant quasars faster than vacuum c beyond the Hubble sphere.",
+        "Cosmological particle horizons mark the farthest causal signals able to reach observers since time zero."
+      ],
+      "lie": "Special relativity forbids remote galaxies from ever exhibiting recession speeds exceeding light velocity.",
+      "explanation": "Special relativity bounds local peculiar velocities through spacetime, whereas general relativity permits metric expansion to separate distant comoving galaxies faster than c.",
+      "tags": [
+        "cosmology",
+        "hubble-radius",
+        "relativity"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.mso.anu.edu.au/~charley/papers/LineweaverDavisSciAm.pdf",
+        "https://en.wikipedia.org/wiki/Metric_expansion_of_space"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0047",
+      "truths": [
+        "Tolman surface brightness dims remote galaxies steeply across four powers of one plus z.",
+        "Expanding metric scale factors stretch traveling photon wavelengths continuously across cosmic history."
+      ],
+      "lie": "Cosmological redshift acts like classical Doppler shifts from projectiles racing through static space.",
+      "explanation": "Cosmological redshift accumulates from spacetime scale-factor growth while photons are in transit rather than a single velocity impulse at emission inside static space.",
+      "tags": [
+        "cosmology",
+        "redshift",
+        "scale-factor"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://ned.ipac.caltech.edu/level5/Glossary/Essay_redshift.html",
+        "https://en.wikipedia.org/wiki/Redshift"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0048",
+      "truths": [
+        "Hydrogen recombination at 3000 K let early thermal light stream freely across transparent cosmos.",
+        "COBE FIRAS measurements match an ideal blackbody spectrum at 2.725 kelvin."
+      ],
+      "lie": "Cosmic microwave background radiation originated from nuclear burning inside Population III stars.",
+      "explanation": "The CMB is relic thermal radiation released at recombination roughly 380,000 years after the Big Bang, long before the first stars ignited.",
+      "tags": [
+        "cosmology",
+        "cmb",
+        "recombination"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background",
+        "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0049",
+      "truths": [
+        "Coupled baryon-photon plasma oscillated acoustically inside primordial potential wells prior to decoupling.",
+        "Large-angle temperature ripples trace Sachs-Wolfe gravitational redshifts imprinted across last scattering."
+      ],
+      "lie": "Harmonic peaks in microwave background power spectra record ancient supernova blast waves from early galaxy collisions.",
+      "explanation": "The CMB acoustic peaks come from standing compression waves in the pre-recombination baryon-photon fluid rather than stellar explosions or galaxy mergers.",
+      "tags": [
+        "cosmology",
+        "cmb",
+        "acoustic-peaks"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://background.uchicago.edu/~whu/intermediate/acoustic.html",
+        "https://map.gsfc.nasa.gov/universe/bb_tests_cmb.html"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0050",
+      "truths": [
+        "Unstable five-nucleon and eight-nucleon isotopes blocked primordial fusion chains past lithium.",
+        "Deuterium abundance ratios tightly constrain cosmic baryon density during early thermal cooling."
+      ],
+      "lie": "Big Bang nucleosynthesis forged heavy elements up through iron and uranium within three minutes.",
+      "explanation": "Primordial nucleosynthesis halted around helium and trace lithium because rapid expansion cooled the plasma and no stable nuclei exist at mass numbers 5 or 8.",
+      "tags": [
+        "cosmology",
+        "nucleosynthesis",
+        "big-bang"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://map.gsfc.nasa.gov/universe/bb_tests_ele.html",
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0051",
+      "truths": [
+        "Electron-positron annihilation heated primordial photons to roughly 1.4 times the cold relic lepton temperature.",
+        "Weak nuclear reactions froze out near 1 MeV when expansion outpaced collision rates in early plasma."
+      ],
+      "lie": "Cosmic neutrinos decoupled from hot radiation simultaneously alongside microwave background light.",
+      "explanation": "Weakly interacting neutrinos decoupled about one second after the Big Bang at ~1 MeV, whereas photons remained coupled to electrons until recombination ~380,000 years later.",
+      "tags": [
+        "cosmology",
+        "neutrinos",
+        "early-universe"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cosmic_neutrino_background",
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrinos-in-cosmology.pdf"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0052",
+      "truths": [
+        "Exponential early stretching drives spatial curvature toward zero while unifying causally disconnected patches.",
+        "Microscopic vacuum fluctuations expanded into macroscopic density seeds for later galaxy clustering."
+      ],
+      "lie": "Cosmic inflation describes today's late-time acceleration driven by a persistent cosmological constant.",
+      "explanation": "Cosmic inflation occurred within the first fraction of a second via a high-energy scalar inflaton field, distinct from today's low-energy dark-energy acceleration.",
+      "tags": [
+        "cosmology",
+        "inflation",
+        "early-universe"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://map.gsfc.nasa.gov/universe/bb_cosmo_infl.html",
+        "https://www.nobelprize.org/prizes/physics/2019/peebles/facts/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0053",
+      "truths": [
+        "Measured acoustic peak angles match Euclidean triangles across vast extragalactic baselines within tiny margins.",
+        "Critical density equals 3H^2 divided by 8 pi times Newton's gravitational constant."
+      ],
+      "lie": "Cosmological flatness measurements imply that three-dimensional space forms a razor-thin planar sheet.",
+      "explanation": "A spatially flat FLRW universe is fully three-dimensional with zero Gaussian spatial curvature, meaning parallel light rays maintain constant separation globally.",
+      "tags": [
+        "cosmology",
+        "curvature",
+        "flatness"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://map.gsfc.nasa.gov/universe/uni_shape.html",
+        "https://en.wikipedia.org/wiki/Shape_of_the_universe"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0054",
+      "truths": [
+        "Comoving distances to the farthest visible horizon exceed forty-six Gly today.",
+        "Photons emitted at recombination traveled through stretching metric space across eons."
+      ],
+      "lie": "Because cosmic age equals 13.8 billion years, the observable edge sits at that exact radius.",
+      "explanation": "While photons traveled toward us for 13.8 billion years, cosmic expansion carried their emitting regions outward to a current proper radius near 46.5 billion light-years.",
+      "tags": [
+        "cosmology",
+        "horizon",
+        "comoving-distance"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/universe/overview/",
+        "https://en.wikipedia.org/wiki/Observable_universe"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0055",
+      "truths": [
+        "Virialized galaxy clusters decouple cleanly from background metric drift under mutual self-gravity.",
+        "Electrostatic Coulomb attraction locks Bohr orbital radii rigidly against cosmological stretching."
+      ],
+      "lie": "Hubble expansion steadily inflates atomic diameters, planetary orbits, and spiral galaxies alike.",
+      "explanation": "Bound systems held together by electromagnetism or local gravity have collapsed out of the cosmic Hubble flow and do not expand as the universe grows.",
+      "tags": [
+        "cosmology",
+        "hubble-law",
+        "gravity"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://ned.ipac.caltech.edu/level5/Sept01/Misconceptions/Misconceptions_5.html",
+        "https://en.wikipedia.org/wiki/Expansion_of_the_universe"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0056",
+      "truths": [
+        "Finite cosmic lookback time limits the observable stellar volume contributing visible optical flux.",
+        "Wavelength stretching dims ancient ultraviolet radiation into infrared bands carrying lower photon energy."
+      ],
+      "lie": "Night skies look dark mainly because thick interstellar soot absorbs starlight across an infinite cosmos.",
+      "explanation": "In an infinitely old static universe, dust would quickly heat to stellar temperatures and glow brightly; finite cosmic age and redshift resolve Olbers' paradox.",
+      "tags": [
+        "cosmology",
+        "olbers-paradox",
+        "redshift"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://math.ucr.edu/home/baez/physics/Relativity/GR/olbers.html",
+        "https://en.wikipedia.org/wiki/Olbers%27_paradox"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0057",
+      "truths": [
+        "Weak lensing surveys of colliding Bullet Cluster galaxies separate unseen mass from hot X-ray gas.",
+        "Third-to-second acoustic peak ratios in microwave maps require abundant non-baryonic potential wells."
+      ],
+      "lie": "Astronomers proposed dark matter solely to patch flat spiral rotation curves with no independent corroboration.",
+      "explanation": "Beyond galactic rotation curves, dark matter is independently confirmed by galaxy cluster lensing offsets, CMB peak heights, and large-scale filament growth.",
+      "tags": [
+        "cosmology",
+        "dark-matter",
+        "bullet-cluster"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://chandra.harvard.edu/photo/2006/1e0657/",
+        "https://en.wikipedia.org/wiki/Bullet_Cluster"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0058",
+      "truths": [
+        "Lyman-alpha forest absorption spectra rule out relativistic neutrinos as the dominant cosmic constituent.",
+        "Collisionless cold particles cluster hierarchically from small clumps upward into giant filaments."
+      ],
+      "lie": "Non-baryonic dark matter halos radiate and absorb faint infrared photons much like frigid molecular clouds.",
+      "explanation": "Cold dark matter is electromagnetically neutral and neither absorbs, reflects, nor emits photons across any band, interacting primarily via gravity.",
+      "tags": [
+        "cosmology",
+        "dark-matter",
+        "structure-formation"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://home.cern/science/physics/dark-matter",
+        "https://en.wikipedia.org/wiki/Cold_dark_matter"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0059",
+      "truths": [
+        "Baryons and cold dark matter dominated early dynamics for over seven Gyr, braking outward recession.",
+        "Vacuum energy maintains negative isotropic pressure proportional to minus one times energy density."
+      ],
+      "lie": "Accelerating cosmic growth started immediately after nucleosynthesis and persisted unbroken throughout history.",
+      "explanation": "Cosmic expansion decelerated under matter gravity for billions of years before dark energy took over around redshift z ≈ 0.6 and triggered late-time acceleration.",
+      "tags": [
+        "cosmology",
+        "dark-energy",
+        "acceleration"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nobelprize.org/prizes/physics/2011/summary/",
+        "https://science.nasa.gov/astrophysics/focus-areas/what-is-dark-energy/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0060",
+      "truths": [
+        "Phillips luminosity correlations calibrate peak absolute magnitude using light-curve decline rates over fifteen days.",
+        "Thermonuclear runaway ignites carbon-oxygen white dwarfs approaching the relativistic Chandrasekhar threshold."
+      ],
+      "lie": "Type Ia supernovae act as standard candles because massive red supergiants always collapse at identical brightness.",
+      "explanation": "Type Ia explosions come from white dwarfs near the Chandrasekhar limit rather than massive supergiants, and they are standardizable only after decline-rate calibration.",
+      "tags": [
+        "cosmology",
+        "supernovae",
+        "distance-ladder"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nobelprize.org/prizes/physics/2011/press-release/",
+        "https://en.wikipedia.org/wiki/Type_Ia_supernova"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0061",
+      "truths": [
+        "Galaxy clustering surveys detect a preferred correlation bump near 150 megaparsecs across cosmic scales.",
+        "Sound oscillations froze at recombination when photon decoupling silenced ionized plasma."
+      ],
+      "lie": "Baryon acoustic waves track active pressure ripples still racing rapidly across empty intergalactic voids.",
+      "explanation": "Once photons decoupled at recombination, the sound speed plummeted and the primordial acoustic density shell froze as a static comoving ~150 Mpc ruler.",
+      "tags": [
+        "cosmology",
+        "bao",
+        "standard-ruler"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations",
+        "https://www.desi.lbl.gov/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0062",
+      "truths": [
+        "Early CMB modeling favors sixty-seven kilometers per second per megaparsec while Cepheid ladders yield seventy-three.",
+        "Gravitational-wave binary inspirals offer independent standard-siren distance calibrations free of dust extinction."
+      ],
+      "lie": "The Hubble tension means cosmologists cannot constrain cosmic expansion rates better than a factor of ten.",
+      "explanation": "The Hubble tension is an ~8–9% discrepancy between ~67 and ~73 km/s/Mpc, far narrower than an order-of-magnitude uncertainty in cosmic age or expansion.",
+      "tags": [
+        "cosmology",
+        "hubble-tension",
+        "standard-sirens"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/missions/hubble/hubble-finds-universe-expanding-faster-than-expected/",
+        "https://en.wikipedia.org/wiki/Hubble%27s_law#Hubble_tension"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0063",
+      "truths": [
+        "Henrietta Swan Leavitt established a tight logarithmic link between pulsation period and intrinsic luminosity.",
+        "Doubly ionized helium traps outgoing stellar heat through opacity changes driving radial kappa-mechanism cycles."
+      ],
+      "lie": "Cepheid variables anchor galactic distance ladders because every pulsating giant shines with equal peak brightness.",
+      "explanation": "Cepheids vary widely in intrinsic luminosity depending on mass and pulsation period; astronomers calibrate their brightness via Leavitt's period-luminosity law.",
+      "tags": [
+        "distance-ladder",
+        "cepheids",
+        "astrophysics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/missions/hubble/nasas-hubble-celebrates-centennial-of-leavitts-cosmic-yardstick/",
+        "https://en.wikipedia.org/wiki/Cepheid_variable"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0064",
+      "truths": [
+        "Tully-Fisher scaling connects spiral rotation velocities tightly with total intrinsic optical output.",
+        "Tip-of-the-red-giant-branch stars flash helium cores at consistent bolometric thresholds across old populations."
+      ],
+      "lie": "Extragalactic distance measurements rely exclusively on cosmological spectra without empirical galaxy calibrations.",
+      "explanation": "Independent geometric and stellar calibrators—including Cepheids, TRGB stars, Tully-Fisher, and surface brightness fluctuations—anchor the cosmic distance ladder.",
+      "tags": [
+        "distance-ladder",
+        "tully-fisher",
+        "trgb"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.astro.ucla.edu/~wright/distance.htm",
+        "https://en.wikipedia.org/wiki/Cosmic_distance_ladder"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0065",
+      "truths": [
+        "Time-component metric distortions dominate weak-field Newtonian acceleration for slowly moving test masses.",
+        "Unpowered orbiting satellites trace extremal geodesics across curved 4D spacetime manifolds."
+      ],
+      "lie": "General relativity models gravity exclusively by stretching flat three-dimensional space like rubber sheets.",
+      "explanation": "Relativistic gravity curves four-dimensional spacetime, and for slow-moving objects like planets and falling apples, curvature in the time metric component dominates.",
+      "tags": [
+        "relativity",
+        "spacetime",
+        "geodesics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://einstein.stanford.edu/SPACETIME/spacetime2.html",
+        "https://en.wikipedia.org/wiki/General_relativity"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0066",
+      "truths": [
+        "Einstein rings form when background quasars align closely behind foreground galaxy wells along null paths.",
+        "Shapiro time delay slows radar echoes grazing solar limb potential basins by measurable microseconds."
+      ],
+      "lie": "Gravitational lensing deflects distant starlight only when photons scatter off dense stellar corona plasma.",
+      "explanation": "Gravitational lensing bends light rays in pure vacuum because spacetime curvature alters null geodesics independently of photon frequency or plasma refraction.",
+      "tags": [
+        "relativity",
+        "gravitational-lensing",
+        "shapiro-delay"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/gravitational-lenses/",
+        "https://en.wikipedia.org/wiki/Gravitational_lens"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0067",
+      "truths": [
+        "Quadrupole binary inspirals emit transverse-traceless strain ripples propagating at vacuum light speed.",
+        "Chirp mass parameters govern rising frequency sweeps captured across kilometer-scale laser interferometers."
+      ],
+      "lie": "Gravitational waves need electromagnetic fields as a carrier medium and stall inside opaque dust clouds.",
+      "explanation": "Gravitational radiation is a propagating ripple of spacetime curvature itself that passes virtually unimpeded through opaque gas, dust, and stars at speed c.",
+      "tags": [
+        "relativity",
+        "gravitational-waves",
+        "ligo"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.ligo.caltech.edu/page/what-are-gw",
+        "https://en.wikipedia.org/wiki/Gravitational_wave"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0068",
+      "truths": [
+        "Gravity Probe B gyroscopes measured tiny Lense-Thirring spin precessions matching relativistic gravitomagnetic forecasts.",
+        "Orbital geodetic drift tilts spinning axes gradually as satellites sweep through curved static potentials."
+      ],
+      "lie": "Rotating planets drag surrounding spacetime solely along dipolar magnetic lines rather than mass currents.",
+      "explanation": "Frame-dragging is a purely gravitational effect generated by rotating mass-energy currents and persists even for completely unmagnetized spinning bodies.",
+      "tags": [
+        "relativity",
+        "frame-dragging",
+        "gravitomagnetism"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://einstein.stanford.edu/",
+        "https://en.wikipedia.org/wiki/Frame-dragging"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0069",
+      "truths": [
+        "Pound-Rebka tower trials verified tiny gamma-ray frequency shifts across 22.5 vertical meters.",
+        "Clocks deeper inside static wells tick slower despite vanishing net forces at symmetric centers."
+      ],
+      "lie": "Gravitational time dilation scales with local surface acceleration rather than potential depth.",
+      "explanation": "Time dilation depends on gravitational potential difference, not local g; at Earth's center g vanishes by symmetry, yet clocks tick slower than at the surface.",
+      "tags": [
+        "relativity",
+        "time-dilation",
+        "pound-rebka"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://math.ucr.edu/home/baez/physics/Relativity/GR/hafele.html",
+        "https://en.wikipedia.org/wiki/Gravitational_time_dilation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0070",
+      "truths": [
+        "Relativistic inverse-cube terms advance innermost perihelion orientation by 43\" per century.",
+        "Newtonian tugs from sibling worlds supply roughly 532 arcseconds of secular apsidal drift."
+      ],
+      "lie": "Mercury's total orbital precession arises solely from curved spacetime without planetary perturbations.",
+      "explanation": "Of Mercury's ~575 arcseconds per century of total observed perihelion advance, Newtonian planetary perturbations account for ~532 arcseconds, while general relativity explains the remaining ~43-arcsecond anomalous residual.",
+      "tags": [
+        "relativity",
+        "mercury",
+        "precession"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://einstein.stanford.edu/content/relativity/a11278.html",
+        "https://en.wikipedia.org/wiki/Tests_of_general_relativity#Perihelion_precession_of_Mercury"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0071",
+      "truths": [
+        "Semiclassical thermal emission scales inversely with total singularity mass in curved quantum field theory.",
+        "Virtual pair fluctuations near event horizons yield faint outgoing blackbody particle spectra."
+      ],
+      "lie": "Hawking radiation escapes black holes by splitting real atoms inside cores through superluminal tunnels.",
+      "explanation": "Hawking radiation originates from quantum field vacuum effects just outside the event horizon, without anything crossing outward from inside the singularity.",
+      "tags": [
+        "relativity",
+        "black-holes",
+        "hawking-radiation"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.cam.ac.uk/stories/stephen-hawking-hawking-radiation",
+        "https://en.wikipedia.org/wiki/Hawking_radiation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0072",
+      "truths": [
+        "Very-long-baseline radio arrays synthesize planetary apertures resolving glowing plasma rings around supermassive centers.",
+        "Unstable circular photon spheres outline dark central shadow boundaries roughly 2.6 Schwarzschild radii wide."
+      ],
+      "lie": "Horizon telescopes capture sharp portraits by directly photographing optical light emitted from inside black holes.",
+      "explanation": "No radiation escapes from inside an event horizon; EHT maps millimeter radio emission from hot magnetized plasma orbiting just outside the photon capture zone.",
+      "tags": [
+        "relativity",
+        "black-holes",
+        "eht"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://eventhorizontelescope.org/science",
+        "https://science.nasa.gov/universe/black-holes/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0073",
+      "truths": [
+        "Radiative random-walk scattering delays central thermal diffusion roughly 100,000 years inside dense stars.",
+        "Turbulent overturning convection plumes transport heat swiftly across the outer 30% of photospheric radius."
+      ],
+      "lie": "Gamma photons generated inside the solar core shoot straight out to the surface in two seconds.",
+      "explanation": "Dense ionized plasma repeatedly absorbs and re-emits core photons on sub-centimeter mean free paths, turning a 2.3-second straight trip into a ~10^5-year random walk.",
+      "tags": [
+        "astrophysics",
+        "sun",
+        "radiative-transfer"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://solarscience.msfc.nasa.gov/interior.shtml",
+        "https://en.wikipedia.org/wiki/Radiative_zone"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0074",
+      "truths": [
+        "Weakly interacting fusion particles escape stellar interiors unimpeded to reach terrestrial tanks in 8.3 minutes.",
+        "Mikheyev-Smirnov-Wolfenstein matter oscillations transform electron flavors, solving historic detection deficits."
+      ],
+      "lie": "Solar neutrinos linger inside dense plasma for a hundred millennia alongside scattered electromagnetic radiation.",
+      "explanation": "Because neutrinos interact only via the weak force, they pass straight out of the solar core at nearly light speed in seconds rather than scattering like photons.",
+      "tags": [
+        "astrophysics",
+        "neutrinos",
+        "sun"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nobelprize.org/prizes/physics/2015/summary/",
+        "https://en.wikipedia.org/wiki/Solar_neutrino_problem"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0075",
+      "truths": [
+        "Quantum tunneling merges light nuclei despite kinetic speeds falling far short of electrostatic repulsion.",
+        "Slow weak-interaction beta decay inside diproton formation paces hydrogen consumption across 10 Gyr."
+      ],
+      "lie": "Solar core heat pushes hot protons energetically above the classical Coulomb barrier directly.",
+      "explanation": "At 15 million kelvin, average proton kinetic energies are ~1 keV—roughly a thousand times below the ~1 MeV Coulomb barrier—requiring quantum tunneling to fuse.",
+      "tags": [
+        "astrophysics",
+        "fusion",
+        "quantum-tunneling"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.iter.org/sci/Fusion",
+        "https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0076",
+      "truths": [
+        "Catalytic carbon-nitrogen-oxygen loops dominate energy generation inside luminous suns exceeding 1.3 solar masses.",
+        "Steep sixteenth-power temperature sensitivity drives convective central mixing inside heavy blue dwarfs."
+      ],
+      "lie": "Every main-sequence star burns hydrogen exclusively via direct proton-proton chains regardless of core weight.",
+      "explanation": "While low-mass stars like the Sun rely mostly on the proton-proton chain, stars above ~1.3 solar masses burn hydrogen primarily through the temperature-sensitive CNO cycle.",
+      "tags": [
+        "astrophysics",
+        "cno-cycle",
+        "stellar-evolution"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nobelprize.org/prizes/physics/1967/bethe/facts/",
+        "https://en.wikipedia.org/wiki/CNO_cycle"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0077",
+      "truths": [
+        "Steep mass-luminosity power laws drain hot O-type stars within mere millions of years.",
+        "Fully convective dim interiors circulate outer fuel steadily, stretching main-sequence lifetimes past trillions."
+      ],
+      "lie": "Massive blue supergiants outlive cool red dwarfs because gigantic spheres hold vastly larger hydrogen reserves.",
+      "explanation": "Because luminosity scales roughly as M^3.5, massive stars burn their larger fuel reserves thousands of times faster and exhaust their cores millions of times sooner.",
+      "tags": [
+        "astrophysics",
+        "stellar-lifetimes",
+        "hr-diagram"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/universe/stars/",
+        "https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0078",
+      "truths": [
+        "Pauli exclusion restricts degenerate electrons from sharing quantum states, halting compact gravitational contraction.",
+        "Relativistic degeneracy sets the Chandrasekhar ceiling near 1.44 solar masses for carbon-oxygen remnants."
+      ],
+      "lie": "Thermal gas pressure from hot atomic nuclei keeps cooling white dwarfs inflated against inward collapse.",
+      "explanation": "White dwarfs have exhausted nuclear fuel and are supported by temperature-independent quantum electron degeneracy pressure rather than thermal gas pressure.",
+      "tags": [
+        "astrophysics",
+        "white-dwarfs",
+        "chandrasekhar-limit"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nobelprize.org/prizes/physics/1983/chandrasekhar/facts/",
+        "https://en.wikipedia.org/wiki/Chandrasekhar_limit"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0079",
+      "truths": [
+        "Repulsive short-range strong forces alongside degenerate baryons stabilize superdense pulsar interiors against crushing gravity.",
+        "Tolman-Oppenheimer-Volkoff equations place an upper stability limit near 2.2 solar masses."
+      ],
+      "lie": "Neutron stars avoid collapsing into singularities primarily through lingering supernova thermal explosion heat.",
+      "explanation": "Neutron stars are supported by quantum neutron degeneracy pressure and repulsive strong nuclear interactions, not residual thermal pressure.",
+      "tags": [
+        "astrophysics",
+        "neutron-stars",
+        "tov-limit"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+        "https://en.wikipedia.org/wiki/Tolman%E2%80%93Oppenheimer%E2%80%93Volkoff_limit"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0080",
+      "truths": [
+        "Peak nuclear binding energy near mass-56 renders heavier fusion reactions strictly endothermic inside stellar interiors.",
+        "Kilonova binary mergers supply extreme free-neutron fluxes driving rapid r-process platinum synthesis."
+      ],
+      "lie": "Stable main-sequence stars quietly fuse iron cores directly into gold and uranium during peaceful burning.",
+      "explanation": "Fusing elements heavier than iron absorbs rather than releases energy; gold and uranium form via neutron capture in supernovae, AGB stars, and neutron-star mergers.",
+      "tags": [
+        "nucleosynthesis",
+        "r-process",
+        "kilonova"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.ligo.caltech.edu/news/ligo20171016",
+        "https://en.wikipedia.org/wiki/R-process"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0081",
+      "truths": [
+        "Relativistic cosmic rays shatter interstellar carbon and oxygen nuclei into lighter fragments.",
+        "Fragile lithium isotopes burn rapidly inside hot convective envelopes rather than accumulating deeply."
+      ],
+      "lie": "Light chemical elements like beryllium and boron are synthesized exclusively inside quiescent red giant cores.",
+      "explanation": "Stellar interiors destroy lithium, beryllium, and boron at relatively low temperatures; most cosmic beryllium and boron originate from interstellar cosmic-ray spallation.",
+      "tags": [
+        "nucleosynthesis",
+        "spallation",
+        "cosmic-rays"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://imagine.gsfc.nasa.gov/science/toolbox/cosmic_rays1.html",
+        "https://en.wikipedia.org/wiki/Cosmic_ray_spallation"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0082",
+      "truths": [
+        "Spectroscopists classify every atomic species heavier than helium as a metal in stellar atmospheres.",
+        "Ancient Population II halo stars display markedly weaker absorption lines than young disk suns."
+      ],
+      "lie": "Astronomical metallicity counts solely conductive transition elements like copper, iron, and silver.",
+      "explanation": "In astronomy, 'metals' encompass all elements heavier than hydrogen and helium—including oxygen, carbon, nitrogen, and neon—regardless of electrical conductivity.",
+      "tags": [
+        "astrophysics",
+        "metallicity",
+        "spectroscopy"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://astronomy.swin.edu.au/cosmos/M/Metallicity",
+        "https://en.wikipedia.org/wiki/Metallicity"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0083",
+      "truths": [
+        "Lin-Shu density waves propagate around galactic disks as quasi-stationary gravitational compression patterns.",
+        "Shocked molecular gas clouds passing through dense lanes ignite short-lived luminous OB clusters."
+      ],
+      "lie": "Spiral galaxy arms spin like rigid solid spokes locking the same permanent stars inside them forever.",
+      "explanation": "Stars orbit around galactic centers at different speeds than spiral density waves, repeatedly entering, illuminating, and exiting spiral arms over cosmic epochs.",
+      "tags": [
+        "galaxies",
+        "spiral-arms",
+        "density-waves"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/universe/galaxies/",
+        "https://en.wikipedia.org/wiki/Density_wave_theory"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0084",
+      "truths": [
+        "Atomic Dark Ages gas filled intergalactic space long before the earliest luminous quasars ignited.",
+        "Ultraviolet radiation from nascent galaxies stripped bound electrons roughly half a billion years later."
+      ],
+      "lie": "Following primordial recombination, cosmic hydrogen stayed permanently ionized without ever forming neutral atoms.",
+      "explanation": "Hydrogen turned neutral at recombination (z ≈ 1100) for hundreds of millions of years during the Dark Ages until early stars and quasars reionized it.",
+      "tags": [
+        "cosmology",
+        "reionization",
+        "dark-ages"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://webbtelescope.org/contents/articles/what-was-the-epoch-of-reionization",
+        "https://en.wikipedia.org/wiki/Reionization"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0085",
+      "truths": [
+        "Relativistic accretion disks convert infalling gas potential into radiation far more efficiently than nuclear fusion.",
+        "Blandford-Znajek magnetic torque extracts rotational spin power from black holes to launch collimated jets."
+      ],
+      "lie": "Active galactic nuclei outshine host galaxies by annihilating trapped dark matter inside central singularities.",
+      "explanation": "Quasars and AGN are powered by gravitational potential energy released as magnetized baryonic gas spirals inward through relativistic accretion disks.",
+      "tags": [
+        "galaxies",
+        "agn",
+        "quasars"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html",
+        "https://en.wikipedia.org/wiki/Active_galactic_nucleus"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0086",
+      "truths": [
+        "Prior supernovae and asymptotic giant branch winds enriched the protosolar cloud with heavy rocky isotopes.",
+        "Angular momentum conservation flattened collapsing interstellar gas into a rotating equatorial circumstellar disk."
+      ],
+      "lie": "The Solar System condensed straight out of pristine Big Bang hydrogen containing zero recycled stellar ash.",
+      "explanation": "Heavy elements like oxygen, silicon, iron, and gold in Earth and the Sun prove the Solar System formed from gas enriched by earlier generations of stars.",
+      "tags": [
+        "solar-system",
+        "nebular-hypothesis",
+        "nucleosynthesis"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/solar-system/solar-system-facts/",
+        "https://en.wikipedia.org/wiki/Nebular_hypothesis"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0087",
+      "truths": [
+        "Volatile water and methane condensed into icy grains beyond the protoplanetary frost line.",
+        "Abundant planetesimals outside the snow radius enabled rapid runaway gas accretion around giant cores."
+      ],
+      "lie": "Inner rocky worlds formed near the Sun because gravity pulled heavy iron inward while repelling hydrogen.",
+      "explanation": "Gravity attracts all elements equally; inner planets lack massive hydrogen envelopes because high temperatures inside the frost line prevented ices from condensing into huge cores.",
+      "tags": [
+        "planetary-science",
+        "frost-line",
+        "accretion"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/exoplanets/how-planets-form/",
+        "https://en.wikipedia.org/wiki/Frost_line_(astrophysics)"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0088",
+      "truths": [
+        "Uranium-lead concordia curves in Jack Hills zircons constrain crustal crystallization past 4.3 Gyr.",
+        "Calcium-aluminum inclusions inside chondritic meteorites establish Solar System birth 4,567 million years ago."
+      ],
+      "lie": "Radiocarbon fourteen dating measures Earth's 4.54-billion-year planetary age from igneous basalt rocks.",
+      "explanation": "Carbon-14 has a 5,730-year half-life useful only back to ~50,000 years in organic material; billion-year planetary ages rely on uranium-lead and rubidium-strontium dating.",
+      "tags": [
+        "geochronology",
+        "radiometric-dating",
+        "planetary-evolution"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://pubs.usgs.gov/gip/geotime/age.html",
+        "https://en.wikipedia.org/wiki/Age_of_Earth"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0089",
+      "truths": [
+        "Apollo silicate samples share nearly indistinguishable oxygen isotope ratios with terrestrial mantle rocks.",
+        "System angular momentum fits an oblique giant collision with a Mars-sized protoplanet named Theia."
+      ],
+      "lie": "Earth's Moon entered orbit intact via gentle gravitational capture of a wandering icy Kuiper dwarf planet.",
+      "explanation": "Intact capture struggles to dissipate orbital energy or explain the Moon's tiny iron core and identical oxygen isotopes; the giant-impact model explains all three.",
+      "tags": [
+        "planetary-evolution",
+        "moon",
+        "giant-impact"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/moon/formation/",
+        "https://en.wikipedia.org/wiki/Giant-impact_hypothesis"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0090",
+      "truths": [
+        "Early magma oceans allowed dense metallic liquid droplets to sink rapidly during initial accretion.",
+        "Gravitational potential release during metal segregation supplied vast internal heating across young terrestrial interiors."
+      ],
+      "lie": "Heavy molten iron migrated gradually into Earth's central core over the past million years beneath cool continents.",
+      "explanation": "Planetary iron differentiation (the iron catastrophe) occurred within the first tens of millions of years of Solar System history (~4.5 Gyr ago), not recently.",
+      "tags": [
+        "planetary-evolution",
+        "differentiation",
+        "geophysics"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Planetary_differentiation",
+        "https://pubs.usgs.gov/gip/interior/"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0091",
+      "truths": [
+        "Central helium buildup raises mean molecular weight, brightening the Sun roughly 30% since zero-age ignition.",
+        "Carbonate-silicate weathering feedbacks stabilized ancient terrestrial oceans beneath dimmer primordial sunshine."
+      ],
+      "lie": "Solar luminosity has steadily dimmed by thirty percent over four billion years as hydrogen fuel ran low.",
+      "explanation": "As core hydrogen converts to helium, rising core density and temperature cause main-sequence stars like the Sun to brighten gradually (~30% over 4.5 billion years).",
+      "tags": [
+        "planetary-evolution",
+        "faint-young-sun",
+        "stellar-evolution"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://en.wikipedia.org/wiki/Faint_young_Sun_paradox"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0092",
+      "truths": [
+        "Seafloor spreading and subduction recycle typical basaltic lithosphere completely within 200 million years.",
+        "Buoyant granitic continental cratons preserve ancient crustal blocks exceeding 3.5 Gyr across shields."
+      ],
+      "lie": "Deep Pacific oceanic crust preserves untouched primordial basalt dating back over four billion years.",
+      "explanation": "Subduction continuously recycles dense oceanic plates back into the mantle, making nearly all seafloor basalt younger than ~200 million years unlike ancient continental cratons.",
+      "tags": [
+        "planetary-evolution",
+        "plate-tectonics",
+        "geochronology"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://pubs.usgs.gov/gip/dynamic/dynamic.html",
+        "https://en.wikipedia.org/wiki/Oceanic_crust"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0093",
+      "truths": [
+        "Constant-flux circumstellar radii scale outward proportionally with the square root of stellar luminosity.",
+        "Tidal synchronization around dim red dwarfs locks planetary daysides permanently toward flaring M-type hosts."
+      ],
+      "lie": "Every rocky exoplanet inside its star's habitable zone automatically sustains liquid oceans and breathable air.",
+      "explanation": "The habitable zone only marks where stellar flux could permit surface liquid water given suitable atmospheric pressure and greenhouse gases—not a guarantee of oceans or oxygen.",
+      "tags": [
+        "exoplanets",
+        "habitable-zone",
+        "planetary-science"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://exoplanets.nasa.gov/what-is-an-exoplanet/what-is-the-habitable-zone/",
+        "https://en.wikipedia.org/wiki/Circumstellar_habitable_zone"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0094",
+      "truths": [
+        "Exponential de Sitter horizons will eventually redshift remote spirals past electromagnetic observability.",
+        "Mutual gravity binds Milky Way and Andromeda into one merged elliptical remnant inside expanding void."
+      ],
+      "lie": "Under accelerating dark energy, distant galaxies beyond our Local Group steadily brighten and crowd closer overhead.",
+      "explanation": "Accelerating expansion pushes unbound galaxies away at ever-increasing speeds, causing them to redshift, dim, and eventually vanish beyond the cosmic event horizon.",
+      "tags": [
+        "cosmology",
+        "cosmic-future",
+        "dark-energy"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.mso.anu.edu.au/~charley/papers/LineweaverDavisSciAm.pdf",
+        "https://en.wikipedia.org/wiki/Future_of_an_expanding_universe"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0095",
+      "truths": [
+        "At low orbital altitudes, terrestrial attraction retains nearly eighty-nine percent of its sea-level intensity.",
+        "Tangential speed matches radial freefall curvature so a spacecraft drops continuously past the spherical horizon."
+      ],
+      "lie": "Crew members inside circling laboratories float weightlessly because high-altitude paths escape planetary gravity completely.",
+      "explanation": "At the ISS altitude of ~400 km, Earth's gravity is still ~89% as strong as at the surface; astronauts float because both they and the station are in perpetual freefall around the curved Earth.",
+      "tags": [
+        "gravity",
+        "orbital-mechanics",
+        "freefall"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+        "https://en.wikipedia.org/wiki/Weightlessness"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0096",
+      "truths": [
+        "Rayleigh scattering efficiency scales inversely with the fourth power of wavelength, stripping violet rays along grazing paths.",
+        "Stratospheric ozone Chappuis bands filter yellow-orange light, deepening twilight zenith hues into saturated cobalt shades."
+      ],
+      "lie": "Sunset skies turn crimson primarily because fine soot and water vapor selectively absorb blue photons like tinted stained glass.",
+      "explanation": "Sunsets appear red mainly because sunlight traverses a long atmospheric path where Rayleigh scattering by nitrogen and oxygen molecules diverts short blue wavelengths out of the direct line of sight.",
+      "tags": [
+        "rayleigh-scattering",
+        "optics",
+        "atmosphere"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://spaceplace.nasa.gov/blue-sky/en/",
+        "https://en.wikipedia.org/wiki/Rayleigh_scattering"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0097",
+      "truths": [
+        "Obliquity angles solar rays obliquely across winter hemispheres, spreading identical flux over broader surface areas.",
+        "Oceanic thermal inertia delays warmest summer afternoons several weeks past the June solstice."
+      ],
+      "lie": "Seasonal warming happens primarily because Earth's orbital distance to the Sun swings by roughly twenty percent annually.",
+      "explanation": "Earth's distance from the Sun varies by only ~3.3% (about 6.7% in irradiance) over the year; seasons are driven by the 23.4-degree axial tilt altering solar elevation angle and daylight duration.",
+      "tags": [
+        "seasons",
+        "axial-tilt",
+        "insolation"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://spaceplace.nasa.gov/seasons/en/",
+        "https://en.wikipedia.org/wiki/Season"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0098",
+      "truths": [
+        "Phase angles depend solely on three-body Sun-observer geometry, leaving half the spherical satellite always illuminated.",
+        "Oblique rays grazing the day-night terminator cast sharp crater relief visible through backyard binoculars."
+      ],
+      "lie": "Monthly lunar crescents appear because Earth's curved shadow sweeps gradually across the Moon's sunlit face.",
+      "explanation": "Lunar phases result from our changing viewing angle on the Moon's perpetually half-lit sphere as it orbits Earth; Earth's shadow falls on the Moon only during relatively rare lunar eclipses.",
+      "tags": [
+        "moon-phases",
+        "geometry",
+        "astronomy"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/moon/moon-phases/",
+        "https://en.wikipedia.org/wiki/Lunar_phase"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0099",
+      "truths": [
+        "Energetic protons and electrons spiral along geomagnetic field lines inside two toroidal trapping zones.",
+        "Off-center dipole tilt dips ionizing particle flux lower over the South Atlantic Anomaly, raising satellite glitch risks."
+      ],
+      "lie": "Van Allen radiation belts form a solid impenetrable plasma wall that vaporizes every spacecraft crossing low orbit.",
+      "explanation": "The Van Allen belts consist of diffuse, magnetically trapped charged particles; fast-moving shielded spacecraft cross them safely with manageable cumulative radiation doses.",
+      "tags": [
+        "magnetosphere",
+        "van-allen-belts",
+        "space-weather"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://science.nasa.gov/mission/van-allen-probes/",
+        "https://en.wikipedia.org/wiki/Van_Allen_radiation_belt"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "gmc-0100",
+      "truths": [
+        "Weak equivalence requires inertial resistance to scale identically with gravitational coupling across all elemental compositions.",
+        "Orbital MICROSCOPE experiments confirmed material-independent freefall to a precision of one part in 10^15."
+      ],
+      "lie": "Dense lead spheres accelerate noticeably faster than aluminum spheres of matching radius even inside ultra-high vacuums.",
+      "explanation": "By the weak equivalence principle, gravitational mass equals inertial mass for all materials, so in vacuum all objects fall with identical acceleration regardless of density or composition.",
+      "tags": [
+        "equivalence-principle",
+        "gravity",
+        "general-relativity"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Equivalence_principle",
+        "https://en.wikipedia.org/wiki/MICROSCOPE"
+      ],
+      "author": "corvus-globe-curator",
+      "createdAt": "2026-12-28"
+    }
+  ]
+}

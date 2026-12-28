@@ -105,6 +105,21 @@
         "draft": 0,
         "retired": 0
       }
+    },
+    {
+      "id": "globe-model-challenge",
+      "prefix": "gmc",
+      "name": "Globe Model Knowledge Challenge",
+      "icon": "🌍",
+      "description": "Mainstream globe physics, heliocentric astronomy, and modern cosmology. Warning: all questions are hard.",
+      "file": "data/categories/globe-model-challenge.json",
+      "enabled": true,
+      "counts": {
+        "total": 100,
+        "verified": 100,
+        "draft": 0,
+        "retired": 0
+      }
     }
   ]
 }

@@ -1469,9 +1469,12 @@ function renderHub() {
   const grid = document.getElementById('category-grid');
   grid.innerHTML = '';
 
-  const SPECIAL_CHALLENGE_IDS = new Set(['flat-earth-science']);
+  const SPECIAL_CHALLENGE_ORDER = ['flat-earth-science', 'globe-model-challenge'];
+  const SPECIAL_CHALLENGE_IDS = new Set(SPECIAL_CHALLENGE_ORDER);
   const orderedCategories = [
-    ...CATEGORIES.filter(c => SPECIAL_CHALLENGE_IDS.has(c.id)),
+    ...SPECIAL_CHALLENGE_ORDER
+      .map(id => CATEGORIES.find(c => c.id === id))
+      .filter(Boolean),
     ...CATEGORIES.filter(c => !SPECIAL_CHALLENGE_IDS.has(c.id))
   ];
 

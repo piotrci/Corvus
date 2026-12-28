@@ -1,0 +1,932 @@
+/**
+ * Corvus Cloud Statistics & Global Telemetry — Cloudflare Worker
+ *
+ * Privacy guarantee:
+ * - Never reads, logs, hashes, or stores client IP headers or fine coordinates.
+ * - Reads only coarse Cloudflare edge metadata (country, region, city, continent, timezone).
+ */
+
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://corvus.expert',
+  'https://www.corvus.expert'
+];
+
+const UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const USERNAME_RE = /^[A-Za-z0-9 #-]{3,40}$/;
+const CHALLENGE_ID_RE = /^[a-zA-Z0-9_-]{1,80}$/;
+const DATE_UTC_RE = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/;
+const PROOF_HASH_RE = /^[0-9a-f]{64}$/;
+
+const ALLOWED_CATEGORIES = new Set([
+  'physics',
+  'animals',
+  'tech',
+  'popculture',
+  'history',
+  'space',
+  'flat-earth-science',
+  'mixed',
+  'custom'
+]);
+
+const ALLOWED_MODES = new Set(['daily', 'endless', 'challenge', 'archive']);
+
+const ALLOWED_PAYLOAD_KEYS = new Set([
+  'sessionId',
+  'userId',
+  'username',
+  'categoryId',
+  'mode',
+  'challengeId',
+  'score',
+  'maxScore',
+  'correctCount',
+  'totalQuestions',
+  'durationMs',
+  'avgTimeSec',
+  'maxStreak',
+  'playedDateUtc',
+  'clientTimeMs',
+  'proofNonce',
+  'proofHash'
+]);
+
+const MAX_BODY_BYTES = 4096;
+const CLIENT_CLOCK_SKEW_MS = 900000; // ±15 minutes
+const FLIGHT_COOLDOWN_MS = 10000;    // 10 seconds
+const DAILY_FLIGHT_CAP = 50;
+const MAX_POW_NONCE = 100000;
+
+function parseAllowedOrigins(env) {
+  const raw = env && typeof env.ALLOWED_ORIGINS === 'string' && env.ALLOWED_ORIGINS.trim()
+    ? env.ALLOWED_ORIGINS
+    : DEFAULT_ALLOWED_ORIGINS.join(',');
+  return new Set(
+    raw
+      .split(',')
+      .map((s) => s.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  );
+}
+
+function isOriginAllowed(origin, env) {
+  if (!origin || typeof origin !== 'string') return false;
+  const normalized = origin.trim().replace(/\/+$/, '');
+  if (!normalized) return false;
+  const allowSet = parseAllowedOrigins(env);
+  if (allowSet.has(normalized)) return true;
+  if (env && String(env.ALLOW_LOCAL_DEV).toLowerCase() === 'true') {
+    return /^https?:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/i.test(normalized);
+  }
+  return false;
+}
+
+function buildCorsHeaders(origin, allowed, extra = {}) {
+  const headers = {
+    Vary: 'Origin',
+    ...extra
+  };
+  if (origin && allowed) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return headers;
+}
+
+function jsonResponse(payload, status, origin, allowed, extraHeaders = {}) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: buildCorsHeaders(origin, allowed, {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...extraHeaders
+    })
+  });
+}
+
+function sanitizeGeoField(val, maxLen = 64) {
+  if (typeof val !== 'string') return null;
+  const cleaned = val.replace(/[\x00-\x1f\x7f]/g, '').trim();
+  if (!cleaned) return null;
+  return cleaned.slice(0, maxLen);
+}
+
+function extractCoarseLocation(request) {
+  const cf = request && request.cf && typeof request.cf === 'object' ? request.cf : {};
+  const rawCountry = typeof cf.country === 'string' ? cf.country.trim().toUpperCase() : '';
+  const country = /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : null;
+  const region = sanitizeGeoField(cf.region, 64);
+  const city = sanitizeGeoField(cf.city, 64);
+  const rawContinent = typeof cf.continent === 'string' ? cf.continent.trim().toUpperCase() : '';
+  const continent = /^[A-Z]{2}$/.test(rawContinent) ? rawContinent : null;
+  const timezone = sanitizeGeoField(cf.timezone, 64);
+
+  return {
+    country,
+    countryStatKey: country || 'UNK',
+    region,
+    city,
+    continent,
+    timezone
+  };
+}
+
+function parseUtcDateMs(dateStr) {
+  if (typeof dateStr !== 'string') return null;
+  const m = DATE_UTC_RE.exec(dateStr);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (
+    dt.getUTCFullYear() !== y ||
+    dt.getUTCMonth() + 1 !== mo ||
+    dt.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  return dt.getTime();
+}
+
+function toUtcDateString(ms) {
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const arr = new Uint8Array(digest);
+  let hex = '';
+  for (let i = 0; i < arr.length; i++) {
+    hex += arr[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+function handleOptions(request, env) {
+  const origin = request.headers.get('Origin');
+  if (!origin || !isOriginAllowed(origin, env)) {
+    return jsonResponse({ ok: false, error: 'Origin not allowed' }, 403, origin, false);
+  }
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400',
+      Vary: 'Origin'
+    }
+  });
+}
+
+async function handlePostSession(request, env) {
+  const origin = request.headers.get('Origin');
+  const originAllowed = isOriginAllowed(origin, env);
+  const secFetchSite = (request.headers.get('Sec-Fetch-Site') || '').trim().toLowerCase();
+
+  if (!origin || !originAllowed || (secFetchSite === 'cross-site' && !originAllowed)) {
+    return jsonResponse({ ok: false, error: 'Forbidden origin' }, 403, origin, false);
+  }
+
+  const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
+    return jsonResponse({ ok: false, error: 'Content-Type must be application/json' }, 400, origin, true);
+  }
+
+  const declaredLenHeader = request.headers.get('Content-Length');
+  if (declaredLenHeader !== null) {
+    const declaredLen = Number(declaredLenHeader);
+    if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: 'Payload too large' }, 413, origin, true);
+    }
+  }
+
+  let rawBuffer;
+  try {
+    rawBuffer = await request.arrayBuffer();
+  } catch {
+    return jsonResponse({ ok: false, error: 'Unable to read request body' }, 400, origin, true);
+  }
+
+  if (rawBuffer.byteLength > MAX_BODY_BYTES) {
+    return jsonResponse({ ok: false, error: 'Payload too large' }, 413, origin, true);
+  }
+
+  let body;
+  try {
+    const rawText = new TextDecoder().decode(rawBuffer);
+    body = JSON.parse(rawText);
+  } catch {
+    return jsonResponse({ ok: false, error: 'Invalid JSON payload' }, 400, origin, true);
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return jsonResponse({ ok: false, error: 'JSON body must be an object' }, 400, origin, true);
+  }
+
+  for (const key of Object.keys(body)) {
+    if (!ALLOWED_PAYLOAD_KEYS.has(key)) {
+      return jsonResponse({ ok: false, error: `Unknown payload key: ${key}` }, 400, origin, true);
+    }
+  }
+
+  const {
+    sessionId: rawSessionId,
+    userId: rawUserId,
+    username: rawUsername,
+    categoryId,
+    mode,
+    challengeId: rawChallengeId,
+    score,
+    maxScore,
+    correctCount,
+    totalQuestions,
+    durationMs,
+    avgTimeSec,
+    maxStreak,
+    playedDateUtc,
+    clientTimeMs,
+    proofNonce,
+    proofHash: rawProofHash
+  } = body;
+
+  if (typeof rawSessionId !== 'string' || !UUID_V4_RE.test(rawSessionId)) {
+    return jsonResponse({ ok: false, error: 'Invalid sessionId' }, 400, origin, true);
+  }
+  if (typeof rawUserId !== 'string' || !UUID_V4_RE.test(rawUserId)) {
+    return jsonResponse({ ok: false, error: 'Invalid userId' }, 400, origin, true);
+  }
+  if (typeof rawUsername !== 'string') {
+    return jsonResponse({ ok: false, error: 'Invalid username' }, 400, origin, true);
+  }
+  const username = rawUsername.trim();
+  if (!USERNAME_RE.test(username)) {
+    return jsonResponse({ ok: false, error: 'Invalid username format' }, 400, origin, true);
+  }
+  if (typeof categoryId !== 'string' || !ALLOWED_CATEGORIES.has(categoryId)) {
+    return jsonResponse({ ok: false, error: 'Invalid categoryId' }, 400, origin, true);
+  }
+  if (typeof mode !== 'string' || !ALLOWED_MODES.has(mode)) {
+    return jsonResponse({ ok: false, error: 'Invalid mode' }, 400, origin, true);
+  }
+
+  let challengeId = null;
+  if (rawChallengeId !== null && rawChallengeId !== undefined) {
+    if (typeof rawChallengeId !== 'string' || !CHALLENGE_ID_RE.test(rawChallengeId)) {
+      return jsonResponse({ ok: false, error: 'Invalid challengeId' }, 400, origin, true);
+    }
+    challengeId = rawChallengeId;
+  }
+
+  if (!Number.isInteger(totalQuestions) || totalQuestions < 1 || totalQuestions > 20) {
+    return jsonResponse({ ok: false, error: 'Invalid totalQuestions' }, 400, origin, true);
+  }
+  if (!Number.isInteger(maxScore) || maxScore !== totalQuestions * 100) {
+    return jsonResponse({ ok: false, error: 'Invalid maxScore' }, 400, origin, true);
+  }
+  if (!Number.isInteger(correctCount) || correctCount < 0 || correctCount > totalQuestions) {
+    return jsonResponse({ ok: false, error: 'Invalid correctCount' }, 400, origin, true);
+  }
+  if (!Number.isInteger(score)) {
+    return jsonResponse({ ok: false, error: 'Invalid score' }, 400, origin, true);
+  }
+  if (correctCount === 0 ? score !== 0 : score < correctCount * 20 || score > correctCount * 100) {
+    return jsonResponse({ ok: false, error: 'Score violates scoring bounds' }, 400, origin, true);
+  }
+  if (!Number.isInteger(durationMs) || durationMs < 0 || durationMs > totalQuestions * 46000) {
+    return jsonResponse({ ok: false, error: 'Invalid durationMs' }, 400, origin, true);
+  }
+  if (typeof avgTimeSec !== 'number' || !Number.isFinite(avgTimeSec) || avgTimeSec < 0 || avgTimeSec > 45) {
+    return jsonResponse({ ok: false, error: 'Invalid avgTimeSec' }, 400, origin, true);
+  }
+  if (!Number.isInteger(maxStreak) || maxStreak < 0 || maxStreak > correctCount) {
+    return jsonResponse({ ok: false, error: 'Invalid maxStreak' }, 400, origin, true);
+  }
+
+  const nowMs = Date.now();
+  const todayUtc = toUtcDateString(nowMs);
+  const todayUtcMs = parseUtcDateMs(todayUtc);
+  const playedUtcMs = parseUtcDateMs(playedDateUtc);
+  if (playedUtcMs === null || Math.abs(playedUtcMs - todayUtcMs) > 86400000) {
+    return jsonResponse({ ok: false, error: 'Invalid or out-of-window playedDateUtc' }, 400, origin, true);
+  }
+
+  if (!Number.isInteger(clientTimeMs) || Math.abs(nowMs - clientTimeMs) > CLIENT_CLOCK_SKEW_MS) {
+    return jsonResponse({ ok: false, error: 'clientTimeMs outside allowed window' }, 400, origin, true);
+  }
+
+  if (!Number.isInteger(proofNonce) || proofNonce < 0 || proofNonce > MAX_POW_NONCE) {
+    return jsonResponse({ ok: false, error: 'Invalid proofNonce' }, 400, origin, true);
+  }
+  if (typeof rawProofHash !== 'string' || !PROOF_HASH_RE.test(rawProofHash)) {
+    return jsonResponse({ ok: false, error: 'Invalid proofHash format' }, 400, origin, true);
+  }
+
+  const powPreimage = `${rawSessionId}:${rawUserId}:${categoryId}:${score}:${correctCount}:${playedDateUtc}:${clientTimeMs}:${proofNonce}`;
+  const expectedProofHash = await sha256Hex(powPreimage);
+  if (!rawProofHash.startsWith('00') || rawProofHash !== expectedProofHash) {
+    return jsonResponse({ ok: false, error: 'Invalid proof of work' }, 403, origin, true);
+  }
+
+  const sessionId = rawSessionId.toLowerCase();
+  const userId = rawUserId.toLowerCase();
+
+  // Pre-check idempotency by sessionId
+  const existingSession = await env.DB
+    .prepare('SELECT session_id FROM flight_sessions WHERE session_id = ?')
+    .bind(sessionId)
+    .first();
+
+  if (existingSession) {
+    return jsonResponse(
+      { ok: true, status: 'duplicate', duplicate: true, sessionId },
+      200,
+      origin,
+      true
+    );
+  }
+
+  const existingUser = await env.DB
+    .prepare(
+      'SELECT user_id, country, last_flight_at, flights_today_date, flights_today_count FROM users WHERE user_id = ?'
+    )
+    .bind(userId)
+    .first();
+
+  if (mode === 'daily') {
+    const existingDaily = await env.DB
+      .prepare(
+        "SELECT session_id FROM flight_sessions WHERE user_id = ? AND played_date_utc = ? AND category_id = ? AND mode = 'daily' LIMIT 1"
+      )
+      .bind(userId, playedDateUtc, categoryId)
+      .first();
+
+    if (existingDaily) {
+      return jsonResponse(
+        { ok: false, error: 'Daily flight already recorded for this category today' },
+        409,
+        origin,
+        true
+      );
+    }
+  }
+
+  if (existingUser) {
+    const elapsedMs = nowMs - Number(existingUser.last_flight_at || 0);
+    if (elapsedMs < FLIGHT_COOLDOWN_MS) {
+      return jsonResponse(
+        { ok: false, error: 'Cooldown active; please wait before recording another flight' },
+        429,
+        origin,
+        true
+      );
+    }
+    if (
+      existingUser.flights_today_date === todayUtc &&
+      Number(existingUser.flights_today_count || 0) >= DAILY_FLIGHT_CAP
+    ) {
+      return jsonResponse(
+        { ok: false, error: 'Daily flight submission limit reached' },
+        429,
+        origin,
+        true
+      );
+    }
+  }
+
+  const loc = extractCoarseLocation(request);
+  const nowIso = new Date(nowMs).toISOString();
+  const accuracyPct = round2((correctCount / totalQuestions) * 100);
+  const roundedAvgTimeSec = round2(avgTimeSec);
+  const isPerfect = correctCount === totalQuestions ? 1 : 0;
+  const isDaily = mode === 'daily' ? 1 : 0;
+  const isEndless = mode === 'endless' ? 1 : 0;
+
+  const stmts = [
+    env.DB
+      .prepare(
+        `INSERT INTO global_stats (
+          id, total_flights, daily_flights, endless_flights, unique_users,
+          total_score, total_possible_score, total_correct, total_questions,
+          perfect_flights, updated_at
+        ) VALUES (
+          1, 1, ?, ?,
+          (CASE WHEN EXISTS(SELECT 1 FROM users WHERE user_id = ?) THEN 0 ELSE 1 END),
+          ?, ?, ?, ?, ?, ?
+        )
+        ON CONFLICT(id) DO UPDATE SET
+          total_flights = global_stats.total_flights + 1,
+          daily_flights = global_stats.daily_flights + excluded.daily_flights,
+          endless_flights = global_stats.endless_flights + excluded.endless_flights,
+          unique_users = global_stats.unique_users + excluded.unique_users,
+          total_score = global_stats.total_score + excluded.total_score,
+          total_possible_score = global_stats.total_possible_score + excluded.total_possible_score,
+          total_correct = global_stats.total_correct + excluded.total_correct,
+          total_questions = global_stats.total_questions + excluded.total_questions,
+          perfect_flights = global_stats.perfect_flights + excluded.perfect_flights,
+          updated_at = excluded.updated_at`
+      )
+      .bind(
+        isDaily,
+        isEndless,
+        userId,
+        score,
+        maxScore,
+        correctCount,
+        totalQuestions,
+        isPerfect,
+        nowIso
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO global_country_stats (
+          country, flights_count, total_score, unique_users, updated_at
+        ) VALUES (
+          ?, 1, ?,
+          (CASE WHEN EXISTS(SELECT 1 FROM flight_sessions WHERE user_id = ? AND COALESCE(country, 'UNK') = ?) THEN 0 ELSE 1 END),
+          ?
+        )
+        ON CONFLICT(country) DO UPDATE SET
+          flights_count = global_country_stats.flights_count + 1,
+          total_score = global_country_stats.total_score + excluded.total_score,
+          unique_users = global_country_stats.unique_users + excluded.unique_users,
+          updated_at = excluded.updated_at`
+      )
+      .bind(
+        loc.countryStatKey,
+        score,
+        userId,
+        loc.countryStatKey,
+        nowIso
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO flight_sessions (
+          session_id, user_id, mode, category_id, challenge_id,
+          score, max_score, correct_count, total_questions, accuracy_pct,
+          duration_ms, avg_time_sec, max_streak, is_perfect,
+          played_date_utc, played_at, country, region, city
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        sessionId,
+        userId,
+        mode,
+        categoryId,
+        challengeId,
+        score,
+        maxScore,
+        correctCount,
+        totalQuestions,
+        accuracyPct,
+        durationMs,
+        roundedAvgTimeSec,
+        maxStreak,
+        isPerfect,
+        playedDateUtc,
+        nowIso,
+        loc.country,
+        loc.region,
+        loc.city
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO users (
+          user_id, username, country, region, city, continent, timezone,
+          first_seen_at, last_seen_at, last_flight_at,
+          flights_today_date, flights_today_count,
+          total_flights, daily_flights, endless_flights,
+          total_score, total_possible_score, total_correct, total_questions,
+          best_flight_score, perfect_flights
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+          username = excluded.username,
+          country = COALESCE(excluded.country, users.country),
+          region = COALESCE(excluded.region, users.region),
+          city = COALESCE(excluded.city, users.city),
+          continent = COALESCE(excluded.continent, users.continent),
+          timezone = COALESCE(excluded.timezone, users.timezone),
+          last_seen_at = excluded.last_seen_at,
+          last_flight_at = excluded.last_flight_at,
+          flights_today_date = excluded.flights_today_date,
+          flights_today_count = CASE
+            WHEN users.flights_today_date = excluded.flights_today_date
+            THEN users.flights_today_count + 1
+            ELSE 1
+          END,
+          total_flights = users.total_flights + 1,
+          daily_flights = users.daily_flights + excluded.daily_flights,
+          endless_flights = users.endless_flights + excluded.endless_flights,
+          total_score = users.total_score + excluded.total_score,
+          total_possible_score = users.total_possible_score + excluded.total_possible_score,
+          total_correct = users.total_correct + excluded.total_correct,
+          total_questions = users.total_questions + excluded.total_questions,
+          best_flight_score = MAX(users.best_flight_score, excluded.best_flight_score),
+          perfect_flights = users.perfect_flights + excluded.perfect_flights`
+      )
+      .bind(
+        userId,
+        username,
+        loc.country,
+        loc.region,
+        loc.city,
+        loc.continent,
+        loc.timezone,
+        nowIso,
+        nowIso,
+        nowMs,
+        todayUtc,
+        isDaily,
+        isEndless,
+        score,
+        maxScore,
+        correctCount,
+        totalQuestions,
+        score,
+        isPerfect
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO user_category_stats (
+          user_id, category_id, flights_count, daily_flights, endless_flights,
+          total_score, total_possible_score, best_score,
+          total_correct, total_questions, total_duration_ms, perfect_flights,
+          last_played_date_utc, updated_at
+        ) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user_id, category_id) DO UPDATE SET
+          flights_count = user_category_stats.flights_count + 1,
+          daily_flights = user_category_stats.daily_flights + excluded.daily_flights,
+          endless_flights = user_category_stats.endless_flights + excluded.endless_flights,
+          total_score = user_category_stats.total_score + excluded.total_score,
+          total_possible_score = user_category_stats.total_possible_score + excluded.total_possible_score,
+          best_score = MAX(user_category_stats.best_score, excluded.best_score),
+          total_correct = user_category_stats.total_correct + excluded.total_correct,
+          total_questions = user_category_stats.total_questions + excluded.total_questions,
+          total_duration_ms = user_category_stats.total_duration_ms + excluded.total_duration_ms,
+          perfect_flights = user_category_stats.perfect_flights + excluded.perfect_flights,
+          last_played_date_utc = CASE
+            WHEN excluded.last_played_date_utc > user_category_stats.last_played_date_utc
+            THEN excluded.last_played_date_utc
+            ELSE user_category_stats.last_played_date_utc
+          END,
+          updated_at = excluded.updated_at`
+      )
+      .bind(
+        userId,
+        categoryId,
+        isDaily,
+        isEndless,
+        score,
+        maxScore,
+        score,
+        correctCount,
+        totalQuestions,
+        durationMs,
+        isPerfect,
+        playedDateUtc,
+        nowIso
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO user_daily_category_activity (
+          user_id, played_date_utc, category_id,
+          flights_count, total_score, best_score, total_correct, total_questions
+        ) VALUES (?, ?, ?, 1, ?, ?, ?, ?)
+        ON CONFLICT(user_id, played_date_utc, category_id) DO UPDATE SET
+          flights_count = user_daily_category_activity.flights_count + 1,
+          total_score = user_daily_category_activity.total_score + excluded.total_score,
+          best_score = MAX(user_daily_category_activity.best_score, excluded.best_score),
+          total_correct = user_daily_category_activity.total_correct + excluded.total_correct,
+          total_questions = user_daily_category_activity.total_questions + excluded.total_questions`
+      )
+      .bind(
+        userId,
+        playedDateUtc,
+        categoryId,
+        score,
+        score,
+        correctCount,
+        totalQuestions
+      ),
+
+    env.DB
+      .prepare(
+        `INSERT INTO global_category_stats (
+          category_id, flights_count, total_score, total_possible_score,
+          total_correct, total_questions, best_score, perfect_flights, updated_at
+        ) VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(category_id) DO UPDATE SET
+          flights_count = global_category_stats.flights_count + 1,
+          total_score = global_category_stats.total_score + excluded.total_score,
+          total_possible_score = global_category_stats.total_possible_score + excluded.total_possible_score,
+          total_correct = global_category_stats.total_correct + excluded.total_correct,
+          total_questions = global_category_stats.total_questions + excluded.total_questions,
+          best_score = MAX(global_category_stats.best_score, excluded.best_score),
+          perfect_flights = global_category_stats.perfect_flights + excluded.perfect_flights,
+          updated_at = excluded.updated_at`
+      )
+      .bind(
+        categoryId,
+        score,
+        maxScore,
+        correctCount,
+        totalQuestions,
+        score,
+        isPerfect,
+        nowIso
+      )
+  ];
+
+  try {
+    await env.DB.batch(stmts);
+  } catch (err) {
+    const msg = String(err && err.message ? err.message : err);
+    if (/unique/i.test(msg)) {
+      const dupeSession = await env.DB
+        .prepare('SELECT session_id FROM flight_sessions WHERE session_id = ?')
+        .bind(sessionId)
+        .first();
+      if (dupeSession) {
+        return jsonResponse(
+          { ok: true, status: 'duplicate', duplicate: true, sessionId },
+          200,
+          origin,
+          true
+        );
+      }
+      if (mode === 'daily') {
+        const dupeDaily = await env.DB
+          .prepare(
+            "SELECT session_id FROM flight_sessions WHERE user_id = ? AND played_date_utc = ? AND category_id = ? AND mode = 'daily' LIMIT 1"
+          )
+          .bind(userId, playedDateUtc, categoryId)
+          .first();
+        if (dupeDaily) {
+          return jsonResponse(
+            { ok: false, error: 'Daily flight already recorded for this category today' },
+            409,
+            origin,
+            true
+          );
+        }
+      }
+    }
+    return jsonResponse({ ok: false, error: 'Database write failed' }, 500, origin, true);
+  }
+
+  return jsonResponse(
+    {
+      ok: true,
+      status: 'created',
+      duplicate: false,
+      sessionId,
+      location: {
+        country: loc.country,
+        region: loc.region,
+        city: loc.city
+      }
+    },
+    201,
+    origin,
+    true
+  );
+}
+
+async function handleGetStats(request, env, url) {
+  const origin = request.headers.get('Origin');
+  const originAllowed = origin ? isOriginAllowed(origin, env) : false;
+
+  if (origin && !originAllowed) {
+    return jsonResponse({ ok: false, error: 'Forbidden origin' }, 403, origin, false, {
+      'Cache-Control': 'no-store'
+    });
+  }
+
+  const rawUserId = (url.searchParams.get('userId') || '').trim();
+  if (!rawUserId || !UUID_V4_RE.test(rawUserId)) {
+    return jsonResponse({ ok: false, error: 'Invalid or missing userId' }, 400, origin, originAllowed, {
+      'Cache-Control': 'no-store'
+    });
+  }
+
+  const userId = rawUserId.toLowerCase();
+
+  const results = await env.DB.batch([
+    env.DB
+      .prepare(
+        `SELECT user_id, username, country, region, city,
+          total_flights, daily_flights, endless_flights,
+          total_score, total_possible_score, total_correct, total_questions,
+          best_flight_score, perfect_flights
+        FROM users WHERE user_id = ?`
+      )
+      .bind(userId),
+
+    env.DB
+      .prepare(
+        `SELECT category_id, flights_count, daily_flights, endless_flights,
+          total_score, total_possible_score, best_score,
+          total_correct, total_questions, total_duration_ms,
+          perfect_flights, last_played_date_utc
+        FROM user_category_stats
+        WHERE user_id = ?
+        ORDER BY total_score DESC, flights_count DESC`
+      )
+      .bind(userId),
+
+    env.DB
+      .prepare(
+        `SELECT played_date_utc, category_id, flights_count,
+          total_score, best_score, total_correct, total_questions
+        FROM user_daily_category_activity
+        WHERE user_id = ? AND played_date_utc >= date('now', '-90 days')
+        ORDER BY played_date_utc DESC, category_id ASC
+        LIMIT 700`
+      )
+      .bind(userId),
+
+    env.DB
+      .prepare(
+        `SELECT total_flights, daily_flights, endless_flights, unique_users,
+          total_score, total_possible_score, total_correct, total_questions, perfect_flights
+        FROM global_stats WHERE id = 1`
+      ),
+
+    env.DB
+      .prepare(
+        `SELECT category_id, flights_count, total_score, total_possible_score,
+          total_correct, total_questions, best_score, perfect_flights
+        FROM global_category_stats
+        ORDER BY flights_count DESC, total_score DESC`
+      )
+  ]);
+
+  const userRow = (results[0] && results[0].results && results[0].results[0]) || null;
+  const userCatRows = (results[1] && results[1].results) || [];
+  const heatmapRows = (results[2] && results[2].results) || [];
+  const globalRow = (results[3] && results[3].results && results[3].results[0]) || null;
+  const globalCatRows = (results[4] && results[4].results) || [];
+
+  const uTotalFlights = userRow ? Number(userRow.total_flights || 0) : 0;
+  const uTotalScore = userRow ? Number(userRow.total_score || 0) : 0;
+  const uTotalCorrect = userRow ? Number(userRow.total_correct || 0) : 0;
+  const uTotalQuestions = userRow ? Number(userRow.total_questions || 0) : 0;
+
+  const user = {
+    userId,
+    username: userRow ? userRow.username : null,
+    location: {
+      country: userRow ? (userRow.country ?? null) : null,
+      region: userRow ? (userRow.region ?? null) : null,
+      city: userRow ? (userRow.city ?? null) : null
+    },
+    totalFlights: uTotalFlights,
+    dailyFlights: userRow ? Number(userRow.daily_flights || 0) : 0,
+    endlessFlights: userRow ? Number(userRow.endless_flights || 0) : 0,
+    totalScore: uTotalScore,
+    totalPossibleScore: userRow ? Number(userRow.total_possible_score || 0) : 0,
+    totalCorrect: uTotalCorrect,
+    totalQuestions: uTotalQuestions,
+    accuracyPct: uTotalQuestions > 0 ? round2((uTotalCorrect / uTotalQuestions) * 100) : 0,
+    avgScore: uTotalFlights > 0 ? round2(uTotalScore / uTotalFlights) : 0,
+    bestFlightScore: userRow ? Number(userRow.best_flight_score || 0) : 0,
+    perfectFlights: userRow ? Number(userRow.perfect_flights || 0) : 0
+  };
+
+  const userCategories = userCatRows.map((r) => {
+    const fc = Number(r.flights_count || 0);
+    const ts = Number(r.total_score || 0);
+    const tc = Number(r.total_correct || 0);
+    const tq = Number(r.total_questions || 0);
+    return {
+      categoryId: r.category_id,
+      flightsCount: fc,
+      dailyFlights: Number(r.daily_flights || 0),
+      endlessFlights: Number(r.endless_flights || 0),
+      totalScore: ts,
+      totalPossibleScore: Number(r.total_possible_score || 0),
+      avgScore: fc > 0 ? round2(ts / fc) : 0,
+      bestScore: Number(r.best_score || 0),
+      totalCorrect: tc,
+      totalQuestions: tq,
+      accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
+      totalDurationMs: Number(r.total_duration_ms || 0),
+      perfectFlights: Number(r.perfect_flights || 0),
+      lastPlayedDateUtc: r.last_played_date_utc
+    };
+  });
+
+  const userHeatmap = heatmapRows.map((r) => {
+    const tc = Number(r.total_correct || 0);
+    const tq = Number(r.total_questions || 0);
+    return {
+      date: r.played_date_utc,
+      categoryId: r.category_id,
+      flightsCount: Number(r.flights_count || 0),
+      totalScore: Number(r.total_score || 0),
+      bestScore: Number(r.best_score || 0),
+      totalCorrect: tc,
+      totalQuestions: tq,
+      accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0
+    };
+  });
+
+  const gTotalFlights = globalRow ? Number(globalRow.total_flights || 0) : 0;
+  const gTotalScore = globalRow ? Number(globalRow.total_score || 0) : 0;
+  const gTotalCorrect = globalRow ? Number(globalRow.total_correct || 0) : 0;
+  const gTotalQuestions = globalRow ? Number(globalRow.total_questions || 0) : 0;
+
+  const global = {
+    totalFlights: gTotalFlights,
+    dailyFlights: globalRow ? Number(globalRow.daily_flights || 0) : 0,
+    endlessFlights: globalRow ? Number(globalRow.endless_flights || 0) : 0,
+    uniqueUsers: globalRow ? Number(globalRow.unique_users || 0) : 0,
+    totalScore: gTotalScore,
+    totalPossibleScore: globalRow ? Number(globalRow.total_possible_score || 0) : 0,
+    totalCorrect: gTotalCorrect,
+    totalQuestions: gTotalQuestions,
+    avgScore: gTotalFlights > 0 ? round2(gTotalScore / gTotalFlights) : 0,
+    accuracyPct: gTotalQuestions > 0 ? round2((gTotalCorrect / gTotalQuestions) * 100) : 0,
+    perfectFlights: globalRow ? Number(globalRow.perfect_flights || 0) : 0,
+    categories: globalCatRows.map((r) => {
+      const fc = Number(r.flights_count || 0);
+      const ts = Number(r.total_score || 0);
+      const tc = Number(r.total_correct || 0);
+      const tq = Number(r.total_questions || 0);
+      return {
+        categoryId: r.category_id,
+        flightsCount: fc,
+        totalScore: ts,
+        totalPossibleScore: Number(r.total_possible_score || 0),
+        avgScore: fc > 0 ? round2(ts / fc) : 0,
+        bestScore: Number(r.best_score || 0),
+        totalCorrect: tc,
+        totalQuestions: tq,
+        accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
+        perfectFlights: Number(r.perfect_flights || 0)
+      };
+    })
+  };
+
+  return jsonResponse(
+    {
+      ok: true,
+      generatedAt: new Date().toISOString(),
+      user,
+      userCategories,
+      userHeatmap,
+      global
+    },
+    200,
+    origin,
+    originAllowed,
+    { 'Cache-Control': 'no-store' }
+  );
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const method = request.method.toUpperCase();
+
+    if (method === 'OPTIONS') {
+      return handleOptions(request, env);
+    }
+
+    if (url.pathname === '/api/health' && method === 'GET') {
+      const origin = request.headers.get('Origin');
+      const allowed = origin ? isOriginAllowed(origin, env) : false;
+      if (origin && !allowed) {
+        return jsonResponse({ ok: false, error: 'Forbidden origin' }, 403, origin, false);
+      }
+      return jsonResponse(
+        { ok: true, service: 'corvus-stats' },
+        200,
+        origin,
+        allowed,
+        { 'Cache-Control': 'no-store' }
+      );
+    }
+
+    if (url.pathname === '/api/session' && method === 'POST') {
+      return handlePostSession(request, env);
+    }
+
+    if (url.pathname === '/api/stats' && method === 'GET') {
+      return handleGetStats(request, env, url);
+    }
+
+    const origin = request.headers.get('Origin');
+    const allowed = origin ? isOriginAllowed(origin, env) : false;
+    return jsonResponse({ ok: false, error: 'Not found' }, 404, origin, allowed);
+  }
+};

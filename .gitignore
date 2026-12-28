@@ -18,3 +18,7 @@ __pycache__/
 
 # Raw fetched trivia candidates (curate into data/categories/*.json instead)
 data/staging/*.json
+
+# Local Wrangler / Node artifacts
+.wrangler/
+node_modules/

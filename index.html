@@ -27,6 +27,7 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="icon-btn" id="btn-stats" aria-label="Player and Global Statistics">📊 STATS</button>
         <button class="icon-btn" id="btn-vault" aria-label="Archive and Vault">📚 VAULT</button>
         <button class="icon-btn" id="btn-sound" aria-label="Toggle Sound">🔊 SFX: ON</button>
         <button class="icon-btn" id="btn-help" aria-label="How to Play">? RULES</button>
@@ -213,6 +214,120 @@
         <div>
           <button class="btn btn-secondary" id="btn-toggle-log" style="width:100%; font-size:0.76rem;">▼ VIEW FLIGHT LOG (7 QUESTIONS)</button>
           <div class="log-list hidden" id="summary-log" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CLOUD STATISTICS -->
+    <section id="view-stats" class="hidden" aria-label="Player and Global Statistics">
+      <div class="stats-shell">
+        <div class="stats-header-card">
+          <div class="stats-identity-block">
+            <div class="stats-eyebrow">ANONYMOUS FLIGHT TELEMETRY</div>
+            <div class="stats-username-row">
+              <span class="stats-username" id="stats-username">Pilot #00</span>
+              <span class="stats-location-pill" id="stats-location">Location pending</span>
+            </div>
+            <div class="stats-sync-status" id="stats-sync-status">Ready to sync</div>
+          </div>
+          <div class="stats-header-actions">
+            <button class="btn btn-primary" id="btn-stats-refresh" type="button">↻ REFRESH</button>
+            <button class="btn btn-secondary" id="btn-stats-hub" type="button">← CATEGORIES</button>
+          </div>
+        </div>
+
+        <div class="stats-section-card" id="stats-personal-section">
+          <div class="stats-section-head">
+            <h2 class="stats-section-title">PERSONAL STATISTICS</h2>
+            <span class="stats-section-sub" id="stats-personal-sub">YOUR CLOUD RECORD</span>
+          </div>
+
+          <div class="stats-grid" id="stats-personal-kpis">
+            <div class="stat-box">
+              <div class="s-label">Total Score</div>
+              <div class="s-val gold" id="stats-p-score">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Flights Completed</div>
+              <div class="s-val cyan" id="stats-p-flights">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Overall Accuracy</div>
+              <div class="s-val emerald" id="stats-p-accuracy">0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Best / Perfect</div>
+              <div class="s-val violet" id="stats-p-best">0 / 0★</div>
+            </div>
+          </div>
+
+          <div class="stats-subsection">
+            <div class="stats-subsection-title">BY-CATEGORY BREAKDOWN</div>
+            <div class="stats-table-wrap">
+              <table class="stats-table" aria-label="Personal Category Breakdown">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Flights</th>
+                    <th>Total Score</th>
+                    <th>Avg Score</th>
+                    <th>Best</th>
+                    <th>Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-personal-cats-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stats-subsection">
+            <div class="stats-subsection-title">RECENT ACTIVITY SUMMARY</div>
+            <div class="stats-activity-list" id="stats-recent-activity"></div>
+          </div>
+        </div>
+
+        <div class="stats-section-card stats-global-card" id="stats-global-section">
+          <div class="stats-section-head">
+            <h2 class="stats-section-title">GLOBAL REFERENCE STATISTICS</h2>
+            <span class="stats-section-sub">ALL CORVUS PILOTS</span>
+          </div>
+
+          <div class="stats-grid" id="stats-global-kpis">
+            <div class="stat-box">
+              <div class="s-label">Global Flights</div>
+              <div class="s-val cyan" id="stats-g-flights">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Total Pilots</div>
+              <div class="s-val violet" id="stats-g-users">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Global Avg Score</div>
+              <div class="s-val gold" id="stats-g-avg">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Global Accuracy</div>
+              <div class="s-val emerald" id="stats-g-accuracy">0%</div>
+            </div>
+          </div>
+
+          <div class="stats-subsection">
+            <div class="stats-subsection-title">GLOBAL CATEGORY REFERENCE</div>
+            <div class="stats-table-wrap">
+              <table class="stats-table" aria-label="Global Category Reference">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Flights</th>
+                    <th>Avg Score</th>
+                    <th>Best</th>
+                    <th>Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-global-cats-body"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>

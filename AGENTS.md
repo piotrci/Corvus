@@ -90,6 +90,7 @@ python3 scripts/bank_tool.py check-links --timeout 8
 5. **Never commit API keys or secrets.** The empty `const apiKey = ""` placeholder in `js/app.js` is intentional; users supply optional Gemini keys via **Vault → API Settings** (browser `localStorage` only).
 6. **Do not break zero-build compatibility.** No bundlers, transpilers, or npm dependencies required to serve the site on GitHub Pages.
 7. **Always run `validate_bank.py` (and `bank_tool.py check-app` when editing `index.html`, `css/`, `js/`, or workflows) before finishing.**
+8. **For all major changes affecting the UI or layout, test the end result against a local HTTP server deployment on both desktop and mobile viewports.** See **Runbook E** below for required rendering checks.
 
 ---
 
@@ -192,6 +193,16 @@ python3 scripts/bank_tool.py check-links --timeout 8
 - Run `python3 scripts/bank_tool.py check-app` after any edit.
 - Remember `js/trivia-store.js` normalizes both new JSON keys (`truths`/`lie`/`explanation`) and legacy `localStorage` forged keys (`t`/`f`/`e`). Keep that backward compatibility when editing `normalizePuzzle()`.
 - Preview locally over HTTP (`python3 -m http.server 8000`), never `file://`, because ES modules and `fetch('data/...')` require HTTP.
+- **Required visual & functional verification for major UI/layout changes:**
+  1. Serve the repository over a local HTTP server (e.g., `python3 -m http.server 8000`) and open the served URL (`http://localhost:8000`). Stop the temporary server when finished.
+  2. Check **desktop rendering** (e.g., `1280×800` or `1440×900` viewport) across the affected views and modals (Hub, Gameplay, Summary, Vault, Rules, and any new UI).
+  3. Check **mobile rendering** (e.g., `390×844` or `375×812` portrait viewport) across the same affected views and modals.
+  4. On both desktop and mobile, verify:
+     - No clipped text, overlapping elements, or unintended horizontal overflow/scrolling.
+     - Responsive wrapping, spacing, alignment, and legible contrast.
+     - Buttons, inputs, and modals fit within the viewport and remain clickable/tappable.
+     - Clean browser console and network log (no JS errors, failed module imports, or missing asset 404s).
+  5. Note both the desktop and mobile checks performed (and any viewport sizes used) in your final summary. If a headless browser/UI preview tool is unavailable in the environment, explicitly report that limitation so the user can verify visually.
 
 ### F. Source & Curate New Puzzles from Open Datasets
 

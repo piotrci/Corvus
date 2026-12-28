@@ -1,0 +1,18 @@
+name = "corvus-stats"
+main = "worker.js"
+compatibility_date = "2026-12-27"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "corvus-stats"
+database_id = "4c596860-9b84-421d-8085-d46db16689b4"
+
+[vars]
+ALLOWED_ORIGINS = "https://corvus.expert,https://www.corvus.expert"
+ALLOW_LOCAL_DEV = "false"

@@ -109,6 +109,7 @@
             <div class="alt-band" style="top: 74%;"><span>1,500m</span><span>Moonlit Clouds</span></div>
             <div class="alt-band" style="top: 90%;"><span>0m</span><span>Rooftops</span></div>
             <div class="alt-trail" id="alt-trail" style="height: 0px;"></div>
+            <div class="alt-raven-bubble hidden" id="alt-raven-bubble" role="status" aria-live="polite"></div>
             <div class="alt-raven-marker" id="alt-raven-marker" style="bottom: 10%;"></div>
           </div>
           <div class="alt-band-current" id="alt-zone-label">Library Rooftops</div>
@@ -469,6 +470,8 @@
       <button class="test-close" id="btn-test-close" aria-label="Close test panel">✕</button>
     </div>
     <div class="test-panel-buttons">
+      <button class="btn btn-emerald" data-test-event="correct">✨ Correct</button>
+      <button class="btn btn-crimson" data-test-event="wrong">😢 Wrong</button>
       <button class="btn btn-primary" data-test-event="streak">🔥 3-in-a-Row</button>
       <button class="btn btn-violet" data-test-event="hard">💎 Hard Question</button>
       <button class="btn btn-secondary" data-test-event="combo">⚡ Combo (Both)</button>

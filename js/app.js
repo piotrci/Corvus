@@ -1146,6 +1146,111 @@ function toggleTestPanel(forceState = null) {
   panel.classList.toggle('hidden', !shouldShow);
 }
 
+function buildSampleSummaryRecord(opts = {}) {
+  const SAMPLE_QUESTIONS = [
+    {
+      lieText: 'Sound waves travel faster through a vacuum than through steel.',
+      explanation: 'Sound is a mechanical wave that requires a medium; it cannot travel through a vacuum at all.'
+    },
+    {
+      lieText: 'Lightning never strikes the same tall building twice in a year.',
+      explanation: 'Tall structures like the Empire State Building are struck dozens of times every year.'
+    },
+    {
+      lieText: 'Water always boils at 100°C regardless of atmospheric pressure.',
+      explanation: 'Boiling point drops with lower pressure, so water boils well below 100°C at high altitude.'
+    },
+    {
+      lieText: 'A compass needle points directly to Earth’s geographic North Pole.',
+      explanation: 'Compasses align with Earth’s magnetic field, which is offset from the geographic pole.'
+    },
+    {
+      lieText: 'Glass is a slow-flowing liquid that makes old windows thicker at the bottom.',
+      explanation: 'Glass is an amorphous solid; uneven thickness comes from historical glassmaking methods.'
+    },
+    {
+      lieText: 'Astronauts float in orbit because Earth has no gravity at that altitude.',
+      explanation: 'Orbiting astronauts are in continuous free fall under strong gravity (about 90% of surface gravity).'
+    },
+    {
+      lieText: 'Heat rises by conduction alone, without any movement of fluid.',
+      explanation: 'Rising warm air and water are driven by convection, not conduction.'
+    }
+  ];
+
+  const PRESETS = {
+    mixed: [1.8, 7.4, 13.0, 21.5, 31.0, null, 40.2],   // 6/7, 409 pts, showcases all 6 tier colors
+    perfect: [1.2, 1.5, 1.8, 1.4, 1.9, 1.6, 1.7],       // 7/7, 700 pts
+    high: [1.5, 3.8, 5.2, 7.9, 6.4, 10.6, 2.0],         // 7/7, ~641 pts
+    low: [28.0, null, null, 37.5, null, null, null]     // 2/7, ~85 pts
+  };
+
+  const presetName = typeof opts.preset === 'string' && PRESETS[opts.preset.toLowerCase()]
+    ? opts.preset.toLowerCase()
+    : 'mixed';
+
+  let results;
+  const hasExplicitScore = opts.score !== undefined && opts.score !== null && opts.score !== '';
+  const parsedScore = hasExplicitScore ? Number(opts.score) : NaN;
+  if (Number.isFinite(parsedScore)) {
+    let remaining = Math.max(0, Math.min(700, Math.round(parsedScore)));
+    results = SAMPLE_QUESTIONS.map((q, i) => {
+      const pts = Math.min(100, remaining);
+      remaining -= pts;
+      const correct = pts > 0;
+      const timeUsed = correct
+        ? Number(Math.max(1.0, (TOTAL_TIME - 2.0) * (1 - Math.max(0, pts - 20) / 80)).toFixed(1))
+        : 18.4;
+      const tier = getTier(correct ? pts : 0);
+      return {
+        qIndex: i,
+        correct,
+        pts,
+        timeUsed,
+        tierName: tier.name,
+        emoji: tier.emoji,
+        color: tier.color,
+        lieText: q.lieText,
+        explanation: q.explanation
+      };
+    });
+  } else {
+    results = SAMPLE_QUESTIONS.map((q, i) => {
+      const timeVal = PRESETS[presetName][i];
+      const correct = timeVal !== null;
+      const timeUsed = correct ? timeVal : 18.2;
+      const pts = correct ? calcPoints(TOTAL_TIME - timeUsed) : 0;
+      const tier = getTier(pts);
+      return {
+        qIndex: i,
+        correct,
+        pts,
+        timeUsed,
+        tierName: tier.name,
+        emoji: tier.emoji,
+        color: tier.color,
+        lieText: q.lieText,
+        explanation: q.explanation
+      };
+    });
+  }
+
+  const totalScore = results.reduce((sum, r) => sum + r.pts, 0);
+  const requestedCat = typeof opts.catId === 'string' && opts.catId.trim() ? opts.catId.trim() : 'physics';
+  const catId = CATEGORIES.some(c => c.id === requestedCat) ? requestedCat : (CATEGORIES[0]?.id || 'physics');
+  const isPractice = String(opts.mode || 'daily').toLowerCase() === 'endless';
+
+  return {
+    catId,
+    date: getTodayKey(),
+    score: totalScore,
+    isPractice,
+    challengeId: null,
+    challengeTitle: null,
+    results
+  };
+}
+
 const corvusTest = {
   streak: (count = 3) => {
     SoundFX.unlock();
@@ -1175,6 +1280,24 @@ const corvusTest = {
     clearCelebrationTimers();
     showPerfectSplash({ score, isPreview: true });
   },
+  summary: (presetOrOpts = 'mixed') => {
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    const opts = typeof presetOrOpts === 'object' && presetOrOpts !== null
+      ? presetOrOpts
+      : { preset: presetOrOpts };
+    const rec = buildSampleSummaryRecord(opts);
+    renderSummary(rec);
+    if (opts.openLog) {
+      const log = document.getElementById('summary-log');
+      const btn = document.getElementById('btn-toggle-log');
+      if (log && btn) {
+        log.classList.remove('hidden');
+        btn.textContent = '▲ HIDE FLIGHT LOG';
+      }
+    }
+    return rec;
+  },
   panel: (show = null) => {
     toggleTestPanel(show);
   },
@@ -1202,11 +1325,25 @@ const elGame = document.getElementById('view-game');
 const elSummary = document.getElementById('view-summary');
 const elStats = document.getElementById('view-stats');
 
+function mountStatsPanels(view) {
+  const panels = document.getElementById('shared-stats-panels');
+  if (!panels) return;
+  const target = view === 'summary'
+    ? document.getElementById('summary-stats-slot')
+    : document.getElementById('stats-panels-slot');
+  if (target && panels.parentElement !== target) {
+    target.appendChild(panels);
+  }
+}
+
 function showView(view) {
   elHub.classList.toggle('hidden', view !== 'hub');
   elGame.classList.toggle('hidden', view !== 'game');
   elSummary.classList.toggle('hidden', view !== 'summary');
   if (elStats) elStats.classList.toggle('hidden', view !== 'stats');
+  if (view === 'summary' || view === 'stats') {
+    mountStatsPanels(view);
+  }
   if (view !== 'game' && game.rafId) {
     cancelAnimationFrame(game.rafId);
     game.rafId = null;
@@ -1400,10 +1537,8 @@ function renderStatsView(statsData, identity) {
   }
 }
 
-async function openStatsView({ forceRefresh = true } = {}) {
+async function syncCloudStatsPanels({ forceRefresh = true, afterSubmitPromise = null } = {}) {
   const identity = getOrCreateClientIdentity();
-  showView('stats');
-
   const syncEl = document.getElementById('stats-sync-status');
   const refreshBtn = document.getElementById('btn-stats-refresh');
   const cached = getCachedCloudStats(identity.userId);
@@ -1420,6 +1555,9 @@ async function openStatsView({ forceRefresh = true } = {}) {
   if (refreshBtn) refreshBtn.disabled = true;
 
   try {
+    if (afterSubmitPromise) {
+      await afterSubmitPromise.catch(() => {});
+    }
     const res = await fetchCloudStats({ forceRefresh });
     if (res && res.ok) {
       renderStatsView(res, identity);
@@ -1444,6 +1582,11 @@ async function openStatsView({ forceRefresh = true } = {}) {
   } finally {
     if (refreshBtn) refreshBtn.disabled = false;
   }
+}
+
+async function openStatsView({ forceRefresh = true } = {}) {
+  showView('stats');
+  return syncCloudStatsPanels({ forceRefresh });
 }
 
 function renderHub() {
@@ -2117,7 +2260,7 @@ function finishFlight() {
     ? game.flightMode
     : (game.isPractice ? 'endless' : 'daily');
 
-  submitFlightToCloud({
+  const submitPromise = submitFlightToCloud({
     sessionId: game.sessionId,
     categoryId: game.catId,
     mode: cloudMode,
@@ -2145,7 +2288,7 @@ function finishFlight() {
     perfect: isPerfect,
     duration_sec: durationSec
   });
-  renderSummary(record);
+  renderSummary(record, { pendingSubmit: submitPromise });
   if (isPerfect) {
     showPerfectSplash({ score: record.score, isPreview: false });
   } else {
@@ -2160,9 +2303,10 @@ function openSavedReport(catId) {
 
 let currentSummaryRecord = null;
 
-function renderSummary(rec) {
+function renderSummary(rec, { pendingSubmit = null } = {}) {
   currentSummaryRecord = rec;
   showView('summary');
+  syncCloudStatsPanels({ forceRefresh: true, afterSubmitPromise: pendingSubmit });
 
   const cat = CATEGORIES.find(c => c.id === rec.catId) || {
     name: rec.challengeTitle || 'Mixed Challenge',
@@ -2468,6 +2612,7 @@ function initEvents() {
         else if (evt === 'hard') corvusTest.hard();
         else if (evt === 'combo') corvusTest.combo(3);
         else if (evt === 'perfect') corvusTest.perfect(700);
+        else if (evt === 'summary') corvusTest.summary({ preset: 'mixed' });
       });
     });
   }
@@ -2577,7 +2722,11 @@ async function bootCorvus() {
         showToast(`Challenge "${challengeParam}" not found.`);
       }
     } else if (testParam) {
-      toggleTestPanel(true);
+      const panelParam = (params.get('panel') || '').toLowerCase();
+      const showPanel = testParam === 'summary'
+        ? (panelParam === '1' || panelParam === 'true')
+        : (panelParam !== '0' && panelParam !== 'false');
+      toggleTestPanel(showPanel);
       if (testParam === 'streak') {
         corvusTest.streak(3);
       } else if (testParam === 'hard') {
@@ -2586,6 +2735,15 @@ async function bootCorvus() {
         corvusTest.combo(3);
       } else if (testParam === 'perfect') {
         corvusTest.perfect(700);
+      } else if (testParam === 'summary') {
+        const logParam = (params.get('log') || '').toLowerCase();
+        corvusTest.summary({
+          preset: params.get('preset') || 'mixed',
+          score: params.get('score'),
+          catId: params.get('cat') || 'physics',
+          mode: params.get('mode') || 'daily',
+          openLog: logParam === '1' || logParam === 'true' || logParam === 'open'
+        });
       } else {
         ensureCelebrationTestStage();
       }

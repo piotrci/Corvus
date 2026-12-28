@@ -2399,6 +2399,10 @@ html, body {
   gap: 18px;
 }
 
+.summary-stats-slot {
+  margin-top: 18px;
+}
+
 .stats-header-card {
   background: linear-gradient(145deg, rgba(20, 25, 45, 0.96), rgba(14, 18, 34, 0.96));
   border: 1px solid var(--border);

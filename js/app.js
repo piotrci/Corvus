@@ -15,7 +15,7 @@ import {
   resolveChallenge
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
-import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
+import { TOTAL_TIME, SPEED_TIER_LEGEND, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
   STATS_REFRESH_COOLDOWN_MS,
@@ -1300,6 +1300,7 @@ function buildSampleSummaryRecord(opts = {}) {
 
   const PRESETS = {
     mixed: [1.8, 7.4, 13.0, 21.5, 31.0, null, 40.2],   // 6/7, 409 pts, showcases all 6 tier colors
+    history: [2.0, 3.6, 4.7, 5.2, 8.4, 16.5, null],    // 6/7, 547 pts, matches sample shared result
     perfect: [1.2, 1.5, 1.8, 1.4, 1.9, 1.6, 1.7],       // 7/7, 700 pts
     high: [1.5, 3.8, 5.2, 7.9, 6.4, 10.6, 2.0],         // 7/7, ~641 pts
     low: [28.0, null, null, 37.5, null, null, null]     // 2/7, ~85 pts
@@ -2303,7 +2304,7 @@ function handleAnswer(pickedIdx) {
   const timeUsed = Math.min(TOTAL_TIME, TOTAL_TIME - game.remaining);
   const pts = isCorrect ? calcPoints(game.remaining) : 0;
   const tier = isTimeout
-    ? { name: "TIME'S UP!", cls: 'tier-miss', emoji: '🟥', color: '#f43f5e' }
+    ? { name: "TIME'S UP!", cls: 'tier-miss', emoji: '❌', color: '#f43f5e' }
     : getTier(pts);
 
   game.score += pts;
@@ -2544,16 +2545,32 @@ function renderSummary(rec, { pendingSubmit = null } = {}) {
   const chart = document.getElementById('summary-chart');
   chart.innerHTML = '';
   rec.results.forEach((r, i) => {
+    const tier = getTier(r.correct ? r.pts : 0);
     const col = document.createElement('div');
     col.className = 'chart-col';
     const h = Math.max(6, Math.round((r.pts / 100) * 92));
+    const valLabel = r.correct ? r.pts : '✕';
     col.innerHTML = `
-      <span class="chart-bar-val">${r.pts}</span>
-      <div class="chart-bar" style="height:${h}px; background:${r.color};"></div>
+      <span class="chart-bar-val${r.correct ? '' : ' is-miss'}">${valLabel}</span>
+      <div class="chart-bar" style="height:${h}px; background:${tier.color};"></div>
       <span class="chart-lbl">Q${i + 1}</span>
     `;
     chart.appendChild(col);
   });
+
+  // Speed Tier Legend (single source of truth from scoring.js)
+  const legend = document.getElementById('summary-tier-legend');
+  if (legend) {
+    legend.innerHTML = SPEED_TIER_LEGEND.map(t =>
+      `<span class="tier-legend-item" title="${t.name}"><span class="tier-legend-emoji">${t.emoji}</span><span>${t.label}</span></span>`
+    ).join('');
+  }
+
+  // Share Result Preview (exact text copied by SHARE RESULT)
+  const sharePreview = document.getElementById('summary-share-preview');
+  if (sharePreview) {
+    sharePreview.textContent = formatShareText(rec);
+  }
 
   // Flight Log
   const log = document.getElementById('summary-log');
@@ -2562,11 +2579,12 @@ function renderSummary(rec, { pendingSubmit = null } = {}) {
   document.getElementById('btn-toggle-log').textContent = '▼ VIEW FLIGHT LOG (7 QUESTIONS)';
 
   rec.results.forEach((r, i) => {
+    const tier = getTier(r.correct ? r.pts : 0);
     const item = document.createElement('div');
     item.className = 'log-item';
     item.innerHTML = `
       <div class="log-item-head">
-        <span style="color:${r.color}; font-weight:700;">Q${i + 1} • ${r.tierName} (+${r.pts} PTS)</span>
+        <span style="color:${tier.color}; font-weight:700;">Q${i + 1} • ${tier.emoji} ${r.tierName} (+${r.pts} PTS)</span>
         <span style="color:var(--text-muted);">${r.timeUsed}s</span>
       </div>
       <div style="color:#fda4af; margin-bottom:4px;"><strong>The Lie:</strong> ${r.lieText}</div>
@@ -2576,18 +2594,21 @@ function renderSummary(rec, { pendingSubmit = null } = {}) {
   });
 }
 
-function copyShareResult() {
-  if (!currentSummaryRecord) return;
-  const rec = currentSummaryRecord;
+function formatShareText(rec) {
   const cat = CATEGORIES.find(c => c.id === rec.catId) || {
     name: rec.challengeTitle || 'Mixed Challenge',
     icon: '🐦‍⬛'
   };
   const acc = rec.results.filter(r => r.correct).length;
-  const emojis = rec.results.map(r => r.emoji).join('');
+  const emojis = rec.results.map(r => (r.correct ? getTier(r.pts).emoji : '❌')).join('');
   const modeTag = rec.challengeId || (rec.isPractice ? 'Practice' : `Daily #${getDailyPuzzleNumber()}`);
+  return `🐦‍⬛ CORVUS ${modeTag} • ${cat.name} ${cat.icon}\nAltitude: ${(rec.score * 10).toLocaleString()}m (${rec.score}/700) | ${acc}/7\n${emojis}`;
+}
 
-  const text = `🐦‍⬛ CORVUS ${modeTag} • ${cat.name} ${cat.icon}\nAltitude: ${(rec.score * 10).toLocaleString()}m (${rec.score}/700) | ${acc}/7\n${emojis}`;
+function copyShareResult() {
+  if (!currentSummaryRecord) return;
+  const rec = currentSummaryRecord;
+  const text = formatShareText(rec);
 
   const ta = document.createElement('textarea');
   ta.value = text;

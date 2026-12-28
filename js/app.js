@@ -18,6 +18,13 @@ import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng
 import { TOTAL_TIME, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
+  setCloudStatsEnabled,
+  getOrCreateClientIdentity,
+  submitFlightToCloud,
+  fetchCloudStats,
+  getCachedCloudStats
+} from "./cloud-stats.js";
+import {
   resizeCanvases,
   spawnParticles,
   spawnCelebrationBurst,
@@ -966,6 +973,7 @@ function saveDailyRecord(catId, record) {
 }
 
 let game = {
+  sessionId: null,
   catId: null,
   challengeId: null,
   challengeTitle: null,
@@ -1192,11 +1200,13 @@ window.corvusTest = corvusTest;
 const elHub = document.getElementById('view-hub');
 const elGame = document.getElementById('view-game');
 const elSummary = document.getElementById('view-summary');
+const elStats = document.getElementById('view-stats');
 
 function showView(view) {
   elHub.classList.toggle('hidden', view !== 'hub');
   elGame.classList.toggle('hidden', view !== 'game');
   elSummary.classList.toggle('hidden', view !== 'summary');
+  if (elStats) elStats.classList.toggle('hidden', view !== 'stats');
   if (view !== 'game' && game.rafId) {
     cancelAnimationFrame(game.rafId);
     game.rafId = null;
@@ -1205,6 +1215,200 @@ function showView(view) {
     clearCelebrationTimers();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function formatCloudCategoryLabel(categoryId) {
+  if (categoryId === 'mixed') return 'Mixed Challenge';
+  if (categoryId === 'custom') return 'Custom Forged';
+  const cat = CATEGORIES.find(c => c.id === categoryId);
+  return cat ? `${cat.icon} ${cat.name}` : String(categoryId || 'Unknown');
+}
+
+function formatCloudLocation(loc) {
+  if (!loc || typeof loc !== 'object') return 'Location pending first flight';
+  const parts = [loc.city, loc.region, loc.country]
+    .map(v => (typeof v === 'string' ? v.trim() : ''))
+    .filter(Boolean);
+  return parts.length ? parts.join(', ') : 'Location pending first flight';
+}
+
+function formatSyncTimestamp(isoStr) {
+  if (!isoStr) return '';
+  try {
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.toISOString().replace('T', ' ').slice(0, 19)} UTC`;
+  } catch {
+    return '';
+  }
+}
+
+function createTableCell(text, className = '') {
+  const td = document.createElement('td');
+  if (className) td.className = className;
+  td.textContent = String(text);
+  return td;
+}
+
+function renderStatsView(statsData, identity) {
+  const user = (statsData && typeof statsData.user === 'object' && statsData.user) ? statsData.user : {};
+  const userCategories = Array.isArray(statsData?.userCategories) ? statsData.userCategories : [];
+  const userHeatmap = Array.isArray(statsData?.userHeatmap) ? statsData.userHeatmap : [];
+  const global = (statsData && typeof statsData.global === 'object' && statsData.global) ? statsData.global : {};
+  const globalCats = Array.isArray(global.categories) ? global.categories : [];
+
+  const usernameEl = document.getElementById('stats-username');
+  if (usernameEl) usernameEl.textContent = user.username || identity.username || 'Pilot';
+
+  const locEl = document.getElementById('stats-location');
+  if (locEl) locEl.textContent = formatCloudLocation(user.location);
+
+  const pScore = document.getElementById('stats-p-score');
+  const pFlights = document.getElementById('stats-p-flights');
+  const pAcc = document.getElementById('stats-p-accuracy');
+  const pBest = document.getElementById('stats-p-best');
+  if (pScore) pScore.textContent = (Number(user.totalScore) || 0).toLocaleString();
+  if (pFlights) pFlights.textContent = (Number(user.totalFlights) || 0).toLocaleString();
+  if (pAcc) pAcc.textContent = `${(Number(user.accuracyPct) || 0).toFixed(1)}%`;
+  if (pBest) pBest.textContent = `${(Number(user.bestFlightScore) || 0).toLocaleString()} / ${Number(user.perfectFlights) || 0}★`;
+
+  const pBody = document.getElementById('stats-personal-cats-body');
+  if (pBody) {
+    pBody.replaceChildren();
+    if (!userCategories.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.className = 'stats-empty-cell';
+      td.textContent = 'Complete a flight to record your category statistics.';
+      tr.appendChild(td);
+      pBody.appendChild(tr);
+    } else {
+      userCategories.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
+        tr.appendChild(createTableCell((Number(row.flightsCount) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell((Number(row.totalScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        pBody.appendChild(tr);
+      });
+    }
+  }
+
+  const activityEl = document.getElementById('stats-recent-activity');
+  if (activityEl) {
+    activityEl.replaceChildren();
+    if (!userHeatmap.length) {
+      const note = document.createElement('div');
+      note.className = 'stats-empty-note';
+      note.textContent = 'No recent cloud flight activity recorded yet.';
+      activityEl.appendChild(note);
+    } else {
+      const sorted = [...userHeatmap]
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+        .slice(0, 14);
+      sorted.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'stats-activity-item';
+
+        const dateLine = document.createElement('div');
+        dateLine.className = 'stats-activity-date';
+        dateLine.textContent = `${entry.date || ''} • ${formatCloudCategoryLabel(entry.categoryId)}`;
+
+        const metaLine = document.createElement('div');
+        metaLine.className = 'stats-activity-meta';
+        const flights = Number(entry.flightsCount) || 0;
+        const best = Number(entry.bestScore) || 0;
+        const acc = (Number(entry.accuracyPct) || 0).toFixed(1);
+        metaLine.textContent = `${flights} flight${flights === 1 ? '' : 's'} • Best ${best} • ${acc}%`;
+
+        card.appendChild(dateLine);
+        card.appendChild(metaLine);
+        activityEl.appendChild(card);
+      });
+    }
+  }
+
+  const gFlights = document.getElementById('stats-g-flights');
+  const gUsers = document.getElementById('stats-g-users');
+  const gAvg = document.getElementById('stats-g-avg');
+  const gAcc = document.getElementById('stats-g-accuracy');
+  if (gFlights) gFlights.textContent = (Number(global.totalFlights) || 0).toLocaleString();
+  if (gUsers) gUsers.textContent = (Number(global.uniqueUsers) || 0).toLocaleString();
+  if (gAvg) gAvg.textContent = Math.round(Number(global.avgScore) || 0).toLocaleString();
+  if (gAcc) gAcc.textContent = `${(Number(global.accuracyPct) || 0).toFixed(1)}%`;
+
+  const gBody = document.getElementById('stats-global-cats-body');
+  if (gBody) {
+    gBody.replaceChildren();
+    if (!globalCats.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.className = 'stats-empty-cell';
+      td.textContent = 'No global category statistics recorded yet.';
+      tr.appendChild(td);
+      gBody.appendChild(tr);
+    } else {
+      globalCats.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
+        tr.appendChild(createTableCell((Number(row.flightsCount) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
+        tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        gBody.appendChild(tr);
+      });
+    }
+  }
+}
+
+async function openStatsView({ forceRefresh = false } = {}) {
+  const identity = getOrCreateClientIdentity();
+  showView('stats');
+
+  const syncEl = document.getElementById('stats-sync-status');
+  const refreshBtn = document.getElementById('btn-stats-refresh');
+  const cached = getCachedCloudStats(identity.userId);
+
+  if (cached && cached.data) {
+    renderStatsView(cached.data, identity);
+  } else {
+    renderStatsView(null, identity);
+  }
+
+  if (syncEl) {
+    syncEl.textContent = forceRefresh ? 'Refreshing from cloud...' : 'Loading statistics...';
+  }
+  if (refreshBtn) refreshBtn.disabled = true;
+
+  try {
+    const res = await fetchCloudStats({ forceRefresh });
+    if (res && res.ok) {
+      renderStatsView(res, identity);
+      const ts = formatSyncTimestamp(res.fetchedAt);
+      if (syncEl) {
+        syncEl.textContent = res.fromCache
+          ? `Cached (${ts || 'local'}) — click Refresh for latest`
+          : `Synced from cloud (${ts || 'just now'})`;
+      }
+    } else if (res && res.fallback && res.fallback.data) {
+      renderStatsView(res.fallback.data, identity);
+      if (syncEl) {
+        syncEl.textContent = `Could not reach cloud (${res.error || 'offline'}) — showing cached data`;
+      }
+    } else {
+      if (syncEl) {
+        syncEl.textContent = res?.skipped
+          ? 'Cloud statistics are disabled in test mode.'
+          : `Cloud statistics unavailable (${res?.error || 'offline'}).`;
+      }
+    }
+  } finally {
+    if (refreshBtn) refreshBtn.disabled = false;
+  }
 }
 
 function renderHub() {
@@ -1437,6 +1641,7 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     : (archiveQuestions ? 'archive' : (isPractice ? 'endless' : 'daily'));
 
   game = {
+    sessionId: null,
     catId,
     challengeId: activeChallengeId,
     challengeTitle: activeChallengeTitle,
@@ -1836,6 +2041,60 @@ function finishFlight() {
   const durationSec = game.flightStartMs
     ? Math.max(0, Math.round((Date.now() - game.flightStartMs) / 1000))
     : Math.round(game.results.reduce((s, r) => s + (Number(r.timeUsed) || 0), 0));
+
+  if (!game.sessionId) {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      game.sessionId = crypto.randomUUID().toLowerCase();
+    } else {
+      const bytes = new Uint8Array(16);
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      game.sessionId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+    }
+  }
+
+  const durationMs = Math.round(
+    game.results.reduce((s, r) => s + Math.max(0, Number(r.timeUsed) || 0), 0) * 1000
+  );
+  const avgTimeSec = game.results.length
+    ? Number((durationMs / 1000 / game.results.length).toFixed(1))
+    : 0;
+  let maxStreak = 0;
+  let curStreak = 0;
+  for (const r of game.results) {
+    if (r && r.correct) {
+      curStreak += 1;
+      if (curStreak > maxStreak) maxStreak = curStreak;
+    } else {
+      curStreak = 0;
+    }
+  }
+  const cloudMode = ['daily', 'endless', 'challenge', 'archive'].includes(game.flightMode)
+    ? game.flightMode
+    : (game.isPractice ? 'endless' : 'daily');
+
+  submitFlightToCloud({
+    sessionId: game.sessionId,
+    categoryId: game.catId,
+    mode: cloudMode,
+    challengeId: game.challengeId || null,
+    score: game.score,
+    maxScore: game.questions.length * 100,
+    correctCount,
+    totalQuestions: game.questions.length,
+    durationMs,
+    avgTimeSec,
+    maxStreak,
+    playedDateUtc: record.date,
+    clientTimeMs: Date.now()
+  }).catch(() => {});
+
   recordFlightCompleted();
   trackEvent('flight_complete', {
     category: game.catId,
@@ -1984,6 +2243,18 @@ function initEvents() {
     syncSoundLabel();
   });
 
+  document.getElementById('btn-stats').addEventListener('click', () => {
+    SoundFX.click();
+    openStatsView({ forceRefresh: false });
+  });
+  document.getElementById('btn-stats-hub').addEventListener('click', () => {
+    SoundFX.click();
+    renderHub();
+  });
+  document.getElementById('btn-stats-refresh').addEventListener('click', () => {
+    SoundFX.click();
+    openStatsView({ forceRefresh: true });
+  });
   document.getElementById('brand-home-btn').addEventListener('click', () => {
     SoundFX.click();
     renderHub();
@@ -2189,6 +2460,8 @@ async function bootCorvus() {
   const testParam = (params.get('test') || '').toLowerCase();
   const isTestMode = Boolean(testParam);
   setAnalyticsEnabled(!isTestMode);
+  setCloudStatsEnabled(!isTestMode);
+  getOrCreateClientIdentity();
   if (!isTestMode) initAnalytics();
 
   resizeCanvases();

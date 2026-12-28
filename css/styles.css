@@ -711,6 +711,40 @@ html, body {
   .play-card { padding: 24px 26px; }
 }
 
+.play-puzzle-id-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.play-puzzle-id-label {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.play-puzzle-id-val {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+  letter-spacing: 0.02em;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.play-puzzle-id-row:hover {
+  opacity: 1;
+}
+
+.play-puzzle-id-val:hover {
+  color: var(--cyan);
+}
+
 .play-top {
   display: flex;
   flex-wrap: wrap;
@@ -2461,6 +2495,11 @@ html, body {
     padding: 11px 11px;
     gap: 8px;
     border-radius: 14px;
+  }
+
+  .play-puzzle-id-row {
+    margin-top: -2px;
+    font-size: 0.62rem;
   }
 
   .play-top {

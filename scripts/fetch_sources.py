@@ -570,6 +570,38 @@ def fetch_wikipedia(limit: int, timeout: float, target_category: str | None = No
     return results[:limit]
 
 
+TOPIC_GENERIC_WORDS = {
+    "law", "effect", "principle", "theory", "model", "system", "period",
+    "empire", "dynasty", "war", "wars", "revolution", "canal", "wall",
+    "river", "sea", "ocean", "lake", "mount", "mountain", "park", "city",
+    "island", "star", "planet", "moon", "nebula", "galaxy", "comet", "belt",
+    "cloud", "space", "telescope", "observatory", "probe", "rover", "mission",
+    "program", "computer", "computing", "language", "protocol", "format",
+    "code", "algorithm", "network", "memory", "drive", "disc", "film",
+    "movie", "album", "song", "band", "game", "novel", "book", "opera",
+    "symphony", "award", "awards", "games", "cup", "history", "battle",
+    "treaty", "era", "age", "ancient", "modern", "great", "new", "old",
+    "first", "second", "third", "black", "white", "red", "blue", "green",
+    "giant", "dwarf", "solar", "lunar", "national", "world", "international",
+}
+
+
+def mentions_topic(sentence: str, title: str) -> bool:
+    """Return True if sentence explicitly names its Wikipedia article topic."""
+    base = re.sub(r"\s*\([^)]*\)\s*$", "", (title or "")).strip()
+    if not base:
+        return True
+    sent_low = sentence.lower()
+    raw_tokens = [w for w in WORD_RE.findall(base.lower()) if len(w) >= 3 and w not in STOPWORDS]
+    if not raw_tokens:
+        # Short titles like "Io", "Go", "AI", "C"
+        short = base.split(",")[0].strip().lower()
+        return bool(short and re.search(rf"\b{re.escape(short)}\b", sent_low))
+    distinctive = [w for w in raw_tokens if w not in TOPIC_GENERIC_WORDS]
+    required = distinctive if distinctive else raw_tokens
+    return any(re.search(rf"\b{re.escape(tok)}(?:s|es|ed|ing|an|ian|ic|n)?\b", sent_low) for tok in required)
+
+
 def fetch_wiki_facts(
     limit: int,
     timeout: float,
@@ -621,6 +653,8 @@ def fetch_wiki_facts(
                     if re.search(r"\((?:pl\.|plural|pronounced|lit\.|also called|from Greek|from Latin)", sent, re.I):
                         continue
                     if len(sent.split()) < 8 or not sent.endswith("."):
+                        continue
+                    if not mentions_topic(sent, title):
                         continue
                     blocked, _reason = has_blocking_source_issue(sent, is_prose_source=False)
                     if blocked:

@@ -501,8 +501,8 @@
     {
       "id": "his-0028",
       "truths": [
-        "The library was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts.",
-        "The building ceased to be used for entertainment in the early medieval era."
+        "The Library of Alexandria was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts.",
+        "The Colosseum ceased to be used for entertainment in the early medieval era."
       ],
       "lie": "Christopher Columbus was the very first European explorer to reach the Americas.",
       "explanation": "Norse voyagers including Leif Erikson established settlements in coastal North America around five centuries before Columbus sailed.",
@@ -523,7 +523,7 @@
     {
       "id": "his-0029",
       "truths": [
-        "The top and middle texts are in Ancient Egyptian using hieroglyphic and Demotic scripts, respectively, while the bottom is in Ancient Greek.",
+        "The Rosetta Stone's top and middle texts are in Ancient Egyptian using hieroglyphic and Demotic scripts, respectively, while the bottom is in Ancient Greek.",
         "The Great Wall of China is a series of fortifications in China."
       ],
       "lie": "The Aztec population widely worshipped Hernán Cortés and his men as returning gods.",
@@ -545,7 +545,7 @@
     {
       "id": "his-0030",
       "truths": [
-        "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "The Antikythera mechanism was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
         "Pompeii remained largely undisturbed until its rediscovery in the late 16th century."
       ],
       "lie": "Those convicted of witchcraft in Salem were executed by burning at the stake.",
@@ -568,7 +568,7 @@
       "id": "his-0031",
       "truths": [
         "The interconnected global economy of the 21st century traces its roots to trade networks forged during the Age of Discovery.",
-        "Further conquests by Selim I led the Sultans to adopt the title of caliph."
+        "Conquests by Selim I led the Ottoman Sultans to adopt the title of caliph."
       ],
       "lie": "Benjamin Franklin formally proposed replacing the bald eagle with a wild turkey.",
       "explanation": "Franklin never nominated the turkey to Congress; he praised its courage only in a private letter to his daughter mocking eagle artwork.",
@@ -589,7 +589,7 @@
     {
       "id": "his-0032",
       "truths": [
-        "Financial crisis and widespread social distress led to the convocation of the Estates General in May 1789, its first meeting since February 1614.",
+        "Financial crisis and widespread social distress in France led to the convocation of the Estates General in May 1789, its first meeting since February 1614.",
         "Petra is an ancient city and archaeological site in southern Jordan."
       ],
       "lie": "Historical Japanese ninjas routinely wore all-black stealth suits during missions.",
@@ -612,7 +612,7 @@
       "id": "his-0033",
       "truths": [
         "The Roman Empire was a state that dominated the Mediterranean Sea and much of Europe, Western Asia, and North Africa during the classical period.",
-        "The alliance waged wars of conquest and expanded after its formation."
+        "The Aztec Triple Alliance waged wars of conquest and expanded after its formation."
       ],
       "lie": "Cinco de Mayo celebrates Mexico's declaration of independence from Spanish rule.",
       "explanation": "Cinco de Mayo marks an 1862 victory over French forces at Puebla; Mexican Independence Day falls on September 16.",
@@ -678,7 +678,7 @@
       "id": "his-0036",
       "truths": [
         "Angkor Wat is a Theravada Buddhist temple complex, originally built as a Vaishnava Hindu temple, in Siem Reap, Cambodia.",
-        "The ascendancy of Constantinople marks the empire's \"Byzantine\" era."
+        "The ascendancy of Constantinople marks the Roman Empire's \"Byzantine\" era."
       ],
       "lie": "Abraham Lincoln hastily drafted the Gettysburg Address on an envelope by train.",
       "explanation": "Lincoln carefully prepared and revised his speech in Washington before traveling, carrying complete written drafts to Gettysburg.",
@@ -766,7 +766,7 @@
       "id": "his-0040",
       "truths": [
         "Neither side stood by their commitments, and the charter was annulled by Pope Innocent III, leading to the First Barons' War.",
-        "In 1858, French diplomat Ferdinand de Lesseps formed the Compagnie de Suez to build the canal."
+        "In 1858, French diplomat Ferdinand de Lesseps formed the Compagnie de Suez to build the Suez Canal."
       ],
       "lie": "The iconic beaked plague doctor mask was worn widely during the Black Death.",
       "explanation": "Beak-masked protective outfits were introduced in the seventeenth century, nearly three hundred years after the fourteenth-century Black Death.",
@@ -810,7 +810,7 @@
       "id": "his-0042",
       "truths": [
         "The Silk Road was a network of Asian trade routes active from the second century BCE until the mid-15th century.",
-        "The administrative, political, and military center of the empire was in the city of Cusco."
+        "The administrative, political, and military center of the Inca Empire was in the city of Cusco."
       ],
       "lie": "Emperor Shah Jahan cut off the hands of Taj Mahal builders to prevent replicas.",
       "explanation": "No historical record supports the mutilation tale; many architects and artisans later worked on other major Mughal projects.",
@@ -853,7 +853,7 @@
     {
       "id": "his-0044",
       "truths": [
-        "The disaster drew public attention, spurred major changes in maritime safety regulations, and inspired a lasting legacy in popular culture.",
+        "The sinking of the RMS Titanic drew public attention, spurred major changes in maritime safety regulations, and inspired a lasting legacy in popular culture.",
         "The Mongol Empire was the largest contiguous empire in history."
       ],
       "lie": "Congress nearly made German the official U.S. language, losing by a single vote.",

@@ -435,8 +435,8 @@
     {
       "id": "tec-0025",
       "truths": [
-        "Lovelace is often considered the first computer programmer.",
-        "The resulting intelligence, known as Ultra, proved helpful in the Battle of the Atlantic."
+        "Ada Lovelace is often considered the first computer programmer.",
+        "Alan Turing's wartime cryptanalysis of Enigma produced intelligence known as Ultra, which proved helpful in the Battle of the Atlantic."
       ],
       "lie": "Commercial airliners routinely dump lavatory waste mid-flight over open land.",
       "explanation": "All aircraft toilet waste stays stored in sealed onboard tanks until emptied by ground crews; frozen blue ice forms only from accidental tank leaks.",
@@ -458,7 +458,7 @@
       "id": "tec-0026",
       "truths": [
         "Over time, Ethernet has largely replaced competing wired LAN technologies such as Token Ring, FDDI and ARCNET.",
-        "An implementation of the layers for a particular application forms a protocol stack."
+        "An implementation of network protocol layers for a particular application forms a protocol stack."
       ],
       "lie": "The Bermuda Triangle records far more shipwrecks than comparable busy waterways.",
       "explanation": "Maritime records and insurance studies show no unusual rate of disappearances in the Bermuda Triangle compared with other heavily traveled seas.",
@@ -479,7 +479,7 @@
     {
       "id": "tec-0027",
       "truths": [
-        "Hopper was a pioneer of computer programming and the first to devise the theory of machine-independent programming languages.",
+        "Grace Hopper was a pioneer of computer programming and the first to devise the theory of machine-independent programming languages.",
         "A transistor is a semiconductor device used to amplify or switch electrical signals and power."
       ],
       "lie": "Stepping off a pressure land mine triggers its blast after it arms beneath your foot.",
@@ -501,7 +501,7 @@
     {
       "id": "tec-0028",
       "truths": [
-        "The degree of compression can be adjusted, allowing a selectable trade off between storage size and image quality.",
+        "In JPEG image compression, the degree of compression can be adjusted, allowing a selectable trade-off between storage size and image quality.",
         "ENIAC was Turing-complete and able to solve \"a large class of numerical problems\" through reprogramming."
       ],
       "lie": "Joseph-Ignace Guillotin invented the guillotine and was later executed with it.",
@@ -523,7 +523,7 @@
     {
       "id": "tec-0029",
       "truths": [
-        "The prototype spacecraft was launched in 1978 and the ultimate constellation of 24 satellites became operational in 1993.",
+        "The prototype GPS spacecraft was launched in 1978 and the ultimate constellation of 24 satellites became operational in 1993.",
         "SSDs rely on non-volatile memory, typically NAND flash, to store data in memory cells."
       ],
       "lie": "A shotgun blast physically flings an adult target backward across a room.",

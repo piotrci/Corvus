@@ -435,7 +435,7 @@
     {
       "id": "ani-0025",
       "truths": [
-        "The largest extant population lives within the Komodo National Park in Eastern Indonesia.",
+        "The largest extant population of Komodo dragons lives within the Komodo National Park in Eastern Indonesia.",
         "A raven is any of several large-bodied passerine bird species in the genus Corvus."
       ],
       "lie": "Wolves howl specifically toward the Moon's changing phases at night.",
@@ -457,7 +457,7 @@
     {
       "id": "ani-0026",
       "truths": [
-        "The unusual appearance of this egg-laying, duck-billed, beaver-tailed mammal at first baffled European naturalists.",
+        "The unusual appearance of the platypus—an egg-laying, duck-billed, beaver-tailed mammal—at first baffled European naturalists.",
         "The cheetah has tawny to creamy white or pale buff fur which is marked with evenly spaced, solid black spots."
       ],
       "lie": "Despite their modern reputation, extinct dodos possessed remarkably low bird intelligence.",
@@ -480,7 +480,7 @@
       "id": "ani-0027",
       "truths": [
         "A lyrebird is either of two species of ground-dwelling Australian birds that compose the genus Menura, and the family Menuridae.",
-        "A large, crow-sized falcon, it has a blue-grey back, barred white underparts and a black head."
+        "A large, crow-sized raptor, the peregrine falcon has a blue-grey back, barred white underparts, and a black head."
       ],
       "lie": "European settlers hunted the dodo to extinction mainly because its meat tasted delicious.",
       "explanation": "Historical accounts repeatedly described dodo flesh as tough and unpleasant; introduced predators like pigs, rats, and dogs drove its extinction.",
@@ -502,7 +502,7 @@
       "id": "ani-0028",
       "truths": [
         "Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.",
-        "All living species are in the suborder Unipeltata, which arose around 250 million years ago."
+        "All living mantis shrimp species are in the suborder Unipeltata, which arose around 250 million years ago."
       ],
       "lie": "Sharks are biologically immune to developing cancer throughout their lifetimes.",
       "explanation": "Sharks do develop tumors and cancers; the immunity myth was popularized by a 1992 book promoting shark-cartilage supplements.",
@@ -524,7 +524,7 @@
       "id": "ani-0029",
       "truths": [
         "Heat from the reaction brings the mixture to near the boiling point of water and produces gas that drives the ejection.",
-        "The family is small, consisting of ten species in two genera, Toxotes and Protoxotes."
+        "The archerfish family is small, consisting of ten species in two genera, Toxotes and Protoxotes."
       ],
       "lie": "Snakes are completely deaf and can only detect ground vibrations through their bellies.",
       "explanation": "Snakes possess functional inner ears and can hear airborne low-frequency sounds, even though they lack external ear openings.",
@@ -567,7 +567,7 @@
     {
       "id": "ani-0031",
       "truths": [
-        "The shark's eyes are placed one on each end of this T-shaped structure, with their small mouths directly centered and underneath.",
+        "A hammerhead shark's eyes are placed one on each end of its T-shaped head, with its small mouth directly centered and underneath.",
         "Kiwi are flightless birds endemic to New Zealand of the order Apterygiformes."
       ],
       "lie": "Almost every species of bee dies immediately after stinging an attacker once.",
@@ -590,7 +590,7 @@
       "id": "ani-0032",
       "truths": [
         "Traditionally, giraffes have been thought of as one species, Giraffa camelopardalis, with nine subspecies.",
-        "The females cooperate to protect and nurse their young."
+        "Female sperm whales cooperate to protect and nurse their young."
       ],
       "lie": "Adult houseflies typically live for only a single twenty-four-hour lifespan.",
       "explanation": "Houseflies normally live about 20 to 30 days as adults; short one-day adult lifespans belong to certain species of mayfly instead.",
@@ -611,8 +611,8 @@
     {
       "id": "ani-0033",
       "truths": [
-        "Scientists have proposed dividing the global population into races, subspecies, or possibly even species.",
-        "The caudal fin has a strong lateral keel and a crescent shape."
+        "Scientists have proposed dividing the global orca population into races, subspecies, or possibly even species.",
+        "The basking shark's caudal fin has a strong lateral keel and a crescent shape."
       ],
       "lie": "Female praying mantises kill and consume the male during every single mating.",
       "explanation": "Sexual cannibalism happens in only a fraction of encounters, far more often in stressed laboratory conditions than in natural settings.",
@@ -633,7 +633,7 @@
     {
       "id": "ani-0034",
       "truths": [
-        "The species is sexually dimorphic, as adult females are much smaller.",
+        "The polar bear is sexually dimorphic, as adult females are much smaller.",
         "The two recognised subspecies, the Himalayan and the Chinese red panda, genetically diverged about 250,000 years ago."
       ],
       "lie": "Termites are closely related social ants known scientifically as white ants.",
@@ -656,7 +656,7 @@
       "id": "ani-0035",
       "truths": [
         "Wombats are short-legged, muscular quadrupedal marsupials of the family Vombatidae that are native to Australia.",
-        "Males are larger than the females, and both sexes have long canine teeth."
+        "Male snow leopards are larger than females, and both sexes have long canine teeth."
       ],
       "lie": "Forest ticks wait high in tree branches and drop down onto passing animals.",
       "explanation": "Ticks climb low grass or shrubs and use a questing posture to grasp passing hosts directly rather than falling or leaping from trees.",
@@ -677,7 +677,7 @@
     {
       "id": "ani-0036",
       "truths": [
-        "The diet of some species consists of ants and termites, but they are not closely related to the American true anteaters or to hedgehogs.",
+        "The diet of some echidna species consists of ants and termites, though echidnas are not closely related to the American true anteaters or to hedgehogs.",
         "Clownfish are omnivorous and mostly feed on plankton."
       ],
       "lie": "Marine reptiles like plesiosaurs and mosasaurs are classified as aquatic dinosaurs.",
@@ -722,7 +722,7 @@
       "id": "ani-0038",
       "truths": [
         "Vampire bats, members of the subfamily Desmodontinae, are leaf-nosed bats currently found in Central and South America.",
-        "Like other octopuses, it uses its chromatophores to disguise itself."
+        "Like other octopuses, the mimic octopus uses its chromatophores to disguise itself."
       ],
       "lie": "The sail-backed Dimetrodon lived alongside dinosaurs during the Jurassic era.",
       "explanation": "Dimetrodon was a synapsid closer to mammals than dinosaurs and went extinct roughly 40 million years before the earliest dinosaurs evolved.",
@@ -744,7 +744,7 @@
       "id": "ani-0039",
       "truths": [
         "Sloths are considered to be most closely related to anteaters, together making up the xenarthran order Pilosa.",
-        "In life the squid's tentacles are hidden, only released when capturing prey."
+        "When alive, the colossal squid's tentacles are hidden, only released when capturing prey."
       ],
       "lie": "Most crude petroleum deposits formed primarily from decayed dinosaur carcasses.",
       "explanation": "Commercial petroleum derives largely from ancient marine algae and plankton buried in oxygen-poor seabed sediments millions of years ago.",
@@ -809,8 +809,8 @@
     {
       "id": "ani-0042",
       "truths": [
-        "The order consists of some 300 species and is grouped within the class Cephalopoda with squids, cuttlefish, and nautiloids.",
-        "The one extant family, the Manidae, has three genera: Manis, Phataginus, and Smutsia."
+        "The octopus order Octopoda consists of some 300 species and is grouped within the class Cephalopoda with squids, cuttlefish, and nautiloids.",
+        "The one extant pangolin family, Manidae, has three genera: Manis, Phataginus, and Smutsia."
       ],
       "lie": "A duck's quack is acoustically incapable of producing an audible echo.",
       "explanation": "A duck's quack does echo just like other sounds, though its soft rolling contour can make the reflection harder for listeners to distinguish.",

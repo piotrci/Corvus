@@ -508,7 +508,7 @@ export async function fetchCloudStats({ forceRefresh = false } = {}) {
   inFlightStatsPromise = (async () => {
     try {
       const url = `${CLOUD_STATS_ENDPOINT}/api/stats?userId=${encodeURIComponent(userId)}`;
-      const resp = await fetch(url, { method: "GET" });
+      const resp = await fetch(url, { method: "GET", cache: "no-store" });
       let data = null;
       try {
         data = await resp.json();

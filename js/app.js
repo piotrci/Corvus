@@ -1400,7 +1400,7 @@ function renderStatsView(statsData, identity) {
   }
 }
 
-async function openStatsView({ forceRefresh = false } = {}) {
+async function openStatsView({ forceRefresh = true } = {}) {
   const identity = getOrCreateClientIdentity();
   showView('stats');
 
@@ -2281,7 +2281,7 @@ function initEvents() {
 
   document.getElementById('btn-stats').addEventListener('click', () => {
     SoundFX.click();
-    openStatsView({ forceRefresh: false });
+    openStatsView({ forceRefresh: true });
   });
   document.getElementById('btn-stats-hub').addEventListener('click', () => {
     SoundFX.click();

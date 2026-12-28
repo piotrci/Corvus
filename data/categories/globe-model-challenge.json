@@ -666,7 +666,7 @@
       "id": "gmc-0031",
       "truths": [
         "Long-wavelength copper sunlight bends inward through Earth's lower air shell to illuminate the umbral shadow cone.",
-        "Penumbral outer fringes leave only subtle shading across bright craters before deep core immersion begins."
+        "Earth's outer penumbral shadow leaves only subtle shading across the Moon's bright craters before deep umbral immersion begins."
       ],
       "lie": "Total lunar eclipses plunge the Moon into pitch-black darkness because terrestrial rock blocks every solar photon.",
       "explanation": "During totality, Earth's atmosphere refracts sunlight around the limb into the umbra while Rayleigh scattering strips short blue wavelengths, bathing the eclipsed Moon in coppery red light.",
@@ -710,7 +710,7 @@
       "id": "gmc-0033",
       "truths": [
         "Elliptical orbital speed variations outpace steady axial spin, exposing eastern and western limbs through longitudinal libration.",
-        "Roughly 6.7 degrees of polar tilt nod north and south caps inward, bringing cumulative visible terrain near 59 percent."
+        "Roughly 6.7 degrees of axial tilt nod the Moon's north and south caps inward, bringing cumulative visible terrain near 59 percent."
       ],
       "lie": "Synchronous tidal locking permanently restricts terrestrial telescopes to viewing exactly half of the lunar globe.",
       "explanation": "Although the Moon is tidally locked, eccentricity (longitudinal libration), orbital inclination (latitudinal libration), and Earth's radius (diurnal libration) allow observers to see ~59% of its surface over time.",
@@ -841,7 +841,7 @@
     {
       "id": "gmc-0039",
       "truths": [
-        "Transverse seismic shear waves propagate smoothly across 2,900 kilometers of solid silicate rock, ruling out global melting.",
+        "Transverse seismic shear waves propagate smoothly across 2,900 kilometers of Earth's solid silicate mantle, ruling out global melting.",
         "Continental mountain roots sink deeper into ductile asthenosphere layers through Airy isostatic buoyancy equilibrium."
       ],
       "lie": "Earth's rocky mantle forms an entirely molten liquid magma ocean supporting rigid tectonic plates afloat on top.",
@@ -951,8 +951,8 @@
     {
       "id": "gmc-0044",
       "truths": [
-        "Medium-Earth altitude weakens spacetime curvature, accelerating onboard cesium ticks by forty-five microseconds daily.",
-        "Uncorrected timing offsets would accumulate roughly eleven kilometers of horizontal positioning drift every twenty-four hours."
+        "Medium-Earth altitude weakens spacetime curvature, accelerating GPS satellites' onboard cesium clocks by forty-five microseconds daily.",
+        "Uncorrected GPS satellite timing offsets would accumulate roughly eleven kilometers of horizontal positioning drift every twenty-four hours."
       ],
       "lie": "GPS atomic clocks skip relativistic adjustments because orbital velocity dilation cancels height blueshift completely.",
       "explanation": "GPS satellite speed slows onboard clocks by ~7 microseconds per day while weaker gravity at 20,200 km altitude speeds them up by ~45 microseconds per day, leaving a net +38 microsecond daily offset that must be corrected.",
@@ -1127,7 +1127,7 @@
     {
       "id": "gmc-0052",
       "truths": [
-        "Exponential early stretching drives spatial curvature toward zero while unifying causally disconnected patches.",
+        "Early exponential expansion of space drives spatial curvature toward zero while unifying causally disconnected patches.",
         "Microscopic vacuum fluctuations expanded into macroscopic density seeds for later galaxy clustering."
       ],
       "lie": "Cosmic inflation describes today's late-time acceleration driven by a persistent cosmological constant.",
@@ -1369,7 +1369,7 @@
     {
       "id": "gmc-0063",
       "truths": [
-        "Henrietta Swan Leavitt established a tight logarithmic link between pulsation period and intrinsic luminosity.",
+        "Henrietta Swan Leavitt established a tight logarithmic link between Cepheid variable stars' pulsation periods and intrinsic luminosities.",
         "Doubly ionized helium traps outgoing stellar heat through opacity changes driving radial kappa-mechanism cycles."
       ],
       "lie": "Cepheid variables anchor galactic distance ladders because every pulsating giant shines with equal peak brightness.",
@@ -1391,7 +1391,7 @@
     {
       "id": "gmc-0064",
       "truths": [
-        "Tully-Fisher scaling connects spiral rotation velocities tightly with total intrinsic optical output.",
+        "Tully-Fisher scaling connects spiral galaxy rotation velocities tightly with total intrinsic optical output.",
         "Tip-of-the-red-giant-branch stars flash helium cores at consistent bolometric thresholds across old populations."
       ],
       "lie": "Extragalactic distance measurements rely exclusively on cosmological spectra without empirical galaxy calibrations.",
@@ -1502,7 +1502,7 @@
       "id": "gmc-0069",
       "truths": [
         "Pound-Rebka tower trials verified tiny gamma-ray frequency shifts across 22.5 vertical meters.",
-        "Clocks deeper inside static wells tick slower despite vanishing net forces at symmetric centers."
+        "Clocks deeper inside static gravitational wells tick slower despite vanishing net forces at symmetric centers."
       ],
       "lie": "Gravitational time dilation scales with local surface acceleration rather than potential depth.",
       "explanation": "Time dilation depends on gravitational potential difference, not local g; at Earth's center g vanishes by symmetry, yet clocks tick slower than at the surface.",
@@ -1523,8 +1523,8 @@
     {
       "id": "gmc-0070",
       "truths": [
-        "Relativistic inverse-cube terms advance innermost perihelion orientation by 43\" per century.",
-        "Newtonian tugs from sibling worlds supply roughly 532 arcseconds of secular apsidal drift."
+        "Relativistic inverse-cube terms advance Mercury's perihelion orientation by 43\" per century.",
+        "Newtonian tugs from sibling worlds supply roughly 532 arcseconds per century of Mercury's secular apsidal drift."
       ],
       "lie": "Mercury's total orbital precession arises solely from curved spacetime without planetary perturbations.",
       "explanation": "Of Mercury's ~575 arcseconds per century of total observed perihelion advance, Newtonian planetary perturbations account for ~532 arcseconds, while general relativity explains the remaining ~43-arcsecond anomalous residual.",
@@ -1612,7 +1612,7 @@
       "id": "gmc-0074",
       "truths": [
         "Weakly interacting fusion particles escape stellar interiors unimpeded to reach terrestrial tanks in 8.3 minutes.",
-        "Mikheyev-Smirnov-Wolfenstein matter oscillations transform electron flavors, solving historic detection deficits."
+        "Mikheyev-Smirnov-Wolfenstein matter oscillations transform electron neutrino flavors, solving historic solar detection deficits."
       ],
       "lie": "Solar neutrinos linger inside dense plasma for a hundred millennia alongside scattered electromagnetic radiation.",
       "explanation": "Because neutrinos interact only via the weak force, they pass straight out of the solar core at nearly light speed in seconds rather than scattering like photons.",
@@ -1656,7 +1656,7 @@
       "id": "gmc-0076",
       "truths": [
         "Catalytic carbon-nitrogen-oxygen loops dominate energy generation inside luminous suns exceeding 1.3 solar masses.",
-        "Steep sixteenth-power temperature sensitivity drives convective central mixing inside heavy blue dwarfs."
+        "The CNO cycle's steep sixteenth-power temperature scaling drives convective mixing in massive O- and B-type central zones."
       ],
       "lie": "Every main-sequence star burns hydrogen exclusively via direct proton-proton chains regardless of core weight.",
       "explanation": "While low-mass stars like the Sun rely mostly on the proton-proton chain, stars above ~1.3 solar masses burn hydrogen primarily through the temperature-sensitive CNO cycle.",
@@ -1678,7 +1678,7 @@
       "id": "gmc-0077",
       "truths": [
         "Steep mass-luminosity power laws drain hot O-type stars within mere millions of years.",
-        "Fully convective dim interiors circulate outer fuel steadily, stretching main-sequence lifetimes past trillions."
+        "Fully convective red dwarf interiors circulate outer fuel steadily, stretching main-sequence lifetimes past trillions of years."
       ],
       "lie": "Massive blue supergiants outlive cool red dwarfs because gigantic spheres hold vastly larger hydrogen reserves.",
       "explanation": "Because luminosity scales roughly as M^3.5, massive stars burn their larger fuel reserves thousands of times faster and exhaust their cores millions of times sooner.",
@@ -1722,7 +1722,7 @@
       "id": "gmc-0079",
       "truths": [
         "Repulsive short-range strong forces alongside degenerate baryons stabilize superdense pulsar interiors against crushing gravity.",
-        "Tolman-Oppenheimer-Volkoff equations place an upper stability limit near 2.2 solar masses."
+        "Tolman-Oppenheimer-Volkoff equations place an upper stability limit for non-rotating neutron stars near 2.2 solar masses."
       ],
       "lie": "Neutron stars avoid collapsing into singularities primarily through lingering supernova thermal explosion heat.",
       "explanation": "Neutron stars are supported by quantum neutron degeneracy pressure and repulsive strong nuclear interactions, not residual thermal pressure.",
@@ -1766,7 +1766,7 @@
       "id": "gmc-0081",
       "truths": [
         "Relativistic cosmic rays shatter interstellar carbon and oxygen nuclei into lighter fragments.",
-        "Fragile lithium isotopes burn rapidly inside hot convective envelopes rather than accumulating deeply."
+        "Fragile lithium isotopes burn rapidly inside hot stellar convective envelopes rather than accumulating deeply."
       ],
       "lie": "Light chemical elements like beryllium and boron are synthesized exclusively inside quiescent red giant cores.",
       "explanation": "Stellar interiors destroy lithium, beryllium, and boron at relatively low temperatures; most cosmic beryllium and boron originate from interstellar cosmic-ray spallation.",
@@ -1832,7 +1832,7 @@
       "id": "gmc-0084",
       "truths": [
         "Atomic Dark Ages gas filled intergalactic space long before the earliest luminous quasars ignited.",
-        "Ultraviolet radiation from nascent galaxies stripped bound electrons roughly half a billion years later."
+        "Ultraviolet radiation from nascent galaxies stripped bound electrons from intergalactic hydrogen roughly half a billion years after the Big Bang."
       ],
       "lie": "Following primordial recombination, cosmic hydrogen stayed permanently ionized without ever forming neutral atoms.",
       "explanation": "Hydrogen turned neutral at recombination (z ≈ 1100) for hundreds of millions of years during the Dark Ages until early stars and quasars reionized it.",
@@ -1942,7 +1942,7 @@
       "id": "gmc-0089",
       "truths": [
         "Apollo silicate samples share nearly indistinguishable oxygen isotope ratios with terrestrial mantle rocks.",
-        "System angular momentum fits an oblique giant collision with a Mars-sized protoplanet named Theia."
+        "The Earth-Moon system's angular momentum fits an oblique giant collision with a Mars-sized protoplanet named Theia."
       ],
       "lie": "Earth's Moon entered orbit intact via gentle gravitational capture of a wandering icy Kuiper dwarf planet.",
       "explanation": "Intact capture struggles to dissipate orbital energy or explain the Moon's tiny iron core and identical oxygen isotopes; the giant-impact model explains all three.",
@@ -2051,7 +2051,7 @@
     {
       "id": "gmc-0094",
       "truths": [
-        "Exponential de Sitter horizons will eventually redshift remote spirals past electromagnetic observability.",
+        "Exponential de Sitter horizons will eventually redshift remote spiral galaxies past electromagnetic observability.",
         "Mutual gravity binds Milky Way and Andromeda into one merged elliptical remnant inside expanding void."
       ],
       "lie": "Under accelerating dark energy, distant galaxies beyond our Local Group steadily brighten and crowd closer overhead.",
@@ -2139,8 +2139,8 @@
     {
       "id": "gmc-0098",
       "truths": [
-        "Phase angles depend solely on three-body Sun-observer geometry, leaving half the spherical satellite always illuminated.",
-        "Oblique rays grazing the day-night terminator cast sharp crater relief visible through backyard binoculars."
+        "Lunar phase angles depend solely on three-body Sun-Earth-Moon geometry, leaving half the spherical Moon always illuminated.",
+        "Oblique sunlight grazing the Moon's day-night terminator casts sharp crater relief visible through backyard binoculars."
       ],
       "lie": "Monthly lunar crescents appear because Earth's curved shadow sweeps gradually across the Moon's sunlit face.",
       "explanation": "Lunar phases result from our changing viewing angle on the Moon's perpetually half-lit sphere as it orbits Earth; Earth's shadow falls on the Moon only during relatively rare lunar eclipses.",

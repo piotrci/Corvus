@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "context-audit",
+  "title": "Standalone Context & Readability Audit",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "auditSummary": {
+    "totalActiveAudited": 798,
+    "autoFixedCount": 65,
+    "flaggedCount": 10
+  },
+  "categories": {
+    "physics": [],
+    "animals": [
+      {
+        "puzzleId": "ani-0029",
+        "categoryId": "animals",
+        "puzzleStatus": "verified",
+        "difficulty": "medium",
+        "tags": [
+          "reptiles",
+          "senses"
+        ],
+        "author": "wikipedia-misconceptions",
+        "createdAt": "2026-12-26",
+        "truths": [
+          "Heat from the reaction brings the mixture to near the boiling point of water and produces gas that drives the ejection.",
+          "The archerfish family is small, consisting of ten species in two genera, Toxotes and Protoxotes."
+        ],
+        "lie": "Snakes are completely deaf and can only detect ground vibrations through their bellies.",
+        "explanation": "Snakes possess functional inner ears and can hear airborne low-frequency sounds, even though they lack external ear openings.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics#Other_vertebrates",
+          "https://en.wikipedia.org/wiki/Bombardier_beetle",
+          "https://en.wikipedia.org/wiki/Archerfish"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "missing_context",
+            "reason": "Refers to 'the reaction', 'the mixture', and 'the ejection' from a preceding Wikipedia sentence explaining bombardier beetle chemical defenses; cannot be fixed without substantively rewriting to explain the reactants (and ani-0046 truths[1] already covers bombardier beetle spray). (truths[1] in this set was auto-fixed to name the archerfish family.)"
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:30:02Z",
+          "notes": "Researched against Wikipedia Bombardier_beetle; named species, reactants, and catalytic enzymes (distinct from ani-0046 T2 abdomen glands)."
+        }
+      }
+    ],
+    "tech": [],
+    "popculture": [
+      {
+        "puzzleId": "pop-0040",
+        "categoryId": "popculture",
+        "puzzleStatus": "verified",
+        "difficulty": "easy",
+        "tags": [
+          "music",
+          "classical"
+        ],
+        "author": "wikipedia-misconceptions",
+        "createdAt": "2026-12-26",
+        "truths": [
+          "As the Empire goes on the offensive, Luke trains to master the Force so he can confront the Emperor's powerful disciple, Darth Vader.",
+          "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki."
+        ],
+        "lie": "Listening to Mozart reliably produces a lasting increase in overall human IQ.",
+        "explanation": "A 1993 study found only a brief spatial-task boost; later meta-analyses showed little to no lasting IQ gain from classical music.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture#Classical_music",
+          "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+          "https://en.wikipedia.org/wiki/Spirited_Away"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "missing_context",
+            "reason": "Mid-plot synopsis fragment from 'The Empire Strikes Back' that omits the film title and leaves 'the Empire', 'Luke', and 'the Emperor' ungrounded as a standalone trivia fact."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:30:18Z",
+          "notes": "Researched against Wikipedia The_Empire_Strikes_Back; named film title, year, Yoda, and Dagobah."
+        }
+      }
+    ],
+    "history": [
+      {
+        "puzzleId": "his-0034",
+        "categoryId": "history",
+        "puzzleStatus": "verified",
+        "difficulty": "medium",
+        "tags": [
+          "modern",
+          "science-history"
+        ],
+        "author": "wikipedia-misconceptions",
+        "createdAt": "2026-12-26",
+        "truths": [
+          "Inside these are free-standing trilithons: two bulkier vertical sarsens joined by a single lintel.",
+          "The Norse-Gaels, Normans, Rus' people, Faroese, and Icelanders emerged from these Norse colonies."
+        ],
+        "lie": "Alfred Nobel omitted mathematics because a mathematician had an affair with his wife.",
+        "explanation": "Nobel never married, and historians find no evidence of a personal rivalry with mathematician Gösta Mittag-Leffler.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Modern",
+          "https://en.wikipedia.org/wiki/Stonehenge",
+          "https://en.wikipedia.org/wiki/Viking_Age"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "unresolved_pronoun",
+            "reason": "Starts with unresolved 'Inside these' (referring to Stonehenge's outer sarsen and bluestone circles) and includes the dangling comparative 'two bulkier vertical sarsens' without stating what they are bulkier than; fixing cleanly requires substantive rewriting."
+          },
+          {
+            "field": "truths[1]",
+            "issueType": "unresolved_pronoun",
+            "reason": "References 'these Norse colonies' without identifying which Viking Age Norse colonies or regions are meant in the standalone statement."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:30:36Z",
+          "notes": "Researched against Wikipedia Stonehenge and Viking_Age; resolved both dangling \"these\" references with named subjects."
+        }
+      },
+      {
+        "puzzleId": "his-0038",
+        "categoryId": "history",
+        "puzzleStatus": "verified",
+        "difficulty": "easy",
+        "tags": [
+          "modern",
+          "united-states"
+        ],
+        "author": "wikipedia-misconceptions",
+        "createdAt": "2026-12-26",
+        "truths": [
+          "The Anglo-Zanzibar War was fought between the United Kingdom and the Sultanate of Zanzibar on 27 August 1896.",
+          "Today there are over 6 million Maya, who live in nearly the same area and speak more than twenty-eight Mayan languages."
+        ],
+        "lie": "The Great Chicago Fire of 1871 began when Mrs. O'Leary's cow kicked over a lantern.",
+        "explanation": "A local journalist later confessed to fabricating the cow-and-lantern story to generate sensational newspaper copy.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#United_States",
+          "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+          "https://en.wikipedia.org/wiki/Maya_civilization"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[1]",
+            "issueType": "dangling_reference",
+            "reason": "Uses the dangling comparative reference 'live in nearly the same area', which depends on the preceding Wikipedia sentence defining the Maya Region; resolving it requires rewriting the geographical phrase."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:30:52Z",
+          "notes": ""
+        }
+      },
+      {
+        "puzzleId": "his-0040",
+        "categoryId": "history",
+        "puzzleStatus": "verified",
+        "difficulty": "medium",
+        "tags": [
+          "medieval",
+          "europe"
+        ],
+        "author": "wikipedia-misconceptions",
+        "createdAt": "2026-12-26",
+        "truths": [
+          "Neither side stood by their commitments, and the charter was annulled by Pope Innocent III, leading to the First Barons' War.",
+          "In 1858, French diplomat Ferdinand de Lesseps formed the Compagnie de Suez to build the Suez Canal."
+        ],
+        "lie": "The iconic beaked plague doctor mask was worn widely during the Black Death.",
+        "explanation": "Beak-masked protective outfits were introduced in the seventeenth century, nearly three hundred years after the fourteenth-century Black Death.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history#Europe",
+          "https://en.wikipedia.org/wiki/Magna_Carta",
+          "https://en.wikipedia.org/wiki/Suez_Canal"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "unnamed_subject",
+            "reason": "References 'Neither side' (King John and the rebel barons) and 'the charter' (Magna Carta) without naming either, and substantively duplicates his-0019 truths[1]. (truths[1] in this set was auto-fixed to name the Suez Canal.)"
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:31:05Z",
+          "notes": "Researched against Wikipedia Magna_Carta; replaced duplicate Pope Innocent III annulment (already in his-0019) with Langton drafting context."
+        }
+      }
+    ],
+    "space": [],
+    "flat-earth-science": [
+      {
+        "puzzleId": "fes-0055",
+        "categoryId": "flat-earth-science",
+        "puzzleStatus": "verified",
+        "difficulty": "hard",
+        "tags": [
+          "moon",
+          "optics"
+        ],
+        "author": "200-proofs+fed-proof-cards+fews",
+        "createdAt": "2026-12-27",
+        "truths": [
+          "Baumgartner ascended for hours over New Mexico and landed just eastward nearby.",
+          "Whale vocalizations carry thousands of miles across unbroken ocean acoustic channels."
+        ],
+        "lie": "Shadows cast inside lunar craters prove the Moon shines purely by reflecting distant sunlight.",
+        "explanation": "Cold moonlight readings and daytime translucent crescents indicate a self-luminous nearby orb rather than reflected solar rays.",
+        "sources": [
+          "https://flatearthdave.com/proof-cards"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "missing_context",
+            "reason": "Uses bare surname 'Baumgartner' without full name (Felix Baumgartner) or mentioning the stratospheric balloon jump, and ends with vague 'nearby'; cited flatearthdave.com/proof-cards cannot be verified directly without paywall access and explanation covers lunar craters instead."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:31:12Z",
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #22 and Wikipedia Red Bull Stratos; added full name, year, and jump context."
+        }
+      },
+      {
+        "puzzleId": "fes-0070",
+        "categoryId": "flat-earth-science",
+        "puzzleStatus": "verified",
+        "difficulty": "hard",
+        "tags": [
+          "spaceflight",
+          "moon"
+        ],
+        "author": "200-proofs+fews",
+        "createdAt": "2026-12-27",
+        "truths": [
+          "Orion spans from 85 degrees north all the way down to 75 degrees south.",
+          "Astronomical distance estimates shifted wildly by tens of millions of miles."
+        ],
+        "lie": "Lunar orbiters like Artemis and Chang'e continue mapping the Moon's far side today.",
+        "explanation": "Vanishing Apollo telemetry tapes and unreachable Van Allen radiation barriers undermine claims of deep lunar missions.",
+        "sources": [
+          "https://flatearthdave.com/proof-cards",
+          "https://www.youtube.com/watch?v=V3Ya1X3tYxI"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[1]",
+            "issueType": "missing_context",
+            "reason": "Does not identify which astronomical distance estimates shifted (e.g., Earth-Sun distance vs. planetary/stellar distances); cited flatearthdave.com/proof-cards and YouTube video cannot be directly confirmed and explanation addresses Apollo telemetry instead."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:31:18Z",
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #123; specified Earth-Sun distance estimates with Copernicus and Mayer figures."
+        }
+      },
+      {
+        "puzzleId": "fes-0076",
+        "categoryId": "flat-earth-science",
+        "puzzleStatus": "verified",
+        "difficulty": "hard",
+        "tags": [
+          "geodesy",
+          "surveying"
+        ],
+        "author": "200-proofs+fed-proof-cards+fews",
+        "createdAt": "2026-12-27",
+        "truths": [
+          "St. Botolph's church spire in Boston stands visible over 40 miles inland.",
+          "Greek surveyors built dioptra sighting instruments calibrated on flat baselines."
+        ],
+        "lie": "Long-distance Bonneville highway curves conform subtly to a spherical planetary horizon.",
+        "explanation": "Utah salt pans and Kansas prairies measure virtually dead flat over massive stretches with zero measurable terrain bulge.",
+        "sources": [
+          "https://flatearthdave.com/proof-cards"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "missing_context",
+            "reason": "Says 'in Boston' without disambiguating Boston, Lincolnshire, England (easily misread as Boston, Massachusetts); cited flatearthdave.com/proof-cards cannot be verified directly without paywall access."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:31:37Z",
+          "notes": "Verified against Corvus-FE extracted/proofs_200.txt Proof #87 and Wikipedia St Botolph's Church, Boston; disambiguated Lincolnshire, England and fixed \"inland\" to \"away\"."
+        }
+      },
+      {
+        "puzzleId": "fes-0084",
+        "categoryId": "flat-earth-science",
+        "puzzleStatus": "verified",
+        "difficulty": "hard",
+        "tags": [
+          "sun",
+          "astronomy"
+        ],
+        "author": "200-proofs+fed-proof-cards+fews",
+        "createdAt": "2026-12-27",
+        "truths": [
+          "Portlock reflected heliostat beams across 108 miles of St. George's Channel.",
+          "Canadian geodetic surveys treat regional distances as planar in practical mapping."
+        ],
+        "lie": "Solar sunspots show identical foreshortening globally because the giant star sits far away.",
+        "explanation": "Sunspots glide evenly across the bright solar disk without distorted edges, fitting a smaller luminary moving close overhead.",
+        "sources": [
+          "https://flatearthdave.com/proof-cards"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[0]",
+            "issueType": "missing_context",
+            "reason": "Uses bare surname 'Portlock' (Lt.-Col. Joseph Ellison Portlock of the 19th-century Ordnance Survey) which reads ambiguously like a place name; cited flatearthdave.com/proof-cards cannot be verified directly without paywall access."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:31:55Z",
+          "notes": ""
+        }
+      }
+    ],
+    "globe-model-challenge": [
+      {
+        "puzzleId": "gmc-0076",
+        "categoryId": "globe-model-challenge",
+        "puzzleStatus": "verified",
+        "difficulty": "hard",
+        "tags": [
+          "astrophysics",
+          "cno-cycle",
+          "stellar-evolution"
+        ],
+        "author": "corvus-globe-curator",
+        "createdAt": "2026-12-28",
+        "truths": [
+          "Catalytic carbon-nitrogen-oxygen loops dominate energy generation inside luminous suns exceeding 1.3 solar masses.",
+          "The CNO cycle's steep sixteenth-power temperature scaling drives convective mixing in massive O- and B-type central zones."
+        ],
+        "lie": "Every main-sequence star burns hydrogen exclusively via direct proton-proton chains regardless of core weight.",
+        "explanation": "While low-mass stars like the Sun rely mostly on the proton-proton chain, stars above ~1.3 solar masses burn hydrogen primarily through the temperature-sensitive CNO cycle.",
+        "sources": [
+          "https://www.nobelprize.org/prizes/physics/1967/bethe/facts/",
+          "https://en.wikipedia.org/wiki/CNO_cycle"
+        ],
+        "flaggedStatements": [
+          {
+            "field": "truths[1]",
+            "issueType": "missing_context",
+            "reason": "Omits the subject of the sixteenth-power temperature sensitivity (the CNO fusion cycle) and uses the misleading term 'heavy blue dwarfs' (in astrophysics, 'blue dwarfs' are hypothetical evolved low-mass red dwarfs powered by the p-p chain, whereas CNO-driven convective cores occur in massive main-sequence stars > 1.3 solar masses); requires human terminology review rather than context-only insertion."
+          }
+        ],
+        "review": {
+          "status": "approved",
+          "reviewedAt": "2026-12-28T09:37:01Z",
+          "notes": "Named the CNO cycle explicitly, replaced misleading \"heavy blue dwarfs\" with accurate \"massive O- and B-type central zones\" (avoiding stem overlap with lie), verified against cited CNO_cycle and Nobel Prize Bethe sources."
+        }
+      }
+    ]
+  }
+}

@@ -392,7 +392,7 @@
       "id": "pop-0023",
       "truths": [
         "Pac-Man launched in Japanese arcades in 1980 under developer and publisher Namco.",
-        "Bram Stoker spent years collecting folklore notes before writing his Gothic novel."
+        "Bram Stoker spent years collecting folklore notes before writing his Gothic novel Dracula."
       ],
       "lie": "Frédéric Chopin titled his Minute Waltz because it finishes in sixty seconds.",
       "explanation": "The piece averages roughly two minutes; the word minute carries the adjective meaning small rather than one clock minute.",
@@ -502,7 +502,7 @@
       "id": "pop-0028",
       "truths": [
         "Star Wars is an American media franchise created by George Lucas.",
-        "Lasseter, Stanton, and Pete Docter wrote early story treatments, which were rejected by Disney, who wanted the film's tone to be edgier."
+        "John Lasseter, Andrew Stanton, and Pete Docter wrote early story treatments for Toy Story, which were rejected by Disney, who wanted the film's tone to be edgier."
       ],
       "lie": "Johann Sebastian Bach composed the famous piano piece Minuet in G major.",
       "explanation": "Musicologists in the 1970s traced the familiar minuet to Christian Petzold's harpsichord suite, merely copied into Bach's family notebook.",
@@ -524,7 +524,7 @@
       "id": "pop-0029",
       "truths": [
         "Casablanca is a 1942 American romantic drama film directed by Michael Curtiz and starring Humphrey Bogart, Ingrid Bergman, and Paul Henreid.",
-        "David Koepp wrote the final screenplay, streamlining the novel and revising several characters."
+        "David Koepp wrote the final screenplay for Jurassic Park, streamlining the novel and revising several characters."
       ],
       "lie": "The Beatles' 1965 Shea Stadium show was America's first outdoor stadium rock concert.",
       "explanation": "Outdoor stadium rock performances had already taken place during the 1950s, including headline concerts staged by Elvis Presley.",
@@ -589,7 +589,7 @@
     {
       "id": "pop-0032",
       "truths": [
-        "The popularity of the film has led to its being re-released theatrically many times, until its home video release in the 1990s.",
+        "The popularity of Snow White and the Seven Dwarfs led to its being re-released theatrically many times, until its home video release in the 1990s.",
         "Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker."
       ],
       "lie": "Rock bands in the late 1960s invented the very first concept album format.",
@@ -633,8 +633,8 @@
     {
       "id": "pop-0034",
       "truths": [
-        "Directed and produced by Shigeru Miyamoto, it is the successor to the 1983 arcade game Mario Bros. and the first game in the Super Mario series.",
-        "Players collect rent from their opponents and aim to drive them into bankruptcy."
+        "Directed and produced by Shigeru Miyamoto, Super Mario Bros. is the successor to the 1983 arcade game Mario Bros. and the first game in the Super Mario series.",
+        "In Monopoly, players collect rent from their opponents and aim to drive them into bankruptcy."
       ],
       "lie": "Statistical studies prove rock musicians die far more often at age twenty-seven.",
       "explanation": "Demographic analyses show no unusual spike at age 27; the 27 Club reflects memorable coincidences among a handful of iconic stars.",
@@ -655,7 +655,7 @@
     {
       "id": "pop-0035",
       "truths": [
-        "The Games often, but not always, substitute for any world championships during the year in which they take place.",
+        "The Olympic Games often, but not always, substitute for any world championships during the year in which they take place.",
         "The character Sherlock Holmes first appeared in print in 1887's A Study in Scarlet."
       ],
       "lie": "Abner Doubleday single-handedly invented baseball in Cooperstown, New York.",
@@ -721,7 +721,7 @@
     {
       "id": "pop-0038",
       "truths": [
-        "In just over a decade he created about 2,100 artworks, including around 860 oil paintings, most of them in the last two years of his life.",
+        "In just over a decade, Vincent van Gogh created about 2,100 artworks, including around 860 oil paintings, most of them in the last two years of his life.",
         "Lucas conceived Raiders of the Lost Ark in the early 1970s."
       ],
       "lie": "An integer underflow glitch caused Civilization's Gandhi to become ultra-aggressive.",
@@ -743,7 +743,7 @@
     {
       "id": "pop-0039",
       "truths": [
-        "The event most associated with the name is the FIFA World Cup for association football, which dates back to 1930.",
+        "The event most associated with the name \"World Cup\" is the FIFA World Cup for association football, which dates back to 1930.",
         "\"Bohemian Rhapsody\" is the penultimate song from British rock band Queen's fourth studio album, A Night at the Opera."
       ],
       "lie": "Space Invaders' arcade boom literally exhausted Japan's supply of 100-yen coins.",
@@ -765,7 +765,7 @@
     {
       "id": "pop-0040",
       "truths": [
-        "As the Empire goes on the offensive, Luke trains to master the Force so he can confront the Emperor's powerful disciple, Darth Vader.",
+        "In The Empire Strikes Back (1980), Luke Skywalker trains with Yoda on Dagobah while preparing to face Darth Vader.",
         "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki."
       ],
       "lie": "Listening to Mozart reliably produces a lasting increase in overall human IQ.",
@@ -788,7 +788,7 @@
       "id": "pop-0041",
       "truths": [
         "Chess is a board game for two players, played on a square board consisting of 64 squares arranged in an 8×8 grid.",
-        "A seminal figure in the history of music, his style was a key driver of the transition from Classical to Romantic music."
+        "A seminal figure in the history of music, Ludwig van Beethoven's style was a key driver of the transition from Classical to Romantic music."
       ],
       "lie": "The word golf originated as an acronym for Gentlemen Only, Ladies Forbidden.",
       "explanation": "Golf derives from older Dutch or Scots words meaning club, such as kolf; the acronym story is a modern backronym.",

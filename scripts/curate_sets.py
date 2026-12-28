@@ -820,24 +820,70 @@ def cmd_status(args) -> int:
     if not files:
         print("No review batches found in data/review/.")
         return 0
-    print(f"{'BATCH':<36} {'CAT':<12} {'PEND':>5} {'APPR':>5} {'REJ':>5} {'EDIT':>5} {'MERG':>5}")
-    print("-" * 80)
+
+    curation_rows = []
+    audit_rows = []
     for fp in files:
-        b = json.loads(fp.read_text(encoding="utf-8"))
-        counts = {"pending": 0, "approved": 0, "rejected": 0, "needs_edit": 0, "merged": 0}
-        for item in b.get("candidates", []):
-            r = item.get("review", {})
-            if r.get("mergedPuzzleId"):
-                counts["merged"] += 1
-            else:
-                d = r.get("decision", "pending")
-                counts[d] = counts.get(d, 0) + 1
+        try:
+            b = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(b, dict):
+            continue
         rel = str(fp.relative_to(review_dir))
-        print(
-            f"{rel:<36} {b.get('categoryId', '?'):<12} "
-            f"{counts['pending']:>5} {counts['approved']:>5} {counts['rejected']:>5} "
-            f"{counts['needs_edit']:>5} {counts['merged']:>5}"
-        )
+        if b.get("reviewType") == "context-audit" or (
+            isinstance(b.get("categories"), dict) and "candidates" not in b
+        ):
+            counts = {"pending": 0, "approved": 0, "retired": 0, "research": 0}
+            for items in (b.get("categories") or {}).values():
+                if not isinstance(items, list):
+                    continue
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    raw_r = item.get("review")
+                    r = raw_r if isinstance(raw_r, dict) else {}
+                    st = r.get("status") or "pending"
+                    counts[st] = counts.get(st, 0) + 1
+            audit_rows.append((rel, counts))
+        else:
+            counts = {"pending": 0, "approved": 0, "rejected": 0, "needs_edit": 0, "merged": 0}
+            for item in b.get("candidates", []):
+                if not isinstance(item, dict):
+                    continue
+                raw_r = item.get("review")
+                r = raw_r if isinstance(raw_r, dict) else {}
+                if r.get("mergedPuzzleId"):
+                    counts["merged"] += 1
+                else:
+                    d = r.get("decision") or "pending"
+                    counts[d] = counts.get(d, 0) + 1
+            curation_rows.append((rel, b.get("categoryId", "?"), counts))
+
+    if curation_rows:
+        print(f"{'BATCH':<36} {'CAT':<12} {'PEND':>5} {'APPR':>5} {'REJ':>5} {'EDIT':>5} {'MERG':>5}")
+        print("-" * 80)
+        for rel, cat_id, counts in curation_rows:
+            print(
+                f"{rel:<36} {cat_id:<12} "
+                f"{counts['pending']:>5} {counts['approved']:>5} {counts['rejected']:>5} "
+                f"{counts['needs_edit']:>5} {counts['merged']:>5}"
+            )
+
+    if audit_rows:
+        if curation_rows:
+            print()
+        print(f"{'AUDIT FILE':<36} {'TYPE':<14} {'PEND':>5} {'APPR':>5} {'RET':>5} {'RES':>5}")
+        print("-" * 76)
+        for rel, counts in audit_rows:
+            print(
+                f"{rel:<36} {'context-audit':<14} "
+                f"{counts['pending']:>5} {counts['approved']:>5} {counts['retired']:>5} {counts['research']:>5}"
+            )
+            print(
+                f"  summary: pending={counts['pending']}  approved={counts['approved']}  "
+                f"retired={counts['retired']}  research={counts['research']}"
+            )
     return 0
 
 

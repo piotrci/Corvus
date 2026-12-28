@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive terminal reviewer for Corvus trivia review batches.
+"""Interactive terminal reviewer for Corvus trivia review batches & context audits.
 
 Modes:
   1. Scrollable menu / numbered selector (no batch argument, or --menu):
@@ -7,15 +7,17 @@ Modes:
        python3 scripts/review_batch.py --menu
   2. Numbered list selector (no curses, type number to pick):
        python3 scripts/review_batch.py --list
-  3. Direct review of a single batch JSON:
+  3. Direct review of a single batch or context-audit JSON:
        python3 scripts/review_batch.py data/review/physics/physics-batch2-2026-12-26.json
-       python3 scripts/review_batch.py data/review/physics/physics-batch2-2026-12-26.json --include-reviewed
+       python3 scripts/review_batch.py --audit
+       python3 scripts/review_batch.py --audit --category history --include-reviewed
 
-Progress is saved immediately to both the batch JSON and its Markdown sheet.
+Progress is saved immediately to disk after every decision.
 """
 
 import argparse
 import curses
+import datetime
 import json
 import sys
 import textwrap
@@ -27,21 +29,58 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from curate_sets import save_batch_files  # noqa: E402
+from validate_bank import validate_repo  # noqa: E402
+
+ANSI_RESET = "\033[0m"
+ANSI_BOLD = "\033[1m"
+ANSI_RED_BOLD = "\033[1;31m"
+ANSI_YELLOW_BOLD = "\033[1;33m"
+ANSI_YELLOW = "\033[33m"
+ANSI_CYAN_BOLD = "\033[1;36m"
+ANSI_DIM = "\033[2m"
 
 
-def wrap_field(label: str, text: str, width: int = 86) -> str:
+def utc_date_str() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
+def utc_iso_str() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def resolve_color(mode: str) -> bool:
+    if mode == "always":
+        return True
+    if mode == "never":
+        return False
+    return sys.stdout.isatty()
+
+
+def is_context_audit(doc: object) -> bool:
+    if not isinstance(doc, dict):
+        return False
+    if doc.get("reviewType") == "context-audit":
+        return True
+    return isinstance(doc.get("categories"), dict) and "candidates" not in doc
+
+
+def wrap_field(label: str, text: str, width: int = 86, ansi_prefix: str = "") -> str:
     indent = " " * (len(label) + 1)
     wrapped = textwrap.wrap(str(text), width=max(40, width - len(label) - 1)) or [""]
     lines = [f"{label} {wrapped[0]}"]
     for extra in wrapped[1:]:
         lines.append(f"{indent}{extra}")
+    if ansi_prefix:
+        lines = [f"{ansi_prefix}{ln}{ANSI_RESET}" for ln in lines]
     return "\n".join(lines)
 
 
 def display_item(item: dict, idx: int, total: int, batch_cat: str) -> None:
-    rev = item.get("review", {})
-    chk = rev.get("checks", {})
-    status = rev.get("decision", "pending").upper()
+    raw_rev = item.get("review")
+    rev = raw_rev if isinstance(raw_rev, dict) else {}
+    raw_chk = rev.get("checks")
+    chk = raw_chk if isinstance(raw_chk, dict) else {}
+    status = str(rev.get("decision") or "pending").upper()
     score = rev.get("pairingScore", "?")
     spoiler = "PASS" if chk.get("antiSpoilerPassed", True) else "FAIL"
     jacc = chk.get("maxPairJaccard", "?")
@@ -98,16 +137,38 @@ def display_item(item: dict, idx: int, total: int, batch_cat: str) -> None:
 def count_statuses(batch: dict) -> dict[str, int]:
     counts = {"pending": 0, "approved": 0, "rejected": 0, "needs_edit": 0, "merged": 0}
     for item in batch.get("candidates", []):
-        rev = item.get("review", {})
+        if not isinstance(item, dict):
+            continue
+        raw_rev = item.get("review")
+        rev = raw_rev if isinstance(raw_rev, dict) else {}
         if rev.get("mergedPuzzleId"):
             counts["merged"] += 1
         else:
-            d = rev.get("decision", "pending")
+            d = rev.get("decision") or "pending"
             counts[d] = counts.get(d, 0) + 1
     return counts
 
 
+def count_audit_statuses(doc: dict) -> dict[str, int]:
+    counts = {"pending": 0, "approved": 0, "retired": 0, "research": 0}
+    cats = doc.get("categories")
+    if not isinstance(cats, dict):
+        return counts
+    for items in cats.values():
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            raw_rev = item.get("review")
+            rev = raw_rev if isinstance(raw_rev, dict) else {}
+            st = rev.get("status") or "pending"
+            counts[st] = counts.get(st, 0) + 1
+    return counts
+
+
 def discover_review_files(root: Path, include_reviewed: bool = False) -> list[dict]:
+    root = Path(root)
     review_dir = root / "data" / "review"
     if not review_dir.is_dir():
         return []
@@ -117,7 +178,26 @@ def discover_review_files(root: Path, include_reviewed: bool = False) -> list[di
             batch = json.loads(fp.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if not isinstance(batch, dict) or not isinstance(batch.get("candidates"), list):
+        if not isinstance(batch, dict):
+            continue
+        if is_context_audit(batch):
+            c = count_audit_statuses(batch)
+            needs_review = c["pending"]
+            unmerged = c["pending"] + c["research"] + c["approved"]
+            shown_count = unmerged if include_reviewed else needs_review
+            if shown_count <= 0:
+                continue
+            entries.append({
+                "path": fp,
+                "relPath": str(fp.relative_to(review_dir)),
+                "reviewType": "context-audit",
+                "categoryId": "all-audit",
+                "needsReview": needs_review,
+                "unmerged": unmerged,
+                "counts": c,
+            })
+            continue
+        if not isinstance(batch.get("candidates"), list):
             continue
         c = count_statuses(batch)
         needs_review = c["pending"] + c["needs_edit"]
@@ -128,6 +208,7 @@ def discover_review_files(root: Path, include_reviewed: bool = False) -> list[di
         entries.append({
             "path": fp,
             "relPath": str(fp.relative_to(review_dir)),
+            "reviewType": "curation",
             "categoryId": batch.get("categoryId", "?"),
             "needsReview": needs_review,
             "unmerged": unmerged,
@@ -137,18 +218,27 @@ def discover_review_files(root: Path, include_reviewed: bool = False) -> list[di
 
 
 def format_entry_line(entry: dict, num: int, include_reviewed: bool = False) -> str:
-    c = entry["counts"]
+    c = entry.get("counts", {})
     cnt = entry["unmerged"] if include_reviewed else entry["needsReview"]
     noun = "item" if cnt == 1 else "items"
-    detail = f"pending={c['pending']}"
-    if c["needs_edit"]:
-        detail += f" edit={c['needs_edit']}"
-    if c["approved"]:
-        detail += f" appr={c['approved']}"
-    if c["rejected"]:
-        detail += f" rej={c['rejected']}"
-    if c["merged"]:
-        detail += f" merged={c['merged']}"
+    is_audit = entry.get("reviewType") == "context-audit" or (
+        "research" in c and "needs_edit" not in c
+    )
+    if is_audit:
+        detail = (
+            f"pending={c.get('pending', 0)} research={c.get('research', 0)} "
+            f"appr={c.get('approved', 0)} ret={c.get('retired', 0)}"
+        )
+    else:
+        detail = f"pending={c.get('pending', 0)}"
+        if c.get("needs_edit", 0):
+            detail += f" edit={c['needs_edit']}"
+        if c.get("approved", 0):
+            detail += f" appr={c['approved']}"
+        if c.get("rejected", 0):
+            detail += f" rej={c['rejected']}"
+        if c.get("merged", 0):
+            detail += f" merged={c['merged']}"
     return f"{num:2d}. {entry['relPath']:<38} [{entry['categoryId']:<10}]  {cnt:2d} {noun:<5}  ({detail})"
 
 
@@ -298,7 +388,347 @@ def print_summary(batch_path: Path, batch: dict) -> None:
         print(f"  python3 scripts/curate_sets.py merge {batch_path} --mark-verified")
 
 
-def review_batch(batch_path: Path, include_reviewed: bool = False) -> int:
+def save_audit_file(json_path: Path, doc: dict) -> None:
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def print_audit_summary(batch_path: Path, doc: dict) -> None:
+    c = count_audit_statuses(doc)
+    print()
+    print(
+        f"Summary for {batch_path.name}: "
+        f"approved={c['approved']}  retired={c['retired']}  "
+        f"research={c['research']}  pending={c['pending']}"
+    )
+
+
+def _ensure_audit_review(item: dict) -> dict:
+    rev = item.get("review")
+    if not isinstance(rev, dict):
+        rev = {"status": "pending", "reviewedAt": None, "notes": ""}
+        item["review"] = rev
+    else:
+        if rev.get("status") is None:
+            rev["status"] = "pending"
+        rev.setdefault("reviewedAt", None)
+        if rev.get("notes") is None:
+            rev["notes"] = ""
+    return rev
+
+
+def display_audit_item(item: dict, idx: int, total: int, cat_id: str, color_enabled: bool = False) -> None:
+    raw_rev = item.get("review")
+    rev = raw_rev if isinstance(raw_rev, dict) else {}
+    rev_status = str(rev.get("status") or "pending").upper()
+    puzzle_status = item.get("puzzleStatus", "?")
+    puzzle_id = item.get("puzzleId", "?")
+
+    flags_by_field: dict[str, list[dict]] = {}
+    raw_flags = item.get("flaggedStatements")
+    if isinstance(raw_flags, list):
+        for flag in raw_flags:
+            if isinstance(flag, dict):
+                flags_by_field.setdefault(str(flag.get("field", "")), []).append(flag)
+
+    print()
+    print("=" * 86)
+    header = (
+        f"[{idx}/{total}] {puzzle_id}  |  Category: {cat_id}  |  "
+        f"Puzzle: {puzzle_status}  |  Review: {rev_status}"
+    )
+    if color_enabled:
+        print(f"{ANSI_CYAN_BOLD}{header}{ANSI_RESET}")
+    else:
+        print(header)
+    print("-" * 86)
+
+    truths = item.get("truths") or ["", ""]
+    t1 = truths[0] if len(truths) > 0 else ""
+    t2 = truths[1] if len(truths) > 1 else ""
+    lie = item.get("lie", "")
+
+    stmt_rows = (
+        ("truths[0]", "TRUTH 1:", t1),
+        ("truths[1]", "TRUTH 2:", t2),
+        ("lie", "LIE:    ", lie),
+    )
+    for field_key, label_name, text in stmt_rows:
+        flags = flags_by_field.get(field_key, [])
+        if flags:
+            label = f">> [FLAGGED] {label_name}"
+            ansi = ANSI_RED_BOLD if color_enabled else ""
+            print(wrap_field(label, text, ansi_prefix=ansi))
+            for f in flags:
+                f_field = f.get("field", field_key)
+                f_type = f.get("issueType", "other")
+                f_reason = f.get("reason", "")
+                reason_ansi = ANSI_YELLOW if color_enabled else ""
+                print(
+                    wrap_field(
+                        "   -> REASON:",
+                        f"[{f_field}] ({f_type}) {f_reason}",
+                        ansi_prefix=reason_ansi,
+                    )
+                )
+        else:
+            label = f"             {label_name}"
+            print(wrap_field(label, text))
+
+    print()
+    print(wrap_field("  EXPLAIN:", item.get("explanation", "")))
+    print()
+    tags = ", ".join(item.get("tags") or []) or "(none)"
+    print(
+        f"  META:    difficulty={item.get('difficulty', 'medium')}  tags=[{tags}]  "
+        f"author={item.get('author', '?')}"
+    )
+    sources = item.get("sources") or []
+    if sources:
+        print(f"  SOURCES: {sources[0]}")
+        for s in sources[1:]:
+            print(f"           {s}")
+    else:
+        print("  SOURCES: (none)")
+    notes = rev.get("notes", "")
+    print(wrap_field("  NOTES:  ", notes if notes else "(none)"))
+    print("=" * 86)
+
+
+def _load_manifest_and_live_statuses(root: Path) -> tuple[set[str], dict[str, dict[str, str]], dict[str, Path]]:
+    manifest_path = root / "data" / "categories.json"
+    manifest_cats: set[str] = set()
+    live_statuses: dict[str, dict[str, str]] = {}
+    cat_files: dict[str, Path] = {}
+    if not manifest_path.is_file():
+        return manifest_cats, live_statuses, cat_files
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return manifest_cats, live_statuses, cat_files
+    for cat in manifest.get("categories", []):
+        if not isinstance(cat, dict) or not isinstance(cat.get("id"), str):
+            continue
+        cid = cat["id"]
+        manifest_cats.add(cid)
+        rel_file = cat.get("file")
+        if not isinstance(rel_file, str):
+            continue
+        cpath = root / rel_file
+        cat_files[cid] = cpath
+        if cpath.is_file():
+            try:
+                cdoc = json.loads(cpath.read_text(encoding="utf-8"))
+                live_statuses[cid] = {
+                    p["id"]: p.get("status", "")
+                    for p in cdoc.get("puzzles", [])
+                    if isinstance(p, dict) and isinstance(p.get("id"), str)
+                }
+            except Exception:
+                live_statuses[cid] = {}
+    return manifest_cats, live_statuses, cat_files
+
+
+def retire_puzzle(root: Path, cat_id: str, puzzle_id: str) -> bool:
+    manifest_path = root / "data" / "categories.json"
+    if not manifest_path.is_file():
+        print(f"ERROR: manifest not found: {manifest_path}", file=sys.stderr)
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"ERROR: failed to read {manifest_path}: {exc}", file=sys.stderr)
+        return False
+
+    cat_entry = next(
+        (c for c in manifest.get("categories", []) if isinstance(c, dict) and c.get("id") == cat_id),
+        None,
+    )
+    if not cat_entry or not isinstance(cat_entry.get("file"), str):
+        print(f"ERROR: category '{cat_id}' not found in {manifest_path}", file=sys.stderr)
+        return False
+
+    cat_path = root / cat_entry["file"]
+    if not cat_path.is_file():
+        print(f"ERROR: category file not found: {cat_path}", file=sys.stderr)
+        return False
+    try:
+        cat_doc = json.loads(cat_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"ERROR: invalid JSON in {cat_path}: {exc}", file=sys.stderr)
+        return False
+
+    puzzles = cat_doc.get("puzzles")
+    if not isinstance(puzzles, list):
+        print(f"ERROR: invalid puzzles array in {cat_path}", file=sys.stderr)
+        return False
+
+    puzzle = next((p for p in puzzles if isinstance(p, dict) and p.get("id") == puzzle_id), None)
+    if puzzle is None:
+        print(f"ERROR: puzzle '{puzzle_id}' not found in {cat_path}", file=sys.stderr)
+        return False
+
+    chals_dir = root / "data" / "challenges"
+    if chals_dir.is_dir():
+        for fp in sorted(chals_dir.glob("*.json")):
+            if fp.name == "index.json":
+                continue
+            try:
+                cdoc = json.loads(fp.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            puzzle_ids = cdoc.get("puzzleIds") if isinstance(cdoc, dict) else None
+            if isinstance(puzzle_ids, list) and puzzle_id in puzzle_ids:
+                print(
+                    f"WARN: puzzle '{puzzle_id}' is referenced by active challenge "
+                    f"'{cdoc.get('id', fp.stem)}' ({fp.relative_to(root)})."
+                )
+
+    if puzzle.get("status") != "retired":
+        puzzle["status"] = "retired"
+        cat_path.write_text(json.dumps(cat_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    sync_errors, _warnings = validate_repo(root, sync_counts=True)
+    if sync_errors:
+        for err in sync_errors:
+            print(f"WARN: count sync note: {err}")
+
+    return True
+
+
+def review_context_audit(
+    batch_path: Path,
+    doc: dict,
+    include_reviewed: bool = False,
+    root: Path = DEFAULT_ROOT,
+    category: str | None = None,
+    color: str = "auto",
+) -> int:
+    root = Path(root)
+    cats_map = doc.get("categories")
+    if not isinstance(cats_map, dict):
+        print(f"ERROR: invalid context-audit categories map in {batch_path}", file=sys.stderr)
+        return 1
+
+    manifest_cats, live_statuses, _cat_files = _load_manifest_and_live_statuses(root)
+    valid_cats = manifest_cats | set(cats_map.keys())
+    if category is not None and category not in valid_cats:
+        print(
+            f"ERROR: unknown category '{category}'. Valid: {', '.join(sorted(valid_cats)) or '(none)'}",
+            file=sys.stderr,
+        )
+        return 1
+
+    color_enabled = resolve_color(color)
+    queue: list[tuple[str, dict]] = []
+    for cat_key, items in cats_map.items():
+        if category is not None and cat_key != category:
+            continue
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            rev = _ensure_audit_review(item)
+            rev_status = rev.get("status") or "pending"
+            cid = item.get("categoryId") or cat_key
+            pid = item.get("puzzleId")
+            live_status = live_statuses.get(cid, {}).get(pid)
+            if rev_status == "retired" or live_status == "retired":
+                continue
+            if include_reviewed or rev_status == "pending":
+                queue.append((cid, item))
+
+    if not queue:
+        cat_note = f" for category '{category}'" if category else ""
+        print(
+            f"Nothing to review in {batch_path.name}{cat_note} "
+            "(pass --include-reviewed to revisit approved/research items; retired items are always skipped)."
+        )
+        print_audit_summary(batch_path, doc)
+        return 0
+
+    print(f"\nReviewing {len(queue)} flagged puzzle(s) in {batch_path}.")
+    print("Controls: [a] Approve   [r] Retire   [f] Research   [n] Note   [s] Skip   [q] Quit & save")
+
+    try:
+        for idx, (cid, item) in enumerate(queue, 1):
+            display_audit_item(item, idx, len(queue), cid, color_enabled=color_enabled)
+            pid = item.get("puzzleId", "?")
+            while True:
+                try:
+                    raw = input(
+                        "Decision [a=Approve / r=Retire / f=Research / n=Note / s=Skip / q=Quit]: "
+                    ).strip().lower()
+                except EOFError:
+                    print("\nInput closed; saving progress.")
+                    print_audit_summary(batch_path, doc)
+                    return 0
+
+                if raw in ("a", "approve"):
+                    rev = _ensure_audit_review(item)
+                    rev["status"] = "approved"
+                    rev["reviewedAt"] = utc_iso_str()
+                    doc["updatedAt"] = utc_date_str()
+                    save_audit_file(batch_path, doc)
+                    print(f"  -> {pid} marked APPROVED (saved; kept active in {cid}).")
+                    break
+                elif raw in ("r", "retire"):
+                    if not retire_puzzle(root, cid, pid):
+                        print("  -> Retire failed; review file left unchanged. Choose another action.")
+                        continue
+                    rev = _ensure_audit_review(item)
+                    item["puzzleStatus"] = "retired"
+                    rev["status"] = "retired"
+                    rev["reviewedAt"] = utc_iso_str()
+                    doc["updatedAt"] = utc_date_str()
+                    save_audit_file(batch_path, doc)
+                    print(f"  -> {pid} marked RETIRED in {cid} and counts synced (saved).")
+                    break
+                elif raw in ("f", "research"):
+                    rev = _ensure_audit_review(item)
+                    rev["status"] = "research"
+                    rev["reviewedAt"] = utc_iso_str()
+                    doc["updatedAt"] = utc_date_str()
+                    save_audit_file(batch_path, doc)
+                    print(f"  -> {pid} marked RESEARCH (saved).")
+                    break
+                elif raw in ("n", "note"):
+                    try:
+                        note = input("  Enter note (blank to clear): ").strip()
+                    except EOFError:
+                        print_audit_summary(batch_path, doc)
+                        return 0
+                    rev = _ensure_audit_review(item)
+                    rev["notes"] = note
+                    doc["updatedAt"] = utc_date_str()
+                    save_audit_file(batch_path, doc)
+                    print("  -> Note saved.")
+                    continue
+                elif raw in ("s", "skip", ""):
+                    print(f"  -> {pid} skipped (unchanged).")
+                    break
+                elif raw in ("q", "quit"):
+                    print("Stopping review; all decisions so far have been saved.")
+                    print_audit_summary(batch_path, doc)
+                    return 0
+                else:
+                    print("  Please enter a (Approve), r (Retire), f (Research), n (Note), s (Skip), or q (Quit).")
+    except KeyboardInterrupt:
+        print("\nInterrupted; all prior decisions have been saved.")
+
+    print_audit_summary(batch_path, doc)
+    return 0
+
+
+def review_batch(
+    batch_path: Path,
+    include_reviewed: bool = False,
+    root: Path = DEFAULT_ROOT,
+    category: str | None = None,
+    color: str = "auto",
+) -> int:
+    batch_path = Path(batch_path)
     if not batch_path.is_file():
         print(f"ERROR: review file not found: {batch_path}", file=sys.stderr)
         return 1
@@ -309,6 +739,16 @@ def review_batch(batch_path: Path, include_reviewed: bool = False) -> int:
         print(f"ERROR: invalid JSON in {batch_path}: {exc}", file=sys.stderr)
         return 1
 
+    if is_context_audit(batch):
+        return review_context_audit(
+            batch_path,
+            batch,
+            include_reviewed=include_reviewed,
+            root=root,
+            category=category,
+            color=color,
+        )
+
     candidates = batch.get("candidates")
     if not isinstance(candidates, list) or not candidates:
         print(f"ERROR: no candidates found in {batch_path}", file=sys.stderr)
@@ -316,10 +756,15 @@ def review_batch(batch_path: Path, include_reviewed: bool = False) -> int:
 
     queue = []
     for item in candidates:
-        rev = item.setdefault("review", {"decision": "pending", "notes": ""})
+        if not isinstance(item, dict):
+            continue
+        rev = item.get("review")
+        if not isinstance(rev, dict):
+            rev = {"decision": "pending", "notes": ""}
+            item["review"] = rev
         if rev.get("mergedPuzzleId"):
             continue
-        if include_reviewed or rev.get("decision", "pending") in ("pending", "needs_edit"):
+        if include_reviewed or (rev.get("decision") or "pending") in ("pending", "needs_edit"):
             queue.append(item)
 
     if not queue:
@@ -382,14 +827,30 @@ def review_batch(batch_path: Path, include_reviewed: bool = False) -> int:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Interactively select a review batch and approve, reject, or skip sets."
+        description="Interactively select a review batch or context audit and record decisions."
     )
     parser.add_argument(
         "batch",
         nargs="?",
         type=Path,
         default=None,
-        help="Optional path to data/review/<category>/<batch>.json (omit to pick from a menu)",
+        help="Optional path to a review batch or context-audit JSON (omit to pick from a menu)",
+    )
+    parser.add_argument(
+        "--audit",
+        action="store_true",
+        help="Open <root>/data/review/context-audit-review.json directly",
+    )
+    parser.add_argument(
+        "--category",
+        default=None,
+        help="Optional category filter in context-audit mode (e.g., history)",
+    )
+    parser.add_argument(
+        "--color",
+        choices=["auto", "always", "never"],
+        default="auto",
+        help="Control ANSI color highlighting in context-audit mode (default: auto)",
     )
     parser.add_argument(
         "--list",
@@ -404,13 +865,36 @@ def main():
     parser.add_argument(
         "--include-reviewed",
         action="store_true",
-        help="Also include items already marked approved or rejected (merged items are always skipped)",
+        help="Also include already reviewed items (merged/retired items are always skipped)",
     )
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     args = parser.parse_args()
 
+    if args.audit and args.batch is not None:
+        parser.error("--audit cannot be used together with a positional batch path")
+
+    if args.audit:
+        audit_path = args.root / "data" / "review" / "context-audit-review.json"
+        sys.exit(
+            review_batch(
+                audit_path,
+                include_reviewed=args.include_reviewed,
+                root=args.root,
+                category=args.category,
+                color=args.color,
+            )
+        )
+
     if args.batch is not None and not (args.list or args.menu):
-        sys.exit(review_batch(args.batch, include_reviewed=args.include_reviewed))
+        sys.exit(
+            review_batch(
+                args.batch,
+                include_reviewed=args.include_reviewed,
+                root=args.root,
+                category=args.category,
+                color=args.color,
+            )
+        )
 
     while True:
         chosen = select_batch_interactive(
@@ -420,7 +904,13 @@ def main():
         )
         if chosen is None:
             sys.exit(0)
-        rc = review_batch(chosen, include_reviewed=args.include_reviewed)
+        rc = review_batch(
+            chosen,
+            include_reviewed=args.include_reviewed,
+            root=args.root,
+            category=args.category,
+            color=args.color,
+        )
         if rc != 0:
             sys.exit(rc)
         try:

@@ -369,8 +369,8 @@
     {
       "id": "spa-0022",
       "truths": [
-        "Like the asteroid belt, it consists mainly of small bodies or remnants from when the Solar System formed.",
-        "Real-time distance and velocity data are provided by NASA and JPL."
+        "Like the asteroid belt, the Kuiper belt consists mainly of small bodies or remnants from when the Solar System formed.",
+        "Real-time distance and velocity data for Voyager 1 are provided by NASA and JPL."
       ],
       "lie": "Planetary alignments measurably govern individual human fates and personalities.",
       "explanation": "Controlled scientific tests repeatedly find no evidence that celestial body positions exert explanatory power over human destiny or personality.",
@@ -1931,7 +1931,7 @@
     {
       "id": "spa-0093",
       "truths": [
-        "Herschel was the fourth and final cornerstone mission in the Horizon 2000 programme, following SOHO, Cluster II, XMM-Newton and Rosetta.",
+        "The Herschel Space Observatory was the fourth and final cornerstone mission in the Horizon 2000 programme, following SOHO, Cluster II, XMM-Newton and Rosetta.",
         "NASA's Viking 1 touched down in Chryse Planitia on Mars in July 1976 and operated for over six Earth years."
       ],
       "lie": "The Orion Nebula is a supernova remnant glowing around a dead central pulsar.",
@@ -2019,7 +2019,7 @@
     {
       "id": "spa-0097",
       "truths": [
-        "Pathfinder delivered Sojourner, the first wheeled robotic rover to explore the Martian surface.",
+        "Mars Pathfinder delivered Sojourner, the first wheeled robotic rover to explore the Martian surface.",
         "Mars Global Surveyor mapped topography and minerals from orbit for nearly a decade."
       ],
       "lie": "Venus cools dramatically after sunset, dropping below freezing during its long night.",

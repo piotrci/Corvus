@@ -1030,7 +1030,7 @@
       "id": "phy-0052",
       "truths": [
         "Special relativity unifies space and time into a single four-dimensional geometry for non-accelerating observers.",
-        "Rayleigh scattering results from the electric polarizability of the particles."
+        "Rayleigh scattering results from the electric polarizability of particles much smaller than the light's wavelength."
       ],
       "lie": "Beta radiation emitted in radioactive decay consists of heavy helium nuclei.",
       "explanation": "Beta particles are high-energy electrons or positrons, far lighter than helium nuclei.",
@@ -1535,7 +1535,7 @@
     {
       "id": "phy-0075",
       "truths": [
-        "The second law governs allowed directions of spontaneous heat flow and macroscopic energy conversion.",
+        "The second law of thermodynamics governs allowed directions of spontaneous heat flow and macroscopic energy conversion.",
         "Entropy approaches an exact minimum of zero in a perfect crystal cooled toward absolute zero."
       ],
       "lie": "Adding soap to pure liquid water sharply increases the water's surface tension.",
@@ -1887,7 +1887,7 @@
     {
       "id": "phy-0091",
       "truths": [
-        "In quantum physics and chemistry, quantum numbers are quantities that characterize the possible states of the system.",
+        "In quantum physics and chemistry, quantum numbers are quantities that characterize the possible states of a physical system.",
         "Geometrical optics, or ray optics, is a model of optics that describes light propagation in terms of rays."
       ],
       "lie": "High-temperature superconductors earned their name by operating comfortably above room temperature in normal air.",
@@ -1953,7 +1953,7 @@
     {
       "id": "phy-0094",
       "truths": [
-        "As the speed of rotation increases, the amplitude of vibration often passes through a maximum that is called a critical speed.",
+        "In rotordynamics, as the speed of rotation of a shaft or rotor increases, the amplitude of vibration often passes through a maximum called a critical speed.",
         "Max Planck launched quantum theory in 1900 by proposing black-body energy travels in discrete packets."
       ],
       "lie": "The center of mass of every rigid solid object must always lie inside its physical material.",

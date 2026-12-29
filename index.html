@@ -262,38 +262,44 @@
             <div class="stat-box">
               <div class="s-label">Total Score</div>
               <div class="s-val gold" id="stats-p-score">0</div>
+              <div class="s-pct hidden" id="stats-p-score-pct"></div>
             </div>
             <div class="stat-box">
               <div class="s-label">Flights Completed</div>
               <div class="s-val cyan" id="stats-p-flights">0</div>
+              <div class="s-pct hidden" id="stats-p-flights-pct"></div>
             </div>
             <div class="stat-box">
               <div class="s-label">Overall Accuracy</div>
               <div class="s-val emerald" id="stats-p-accuracy">0%</div>
+              <div class="s-pct hidden" id="stats-p-accuracy-pct"></div>
             </div>
             <div class="stat-box">
               <div class="s-label">Best / Perfect</div>
               <div class="s-val violet" id="stats-p-best">0 / 0★</div>
+              <div class="s-pct hidden" id="stats-p-best-pct"></div>
             </div>
           </div>
 
           <div class="stats-subsection">
             <div class="stats-subsection-title">BY-CATEGORY BREAKDOWN</div>
             <div class="stats-table-wrap">
-              <table class="stats-table" aria-label="Personal Category Breakdown">
+              <table class="stats-table stats-table--personal" aria-label="Personal Category Breakdown">
                 <thead>
                   <tr>
                     <th>Category</th>
-                    <th>Flights (D/E)</th>
-                    <th>Total Score</th>
-                    <th>Avg Score</th>
-                    <th>Best</th>
-                    <th>Accuracy</th>
+                    <th class="num">Flights (D/E)</th>
+                    <th class="num">Total Score</th>
+                    <th class="num">Avg Score</th>
+                    <th class="num">Best</th>
+                    <th class="num">Accuracy</th>
+                    <th class="num">Standing</th>
                   </tr>
                 </thead>
                 <tbody id="stats-personal-cats-body"></tbody>
               </table>
             </div>
+            <div class="stats-table-note">Standing compares accuracy weighted by puzzles solved (accuracy &times; &radic;questions) across all pilots in each category.</div>
           </div>
 
           <div class="stats-subsection">

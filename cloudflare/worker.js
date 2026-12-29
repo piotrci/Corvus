@@ -160,6 +160,13 @@ function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
+function computePercentile(belowCount, totalCount) {
+  const total = Number(totalCount || 0);
+  if (total < 2) return null;
+  const below = Math.max(0, Math.min(total - 1, Number(belowCount || 0)));
+  return Math.round((below / (total - 1)) * 100);
+}
+
 async function sha256Hex(text) {
   const bytes = new TextEncoder().encode(text);
   const digest = await crypto.subtle.digest('SHA-256', bytes);
@@ -898,6 +905,89 @@ async function handleGetStats(request, env, url) {
   const uTotalScore = userRow ? Number(userRow.total_score || 0) : 0;
   const uTotalCorrect = userRow ? Number(userRow.total_correct || 0) : 0;
   const uTotalQuestions = userRow ? Number(userRow.total_questions || 0) : 0;
+  const uBestFlightScore = userRow ? Number(userRow.best_flight_score || 0) : 0;
+  const uPerfectFlights = userRow ? Number(userRow.perfect_flights || 0) : 0;
+
+  let userPercentiles = {
+    totalScore: null,
+    totalFlights: null,
+    accuracyPct: null,
+    bestFlightScore: null,
+    populationSize: 0
+  };
+  const categoryStandingByCat = new Map();
+
+  if (userRow && uTotalFlights > 0) {
+    const pctResults = await env.DB.batch([
+      env.DB
+        .prepare(
+          `SELECT
+            COUNT(*) AS total_users,
+            SUM(CASE WHEN total_score < ? THEN 1 ELSE 0 END) AS below_score,
+            SUM(CASE WHEN total_flights < ? THEN 1 ELSE 0 END) AS below_flights,
+            SUM(CASE
+              WHEN total_questions > 0
+                AND (CAST(total_correct AS REAL) * ?) < (CAST(total_questions AS REAL) * ?)
+              THEN 1 ELSE 0
+            END) AS below_accuracy,
+            SUM(CASE
+              WHEN best_flight_score < ?
+                OR (best_flight_score = ? AND perfect_flights < ?)
+              THEN 1 ELSE 0
+            END) AS below_best
+          FROM users
+          WHERE total_flights > 0`
+        )
+        .bind(
+          uTotalScore,
+          uTotalFlights,
+          uTotalQuestions,
+          uTotalCorrect,
+          uBestFlightScore,
+          uBestFlightScore,
+          uPerfectFlights
+        ),
+
+      env.DB
+        .prepare(
+          `SELECT
+            ucs.category_id,
+            COUNT(*) AS total_users,
+            SUM(CASE
+              WHEN (CAST(ucs.total_correct AS REAL) * ucs.total_correct * me.total_questions)
+                 < (CAST(ucs.total_questions AS REAL) * me.total_correct * me.total_correct)
+              THEN 1 ELSE 0
+            END) AS below_count
+          FROM user_category_stats ucs
+          INNER JOIN user_category_stats me
+            ON me.user_id = ? AND me.category_id = ucs.category_id
+          WHERE ucs.total_questions > 0 AND me.total_questions > 0
+          GROUP BY ucs.category_id`
+        )
+        .bind(userId)
+    ]);
+
+    const pRow = (pctResults[0] && pctResults[0].results && pctResults[0].results[0]) || null;
+    const popSize = pRow ? Number(pRow.total_users || 0) : 0;
+    userPercentiles = {
+      totalScore: computePercentile(pRow ? pRow.below_score : 0, popSize),
+      totalFlights: computePercentile(pRow ? pRow.below_flights : 0, popSize),
+      accuracyPct: uTotalQuestions > 0
+        ? computePercentile(pRow ? pRow.below_accuracy : 0, popSize)
+        : null,
+      bestFlightScore: computePercentile(pRow ? pRow.below_best : 0, popSize),
+      populationSize: popSize
+    };
+
+    const catStandingRows = (pctResults[1] && pctResults[1].results) || [];
+    for (const sr of catStandingRows) {
+      const catPop = Number(sr.total_users || 0);
+      categoryStandingByCat.set(sr.category_id, {
+        standingPercentile: computePercentile(sr.below_count, catPop),
+        standingPopulation: catPop
+      });
+    }
+  }
 
   const user = {
     userId,
@@ -916,8 +1006,9 @@ async function handleGetStats(request, env, url) {
     totalQuestions: uTotalQuestions,
     accuracyPct: uTotalQuestions > 0 ? round2((uTotalCorrect / uTotalQuestions) * 100) : 0,
     avgScore: uTotalFlights > 0 ? round2(uTotalScore / uTotalFlights) : 0,
-    bestFlightScore: userRow ? Number(userRow.best_flight_score || 0) : 0,
-    perfectFlights: userRow ? Number(userRow.perfect_flights || 0) : 0
+    bestFlightScore: uBestFlightScore,
+    perfectFlights: uPerfectFlights,
+    percentiles: userPercentiles
   };
 
   const parsePuzzleIds = (raw) => {
@@ -939,6 +1030,10 @@ async function handleGetStats(request, env, url) {
     const ets = Number(r.endless_total_score || 0);
     const tc = Number(r.total_correct || 0);
     const tq = Number(r.total_questions || 0);
+    const standing = categoryStandingByCat.get(r.category_id) || {
+      standingPercentile: null,
+      standingPopulation: 0
+    };
     return {
       categoryId: r.category_id,
       flightsCount: fc,
@@ -957,7 +1052,9 @@ async function handleGetStats(request, env, url) {
       accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
       totalDurationMs: Number(r.total_duration_ms || 0),
       perfectFlights: Number(r.perfect_flights || 0),
-      lastPlayedDateUtc: r.last_played_date_utc
+      lastPlayedDateUtc: r.last_played_date_utc,
+      standingPercentile: standing.standingPercentile,
+      standingPopulation: standing.standingPopulation
     };
   });
 

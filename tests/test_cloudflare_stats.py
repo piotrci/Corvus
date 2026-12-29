@@ -648,6 +648,129 @@ export default async function(h) {{
         self.assertEqual(pop["global"]["totalScore"], 1600)
         self.assertTrue(len(pop["global"]["categories"]) >= 2)
 
+    def test_personal_and_category_percentiles(self):
+        script = f"""
+{JS_WORKER_HELPERS}
+export default async function(h) {{
+  const db = h.createD1Database(":memory:", {json.dumps(str(SCHEMA_PATH))});
+  const env = makeEnv(db);
+  const now = Date.now();
+  const today = new Date(now).toISOString().slice(0, 10);
+  const uNew = crypto.randomUUID();
+  const u1 = crypto.randomUUID();
+  const u2 = crypto.randomUUID();
+  const u3 = crypto.randomUUID();
+
+  // Helper to insert a valid flight session with cooldown reset
+  const postFlight = async (userId, username, score, correctCount, mode = "endless") => {{
+    const p = await buildSignedPayload({{
+      userId,
+      username,
+      categoryId: "physics",
+      mode,
+      score,
+      correctCount,
+      maxStreak: Math.min(2, correctCount),
+      totalQuestions: 7,
+      playedDateUtc: today,
+      clientTimeMs: now
+    }});
+    const r = await postSession(env, p);
+    h.assertEqual(r.status, 201, `postFlight failed for ${{username}}: ${{r.text}}`);
+    await db.prepare("UPDATE users SET last_flight_at = 0 WHERE user_id = ?").bind(userId).run();
+  }};
+
+  const fetchStats = async (userId) => {{
+    const r = await getStats(env, `?userId=${{userId}}`);
+    h.assertEqual(r.status, 200);
+    return r.json;
+  }};
+
+  // 0. Brand-new user with zero flights -> all null
+  const zeroStats = await fetchStats(uNew);
+
+  // 1. Solo pilot -> populationSize 1, percentiles null
+  await postFlight(u1, "Solo One #01", 700, 7);
+  const soloStats = await fetchStats(u1);
+
+  // 2. Add u2 (2 flights, 6/7 each = 85.7%, total 1200) and u3 (3 flights, 2/7 each = 28.6%, total 300)
+  await postFlight(u2, "Steady Two #02", 600, 6);
+  await postFlight(u2, "Steady Two #02", 600, 6);
+  await postFlight(u3, "Volume Three #03", 100, 2);
+  await postFlight(u3, "Volume Three #03", 100, 2);
+  await postFlight(u3, "Volume Three #03", 100, 2);
+
+  const s1 = await fetchStats(u1);
+  const s2 = await fetchStats(u2);
+  const s3 = await fetchStats(u3);
+
+  // 3. Add u4 with identical 7/7 accuracy but lower best score (650/1*) to test exact tie & tie-break
+  const u4 = crypto.randomUUID();
+  await postFlight(u4, "Tie Four #04", 650, 7);
+  const s1After = await fetchStats(u1);
+  const s4After = await fetchStats(u4);
+
+  print(JSON.stringify({{ zeroStats, soloStats, s1, s2, s3, s1After, s4After }}));
+}}
+"""
+        res = run_gjs_script(script)
+
+        # Zero flights
+        z = res["zeroStats"]["user"]["percentiles"]
+        self.assertEqual(z["populationSize"], 0)
+        self.assertIsNone(z["totalScore"])
+        self.assertIsNone(z["totalFlights"])
+        self.assertIsNone(z["accuracyPct"])
+        self.assertIsNone(z["bestFlightScore"])
+
+        # Solo pilot
+        solo_p = res["soloStats"]["user"]["percentiles"]
+        self.assertEqual(solo_p["populationSize"], 1)
+        self.assertIsNone(solo_p["totalScore"])
+        solo_cat = res["soloStats"]["userCategories"][0]
+        self.assertEqual(solo_cat["standingPopulation"], 1)
+        self.assertIsNone(solo_cat["standingPercentile"])
+
+        # 3-pilot population
+        self.assertEqual(res["s1"]["user"]["percentiles"], {
+            "totalScore": 50,
+            "totalFlights": 0,
+            "accuracyPct": 100,
+            "bestFlightScore": 100,
+            "populationSize": 3,
+        })
+        self.assertEqual(res["s1"]["userCategories"][0]["standingPercentile"], 50)
+        self.assertEqual(res["s1"]["userCategories"][0]["standingPopulation"], 3)
+
+        # u2 (2 flights @ 85.7%, c^2/q = 10.29) beats both u1 (7.00) and u3 (1.71)
+        self.assertEqual(res["s2"]["user"]["percentiles"], {
+            "totalScore": 100,
+            "totalFlights": 50,
+            "accuracyPct": 50,
+            "bestFlightScore": 50,
+            "populationSize": 3,
+        })
+        self.assertEqual(res["s2"]["userCategories"][0]["standingPercentile"], 100)
+
+        # u3 (3 flights @ 28.6%, c^2/q = 1.71) leads in flights but ranks last in weighted category standing
+        self.assertEqual(res["s3"]["user"]["percentiles"], {
+            "totalScore": 0,
+            "totalFlights": 100,
+            "accuracyPct": 0,
+            "bestFlightScore": 0,
+            "populationSize": 3,
+        })
+        self.assertEqual(res["s3"]["userCategories"][0]["standingPercentile"], 0)
+
+        # Exact accuracy tie between u1 (7/7) and u4 (7/7): both strictly beat 2/3 others -> 67%
+        self.assertEqual(res["s1After"]["user"]["percentiles"]["accuracyPct"], 67)
+        self.assertEqual(res["s4After"]["user"]["percentiles"]["accuracyPct"], 67)
+        # Best score: u1 (700/1*) beats u4 (650/1*)
+        self.assertEqual(res["s1After"]["user"]["percentiles"]["bestFlightScore"], 100)
+        self.assertEqual(res["s4After"]["user"]["percentiles"]["bestFlightScore"], 67)
+        # Global section remains untouched (no percentile fields injected on global)
+        self.assertNotIn("percentiles", res["s1After"]["global"])
+
 
 class TestFrontendCloudStatsAndIntegration(unittest.TestCase):
     def test_identity_persistence_uniqueness_and_storage_fallback(self):

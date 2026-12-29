@@ -1177,6 +1177,11 @@ html, body {
   white-space: nowrap;
 }
 
+.stat-box .s-pct.pct-best {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
 .stat-box .s-pct.pct-high { color: var(--emerald); }
 .stat-box .s-pct.pct-mid { color: var(--cyan); }
 .stat-box .s-pct.pct-low { color: #cbd5e1; }
@@ -2733,6 +2738,11 @@ html, body {
     margin-top: 3px;
   }
 
+  .stat-box .s-pct.pct-best {
+    font-size: 0.56rem;
+    letter-spacing: 0.01em;
+  }
+
   .stats-table-note {
     font-size: 0.62rem;
   }
@@ -2999,6 +3009,13 @@ html, body {
   border: 1px solid rgba(148, 163, 184, 0.25);
   color: var(--text-muted);
   background: rgba(148, 163, 184, 0.08);
+}
+
+.stats-pct-inline.pct-best {
+  color: var(--gold);
+  font-weight: 700;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
 }
 
 .stats-pct-inline.pct-high {

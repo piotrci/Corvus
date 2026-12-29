@@ -1542,14 +1542,18 @@ function createTableCell(text, className = '') {
 }
 
 function getPercentileToneClass(pct) {
-  if (pct >= 75) return 'pct-high';
-  if (pct >= 40) return 'pct-mid';
+  const rounded = Math.round(Number(pct));
+  if (rounded >= 100) return 'pct-best';
+  if (rounded >= 75) return 'pct-high';
+  if (rounded >= 40) return 'pct-mid';
   return 'pct-low';
 }
 
 function formatPercentileText(pct, populationSize) {
   if (pct !== null && pct !== undefined && Number.isFinite(Number(pct))) {
-    return `Better than ${Math.round(Number(pct))}%`;
+    const rounded = Math.round(Number(pct));
+    if (rounded >= 100) return 'BEST IN THE WORLD!';
+    return `Top ${Math.max(1, 100 - rounded)}%`;
   }
   if (Number(populationSize) === 1) return 'Only pilot';
   return '';
@@ -1559,7 +1563,7 @@ function applyKpiPercentile(elId, pct, populationSize) {
   const el = document.getElementById(elId);
   if (!el) return;
   const text = formatPercentileText(pct, populationSize);
-  el.classList.remove('pct-high', 'pct-mid', 'pct-low', 'pct-solo');
+  el.classList.remove('pct-best', 'pct-high', 'pct-mid', 'pct-low', 'pct-solo');
   if (!text) {
     el.textContent = '';
     el.classList.add('hidden');

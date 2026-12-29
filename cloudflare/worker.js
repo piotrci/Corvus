@@ -28,6 +28,7 @@ const ALLOWED_CATEGORIES = new Set([
   'aviation',
   'flat-earth-science',
   'globe-model-challenge',
+  'ww2',
   'mixed',
   'custom'
 ]);

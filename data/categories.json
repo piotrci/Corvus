@@ -135,6 +135,21 @@
         "draft": 0,
         "retired": 0
       }
+    },
+    {
+      "id": "ww2",
+      "prefix": "wwii",
+      "name": "World War 2 History",
+      "icon": "🎖️",
+      "description": "Global fronts, military campaigns, wartime politics, and turning points of WWII.",
+      "file": "data/categories/ww2.json",
+      "enabled": true,
+      "counts": {
+        "total": 100,
+        "verified": 100,
+        "draft": 0,
+        "retired": 0
+      }
     }
   ]
 }

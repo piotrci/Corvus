@@ -1,0 +1,2306 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "ww2",
+  "puzzles": [
+    {
+      "id": "wwii-0001",
+      "truths": [
+        "Over 338,000 Allied troops escaped Dunkirk beaches and harbor during Operation Dynamo in 1940.",
+        "Nazi coastal engineers built concrete Atlantic Wall bunkers stretching from Norway to Spain."
+      ],
+      "lie": "Wehrmacht panzers smashed directly through France's heaviest Maginot Line casemates in May.",
+      "explanation": "German armor bypassed the main Maginot Line fortifications by advancing through the Belgian Ardennes in May 1940.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "maginot-line"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Maginot_Line",
+        "https://en.wikipedia.org/wiki/Dunkirk_evacuation",
+        "https://en.wikipedia.org/wiki/Atlantic_Wall"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0002",
+      "truths": [
+        "Codebreakers at Bletchley Park operated Colossus machines to help decipher Lorenz teleprinter traffic.",
+        "British commandos rammed destroyer HMS Campbeltown into St. Nazaire's Normandie dry dock in March 1942."
+      ],
+      "lie": "Supermarine Spitfires outnumbered Hawker Hurricanes and downed most Luftwaffe planes over Kent.",
+      "explanation": "Hawker Hurricanes were far more numerous in Fighter Command during 1940 and destroyed more German aircraft than Spitfires.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "battle-of-britain"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Britain",
+        "https://en.wikipedia.org/wiki/Bletchley_Park",
+        "https://en.wikipedia.org/wiki/St_Nazaire_Raid"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0003",
+      "truths": [
+        "American Ghost Army specialists deployed inflatable decoy tanks and fake radio nets ahead of major crossings.",
+        "Rough Channel gales pushed General Eisenhower to delay Normandy landings until June 6, 1944."
+      ],
+      "lie": "Operation Market Garden captured every Dutch Rhine bridge intact inside seventy-two hours.",
+      "explanation": "Allied airborne troops were halted short of holding Arnhem's Rhine bridge in September 1944, making Market Garden a clear defeat.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "market-garden"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Operation_Market_Garden",
+        "https://www.youtube.com/watch?v=RuA4etl7mb0",
+        "https://en.wikipedia.org/wiki/Ghost_Army"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0004",
+      "truths": [
+        "Pulsejet V-1 flying bombs earned the British nickname doodlebug from their loud buzzing engine tone.",
+        "Canadian infantry suffered heavy losses during the August 1942 amphibious raid on Dieppe."
+      ],
+      "lie": "German V-2 ballistic missiles stayed well below Earth's space boundary on every test launch.",
+      "explanation": "Vertical V-2 test launches crossed the 100 km Karman line in 1944, becoming the first artificial objects to enter space.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "v-2-rocket"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/V-2_rocket",
+        "https://en.wikipedia.org/wiki/V-1_flying_bomb",
+        "https://en.wikipedia.org/wiki/Dieppe_Raid"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0005",
+      "truths": [
+        "Long-range Republic P-47 Thunderbolt escorts protected daylight bomber formations deep inside Europe.",
+        "Dense autumn combat inside Hürtgen Forest ended in a costly American setback along Belgian approaches."
+      ],
+      "lie": "Royal Navy battleships sank Kriegsmarine flagship Bismarck cleanly during the Denmark Strait clash.",
+      "explanation": "Bismarck sank HMS Hood in the Denmark Strait and was only crippled days later by Swordfish torpedo planes before final British gunfire.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "bismarck"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=Vlri4344Q34",
+        "https://www.youtube.com/watch?v=tsoXnhIaH4s",
+        "https://www.youtube.com/watch?v=mAmJUyHloTk"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0006",
+      "truths": [
+        "Luftwaffe controllers used Freya radar warnings to guide night interceptors against North Sea bombers in 1939.",
+        "Allied planners staged phantom army groups in Kent under Operation Fortitude to mask actual invasion beaches."
+      ],
+      "lie": "Every German U-boat halted Atlantic combat patrols immediately after Berlin fell on May 2, 1945.",
+      "explanation": "Type XXIII submarine U-2336 sank two Allied merchant ships off Scotland on May 7, 1945, the final full day of the European war.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "u-boats"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=QoFDOwpCHVw",
+        "https://www.youtube.com/watch?v=BKfh1t8mq-g",
+        "https://en.wikipedia.org/wiki/Operation_Fortitude"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0007",
+      "truths": [
+        "Londoners slept overnight along Underground subway platforms during nighttime Blitz bombing raids.",
+        "French Maquis fighters sabotaged rail switches and power pylons ahead of June amphibious landings."
+      ],
+      "lie": "Encircled Bastogne defenders surrendered to German besiegers before Patton's Third Army arrived.",
+      "explanation": "The U.S. 101st Airborne Division held Bastogne through December 1944 until Third Army armor broke the siege.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "battle-of-the-bulge"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_the_Bulge",
+        "https://en.wikipedia.org/wiki/The_Blitz",
+        "https://en.wikipedia.org/wiki/French_Resistance"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0008",
+      "truths": [
+        "Civilian motorboats, trawlers, and private yachts joined naval vessels lifting stranded soldiers off French beaches.",
+        "Fighter Command's Dowding network linked coastal Chain Home radar plots with Observer Corps sightings."
+      ],
+      "lie": "Atlantic merchant convoys sailed completely unescorted until American destroyers entered combat in late 1941.",
+      "explanation": "Royal Navy and Royal Canadian Navy warships began escorting transatlantic merchant convoys immediately in September 1939.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "battle-of-the-atlantic"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_the_Atlantic",
+        "https://en.wikipedia.org/wiki/Dunkirk_evacuation",
+        "https://en.wikipedia.org/wiki/Battle_of_Britain"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0009",
+      "truths": [
+        "American Eighth Air Force headquarters initially occupied Wycombe Abbey, a requisitioned Buckinghamshire girls' school.",
+        "Hawker Tempest interceptors occasionally tipped V-1 buzz bombs off course with their wingtips over Kent."
+      ],
+      "lie": "RAF Bomber Command flew massive nightly raids hammering Ruhr factories throughout September 1939.",
+      "explanation": "During September 1939, RAF bombers mainly dropped propaganda leaflets and conducted limited coastal sweeps due to range limits and French caution.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "bomber-command"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=V9UyIUOI9RI",
+        "https://www.youtube.com/watch?v=tsoXnhIaH4s",
+        "https://en.wikipedia.org/wiki/V-1_flying_bomb"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0010",
+      "truths": [
+        "Britain introduced nationwide food rationing in early 1940 alongside urban child evacuation plans.",
+        "Marshal Philippe Pétain governed southern France from Vichy following the June armistice."
+      ],
+      "lie": "Roosevelt and Churchill signed a binding military alliance treaty off Newfoundland in August 1941.",
+      "explanation": "The August 1941 Atlantic Charter was a joint statement of shared principles and postwar aims, not a formal treaty or military alliance.",
+      "tags": [
+        "western-europe",
+        "politics",
+        "atlantic-charter"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/atlantic-conf",
+        "https://www.nam.ac.uk/explore/home-front-1940",
+        "https://en.wikipedia.org/wiki/French_Resistance"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0011",
+      "truths": [
+        "Charles de Gaulle unified rival underground movements under Jean Moulin's National Council of Resistance.",
+        "Britain and France spent seven months in the Phoney War after declaring hostilities in September 1939."
+      ],
+      "lie": "Future Queen Elizabeth II performed only ceremonial palace duties without joining uniformed military service.",
+      "explanation": "Princess Elizabeth enlisted in the Auxiliary Territorial Service in early 1945, training as a military truck driver and mechanic.",
+      "tags": [
+        "western-europe",
+        "politics",
+        "home-front"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=MThEYAKITOk",
+        "https://en.wikipedia.org/wiki/French_Resistance",
+        "https://www.youtube.com/watch?v=BKfh1t8mq-g"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0012",
+      "truths": [
+        "Winston Churchill privately praised codebreakers as the geese that laid golden eggs without cackling.",
+        "Occupied France lost over two hundred thousand railway cars stripped for urgent Ostbahn freight operations in 1942."
+      ],
+      "lie": "Neutral Switzerland joined the Axis Tripartite Pact in 1941 to shield Alpine rail tunnels.",
+      "explanation": "Switzerland maintained armed neutrality throughout the Second World War, never joining either the Axis Pact or the Allied coalition.",
+      "tags": [
+        "western-europe",
+        "politics",
+        "neutrality"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=n9Md7_H4IKk",
+        "https://www.youtube.com/watch?v=7vNtcOn5s8g",
+        "https://en.wikipedia.org/wiki/Bletchley_Park"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0013",
+      "truths": [
+        "Four victorious powers divided defeated Germany into separate zones governed through an Allied Control Council.",
+        "Italy relinquished its African colonial empire under the 1947 Paris Peace Treaties."
+      ],
+      "lie": "America's Marshall Plan sent billions in recovery grants equally to Moscow and Western Europe.",
+      "explanation": "The Soviet Union rejected the Marshall Plan and barred Eastern bloc states from accepting its European Recovery Program aid.",
+      "tags": [
+        "western-europe",
+        "ww2-outcomes",
+        "marshall-plan"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Marshall_Plan",
+        "https://en.wikipedia.org/wiki/Allied-occupied_Germany",
+        "https://en.wikipedia.org/wiki/Paris_Peace_Treaties,_1947"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0014",
+      "truths": [
+        "Captured V-2 rocket hardware and engineers shaped postwar American and Soviet spaceflight programs.",
+        "Finland resumed full sovereign relations under the 1947 Paris settlement alongside Romania and Hungary."
+      ],
+      "lie": "Washington enacted the Morgenthau Plan in 1948 to strip Ruhr factories into pure farmland.",
+      "explanation": "Allied policymakers rejected the deindustrializing Morgenthau Plan, choosing instead to rebuild West European industry under the Marshall Plan.",
+      "tags": [
+        "western-europe",
+        "ww2-outcomes",
+        "cold-war"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Marshall_Plan",
+        "https://en.wikipedia.org/wiki/V-2_rocket",
+        "https://en.wikipedia.org/wiki/Paris_Peace_Treaties,_1947"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0015",
+      "truths": [
+        "Exhausted British finances forced London to accept the dollar replacing sterling atop global currency trade.",
+        "Deception veterans of the 23rd Special Troops waited until 1996 for their mission files to open."
+      ],
+      "lie": "Potsdam borders kept pre-1938 eastern German territory intact along the Vistula River.",
+      "explanation": "The 1945 Potsdam Agreement placed German territories east of the Oder-Neisse line under Polish and Soviet administration.",
+      "tags": [
+        "western-europe",
+        "ww2-outcomes",
+        "postwar-borders"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Allied-occupied_Germany",
+        "https://www.youtube.com/watch?v=iY6R6zqVdTM",
+        "https://en.wikipedia.org/wiki/Ghost_Army"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0016",
+      "truths": [
+        "All-female 588th Night Bomber Regiment aviators earned the nickname Night Witches gliding plywood biplanes.",
+        "Finnish troops popularized improvised incendiary glass bottles dubbed Molotov cocktails during 1939 fighting."
+      ],
+      "lie": "Luftwaffe transport fleets kept the encircled Sixth Army fully supplied throughout Stalingrad's winter.",
+      "explanation": "The Luftwaffe airlift delivered only a small fraction of required daily tonnage, leaving the German Sixth Army starving and out of fuel.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "stalingrad"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=sf4FyL7qybA",
+        "https://en.wikipedia.org/wiki/Night_Witches",
+        "https://en.wikipedia.org/wiki/Winter_War"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0017",
+      "truths": [
+        "Truck convoys crossed frozen Lake Ladoga along the Road of Life carrying rations into besieged Leningrad.",
+        "Soviet sappers laid dense antitank minefields and layered defensive belts around Kursk in spring 1943."
+      ],
+      "lie": "Operation Barbarossa aimed exclusively to capture Moscow as its ultimate territorial objective.",
+      "explanation": "Barbarossa's strategic goal was the Arkhangelsk-Volga line and economic belts across Leningrad, Ukraine, and the Caucasus, not Moscow alone.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "barbarossa"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=KwYMKuuE3Fo",
+        "https://en.wikipedia.org/wiki/Siege_of_Leningrad",
+        "https://en.wikipedia.org/wiki/Battle_of_Kursk"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0018",
+      "truths": [
+        "Retreating Red Army crews evacuated most locomotives eastward, leaving Axis crews under five hundred usable engines.",
+        "Polish II Corps soldiers raised their national flag atop Monte Cassino's ruined abbey on May 18, 1944."
+      ],
+      "lie": "General Friedrich Paulus drafted the original operational blueprint for invading Russia in summer 1940.",
+      "explanation": "General Erich Marcks authored the foundational Barbarossa operational study in 1940; Paulus coordinated later revisions.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "planning"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=XJeYeojYIQM",
+        "https://www.youtube.com/watch?v=7vNtcOn5s8g",
+        "https://www.youtube.com/watch?v=XD3sngqNcS8"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0019",
+      "truths": [
+        "Operation Bagration shattered German Center armies across Belorussia following its June 1944 launch.",
+        "Polish underground insurgents battled occupying garrison troops across Warsaw for sixty-three days."
+      ],
+      "lie": "Wehrmacht panzer spearheads fought inside downtown Moscow and briefly held the Kremlin in December 1941.",
+      "explanation": "German forward reconnaissance reached roughly 22 miles from Red Square before winter counteroffensives drove them back.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "moscow"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=yJj6qBC3h5w",
+        "https://en.wikipedia.org/wiki/Operation_Bagration",
+        "https://en.wikipedia.org/wiki/Warsaw_Uprising"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0020",
+      "truths": [
+        "Red Army artillery on the eastern Volga bank shelled enemy blocks inside Stalingrad continuously during autumn 1942.",
+        "Finnish sniper Simo Häyhä relied on iron sights instead of telescopic scopes to prevent glare."
+      ],
+      "lie": "German armies rolled unopposed toward victory until sudden November blizzards alone stopped Barbarossa.",
+      "explanation": "Fierce Soviet resistance, overstretched rail-gauge logistics, and fuel exhaustion stalled the Wehrmacht well before heavy winter snows.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "logistics"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=7vNtcOn5s8g",
+        "https://www.youtube.com/watch?v=lK3ONkTiaIo",
+        "https://en.wikipedia.org/wiki/Winter_War"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0021",
+      "truths": [
+        "Exiled Polish aviators of No. 303 Squadron ranked among the highest-scoring RAF units in 1940.",
+        "Soviet pincers shattered Romanian flank armies in November 1942 around Stalingrad."
+      ],
+      "lie": "Operation Citadel achieved an unstoppable German armored breakthrough that captured Kursk in July 1943.",
+      "explanation": "Deep Soviet fortifications blunted Operation Citadel in July 1943, followed by Red Army offensives that retook Orel and Kharkov.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "kursk"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Kursk",
+        "https://en.wikipedia.org/wiki/Polish_Armed_Forces_in_the_West",
+        "https://www.youtube.com/watch?v=sf4FyL7qybA"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0022",
+      "truths": [
+        "Marshals Zhukov and Konev raced separate Soviet fronts toward Berlin's Reichstag in April 1945.",
+        "American deliveries supplied over half a million tons of high-octane aviation fuel to the USSR."
+      ],
+      "lie": "Prewar Polish planners lacked any defensible river line alternative to guarding the entire border.",
+      "explanation": "The Narew-Vistula-San river line offered a deeper defensive option, though political fears over western provinces drove forward deployment.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "poland-1939"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=hXnxKiN2W1Y",
+        "https://en.wikipedia.org/wiki/Battle_of_Berlin",
+        "https://www.youtube.com/watch?v=MQ444fsxPPM"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0023",
+      "truths": [
+        "Allied bombers reduced Monte Cassino's historic Benedictine abbey to rubble in February 1944.",
+        "Neutral Switzerland sent four Red Cross medical missions treating casualties behind Axis lines."
+      ],
+      "lie": "Autumn ice across the Volga blocked Chuikov's 62nd Army from receiving supply barges.",
+      "explanation": "Before winter freeze, the open Volga enabled ferry resupply and prevented full German encirclement of 62nd Army.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "italy-eastern-troops"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=lK3ONkTiaIo",
+        "https://en.wikipedia.org/wiki/Battle_of_Monte_Cassino",
+        "https://www.youtube.com/watch?v=n9Md7_H4IKk"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0024",
+      "truths": [
+        "Fresh Siberian divisions arrived from eastern garrisons trained for subzero 1941 winter counterattacks.",
+        "Polish insurgents captured German Panther tanks and turned them against street strongpoints in Warsaw."
+      ],
+      "lie": "Soviet Night Witches flew heavy four-engine strategic bombers armed with airborne radar.",
+      "explanation": "The 588th Night Bomber Regiment flew slow, open-cockpit Polikarpov Po-2 wood-and-canvas biplanes.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "night-witches"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Night_Witches",
+        "https://www.youtube.com/watch?v=yJj6qBC3h5w",
+        "https://en.wikipedia.org/wiki/Warsaw_Uprising"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0025",
+      "truths": [
+        "Stalin pledged at Yalta during the Crimean summit to enter Pacific combat after Hitler's regime fell.",
+        "Presidential envoy Harry Hopkins flew to the Kremlin in July 1941 assessing urgent Red Army supply requests."
+      ],
+      "lie": "Nazi Germany and Moscow maintained an unbroken military alliance from 1939 through 1945.",
+      "explanation": "Germany shattered the 1939 Molotov-Ribbentrop non-aggression pact by invading the Soviet Union on June 22, 1941.",
+      "tags": [
+        "eastern-europe",
+        "politics",
+        "molotov-ribbentrop"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Molotov%E2%80%93Ribbentrop_Pact",
+        "https://history.state.gov/milestones/1937-1945/yalta-conf",
+        "https://www.youtube.com/watch?v=lVPwYTGh1Q8"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0026",
+      "truths": [
+        "Livadia Palace hosted Allied Big Three leaders near Yalta in Crimea during February 1945.",
+        "Washington extended diplomatic recognition to Moscow in 1933 long before wartime Lend-Lease."
+      ],
+      "lie": "Winston Churchill led Britain's delegation continuously from Potsdam's opening to its closing accord.",
+      "explanation": "Labour Prime Minister Clement Attlee replaced Churchill midway through the Potsdam Conference on July 26, 1945 after election victory.",
+      "tags": [
+        "eastern-europe",
+        "politics",
+        "potsdam"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/potsdam-conf",
+        "https://en.wikipedia.org/wiki/Yalta_Conference",
+        "https://history.state.gov/milestones/1937-1945/us-soviet"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0027",
+      "truths": [
+        "President Truman briefly mentioned a powerful new New Mexico weapon to the Kremlin leader during Potsdam talks.",
+        "Finland ceded roughly nine percent of its territory under the March 1940 Moscow Peace Treaty."
+      ],
+      "lie": "United States lawmakers unanimously cheered sending Lend-Lease aid to Stalin without opposition.",
+      "explanation": "Extending Lend-Lease funds to the Soviet Union in 1941 drew fierce debate and resistance from Congressional isolationists.",
+      "tags": [
+        "eastern-europe",
+        "politics",
+        "lend-lease"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=lVPwYTGh1Q8",
+        "https://history.state.gov/milestones/1937-1945/potsdam-conf",
+        "https://en.wikipedia.org/wiki/Winter_War"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0028",
+      "truths": [
+        "Evacuated Ural factories built over one hundred thousand Soviet warplanes alongside Allied deliveries.",
+        "General Helmuth Weidling surrendered the capital's surviving garrison to Red Army forces on May 2, 1945."
+      ],
+      "lie": "Yalta agreements awarded Moscow sole occupation authority over the entire city of Berlin.",
+      "explanation": "Yalta divided both Germany and its capital Berlin into four separate Allied occupation sectors.",
+      "tags": [
+        "eastern-europe",
+        "ww2-outcomes",
+        "yalta"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yalta_Conference",
+        "https://www.youtube.com/watch?v=MQ444fsxPPM",
+        "https://en.wikipedia.org/wiki/Battle_of_Berlin"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0029",
+      "truths": [
+        "Potsdam delegates decided each occupying power would collect war reparations mainly from its own zone.",
+        "Poland's postwar eastern border shifted westward near the Curzon Line after Allied summits."
+      ],
+      "lie": "Losing sixty percent of prewar output in 1941 crippled Soviet artillery production permanently.",
+      "explanation": "Evacuated plants in Gorky, Perm, and Votkinsk turned out roughly 180,000 artillery pieces, surpassing German output.",
+      "tags": [
+        "eastern-europe",
+        "ww2-outcomes",
+        "soviet-industry"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=KwYMKuuE3Fo",
+        "https://en.wikipedia.org/wiki/Potsdam_Conference",
+        "https://en.wikipedia.org/wiki/Yalta_Conference"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0030",
+      "truths": [
+        "Allied leaders issued the Potsdam Proclamation demanding Japan's unconditional surrender in July 1945.",
+        "Over four-fifths of Warsaw's historic buildings lay ruined before Red Army troops entered."
+      ],
+      "lie": "American Lend-Lease deliveries supplied over eighty percent of all Soviet combat planes.",
+      "explanation": "Soviet factories manufactured over 112,000 aircraft; Lend-Lease delivered roughly 12 to 15 percent of total Red Air Force planes.",
+      "tags": [
+        "eastern-europe",
+        "ww2-outcomes",
+        "lend-lease-aircraft"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=MQ444fsxPPM",
+        "https://history.state.gov/milestones/1937-1945/potsdam-conf",
+        "https://en.wikipedia.org/wiki/Warsaw_Uprising"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0031",
+      "truths": [
+        "Naval air groups fought May 1942's Coral Sea clash without surface warships sighting opposing hulls.",
+        "Flying Tigers pilots painted shark teeth beneath Curtiss P-40 noses defending Chinese skies."
+      ],
+      "lie": "Kamikaze flyers launched with half-empty fuel tanks so they could never turn back.",
+      "explanation": "Kamikaze aircraft carried full fuel to maximize explosion impact, and pilots were permitted to return if bad weather hid targets.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "kamikaze"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history",
+        "https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea",
+        "https://en.wikipedia.org/wiki/Flying_Tigers"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0032",
+      "truths": [
+        "Sixteen B-25 Mitchell planes launched off USS Hornet's deck in April 1942 to strike Tokyo.",
+        "Allied transport crews braved Himalayan storms along the Hump airlift into Kunming."
+      ],
+      "lie": "Japanese dive bombers sank all three American Pacific aircraft carriers moored at Pearl Harbor.",
+      "explanation": "All three U.S. Pacific Fleet aircraft carriers—Enterprise, Lexington, and Saratoga—were away at sea during the December 7, 1941 attack.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "pearl-harbor"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+        "https://en.wikipedia.org/wiki/Doolittle_Raid",
+        "https://en.wikipedia.org/wiki/The_Hump"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0033",
+      "truths": [
+        "United States submarines sank over half of Japan's wartime merchant tonnage across Asian waters.",
+        "Australian militia and Papuan infantry blocked an overland mountain push toward Port Moresby."
+      ],
+      "lie": "Imperial warships lost only one escort carrier while sinking three American fleet flattops at Midway.",
+      "explanation": "The U.S. Navy sank all four Japanese fleet carriers at Midway—Akagi, Kaga, Soryu, and Hiryu—while losing only USS Yorktown.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "midway"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Midway",
+        "https://en.wikipedia.org/wiki/Allied_submarines_in_the_Pacific_War",
+        "https://en.wikipedia.org/wiki/Kokoda_Track_campaign"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0034",
+      "truths": [
+        "British Commonwealth units broke the 1944 Japanese offensive into India around Imphal and Kohima.",
+        "Workers carved the 717-mile Burma Road through rugged mountains linking Lashio to Yunnan."
+      ],
+      "lie": "Three days of American naval gunfire leveled every bunker on Iwo Jima before Marines landed.",
+      "explanation": "General Kuribayashi's subterranean tunnel network survived pre-landing bombardment largely intact, enabling fierce mortar and machine-gun defense.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "iwo-jima"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=ND_t3oWUDho",
+        "https://en.wikipedia.org/wiki/Battle_of_Imphal",
+        "https://en.wikipedia.org/wiki/Burma_Road"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0035",
+      "truths": [
+        "Marines seized Henderson Field on Guadalcanal in August 1942 and defended its strip for months.",
+        "Historians rank October 1944's Battle of Leyte Gulf as the largest naval clash in maritime history."
+      ],
+      "lie": "Oahu raiders demolished Pearl Harbor's oil tank farms and dry docks, forcing fleets back to California.",
+      "explanation": "Japanese strike waves spared Oahu's fuel tank farms and dry docks, allowing the U.S. Navy to keep Pearl Harbor as its forward base.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "leyte-gulf"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.nps.gov/perl/learn/historyculture/index.htm",
+        "https://en.wikipedia.org/wiki/Guadalcanal_campaign",
+        "https://en.wikipedia.org/wiki/Battle_of_Leyte_Gulf"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0036",
+      "truths": [
+        "Naval cryptanalysts at Station HYPO tricked enemy radio traffic into confirming Midway as target AF.",
+        "Sixty-one Allied submarines were lost patrolling Pacific and Southeast Asian waters between 1941 and 1945."
+      ],
+      "lie": "Zero European soldiers fought against Japanese troops inside Indochina during September 1940.",
+      "explanation": "Vichy French Foreign Legion troops—including German and Austrian legionnaires—battled Japanese forces at Lang Son in September 1940.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "indochina"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=iYCWhGn1-Hs",
+        "https://en.wikipedia.org/wiki/Battle_of_Midway",
+        "https://en.wikipedia.org/wiki/Allied_submarines_in_the_Pacific_War"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0037",
+      "truths": [
+        "Okinawa's April landing became the largest amphibious sea-land-air battle of the Pacific theater.",
+        "Chinese armies resisted invading imperial forces continuously from July 1937 until Tokyo capitulated."
+      ],
+      "lie": "Freshwater underground springs beneath Mount Suribachi supplied abundant drinking water on Iwo Jima.",
+      "explanation": "Iwo Jima lacked natural freshwater springs, forcing Japanese defenders to stockpile rainwater cisterns underground.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "okinawa"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=ND_t3oWUDho",
+        "https://en.wikipedia.org/wiki/Battle_of_Okinawa",
+        "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0038",
+      "truths": [
+        "Aviators operating off Guadalcanal's muddy airstrip became known as the Cactus Air Force.",
+        "Australian patrols relied on C-47 supply drops and Papuan stretcher-bearers crossing steep Kokoda ridges."
+      ],
+      "lie": "All sixteen Doolittle bombers landed safely back aboard USS Hornet's flight deck.",
+      "explanation": "Forced to launch early far offshore, Doolittle's B-25 crews flew onward to bail out over China or crash-land, with one crew landing in the USSR.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "doolittle-raid"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doolittle_Raid",
+        "https://en.wikipedia.org/wiki/Guadalcanal_campaign",
+        "https://en.wikipedia.org/wiki/Kokoda_Track_campaign"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0039",
+      "truths": [
+        "Army officers staged the 1931 Mukden railway blast as a pretext to seize Manchuria.",
+        "Allied engineers carved the Ledo Road from Assam across Burma to restore convoys into Yunnan."
+      ],
+      "lie": "Emperor Hirohito personally signed Tokyo's surrender parchment aboard USS Missouri on September 2, 1945.",
+      "explanation": "Foreign Minister Mamoru Shigemitsu and General Yoshijiro Umezu signed the Instrument of Surrender; Hirohito broadcast Japan's acceptance on August 15.",
+      "tags": [
+        "china-pacific",
+        "politics",
+        "surrender-of-japan"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Surrender_of_Japan",
+        "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War",
+        "https://en.wikipedia.org/wiki/Burma_Road"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0040",
+      "truths": [
+        "Forty-nine nations signed the 1951 San Francisco peace treaty restoring full Japanese sovereignty.",
+        "Congressional legislation in 1943 granted Chinese immigrants an annual visa quota and naturalization rights."
+      ],
+      "lie": "Victorious Allies divided postwar Japan into four separate American, Soviet, British, and French zones.",
+      "explanation": "Unlike partitioned Germany, mainland Japan remained unified under U.S.-led SCAP occupation directed by General Douglas MacArthur.",
+      "tags": [
+        "china-pacific",
+        "ww2-outcomes",
+        "occupation-of-japan"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Occupation_of_Japan",
+        "https://en.wikipedia.org/wiki/Treaty_of_San_Francisco",
+        "https://history.state.gov/milestones/1937-1945/chinese-exclusion-act-repeal"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0041",
+      "truths": [
+        "Commonwealth nations marked VJ Day on August 15 following Tokyo's radio announcement.",
+        "American military administration over Okinawa continued until the island reverted to domestic rule in 1972."
+      ],
+      "lie": "General MacArthur abolished Japan's imperial throne completely and proclaimed a republic in 1946.",
+      "explanation": "Occupation authorities kept Emperor Hirohito on the throne as a constitutional symbol under Japan's 1947 constitution.",
+      "tags": [
+        "china-pacific",
+        "ww2-outcomes",
+        "macarthur"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Occupation_of_Japan",
+        "https://www.youtube.com/watch?v=hDPQKC1pFhQ",
+        "https://en.wikipedia.org/wiki/Battle_of_Okinawa"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0042",
+      "truths": [
+        "Postwar naval surveys concluded commerce raiding starved Japanese industry of steel, oil, and rice imports.",
+        "Wartime upheaval accelerated independence movements across Malaya, Burma, and neighboring colonies."
+      ],
+      "lie": "Moscow stayed completely neutral toward Tokyo throughout August 1945 and skipped Asian combat.",
+      "explanation": "The Soviet Union declared war on Japan on August 8, 1945 and swiftly overran Manchuria, southern Sakhalin, and the Kuril Islands.",
+      "tags": [
+        "china-pacific",
+        "ww2-outcomes",
+        "soviet-manchuria"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Surrender_of_Japan",
+        "https://en.wikipedia.org/wiki/Allied_submarines_in_the_Pacific_War",
+        "https://www.nam.ac.uk/explore/far-east-campaign"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0043",
+      "truths": [
+        "Most Doolittle crews survived emergency bailouts in Zhejiang thanks to local Chinese villagers hiding them.",
+        "Cold War disagreements kept both Beijing and Taipei absent from the 1951 peace conference."
+      ],
+      "lie": "Allied occupation over Tokyo ended immediately in 1947 once the new constitution took effect.",
+      "explanation": "The Allied occupation of Japan continued until April 28, 1952, when the Treaty of San Francisco formally entered into force.",
+      "tags": [
+        "china-pacific",
+        "ww2-outcomes",
+        "postwar-japan"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Occupation_of_Japan",
+        "https://en.wikipedia.org/wiki/Doolittle_Raid",
+        "https://en.wikipedia.org/wiki/Treaty_of_San_Francisco"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0044",
+      "truths": [
+        "Eighteen American shipyards welded together 2,710 Liberty cargo ships between 1941 and 1945.",
+        "Mexico's 201st Fighter Squadron, the Aztec Eagles, flew P-47 Thunderbolts supporting Luzon operations."
+      ],
+      "lie": "Enemy infantry never occupied any island or territory inside North America during World War II.",
+      "explanation": "Japanese forces landed on Attu and Kiska in Alaska's Aleutian Islands in June 1942, holding North American soil until 1943.",
+      "tags": [
+        "americas",
+        "military-action",
+        "aleutians"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aleutian_Islands_campaign",
+        "https://en.wikipedia.org/wiki/Liberty_ship",
+        "https://en.wikipedia.org/wiki/201st_Fighter_Squadron"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0045",
+      "truths": [
+        "Nearly twenty-six thousand Brazilian soldiers nicknamed Smoking Snakes fought alongside Fifth Army units in Italy.",
+        "Canadian prairie airfields trained over 130,000 Commonwealth aircrew under the wartime Air Training Plan."
+      ],
+      "lie": "Japanese Fu-Go paper balloons ignited wildfires across vast swaths of western Oregon timberland.",
+      "explanation": "Damp winter-spring Pacific Northwest forests prevented large conflagrations, though one Fu-Go balloon fatally killed six civilians near Bly, Oregon.",
+      "tags": [
+        "americas",
+        "military-action",
+        "fu-go"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fu-Go_balloon_bomb",
+        "https://en.wikipedia.org/wiki/Brazilian_Expeditionary_Force",
+        "https://en.wikipedia.org/wiki/British_Commonwealth_Air_Training_Plan"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0046",
+      "truths": [
+        "Black paratroopers of the 555th Battalion jumped into western forests as smokejumpers clearing incendiary hazards.",
+        "Coast Guard cutters patrolled icy Greenland fjords to hunt covert Axis meteorological stations."
+      ],
+      "lie": "German submarines stayed completely outside Canada's St. Lawrence River throughout the Atlantic conflict.",
+      "explanation": "U-boats penetrated deep into the St. Lawrence estuary and river between 1942 and 1944, sinking over twenty merchant vessels and four warships.",
+      "tags": [
+        "americas",
+        "military-action",
+        "st-lawrence"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_the_St._Lawrence",
+        "https://www.youtube.com/watch?v=bqU6YUJuuCk",
+        "https://en.wikipedia.org/wiki/Greenland_in_World_War_II"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0047",
+      "truths": [
+        "Submarine I-17 surfaced off Santa Barbara in February 1942 firing deck-gun shells toward coastal California storage.",
+        "U-boats bombarded Dutch oil refineries on Aruba and torpedoed tankers across Caribbean shipping lanes."
+      ],
+      "lie": "American and Canadian troops fought entrenched Japanese defenders on Kiska Island in August 1943.",
+      "explanation": "Japan's Kiska garrison had evacuated secretly under fog weeks before Operation Cottage, leaving Allies battling friendly fire and booby traps.",
+      "tags": [
+        "americas",
+        "military-action",
+        "kiska"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=iV1QhCZw7kE",
+        "https://en.wikipedia.org/wiki/Bombardment_of_Ellwood",
+        "https://en.wikipedia.org/wiki/Battle_of_the_Caribbean"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0048",
+      "truths": [
+        "Destroyer USS Reuben James sank in October 1941 after a torpedo struck while guarding an Atlantic convoy.",
+        "Royal Canadian Navy vessels expanded from a tiny prewar force into the globe's third-largest fleet."
+      ],
+      "lie": "Japanese carrier-based bombers repeatedly bombed Seattle and Portland shipyards in September 1942.",
+      "explanation": "A single submarine-launched floatplane dropped two incendiary bombs over Oregon forests during September 1942's Lookout Air Raids.",
+      "tags": [
+        "americas",
+        "military-action",
+        "lookout-air-raids"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lookout_Air_Raids",
+        "https://www.youtube.com/watch?v=MQUOo0cKIfg",
+        "https://www.veterans.gc.ca/en/remembrance/wars-and-conflicts/second-world-war"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0049",
+      "truths": [
+        "May 1943's snowy assault on Attu Island produced intense close combat across barren Alaskan ridges.",
+        "Brazilian destroyers and patrol aircraft guarded South Atlantic convoys off Recife starting in mid-1942."
+      ],
+      "lie": "Every welded Liberty cargo vessel required over nine months in dry dock before launching.",
+      "explanation": "Standard Liberty ship assembly dropped to around 42 days, and SS Robert E. Peary was built in under five days as a showcase.",
+      "tags": [
+        "americas",
+        "military-action",
+        "liberty-ships"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Liberty_ship",
+        "https://en.wikipedia.org/wiki/Aleutian_Islands_campaign",
+        "https://en.wikipedia.org/wiki/Brazilian_Expeditionary_Force"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0050",
+      "truths": [
+        "Torpedo damage to USS Kearny in October 1941 caused America's first naval fatalities before Pearl Harbor.",
+        "American factories manufactured over eighty-five thousand military warplanes during 1943 alone."
+      ],
+      "lie": "Axis armies captured Greenland's cryolite mines at Ivigtut to smelt German aircraft aluminum.",
+      "explanation": "Danish authorities and U.S. Coast Guard patrols kept Ivigtut's vital cryolite mine firmly in Allied hands throughout the war.",
+      "tags": [
+        "americas",
+        "military-action",
+        "greenland"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Greenland_in_World_War_II",
+        "https://www.youtube.com/watch?v=MQUOo0cKIfg",
+        "https://www.youtube.com/watch?v=iY6R6zqVdTM"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0051",
+      "truths": [
+        "Australian and New Zealand flight cadets crossed oceanic routes to train on Saskatchewan airfields.",
+        "Submarine crews landed German espionage agents along Quebec's Gaspé Peninsula shoreline during late autumn."
+      ],
+      "lie": "Patrolling blimps kept Axis U-boats completely out of the Gulf of Mexico throughout 1942.",
+      "explanation": "German submarines sank dozens of unescorted merchant tankers inside the Gulf of Mexico in 1942 before coastal convoy systems tightened.",
+      "tags": [
+        "americas",
+        "military-action",
+        "caribbean"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_the_Caribbean",
+        "https://en.wikipedia.org/wiki/British_Commonwealth_Air_Training_Plan",
+        "https://en.wikipedia.org/wiki/Battle_of_the_St._Lawrence"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0052",
+      "truths": [
+        "Ottawa waited seven days behind London before entering European hostilities on its own authority.",
+        "American families used ration stamps for sugar, coffee, rubber tires, and gasoline while planting victory gardens."
+      ],
+      "lie": "Washington declared war on Berlin immediately in September 1939 alongside Britain and France.",
+      "explanation": "Isolationist sentiment and Neutrality Acts kept the United States officially non-belligerent until December 1941.",
+      "tags": [
+        "americas",
+        "politics",
+        "isolationism"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/american-isolationism",
+        "https://www.veterans.gc.ca/en/remembrance/wars-and-conflicts/second-world-war",
+        "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_II"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0053",
+      "truths": [
+        "Danish envoy Henrik Kauffmann signed a 1941 defense pact allowing American bases on Greenland.",
+        "Civil rights leaders pressed General Marshall to open airborne combat billets to Black volunteers."
+      ],
+      "lie": "Washington invaded northern Mexico in 1938 to reclaim expropriated oilfields ahead of wartime alliances.",
+      "explanation": "President Roosevelt pursued Good Neighbor diplomacy and negotiated oil compensation settlements, turning Mexico into a close wartime ally.",
+      "tags": [
+        "americas",
+        "politics",
+        "mexico"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/mexican-oil",
+        "https://en.wikipedia.org/wiki/Greenland_in_World_War_II",
+        "https://www.youtube.com/watch?v=bqU6YUJuuCk"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0054",
+      "truths": [
+        "Cash-and-carry rules in 1939 let belligerents buy munitions if they paid immediately and hauled cargo themselves.",
+        "President Ávila Camacho approved sending Mexican airmen abroad after submarines sank Potrero del Llano."
+      ],
+      "lie": "Brazil maintained strict neutrality through 1945 and sent zero soldiers across the Atlantic.",
+      "explanation": "After Axis U-boats sank Brazilian merchant ships, Brazil declared war in August 1942 and sent the 25,900-strong Expeditionary Force to Italy.",
+      "tags": [
+        "americas",
+        "politics",
+        "brazil"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brazilian_Expeditionary_Force",
+        "https://history.state.gov/milestones/1937-1945/lend-lease",
+        "https://en.wikipedia.org/wiki/201st_Fighter_Squadron"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0055",
+      "truths": [
+        "Latin American republics coordinated hemisphere security and raw material sales under Good Neighbor diplomacy.",
+        "Hollywood stars toured civic rallies selling War Bonds to finance federal military budgets."
+      ],
+      "lie": "Senate isolationists rejected the United Nations Charter in 1945 just like the League of Nations.",
+      "explanation": "Bipartisan support carried the United Nations Charter through the U.S. Senate by an 89-to-2 vote in July 1945.",
+      "tags": [
+        "americas",
+        "politics",
+        "internationalism"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/internationalism",
+        "https://history.state.gov/milestones/1937-1945/american-isolationism",
+        "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_II"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0056",
+      "truths": [
+        "Envoys from forty-four countries met in New Hampshire during 1944 to launch the World Bank and Monetary Fund.",
+        "Millions of women staffed aircraft plants and shipyards, inspiring iconic Rosie the Riveter posters."
+      ],
+      "lie": "Delegates drafted and signed the founding United Nations Charter in Geneva during 1945.",
+      "explanation": "Fifty nations drafted and signed the United Nations Charter at the San Francisco Conference between April and June 1945.",
+      "tags": [
+        "americas",
+        "ww2-outcomes",
+        "united-nations"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/un",
+        "https://history.state.gov/milestones/1937-1945/bretton-woods",
+        "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_II"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0057",
+      "truths": [
+        "Roosevelt envisioned a five-member Security Council core spanning China, France, Britain, Russia, and America.",
+        "Over one million Canadians served in uniform, lifting Ottawa's postwar diplomatic standing."
+      ],
+      "lie": "The 1944 Bretton Woods system pegged global currencies to British sterling backed by silver.",
+      "explanation": "Bretton Woods anchored exchange rates to the U.S. dollar, which remained convertible into gold for foreign central banks.",
+      "tags": [
+        "americas",
+        "ww2-outcomes",
+        "bretton-woods"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bretton_Woods_system",
+        "https://en.wikipedia.org/wiki/History_of_the_United_Nations",
+        "https://www.veterans.gc.ca/en/remembrance/wars-and-conflicts/second-world-war"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0058",
+      "truths": [
+        "Twenty-three nations signed Geneva's 1947 General Agreement on Tariffs and Trade lowering customs barriers.",
+        "Returning Brazilian combat veterans helped weaken Getúlio Vargas's authoritarian Estado Novo regime in 1945."
+      ],
+      "lie": "The Bretton Woods fixed exchange system collapsed completely in 1946 before GATT talks opened.",
+      "explanation": "The Bretton Woods monetary framework governed Western currency exchange until the early 1970s and the 1976 Jamaica Accords.",
+      "tags": [
+        "americas",
+        "ww2-outcomes",
+        "gatt"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bretton_Woods_system",
+        "https://history.state.gov/milestones/1937-1945/bretton-woods",
+        "https://en.wikipedia.org/wiki/Brazilian_Expeditionary_Force"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0059",
+      "truths": [
+        "New Zealand, Rhodesian, and British volunteers in the Long Range Desert Group patrolled across remote Sahara trails.",
+        "Anglo-American amphibious forces landed across Morocco and Algeria during November 1942 under Operation Torch."
+      ],
+      "lie": "Erwin Rommel commanded German-Italian lines from the very opening barrage of Second El Alamein.",
+      "explanation": "Rommel was in Austria on medical leave when Montgomery opened Second El Alamein on October 23, 1942, flying back two days later.",
+      "tags": [
+        "africa",
+        "military-action",
+        "el-alamein"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein",
+        "https://en.wikipedia.org/wiki/Long_Range_Desert_Group",
+        "https://en.wikipedia.org/wiki/Operation_Torch"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0060",
+      "truths": [
+        "Inexperienced American II Corps troops suffered a sharp setback at Tunisia's Kasserine Pass in February 1943.",
+        "Royal Navy warships shelled French vessels at Mers-el-Kébir in July 1940 to keep hulls from Axis hands."
+      ],
+      "lie": "Italian armies captured Libya's fortified port of Tobruk in April 1941 after a three-day siege.",
+      "explanation": "Australian, British, Polish, and Czech troops held Tobruk through an eight-month 1941 siege until relieved; Tobruk fell only in June 1942.",
+      "tags": [
+        "africa",
+        "military-action",
+        "tobruk"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Siege_of_Tobruk",
+        "https://en.wikipedia.org/wiki/Battle_of_Kasserine_Pass",
+        "https://en.wikipedia.org/wiki/Attack_on_Mers-el-K%C3%A9bir"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0061",
+      "truths": [
+        "Ethiopian Arbegnoch patriots fought beside Commonwealth and Congolese columns liberating Addis Ababa in 1941.",
+        "Free French defenders held Bir Hakeim's fortified sand box for two weeks during Gazala fighting."
+      ],
+      "lie": "Rommel's Afrika Korps strictly refused to operate captured enemy tanks in North African combat.",
+      "explanation": "Chronically short of armor, the Afrika Korps routinely repaired and drove captured British Stuart, Matilda, and Crusader tanks.",
+      "tags": [
+        "africa",
+        "military-action",
+        "afrika-korps"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=drWjWcMuStg",
+        "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)",
+        "https://en.wikipedia.org/wiki/Battle_of_Gazala"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0062",
+      "truths": [
+        "Allied air and naval interdiction starved Mediterranean supply convoys before Tunisia surrendered in May 1943.",
+        "Colonel Philippe Leclerc led raiders from Chad across Saharan sands seizing Kufra oasis in March 1941."
+      ],
+      "lie": "Charles de Gaulle's expedition captured Dakar cleanly in September 1940 without coastal fire.",
+      "explanation": "Vichy coastal batteries, submarines, and battleships repulsed the Anglo-Free French Operation Menace landing at Dakar.",
+      "tags": [
+        "africa",
+        "military-action",
+        "dakar"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Dakar",
+        "https://en.wikipedia.org/wiki/Tunisian_campaign",
+        "https://en.wikipedia.org/wiki/Capture_of_Kufra"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0063",
+      "truths": [
+        "Over thirty thousand Allied garrison troops surrendered when Tobruk fell abruptly in June 1942.",
+        "Indian infantry divisions stormed rugged mountain escarpments at Keren in Eritrea during early 1941."
+      ],
+      "lie": "General Montgomery commanded Eighth Army during July's First Battle of El Alamein.",
+      "explanation": "General Claude Auchinleck commanded Eighth Army during First El Alamein in July 1942; Bernard Montgomery assumed command in August.",
+      "tags": [
+        "africa",
+        "military-action",
+        "first-el-alamein"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=WJoLfnPqWcc",
+        "https://www.youtube.com/watch?v=l0g0yAUhMew",
+        "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0064",
+      "truths": [
+        "Australian defenders mocked Axis radio taunts by proudly calling themselves the Rats of Tobruk.",
+        "Britain's May 1942 Madagascar assault marked its first major WWII amphibious tri-service campaign."
+      ],
+      "lie": "Operation Torch landed exclusively American divisions on Tunisia's eastern coast south of Sicily.",
+      "explanation": "Torch landed Anglo-American task forces at Casablanca, Oran, and Algiers across Morocco and Algeria—west of Tunisia.",
+      "tags": [
+        "africa",
+        "military-action",
+        "operation-torch"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Operation_Torch",
+        "https://en.wikipedia.org/wiki/Siege_of_Tobruk",
+        "https://en.wikipedia.org/wiki/Battle_of_Madagascar"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0065",
+      "truths": [
+        "Commonwealth garrisons in Egypt guarded the Suez Canal and Persian Gulf oil routes from 1940 onward.",
+        "Leclerc's soldiers swore at Kufra never to sheath arms until tricolor flags flew over Strasbourg Cathedral."
+      ],
+      "lie": "Axis armor broke cleanly through Kasserine Pass all the way to Algiers in February 1943.",
+      "explanation": "Allied artillery and reinforcements stopped Axis columns short of Tebessa and Thala, forcing Rommel to pull back.",
+      "tags": [
+        "africa",
+        "military-action",
+        "kasserine-pass"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Kasserine_Pass",
+        "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43",
+        "https://en.wikipedia.org/wiki/Capture_of_Kufra"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0066",
+      "truths": [
+        "Axis sappers laid hundreds of thousands of mines across narrow Devil's Gardens belts before October 1942.",
+        "British naval shells sank battleship Bretagne and killed 1,297 French sailors at Oran in 1940."
+      ],
+      "lie": "Sub-Saharan African colonial units fought strictly inside their own home borders without overseas service.",
+      "explanation": "Belgian Congolese Force Publique and West, East, and South African units campaigned across Ethiopia, Madagascar, and later Burma.",
+      "tags": [
+        "africa",
+        "military-action",
+        "east-africa"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)",
+        "https://www.youtube.com/watch?v=q6VSqAlGA8w",
+        "https://en.wikipedia.org/wiki/Attack_on_Mers-el-K%C3%A9bir"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0067",
+      "truths": [
+        "Blinding sandstorms, flies, and strict water rations plagued tank crews along Cyrenaica's desert tracks.",
+        "Following Tunisian setbacks, General George Patton took command of II Corps to restore discipline."
+      ],
+      "lie": "Auchinleck's Eighth Army held the Gazala line unbroken and chased Rommel back into Tripoli in June 1942.",
+      "explanation": "Rommel's Operation Venezia outflanked the Gazala line in June 1942, forcing Eighth Army into a deep retreat into Egypt.",
+      "tags": [
+        "africa",
+        "military-action",
+        "gazala"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Gazala",
+        "https://www.youtube.com/watch?v=q6VSqAlGA8w",
+        "https://en.wikipedia.org/wiki/Battle_of_Kasserine_Pass"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0068",
+      "truths": [
+        "Benito Mussolini declared war on Britain and France in June 1940 hoping to expand Rome's colonial empire.",
+        "Chad and French Equatorial Africa rallied early to Charles de Gaulle under Governor Félix Éboué."
+      ],
+      "lie": "Joseph Stalin flew to Morocco in January 1943 to join Roosevelt and Churchill at Casablanca.",
+      "explanation": "Stalin declined attending the Casablanca Conference because Soviet forces were locked in the climax of the Battle of Stalingrad.",
+      "tags": [
+        "africa",
+        "politics",
+        "casablanca-conference"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/casablanca",
+        "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43",
+        "https://en.wikipedia.org/wiki/Battle_of_Dakar"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0069",
+      "truths": [
+        "Allied planners in Morocco chose Sicily over an immediate 1943 cross-Channel landing in northern France.",
+        "Prime Minister Jan Smuts narrowly carried South Africa's parliament into joining Commonwealth hostilities in 1939."
+      ],
+      "lie": "Vichy officials declared total war on Britain and invaded Egypt immediately after Mers-el-Kébir.",
+      "explanation": "Although Vichy France broke diplomatic ties and launched retaliatory air raids on Gibraltar, it avoided full war with Britain.",
+      "tags": [
+        "africa",
+        "politics",
+        "mers-el-kebir"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Attack_on_Mers-el-K%C3%A9bir",
+        "https://en.wikipedia.org/wiki/Casablanca_Conference",
+        "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0070",
+      "truths": [
+        "Commonwealth victories in Ethiopia and Eritrea ended Rome's Horn of Africa holdings by late 1941.",
+        "Securing Maghreb coastal ports gave British and American fleets staging harbors for Mediterranean amphibious landings."
+      ],
+      "lie": "Almost the entire Afrika Korps escaped safely by airlift across to Sicily during May 1943.",
+      "explanation": "Allied naval and air blockades trapped Axis forces in Tunisia, resulting in over 260,000 German and Italian prisoners of war.",
+      "tags": [
+        "africa",
+        "ww2-outcomes",
+        "tunisian-campaign"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tunisian_campaign",
+        "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)",
+        "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0071",
+      "truths": [
+        "Winston Churchill marked El Alamein's victory as the end of the beginning in Britain's conflict.",
+        "Algiers's liberation let Charles de Gaulle and Henri Giraud form the French Committee of National Liberation."
+      ],
+      "lie": "Rome kept permanent colonial sovereignty over Libya and Somalia under the 1947 peace treaties.",
+      "explanation": "Italy renounced all claims to its African colonies in the 1947 Paris Peace Treaties, paving the way for Libyan independence in 1951.",
+      "tags": [
+        "africa",
+        "ww2-outcomes",
+        "decolonization"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Paris_Peace_Treaties,_1947",
+        "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein",
+        "https://en.wikipedia.org/wiki/Operation_Torch"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0072",
+      "truths": [
+        "Clearing Axis troops from Tunisia reopened direct Mediterranean convoys to Malta without rounding Cape Town.",
+        "Painful tactical setbacks reshaped American armored doctrine and air-ground coordination ahead of Europe."
+      ],
+      "lie": "London annexed Madagascar permanently as a Crown Colony after the November 1942 armistice.",
+      "explanation": "British authorities transferred civil administration of Madagascar to Free French governance in early 1943.",
+      "tags": [
+        "africa",
+        "ww2-outcomes",
+        "tunisia-doctrine"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Madagascar",
+        "https://en.wikipedia.org/wiki/Tunisian_campaign",
+        "https://en.wikipedia.org/wiki/Battle_of_Kasserine_Pass"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0073",
+      "truths": [
+        "British intelligence floated forged papers on a corpse off Spain pointing toward Greece and Sardinia.",
+        "Captain Hans Langsdorff scuttled heavy cruiser Admiral Graf Spee outside Montevideo harbor in December 1939."
+      ],
+      "lie": "American tank crews battled regular Wehrmacht troops at Castle Itter over French hostages.",
+      "explanation": "On May 5, 1945, U.S. tankers, Wehrmacht soldiers, and freed French VIPs fought side by side defending Castle Itter against Waffen-SS attackers.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "castle-itter"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Castle_Itter",
+        "https://en.wikipedia.org/wiki/Operation_Mincemeat",
+        "https://en.wikipedia.org/wiki/Battle_of_the_River_Plate"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0074",
+      "truths": [
+        "Three Japanese midget submarines slipped inside Sydney Harbour's unfinished boom net in May 1942.",
+        "Danish and Greenlandic sledders patrolled frozen Arctic coastlines hunting covert German weather stations."
+      ],
+      "lie": "American heavy bombers flattened Vemork's plant in one midnight raid, ending Norway's heavy water.",
+      "explanation": "Norwegian ski commandos sabotaged Vemork's electrolysis cells in Operation Gunnerside (1943) and sank a ferry carrying remaining cargo in 1944.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "heavy-water"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Norwegian_heavy_water_sabotage",
+        "https://en.wikipedia.org/wiki/Attack_on_Sydney_Harbour",
+        "https://en.wikipedia.org/wiki/Sirius_Dog_Sled_Patrol"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0075",
+      "truths": [
+        "Engineers tested building a giant aircraft carrier from frozen wood-pulp pykrete on Alberta's Patricia Lake.",
+        "Porton Down researchers produced millions of anthrax-laced cattle cakes that were never dropped."
+      ],
+      "lie": "British commandos sank three Axis freighters using midget submarines inside Gibraltar harbor.",
+      "explanation": "In Operation Postmaster (Jan 1942), SOE commandos silently boarded and towed three Italian and German ships out of Spanish Fernando Po harbor.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "operation-postmaster"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Operation_Postmaster",
+        "https://en.wikipedia.org/wiki/Project_Habakkuk",
+        "https://en.wikipedia.org/wiki/Operation_Vegetarian"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0076",
+      "truths": [
+        "Several hundred Australian commandos waged a year-long guerrilla campaign across Timor supplied from Darwin.",
+        "Royal Navy destroyers drove off heavier cruisers escorting Arctic Convoy JW 51B on New Year's Eve 1942."
+      ],
+      "lie": "German weather troops on Svalbard surrendered in Berlin on May 8, 1945 when radio contact ended.",
+      "explanation": "Stranded on Arctic Svalbard, the Operation Haudegen station survived until September 4, 1945, becoming the last Wehrmacht unit to surrender.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "operation-haudegen"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Operation_Haudegen",
+        "https://en.wikipedia.org/wiki/Battle_of_Timor",
+        "https://en.wikipedia.org/wiki/Battle_of_the_Barents_Sea"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0077",
+      "truths": [
+        "Naval intelligence assistant Ian Fleming helped inspire Operation Mincemeat through the 1939 Trout Memo.",
+        "Saboteurs sank railway ferry SF Hydro in deep Lake Tinnsjø waters in February 1944."
+      ],
+      "lie": "British shipyards launched operational ice-carrier HMS Habakkuk into North Atlantic convoy duty.",
+      "explanation": "Project Habakkuk was cancelled after Alberta scale tests because long-range planes and escort carriers closed the Mid-Atlantic Gap.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "project-habakkuk"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Project_Habakkuk",
+        "https://en.wikipedia.org/wiki/Operation_Mincemeat",
+        "https://en.wikipedia.org/wiki/Norwegian_heavy_water_sabotage"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0078",
+      "truths": [
+        "Former French premiers Paul Reynaud and Édouard Daladier were defended inside Tyrolean Castle Itter.",
+        "Authorities incinerated all stockpiled anthrax linseed cakes in 1945 once Allied advances overran northern Europe."
+      ],
+      "lie": "Royal Navy aircraft carriers sank Admiral Graf Spee in deep mid-ocean waters off Cape Horn.",
+      "explanation": "Cruisers Ajax, Achilles, and Exeter damaged Graf Spee off the River Plate estuary, forcing Captain Langsdorff into Montevideo.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "river-plate"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_the_River_Plate",
+        "https://en.wikipedia.org/wiki/Battle_of_Castle_Itter",
+        "https://en.wikipedia.org/wiki/Operation_Vegetarian"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0079",
+      "truths": [
+        "Hitler raged over his surface fleet's Barents Sea failure, shifting naval priority entirely toward U-boats.",
+        "Two-man dog sled teams trekked months across Northeast Greenland without outside human contact during winter."
+      ],
+      "lie": "Japanese armies occupied Portuguese Timor peacefully after Lisbon formally ceded the colony in 1942.",
+      "explanation": "Australian and Dutch Sparrow Force commandos fought Japanese invaders across Timor for nearly a year despite Portuguese neutrality.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "timor"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Timor",
+        "https://en.wikipedia.org/wiki/Battle_of_the_Barents_Sea",
+        "https://en.wikipedia.org/wiki/Sirius_Dog_Sled_Patrol"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0080",
+      "truths": [
+        "Commonwealth and Soviet columns jointly invaded Persia in August 1941 to secure oil and rail links.",
+        "Indian Army gunners mutinied against British officers on Christmas Island just before landings began."
+      ],
+      "lie": "Japanese paratroopers dropped onto the Keeling archipelago in May 1942 to rescue mutinying garrison troops.",
+      "explanation": "Loyal officers and loyalist troops suppressed the Cocos Islands mutiny within hours without any Japanese landing occurring.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "iran-1941"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cocos_Islands_mutiny",
+        "https://www.youtube.com/watch?v=-McQMJvaZbk",
+        "https://en.wikipedia.org/wiki/Battle_of_Christmas_Island"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0081",
+      "truths": [
+        "Anglo-Soviet intervention in 1941 forced Reza Shah Pahlavi to abdicate in favor of his son.",
+        "West African colonial authorities initially opposed Operation Postmaster over breaching Spanish neutrality."
+      ],
+      "lie": "Roosevelt, Churchill, and Stalin held their first Big Three summit in Cairo during December 1943.",
+      "explanation": "Cairo hosted Roosevelt, Churchill, and Chiang Kai-shek; the first Big Three summit with Stalin occurred in Tehran days later.",
+      "tags": [
+        "exotic-engagements",
+        "politics",
+        "tehran-conference"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tehran_Conference",
+        "https://en.wikipedia.org/wiki/Anglo-Soviet_invasion_of_Iran",
+        "https://en.wikipedia.org/wiki/Operation_Postmaster"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0082",
+      "truths": [
+        "Ceylonese Cocos Islands ringleaders became the only Commonwealth troops executed for mutiny in WWII.",
+        "Uruguayan neutrality rules gave cruiser Graf Spee only seventy-two hours in Montevideo harbor before impounding."
+      ],
+      "lie": "Big Three leaders held their November 1943 Tehran summit inside Iran's royal Golestan Palace.",
+      "explanation": "Security concerns led Roosevelt, Churchill, and Stalin to hold their November 1943 meetings inside the Soviet Embassy compound in Tehran.",
+      "tags": [
+        "exotic-engagements",
+        "politics",
+        "diplomacy"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tehran_Conference",
+        "https://en.wikipedia.org/wiki/Cocos_Islands_mutiny",
+        "https://en.wikipedia.org/wiki/Battle_of_the_River_Plate"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0083",
+      "truths": [
+        "Allied engineers upgraded Trans-Iranian Railway lines carrying trucks and locomotives toward Caspian ports.",
+        "French intelligence agents smuggled Norway's prewar heavy water stock from Rjukan to Britain before Oslo fell."
+      ],
+      "lie": "Roosevelt and Churchill refused every discussion of postwar Polish borders at Tehran until 1945.",
+      "explanation": "At Tehran in late 1943, the Big Three privately outlined shifting Poland's postwar borders westward between the Curzon and Oder lines.",
+      "tags": [
+        "exotic-engagements",
+        "politics",
+        "persian-corridor"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tehran_Conference",
+        "https://www.youtube.com/watch?v=-McQMJvaZbk",
+        "https://en.wikipedia.org/wiki/Norwegian_heavy_water_sabotage"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0084",
+      "truths": [
+        "Recovered forged documents fooled Axis planners long enough for Sicily's landing beaches to face lighter resistance.",
+        "Svalbard's stranded weather detachment capitulated to a Norwegian seal-hunting captain in September after VE Day."
+      ],
+      "lie": "Allied occupation troops withdrew completely from Iran within weeks of Germany's May 1945 surrender.",
+      "explanation": "Britain withdrew in March 1946 while Soviet troops lingered until May 1946, triggering the early Cold War Iran Crisis.",
+      "tags": [
+        "exotic-engagements",
+        "ww2-outcomes",
+        "iran-crisis"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anglo-Soviet_invasion_of_Iran",
+        "https://en.wikipedia.org/wiki/Operation_Mincemeat",
+        "https://en.wikipedia.org/wiki/Operation_Haudegen"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0085",
+      "truths": [
+        "Destroying Vemork's electrolysis cells and ferry cargo ended German heavy-water nuclear reactor prospects.",
+        "Grand Admiral Erich Raeder resigned Kriegsmarine command after Hitler condemned surface raiders after New Year."
+      ],
+      "lie": "All three Japanese midget submarines from Sydney Harbour were raised and scrapped before 1943.",
+      "explanation": "Two submarines were recovered in 1942, while the third—M-24—remained missing until divers discovered its wreck off Sydney in 2006.",
+      "tags": [
+        "exotic-engagements",
+        "ww2-outcomes",
+        "sydney-wreck"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Attack_on_Sydney_Harbour",
+        "https://en.wikipedia.org/wiki/Norwegian_heavy_water_sabotage",
+        "https://en.wikipedia.org/wiki/Battle_of_the_Barents_Sea"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0086",
+      "truths": [
+        "British engineers towed massive concrete caissons across the Channel to build artificial Mulberry supply harbors off Normandy.",
+        "Thousands of female Wrens operated Bombe decryption machines around the clock inside Buckinghamshire huts."
+      ],
+      "lie": "Allied meteorologists selected June 6 strictly because calm summer weather was assured.",
+      "explanation": "D-Day was fixed for specific dawn low-tide and moonlight windows; the next window on June 19–20 coincided with a fierce Channel storm.",
+      "tags": [
+        "western-europe",
+        "military-action",
+        "d-day"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=Nk1oV990UPA",
+        "https://en.wikipedia.org/wiki/Normandy_landings",
+        "https://en.wikipedia.org/wiki/Bletchley_Park"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0087",
+      "truths": [
+        "Parliament passed May 1940 emergency defense legislation granting sweeping state authority over civilian labor and factories.",
+        "Placentia Bay hosted secret Anglo-American summit talks aboard HMS Prince of Wales and USS Augusta."
+      ],
+      "lie": "General de Gaulle broadcast Free French appeals directly from occupied Paris.",
+      "explanation": "De Gaulle fled to London as France fell and launched his Free French resistance broadcasts over the BBC in June 1940.",
+      "tags": [
+        "western-europe",
+        "politics",
+        "free-france"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Resistance",
+        "https://www.nam.ac.uk/explore/home-front-1940",
+        "https://en.wikipedia.org/wiki/Atlantic_Charter"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0088",
+      "truths": [
+        "During Stalingrad's autumn factory battle, Colonel Ivan Lyudnikov's 138th Rifle Division held an isolated strip behind Barrikady walls.",
+        "Field Marshal Erich von Manstein led Operation Winter Storm in December 1942 to reach Axis troops trapped inside the Volga pocket."
+      ],
+      "lie": "Ahead of Barbarossa's June 1941 offensive, German intelligence accurately estimated total Red Army strength and Soviet reserve depth.",
+      "explanation": "German intelligence (Foreign Armies East) estimated roughly 120–140 Soviet divisions before Barbarossa, missing hundreds of active and newly mobilized formations.",
+      "tags": [
+        "eastern-europe",
+        "military-action",
+        "eastern-front"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=5U8jI3Am4YA",
+        "https://www.youtube.com/watch?v=lK3ONkTiaIo",
+        "https://www.youtube.com/watch?v=XxIVMR7BkSM"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0089",
+      "truths": [
+        "Poland's exiled wartime cabinet operated initially from France before evacuating to London after Western resistance fell in summer 1940.",
+        "Secret protocols inside the Molotov–Ribbentrop Pact partitioned Eastern Europe into rival Nazi German and Soviet spheres of influence."
+      ],
+      "lie": "Finland triggered the Winter War in November 1939 by launching an unprovoked artillery invasion against the city of Leningrad.",
+      "explanation": "The Soviet Union invaded neutral Finland on November 30, 1939, after the NKVD staged a false-flag artillery barrage on its own border village of Mainila.",
+      "tags": [
+        "eastern-europe",
+        "politics",
+        "winter-war"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Winter_War",
+        "https://en.wikipedia.org/wiki/Polish_Armed_Forces_in_the_West",
+        "https://en.wikipedia.org/wiki/Molotov%E2%80%93Ribbentrop_Pact"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0090",
+      "truths": [
+        "U.S. 11th Airborne paratroopers teamed with amphibious tractors and Filipino guerrillas to liberate Los Baños in February 1945.",
+        "Fortified coral-limestone ridges turned the autumn 1944 Peleliu airfield assault into a grinding two-month battle of attrition."
+      ],
+      "lie": "After Pearl Harbor on December 7, 1941, Oahu in Hawaii endured zero additional Japanese bombing raids for the rest of the war.",
+      "explanation": "In March 1942's Operation K, two submarine-refueled Kawanishi H8K flying boats bombed Oahu again near Punchbowl Crater under heavy cloud cover.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "operation-k"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=hJMT-ajff-c",
+        "https://www.youtube.com/watch?v=vwi4neVY9Fo",
+        "https://www.youtube.com/watch?v=jbwYed1AKpg"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0091",
+      "truths": [
+        "Capturing Saipan's airfields during the Marianas campaign placed American B-29 Superfortress bombers within striking range of Honshu.",
+        "U.S. Navy Fletcher-class destroyers served as radar pickets and antiaircraft screens protecting fast Pacific carrier task forces."
+      ],
+      "lie": "General Douglas MacArthur launched Operation Reckless in April 1944 as a frontal amphibious landing onto Kyushu's southern beaches.",
+      "explanation": "Operation Reckless was the April 22, 1944 leapfrog landing at Hollandia in Dutch New Guinea, bypassing fortified Japanese forces—not an invasion of Kyushu.",
+      "tags": [
+        "china-pacific",
+        "military-action",
+        "new-guinea"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=xyBM8MNNlRE",
+        "https://www.youtube.com/watch?v=AmEax8rE6eE",
+        "https://www.youtube.com/watch?v=gAS-bqnUutI"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0092",
+      "truths": [
+        "Congress repealed the Chinese Exclusion Act through 1943's Magnuson Act to strengthen Washington's wartime alliance with Chongqing.",
+        "President Roosevelt quietly let active U.S. military pilots resign temporarily to fly for Claire Chennault's American Volunteer Group."
+      ],
+      "lie": "Full-scale conventional warfare between China and Imperial Japan began only after the Pearl Harbor attack of December 1941.",
+      "explanation": "The Second Sino-Japanese War began in July 1937 with the Marco Polo Bridge Incident, more than four years before Pearl Harbor.",
+      "tags": [
+        "china-pacific",
+        "politics",
+        "sino-japanese-war"
+      ],
+      "difficulty": "easy",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War",
+        "https://history.state.gov/milestones/1937-1945/chinese-exclusion-act-repeal",
+        "https://en.wikipedia.org/wiki/Flying_Tigers"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0093",
+      "truths": [
+        "Subhas Chandra Bose's Indian National Army fought alongside Japanese forces during the 1944 Kohima and Imphal offensive in Assam.",
+        "Tokyo's fourteen-part diplomatic severance cable reached Washington decoded too late to warn commanders on Oahu before dawn."
+      ],
+      "lie": "Both China and the Soviet Union formally signed the 1951 San Francisco treaty concluding postwar peace settlements with Japan.",
+      "explanation": "Neither Beijing nor Taipei was invited to San Francisco, and the Soviet delegation attended the conference but refused to sign the treaty.",
+      "tags": [
+        "china-pacific",
+        "politics",
+        "san-francisco-treaty"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_San_Francisco",
+        "https://www.nam.ac.uk/explore/far-east-campaign",
+        "https://history.state.gov/milestones/1937-1945/pearl-harbor"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0094",
+      "truths": [
+        "In September 1940, Washington traded fifty aging destroyers to Britain for ninety-nine-year leases on Western Atlantic bases.",
+        "Canadian Prime Minister Mackenzie King held a 1942 plebiscite to release his cabinet from pledges against overseas conscription."
+      ],
+      "lie": "Under America's 1941 Lend-Lease Act, British buyers had to pay cash up front before cargo ships could depart New York.",
+      "explanation": "The March 1941 Lend-Lease Act replaced earlier cash-and-carry rules, letting the U.S. supply Britain and other Allies without upfront dollar payments.",
+      "tags": [
+        "americas",
+        "politics",
+        "lend-lease-act"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/lend-lease",
+        "https://www.veterans.gc.ca/en/remembrance/wars-and-conflicts/second-world-war",
+        "https://en.wikipedia.org/wiki/Canada_in_World_War_II"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0095",
+      "truths": [
+        "Congress passed 1944's GI Bill, offering returning American veterans college tuition, home mortgages, and unemployment support.",
+        "Resolved oil-expropriation talks let state firm Pemex sustain vital exports while reinforcing Mexican economic sovereignty."
+      ],
+      "lie": "Delegates at the 1945 San Francisco Charter summit coined the famous alliance name 'United Nations' for the very first time.",
+      "explanation": "Roosevelt introduced 'United Nations' in the January 1, 1942 Declaration by United Nations signed in Washington by twenty-six Allied governments.",
+      "tags": [
+        "americas",
+        "ww2-outcomes",
+        "gi-bill"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/un",
+        "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_II",
+        "https://history.state.gov/milestones/1937-1945/mexican-oil"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0096",
+      "truths": [
+        "Allied Operation Bertram deployed dummy wooden tanks and fake pipelines to disguise Eighth Army positions near El Alamein.",
+        "Major Ralph Bagnold's Long Range Desert Group kept fewer than 350 volunteers while scouting remote North African oasis routes."
+      ],
+      "lie": "Imperial Japanese marines seized Vichy-held Madagascar in May 1942 and fortified Diego Suarez harbor as an Indian Ocean base.",
+      "explanation": "Britain launched Operation Ironclad in May 1942 to take Vichy-held Madagascar first; Japanese midget submarines only raided Diego Suarez harbor weeks later.",
+      "tags": [
+        "africa",
+        "military-action",
+        "madagascar"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Madagascar",
+        "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein",
+        "https://en.wikipedia.org/wiki/Long_Range_Desert_Group"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0097",
+      "truths": [
+        "After Operation Torch landings in Algiers, Western commanders struck a controversial November 1942 ceasefire with Vichy Admiral François Darlan.",
+        "Following Italy's defeat in East Africa, Emperor Haile Selassie returned to Addis Ababa on May 5, 1941 to reclaim Ethiopia's throne."
+      ],
+      "lie": "At January 1943's Casablanca Conference, Roosevelt and Churchill agreed to offer Nazi Germany negotiated conditional armistice terms.",
+      "explanation": "At the Casablanca Conference, President Roosevelt and Prime Minister Churchill committed publicly to demanding unconditional surrender from the Axis powers.",
+      "tags": [
+        "africa",
+        "politics",
+        "darlan-deal"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/casablanca",
+        "https://en.wikipedia.org/wiki/Operation_Torch",
+        "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0098",
+      "truths": [
+        "Ceylonese artillerymen launched the Cocos mutiny on Horsburgh Atoll, aiming to seize Britain's strategic coastal defense battery.",
+        "Submarine Seawolf crippled light warship Naka during Tokyo's assault on phosphate-rich Christmas Island south of Java."
+      ],
+      "lie": "Japanese midget submarines sank the heavy cruiser USS Chicago inside Australia's Sydney Harbour during their May 1942 night raid.",
+      "explanation": "Torpedoes fired on May 31, 1942 missed USS Chicago and instead sank the converted Australian ferry HMAS Kuttabul, killing twenty-one Allied sailors.",
+      "tags": [
+        "exotic-engagements",
+        "military-action",
+        "sydney-harbour"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Attack_on_Sydney_Harbour",
+        "https://en.wikipedia.org/wiki/Cocos_Islands_mutiny",
+        "https://en.wikipedia.org/wiki/Battle_of_Christmas_Island"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0099",
+      "truths": [
+        "At the 1943 Tehran Conference, Stalin won firm Anglo-American pledges to launch Operation Overlord across France the next May.",
+        "Norway's exiled London cabinet defended sovereign claims over Arctic Svalbard while Allied patrols raided German weather stations."
+      ],
+      "lie": "In August 1941, Iran signed the Axis Tripartite Pact and sent armored columns north against Soviet oilfields around Baku.",
+      "explanation": "Iran remained officially neutral in August 1941; Britain and the USSR invaded in Operation Countenance to secure the Persian Corridor rail supply route.",
+      "tags": [
+        "exotic-engagements",
+        "politics",
+        "operation-countenance"
+      ],
+      "difficulty": "medium",
+      "status": "verified",
+      "sources": [
+        "https://www.youtube.com/watch?v=-McQMJvaZbk",
+        "https://history.state.gov/milestones/1937-1945/tehran-conf",
+        "https://en.wikipedia.org/wiki/Operation_Haudegen"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "id": "wwii-0100",
+      "truths": [
+        "Denmark kept its wartime Northeast Greenland sledge unit alive as today's elite Sirius Dog Sled Patrol guarding Arctic coastlines.",
+        "Delayed Soviet withdrawal from northern Iran in 1946 triggered one of the newly formed UN Security Council's earliest crises."
+      ],
+      "lie": "Every American, Wehrmacht, and freed French defender survived May 1945's Battle of Castle Itter in Austria without a single fatality.",
+      "explanation": "Wehrmacht Major Josef Gangl was killed by sniper fire at Castle Itter on May 5, 1945 while shielding former French Prime Minister Paul Reynaud.",
+      "tags": [
+        "exotic-engagements",
+        "ww2-outcomes",
+        "postwar-legacies"
+      ],
+      "difficulty": "hard",
+      "status": "verified",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Castle_Itter",
+        "https://en.wikipedia.org/wiki/Sirius_Dog_Sled_Patrol",
+        "https://www.youtube.com/watch?v=-McQMJvaZbk"
+      ],
+      "author": "corvus-ww2-curator",
+      "createdAt": "2026-12-28"
+    }
+  ]
+}

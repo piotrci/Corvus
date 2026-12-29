@@ -1541,12 +1541,45 @@ function createTableCell(text, className = '') {
   return td;
 }
 
+function getPercentileToneClass(pct) {
+  if (pct >= 75) return 'pct-high';
+  if (pct >= 40) return 'pct-mid';
+  return 'pct-low';
+}
+
+function formatPercentileText(pct, populationSize) {
+  if (pct !== null && pct !== undefined && Number.isFinite(Number(pct))) {
+    return `Better than ${Math.round(Number(pct))}%`;
+  }
+  if (Number(populationSize) === 1) return 'Only pilot';
+  return '';
+}
+
+function applyKpiPercentile(elId, pct, populationSize) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const text = formatPercentileText(pct, populationSize);
+  el.classList.remove('pct-high', 'pct-mid', 'pct-low', 'pct-solo');
+  if (!text) {
+    el.textContent = '';
+    el.classList.add('hidden');
+    return;
+  }
+  el.textContent = text;
+  el.classList.add(pct !== null && pct !== undefined && Number.isFinite(Number(pct))
+    ? getPercentileToneClass(Number(pct))
+    : 'pct-solo');
+  el.classList.remove('hidden');
+}
+
 function renderStatsView(statsData, identity) {
   const user = (statsData && typeof statsData.user === 'object' && statsData.user) ? statsData.user : {};
   const userCategories = Array.isArray(statsData?.userCategories) ? statsData.userCategories : [];
   const userHeatmap = Array.isArray(statsData?.userHeatmap) ? statsData.userHeatmap : [];
   const global = (statsData && typeof statsData.global === 'object' && statsData.global) ? statsData.global : {};
   const globalCats = Array.isArray(global.categories) ? global.categories : [];
+  const pct = (user.percentiles && typeof user.percentiles === 'object') ? user.percentiles : {};
+  const pctPop = Number(user.totalFlights) > 0 ? Number(pct.populationSize || 0) : 0;
 
   const usernameEl = document.getElementById('stats-username');
   if (usernameEl) usernameEl.textContent = user.username || identity.username || 'Pilot';
@@ -1563,13 +1596,18 @@ function renderStatsView(statsData, identity) {
   if (pAcc) pAcc.textContent = `${(Number(user.accuracyPct) || 0).toFixed(1)}%`;
   if (pBest) pBest.textContent = `${(Number(user.bestFlightScore) || 0).toLocaleString()} / ${Number(user.perfectFlights) || 0}★`;
 
+  applyKpiPercentile('stats-p-score-pct', pctPop > 0 ? pct.totalScore : null, pctPop);
+  applyKpiPercentile('stats-p-flights-pct', pctPop > 0 ? pct.totalFlights : null, pctPop);
+  applyKpiPercentile('stats-p-accuracy-pct', pctPop > 0 ? pct.accuracyPct : null, pctPop);
+  applyKpiPercentile('stats-p-best-pct', pctPop > 0 ? pct.bestFlightScore : null, pctPop);
+
   const pBody = document.getElementById('stats-personal-cats-body');
   if (pBody) {
     pBody.replaceChildren();
     if (!userCategories.length) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 6;
+      td.colSpan = 7;
       td.className = 'stats-empty-cell';
       td.textContent = 'Complete a flight to record your category statistics.';
       tr.appendChild(td);
@@ -1586,6 +1624,21 @@ function renderStatsView(statsData, identity) {
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+
+        const standingTd = document.createElement('td');
+        standingTd.className = 'num';
+        const standingText = formatPercentileText(row.standingPercentile, row.standingPopulation);
+        if (standingText) {
+          const badge = document.createElement('span');
+          const hasNum = row.standingPercentile !== null && row.standingPercentile !== undefined && Number.isFinite(Number(row.standingPercentile));
+          badge.className = `stats-pct-inline ${hasNum ? getPercentileToneClass(Number(row.standingPercentile)) : 'pct-solo'}`;
+          badge.textContent = standingText;
+          standingTd.appendChild(badge);
+        } else {
+          standingTd.textContent = '—';
+        }
+        tr.appendChild(standingTd);
+
         pBody.appendChild(tr);
       });
     }

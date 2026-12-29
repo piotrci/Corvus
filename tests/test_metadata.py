@@ -115,7 +115,7 @@ class TestDirectoryMetadata(unittest.TestCase):
         self.assertIn("https://corvus.expert/", locs)
 
         pages_yml = (REPO_ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-        for fname in ("favicon.ico", "site.webmanifest", "robots.txt", "sitemap.xml"):
+        for fname in ("favicon.ico", "site.webmanifest", "robots.txt", "sitemap.xml", "google826d6123bf79a20f.html"):
             self.assertIn(fname, pages_yml, f"pages.yml must stage {fname}")
 
     def test_stamp_version_preserves_absolute_og_url_and_stamps_local_icons(self):

@@ -100,8 +100,12 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
     : isHappy
     ? `<path d="M36 42 Q41 35 46 42" fill="none" stroke="#eef2ff" stroke-width="2.4" stroke-linecap="round"/>
        <path d="M54 42 Q59 35 64 42" fill="none" stroke="#eef2ff" stroke-width="2.4" stroke-linecap="round"/>`
-    : `<circle cx="41" cy="40" r="3.2" fill="#eef2ff"/><circle cx="42" cy="39" r="1.2" fill="#0b0e1a"/>
-       <circle cx="59" cy="40" r="3.2" fill="#eef2ff"/><circle cx="60" cy="39" r="1.2" fill="#0b0e1a"/>`;
+    : `<circle cx="41" cy="40" r="3.2" fill="#eef2ff"/>
+       <circle cx="59" cy="40" r="3.2" fill="#eef2ff"/>
+       <g class="raven-idle-pupils">
+         <circle cx="41" cy="40" r="1.25" fill="#0b0e1a"/>
+         <circle cx="59" cy="40" r="1.25" fill="#0b0e1a"/>
+       </g>`;
 
   const wingStroke = state === 'streak'
     ? '#fbbf24'

@@ -43,6 +43,7 @@ export default async function(h) {{
     picks.push(pickHubPokePhrase(() => 0.1));
   }}
   const svg = renderCorvusSVG("poked", 102);
+  const idleSvg = renderCorvusSVG("idle", 102);
   print(JSON.stringify({{
     count: HUB_POKE_PHRASES.length,
     uniqueCount: unique.size,
@@ -53,7 +54,8 @@ export default async function(h) {{
     hasPokedClass: svg.includes("raven-state-poked"),
     hasEyeGroup: svg.includes("raven-eye-group"),
     hasPupils: svg.includes("raven-pupils"),
-    hasRuffleMarks: svg.includes("raven-ruffle-marks")
+    hasRuffleMarks: svg.includes("raven-ruffle-marks"),
+    hasIdlePupils: idleSvg.includes("raven-idle-pupils")
   }}));
 }}
 """
@@ -67,6 +69,7 @@ export default async function(h) {{
         self.assertTrue(res["hasEyeGroup"])
         self.assertTrue(res["hasPupils"])
         self.assertTrue(res["hasRuffleMarks"])
+        self.assertTrue(res["hasIdlePupils"])
 
         joined = " ".join(res["phrases"]).lower()
         for keyword in [

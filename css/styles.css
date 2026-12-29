@@ -1999,6 +1999,18 @@ html, body {
   animation: ravenFloat 3.2s ease-in-out infinite;
 }
 
+.raven-state-idle .raven-idle-pupils {
+  animation: ravenIdleEyeRoll 6.5s ease-in-out infinite;
+}
+
+@keyframes ravenIdleEyeRoll {
+  0%, 66%, 100% { transform: translate(0px, 0px); }
+  72%           { transform: translate(-1.4px, 0.2px); }
+  79%           { transform: translate(-0.8px, -1.3px); }
+  86%           { transform: translate(0.9px, -1.2px); }
+  92%           { transform: translate(1.4px, 0.1px); }
+}
+
 .raven-state-thinking .raven-head-group {
   transform-origin: 50px 44px;
   animation: ravenTilt 2.4s ease-in-out infinite;
@@ -3637,7 +3649,8 @@ html, body {
   .raven-state-poked .raven-glasses,
   .raven-state-poked .raven-pupils,
   .raven-state-poked .raven-eye-group,
-  .raven-state-poked .raven-ruffle-marks {
+  .raven-state-poked .raven-ruffle-marks,
+  .raven-state-idle .raven-idle-pupils {
     animation: none !important;
   }
 }

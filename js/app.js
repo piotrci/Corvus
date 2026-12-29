@@ -1545,15 +1545,18 @@ function getPercentileToneClass(pct) {
   const rounded = Math.round(Number(pct));
   if (rounded >= 100) return 'pct-best';
   if (rounded >= 75) return 'pct-high';
-  if (rounded >= 40) return 'pct-mid';
-  return 'pct-low';
+  if (rounded >= 50) return 'pct-mid';
+  if (rounded > 0) return 'pct-low';
+  return 'pct-last';
 }
 
 function formatPercentileText(pct, populationSize) {
   if (pct !== null && pct !== undefined && Number.isFinite(Number(pct))) {
     const rounded = Math.round(Number(pct));
     if (rounded >= 100) return 'BEST IN THE WORLD!';
-    return `Top ${Math.max(1, 100 - rounded)}%`;
+    if (rounded <= 0) return 'Last place';
+    if (rounded >= 50) return `Top ${Math.max(1, 100 - rounded)}%`;
+    return `Bottom ${rounded}%`;
   }
   if (Number(populationSize) === 1) return 'Only pilot';
   return '';
@@ -1563,7 +1566,7 @@ function applyKpiPercentile(elId, pct, populationSize) {
   const el = document.getElementById(elId);
   if (!el) return;
   const text = formatPercentileText(pct, populationSize);
-  el.classList.remove('pct-best', 'pct-high', 'pct-mid', 'pct-low', 'pct-solo');
+  el.classList.remove('pct-best', 'pct-high', 'pct-mid', 'pct-low', 'pct-last', 'pct-solo');
   if (!text) {
     el.textContent = '';
     el.classList.add('hidden');

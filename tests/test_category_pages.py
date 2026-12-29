@@ -46,14 +46,27 @@ class TestCategoryLandingPages(unittest.TestCase):
             self.assertIn(f'href="categories/{cid}/"', index_html)
             self.assertIn(f'href="{cid}/"', dir_html)
             self.assertIn(f'<link rel="canonical" href="{canonical}" />', page_html)
-            self.assertIn(f'href="../../?category={cid}"', page_html)
-            self.assertIn('<details class="cl-reveal">', page_html)
+            # Static SEO-only pages: no play, endless practice, or explore controls
+            self.assertNotIn("?category=", page_html)
+            self.assertNotIn("ENDLESS PRACTICE", page_html)
+            self.assertNotIn("EXPLORE MORE CATEGORIES", page_html)
+            self.assertNotIn("PLAY NOW", page_html)
+            self.assertNotIn("<details", page_html)
+            # Static example question directly shows 2 TRUE, 1 LIE, and explanation
+            self.assertEqual(page_html.count("cl-stmt-badge--truth"), 2)
+            self.assertEqual(page_html.count("cl-stmt-badge--lie"), 1)
+            self.assertIn("cl-sample-explanation", page_html)
 
             m_ld = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', page_html, re.S)
             self.assertIsNotNone(m_ld, f"Missing JSON-LD on {cid}")
             ld = json.loads(m_ld.group(1))
             types = {item["@type"] for item in ld}
             self.assertEqual(types, {"VideoGame", "BreadcrumbList"})
+
+        # Directory index also has no play/explore buttons
+        self.assertNotIn("?category=", dir_html)
+        self.assertNotIn("EXPLORE →", dir_html)
+        self.assertNotIn("▶ PLAY", dir_html)
 
     def test_add_modify_and_disable_category_updates_automatically(self):
         with tempfile.TemporaryDirectory() as tmpdir:

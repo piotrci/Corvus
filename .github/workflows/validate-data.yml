@@ -9,6 +9,8 @@ on:
       - "css/**"
       - "cloudflare/**"
       - "tests/**"
+      - "categories/**"
+      - "sitemap.xml"
       - "index.html"
       - ".github/workflows/**"
   push:
@@ -21,6 +23,8 @@ on:
       - "css/**"
       - "cloudflare/**"
       - "tests/**"
+      - "categories/**"
+      - "sitemap.xml"
       - "index.html"
       - ".github/workflows/**"
   workflow_dispatch:
@@ -48,6 +52,9 @@ jobs:
 
       - name: Check static app integrity, secrets & category allowlists
         run: python3 scripts/bank_tool.py check-app
+
+      - name: Verify generated category landing pages & sitemap
+        run: python3 scripts/generate_category_pages.py --check
 
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v

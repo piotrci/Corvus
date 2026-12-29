@@ -3380,10 +3380,13 @@ async function bootCorvus() {
   refreshLiveBankUI();
   initCloud();
 
-  // Direct link support for curated fixed challenges (?challenge=<id>)
+  // Direct link support for curated fixed challenges (?challenge=<id>),
+  // category landing pages (?category=<id>[&mode=endless]),
   // and celebration preview/test modes (?test=celebrations|streak|hard|combo|perfect)
   try {
     const challengeParam = params.get('challenge');
+    const categoryParam = (params.get('category') || '').trim().toLowerCase();
+    const modeParam = (params.get('mode') || '').trim().toLowerCase();
     if (challengeParam) {
       const challenge = await resolveChallenge({ id: challengeParam });
       if (challenge) {
@@ -3391,6 +3394,18 @@ async function bootCorvus() {
         startFlight(challenge.categoryId, challenge.type !== 'daily', qs, challenge);
       } else {
         showToast(`Challenge "${challengeParam}" not found.`);
+      }
+    } else if (categoryParam && !testParam) {
+      const matchedCat = CATEGORIES.find(c => c.id === categoryParam);
+      if (matchedCat) {
+        const isPractice = modeParam === 'endless' || modeParam === 'practice';
+        if (!isPractice && getDailyRecord(matchedCat.id)) {
+          openSavedReport(matchedCat.id);
+        } else {
+          startFlight(matchedCat.id, isPractice);
+        }
+      } else {
+        showToast(`Category "${categoryParam}" not found.`);
       }
     } else if (testParam) {
       const panelParam = (params.get('panel') || '').toLowerCase();

@@ -42,6 +42,7 @@ scripts/
   bank_tool.py                 # Helper CLI (stats, next-id, search, check-links, check-app)
   fetch_sources.py             # Fetcher (Wikipedia, TruthfulQA, BIG-bench) with topic-mention filter
   curate_sets.py               # Anti-spoiler compiler, deductions-only scorer, review queue & merger
+  generate_category_pages.py   # Generates categories/<id>/index.html, categories/index.html, sitemap.xml & footer links
   review_batch.py              # Interactive batch reviewer & --audit context-review CLI
   migrate_bank.py              # Historical one-time script (do not re-run; js/trivia-bank.js removed)
 tests/
@@ -89,7 +90,11 @@ python3 scripts/validate_bank.py --require-sources
 # 5. Static app check (index.html refs, ES module imports/exports, CSS braces, secret scan, Worker/client/manifest category allowlist consistency, workflow YAML)
 python3 scripts/bank_tool.py check-app
 
-# 6. Unit tests (review CLI, Worker, D1 schema & cloud stats client)
+# 6. Regenerate static SEO category landing pages, sitemap.xml & index.html footer nav (use --check in CI)
+python3 scripts/generate_category_pages.py
+python3 scripts/generate_category_pages.py --check
+
+# 7. Unit tests (review CLI, Worker, D1 schema & cloud stats client)
 python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
@@ -199,6 +204,7 @@ Follow **[CURATOR_AGENT.md](CURATOR_AGENT.md)** for the full authoring, quality,
 7. Run:
    ```bash
    python3 scripts/validate_bank.py --sync-counts --strict
+   python3 scripts/generate_category_pages.py
    python3 scripts/bank_tool.py check-app
    python3 -m unittest discover -s tests -p "test_*.py" -v
    ```

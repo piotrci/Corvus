@@ -173,8 +173,8 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
         title_candidate = f"{name} Trivia — Spot the Lie | CORVUS"
 
     meta_desc = truncate_meta(
-        f"Play {name} Two Truths & One Lie trivia free in your browser. "
-        f"{desc} Explore {count} verified puzzles with daily flights and endless mode."
+        f"{name} Two Truths & One Lie trivia in CORVUS. "
+        f"{desc} Covers {count} verified questions with an example round."
     )
 
     topic_pills_html = "\n          ".join(
@@ -184,7 +184,7 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
     hard_badge = (
         '<span class="cl-badge cl-badge--hard">▲ ALL HARD</span>'
         if rec["isAllHard"]
-        else '<span class="cl-badge cl-badge--count">DAILY 7 + ENDLESS</span>'
+        else '<span class="cl-badge cl-badge--count">DAILY 7</span>'
     )
 
     sample_html = ""
@@ -193,45 +193,33 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
         stmt_rows = []
         lie_letter = "A"
         for st in sample["statements"]:
-            if st["isLie"]:
+            is_lie = bool(st["isLie"])
+            if is_lie:
                 lie_letter = st["letter"]
+            row_cls = "cl-stmt cl-stmt--lie" if is_lie else "cl-stmt cl-stmt--truth"
+            verdict_cls = "cl-stmt-badge cl-stmt-badge--lie" if is_lie else "cl-stmt-badge cl-stmt-badge--truth"
+            verdict_txt = "LIE" if is_lie else "TRUE"
             stmt_rows.append(
-                f'          <li class="cl-stmt">'
+                f'          <li class="{row_cls}">'
                 f'<span class="cl-stmt-letter">{esc(st["letter"])}</span>'
-                f'<span>{esc(st["text"])}</span></li>'
+                f'<span class="cl-stmt-text">{esc(st["text"])}</span>'
+                f'<span class="{verdict_cls}">{verdict_txt}</span></li>'
             )
         stmts_joined = "\n".join(stmt_rows)
         sample_html = f"""
       <section class="cl-card cl-sample" aria-labelledby="sample-heading">
         <div class="cl-section-head">
-          <h2 id="sample-heading">Sample {esc(name)} Round</h2>
+          <h2 id="sample-heading">Example {esc(name)} Question</h2>
           <span class="cl-sample-meta">{esc(sample["difficulty"].upper())} • {esc(sample["id"])}</span>
         </div>
-        <p class="cl-sample-lead">Two of these statements are true and <strong>one is the lie</strong>. Can you spot it before opening the answer?</p>
+        <p class="cl-sample-lead">Every round presents <strong>two truths and one lie</strong>. Here is a static example from the {esc(name)} bank:</p>
         <ol class="cl-stmt-list">
 {stmts_joined}
         </ol>
-        <details class="cl-reveal">
-          <summary>Reveal the Lie &amp; Explanation</summary>
-          <div class="cl-reveal-body">
-            <strong>Statement {esc(lie_letter)} is the lie.</strong> {esc(sample["explanation"])}
-          </div>
-        </details>
+        <div class="cl-sample-explanation">
+          <strong>Why {esc(lie_letter)} is the lie:</strong> {esc(sample["explanation"])}
+        </div>
       </section>"""
-
-    other_cards = []
-    for other in all_records:
-        if other["id"] == cid:
-            continue
-        other_cards.append(
-            f'          <a class="cl-other-card" href="../{esc(other["id"])}/">'
-            f'<span class="cl-other-icon" aria-hidden="true">{esc(other["icon"])}</span>'
-            f'<span class="cl-other-body">'
-            f'<span class="cl-other-name">{esc(other["name"])}</span>'
-            f'<span class="cl-other-meta">{other["verifiedCount"]} verified puzzles</span>'
-            f'</span></a>'
-        )
-    other_cards_html = "\n".join(other_cards)
 
     json_ld = json_ld_script([
         {
@@ -320,10 +308,6 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
           <div class="brand-sub">Daily Spot-the-Lie Telemetry</div>
         </div>
       </a>
-      <div class="topbar-actions">
-        <a class="icon-btn cl-nav-link" href="../">📚 ALL CATEGORIES</a>
-        <a class="icon-btn cl-nav-link" href="../../?category={esc(cid)}">▶ PLAY NOW</a>
-      </div>
     </header>
 
     <main class="cl-main">
@@ -345,20 +329,16 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
         </div>
         <h1 class="cl-title">{esc(name)} — Two Truths &amp; One Lie Trivia</h1>
         <p class="cl-desc">{esc(desc)}</p>
-        <p class="cl-submeta">{esc(difficulty_summary)} Free to play in your browser with no sign-up required.</p>
-        <div class="cl-cta-row">
-          <a class="btn btn-primary cl-cta" href="../../?category={esc(cid)}">▶ PLAY {esc(name.upper())} DAILY FLIGHT</a>
-          <a class="btn btn-violet cl-cta" href="../../?category={esc(cid)}&amp;mode=endless">∞ ENDLESS PRACTICE</a>
-        </div>
+        <p class="cl-submeta">{esc(difficulty_summary)} Free browser trivia with no sign-up required.</p>
       </section>
 
       <section class="cl-card cl-info-grid" aria-labelledby="topics-heading">
         <div>
-          <h2 id="topics-heading">What You'll Spot in {esc(name)}</h2>
+          <h2 id="topics-heading">About the {esc(name)} Category</h2>
           <p class="cl-body-text">
-            Each round gives you <strong>3 statements</strong> and <strong>45 seconds</strong> to find the one false claim.
-            Answer correctly within the first <strong>15 seconds</strong> for a <strong>⭐ Perfect 100</strong>, climb altitude from
-            Library Rooftops to Starlight Apex, and aim for a Clean Sheet (7/7) or Ultimate Flight (700/700).
+            In CORVUS, each {esc(name)} round presents <strong>3 statements</strong> and <strong>45 seconds</strong> to identify the single false claim.
+            Answering correctly in the first <strong>15 seconds</strong> earns a <strong>⭐ Perfect 100</strong>, lifting Professor Corvus from
+            Library Rooftops toward Starlight Apex.
           </p>
           <div class="cl-tags" aria-label="Featured topics">
           {topic_pills_html}
@@ -366,22 +346,13 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
         </div>
       </section>
 {sample_html}
-      <section class="cl-other-section" aria-labelledby="more-cats-heading">
-        <div class="section-header">
-          <h2 class="section-title" id="more-cats-heading">EXPLORE MORE CATEGORIES</h2>
-          <a class="cl-all-link" href="../">View all {len(all_records)} →</a>
-        </div>
-        <div class="cl-other-grid">
-{other_cards_html}
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="cl-footer-link" href="../../">Play CORVUS</a>
+        <a class="cl-footer-link" href="../../">CORVUS Home</a>
         <span class="site-footer-sep" aria-hidden="true">•</span>
-        <a class="cl-footer-link" href="../">All Trivia Categories</a>
+        <a class="cl-footer-link" href="../">Categories</a>
         <span class="site-footer-sep" aria-hidden="true">•</span>
         <a class="cl-footer-link" href="../../data/SOURCES.md">Open Sources &amp; Licenses</a>
       </div>
@@ -396,8 +367,8 @@ def render_categories_index(records: list[dict]) -> str:
     total_verified = sum(r["verifiedCount"] for r in records)
     title = "Trivia Categories — Two Truths & One Lie | CORVUS"
     meta_desc = truncate_meta(
-        f"Browse all {len(records)} free CORVUS trivia categories and {total_verified} verified "
-        f"Two Truths & One Lie puzzles. Play daily flights or endless practice with no account."
+        f"Overview of all {len(records)} CORVUS trivia categories and {total_verified} verified "
+        f"Two Truths & One Lie questions across science, history, tech, and pop culture."
     )
 
     cards_html = []
@@ -411,10 +382,6 @@ def render_categories_index(records: list[dict]) -> str:
           </div>
           <h2 class="cl-dir-name"><a href="{esc(r["id"])}/">{esc(r["name"])}</a></h2>
           <p class="cl-dir-desc">{esc(r["description"])}</p>
-          <div class="cl-dir-actions">
-            <a class="btn btn-primary cl-dir-btn" href="../?category={esc(r["id"])}">▶ PLAY</a>
-            <a class="btn btn-secondary cl-dir-btn" href="{esc(r["id"])}/">EXPLORE →</a>
-          </div>
         </article>"""
         )
 
@@ -494,9 +461,6 @@ def render_categories_index(records: list[dict]) -> str:
           <div class="brand-sub">Daily Spot-the-Lie Telemetry</div>
         </div>
       </a>
-      <div class="topbar-actions">
-        <a class="icon-btn cl-nav-link" href="../">← HOME</a>
-      </div>
     </header>
 
     <main class="cl-main">
@@ -507,22 +471,21 @@ def render_categories_index(records: list[dict]) -> str:
       </nav>
 
       <section class="cl-card cl-hero">
-        <h1 class="cl-title">All Trivia Categories</h1>
+        <h1 class="cl-title">CORVUS Trivia Categories</h1>
         <p class="cl-desc">
-          Choose from <strong>{len(records)} curated Two Truths &amp; One Lie categories</strong> featuring
-          <strong>{total_verified} verified puzzles</strong>. Every category includes a deterministic Daily Flight
-          plus unlimited Endless Practice—free in your browser with no sign-up required.
+          Overview of <strong>{len(records)} curated Two Truths &amp; One Lie categories</strong> featuring
+          <strong>{total_verified} verified puzzles</strong> across science, history, aviation, space, tech, animals, and pop culture.
         </p>
       </section>
 
-      <section class="cl-dir-grid" aria-label="Category directory">
+      <section class="cl-dir-grid" aria-label="Category overview">
 {joined_cards}
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="cl-footer-link" href="../">Play CORVUS</a>
+        <a class="cl-footer-link" href="../">CORVUS Home</a>
         <span class="site-footer-sep" aria-hidden="true">•</span>
         <a class="cl-footer-link" href="../data/SOURCES.md">Open Sources &amp; Licenses</a>
       </div>

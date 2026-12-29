@@ -3924,6 +3924,16 @@ html, body {
   color: var(--text-main);
 }
 
+.cl-stmt--truth {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.cl-stmt--lie {
+  border-color: rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.09);
+}
+
 .cl-stmt-letter {
   flex: 0 0 auto;
   width: 26px;
@@ -3939,83 +3949,42 @@ html, body {
   justify-content: center;
 }
 
-.cl-reveal {
-  border-radius: 10px;
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  background: rgba(52, 211, 153, 0.06);
-  padding: 10px 14px;
-}
-
-.cl-reveal summary {
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--emerald);
-}
-
-.cl-reveal-body {
-  margin-top: 10px;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #e2e8f0;
-}
-
-.cl-all-link {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--cyan);
-  text-decoration: none;
-}
-
-.cl-all-link:hover {
-  text-decoration: underline;
-}
-
-.cl-other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px;
-}
-
-.cl-other-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(20, 25, 45, 0.85);
-  border: 1px solid var(--border);
-  text-decoration: none;
-  color: var(--text-main);
-  transition: border-color 0.16s ease, transform 0.16s ease;
-}
-
-.cl-other-card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-1px);
-}
-
-.cl-other-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.cl-other-body {
-  display: flex;
-  flex-direction: column;
+.cl-stmt-text {
+  flex: 1;
   min-width: 0;
 }
 
-.cl-other-name {
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.cl-other-meta {
+.cl-stmt-badge {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  align-self: center;
+}
+
+.cl-stmt-badge--truth {
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--emerald);
+}
+
+.cl-stmt-badge--lie {
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  color: #fda4af;
+}
+
+.cl-sample-explanation {
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.06);
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e2e8f0;
 }
 
 .cl-dir-grid {
@@ -4106,13 +4075,17 @@ html, body {
     padding: 16px;
   }
 
-  .cl-cta-row {
-    flex-direction: column;
+  .cl-stmt {
+    flex-wrap: wrap;
+    gap: 8px 10px;
   }
 
-  .cl-cta {
-    width: 100%;
-    font-size: 0.76rem;
+  .cl-stmt-text {
+    flex: 1 1 calc(100% - 40px);
+  }
+
+  .cl-stmt-badge {
+    margin-left: 36px;
   }
 }
 

@@ -8,7 +8,7 @@
         "Over 338,000 Allied troops escaped Dunkirk beaches and harbor during Operation Dynamo in 1940.",
         "Nazi coastal engineers built concrete Atlantic Wall bunkers stretching from Norway to Spain."
       ],
-      "lie": "Wehrmacht panzers smashed directly through France's heaviest Maginot Line casemates in May.",
+      "lie": "Wehrmacht panzers smashed directly through France's Maginot Line casemates during the May invasion.",
       "explanation": "German armor bypassed the main Maginot Line fortifications by advancing through the Belgian Ardennes in May 1940.",
       "tags": [
         "western-europe",
@@ -144,7 +144,7 @@
       "id": "wwii-0007",
       "truths": [
         "Londoners slept overnight along Underground subway platforms during nighttime Blitz bombing raids.",
-        "French Maquis fighters sabotaged rail switches and power pylons ahead of June amphibious landings."
+        "French Maquis fighters sabotaged rail switches and power pylons ahead of Normandy's June amphibious landings."
       ],
       "lie": "Encircled Bastogne defenders surrendered to German besiegers before Patton's Third Army arrived.",
       "explanation": "The U.S. 101st Airborne Division held Bastogne through December 1944 until Third Army armor broke the siege.",
@@ -166,7 +166,7 @@
     {
       "id": "wwii-0008",
       "truths": [
-        "Civilian motorboats, trawlers, and private yachts joined naval vessels lifting stranded soldiers off French beaches.",
+        "Civilian motorboats, trawlers, and private yachts joined naval vessels evacuating stranded troops from Dunkirk's beaches.",
         "Fighter Command's Dowding network linked coastal Chain Home radar plots with Observer Corps sightings."
       ],
       "lie": "Atlantic merchant convoys sailed completely unescorted until American destroyers entered combat in late 1941.",
@@ -328,7 +328,7 @@
       "id": "wwii-0015",
       "truths": [
         "Exhausted British finances forced London to accept the dollar replacing sterling atop global currency trade.",
-        "Deception veterans of the 23rd Special Troops waited until 1996 for their mission files to open."
+        "U.S. Army 23rd Headquarters Special Troops waited until 1996 for their deception files to open."
       ],
       "lie": "Potsdam borders kept pre-1938 eastern German territory intact along the Vistula River.",
       "explanation": "The 1945 Potsdam Agreement placed German territories east of the Oder-Neisse line under Polish and Soviet administration.",
@@ -420,7 +420,7 @@
       "id": "wwii-0019",
       "truths": [
         "Operation Bagration shattered German Center armies across Belorussia following its June 1944 launch.",
-        "Polish underground insurgents battled occupying garrison troops across Warsaw for sixty-three days."
+        "Polish Home Army insurgents battled occupying garrison troops across Warsaw during the sixty-three-day uprising."
       ],
       "lie": "Wehrmacht panzer spearheads fought inside downtown Moscow and briefly held the Kremlin in December 1941.",
       "explanation": "German forward reconnaissance reached roughly 22 miles from Red Square before winter counteroffensives drove them back.",
@@ -627,7 +627,7 @@
       "id": "wwii-0028",
       "truths": [
         "Evacuated Ural factories built over one hundred thousand Soviet warplanes alongside Allied deliveries.",
-        "General Helmuth Weidling surrendered the capital's surviving garrison to Red Army forces on May 2, 1945."
+        "General Helmuth Weidling surrendered Germany's besieged capital garrison to Red Army forces on May 2, 1945."
       ],
       "lie": "Yalta agreements awarded Moscow sole occupation authority over the entire city of Berlin.",
       "explanation": "Yalta divided both Germany and its capital Berlin into four separate Allied occupation sectors.",
@@ -790,7 +790,7 @@
         "Marines seized Henderson Field on Guadalcanal in August 1942 and defended its strip for months.",
         "Historians rank October 1944's Battle of Leyte Gulf as the largest naval clash in maritime history."
       ],
-      "lie": "Oahu raiders demolished Pearl Harbor's oil tank farms and dry docks, forcing fleets back to California.",
+      "lie": "Japanese raiders demolished Pearl Harbor's oil tank farms and dry docks, forcing U.S. fleets back to California.",
       "explanation": "Japanese strike waves spared Oahu's fuel tank farms and dry docks, allowing the U.S. Navy to keep Pearl Harbor as its forward base.",
       "tags": [
         "china-pacific",
@@ -879,7 +879,7 @@
     {
       "id": "wwii-0039",
       "truths": [
-        "Army officers staged the 1931 Mukden railway blast as a pretext to seize Manchuria.",
+        "Japanese army officers staged the 1931 Mukden railway blast as a pretext to seize Manchuria.",
         "Allied engineers carved the Ledo Road from Assam across Burma to restore convoys into Yunnan."
       ],
       "lie": "Emperor Hirohito personally signed Tokyo's surrender parchment aboard USS Missouri on September 2, 1945.",
@@ -925,8 +925,8 @@
     {
       "id": "wwii-0041",
       "truths": [
-        "Commonwealth nations marked VJ Day on August 15 following Tokyo's radio announcement.",
-        "American military administration over Okinawa continued until the island reverted to domestic rule in 1972."
+        "Commonwealth nations marked VJ Day on August 15, 1945, following Emperor Hirohito's radio announcement.",
+        "American military administration over Okinawa continued until the island reverted to Japanese rule in 1972."
       ],
       "lie": "General MacArthur abolished Japan's imperial throne completely and proclaimed a republic in 1946.",
       "explanation": "Occupation authorities kept Emperor Hirohito on the throne as a constitutional symbol under Japan's 1947 constitution.",
@@ -951,7 +951,7 @@
         "Postwar naval surveys concluded commerce raiding starved Japanese industry of steel, oil, and rice imports.",
         "Wartime upheaval accelerated independence movements across Malaya, Burma, and neighboring colonies."
       ],
-      "lie": "Moscow stayed completely neutral toward Tokyo throughout August 1945 and skipped Asian combat.",
+      "lie": "Moscow remained strictly neutral toward Tokyo throughout August 1945, declining to enter Asian hostilities.",
       "explanation": "The Soviet Union declared war on Japan on August 8, 1945 and swiftly overran Manchuria, southern Sakhalin, and the Kuril Islands.",
       "tags": [
         "china-pacific",
@@ -972,7 +972,7 @@
       "id": "wwii-0043",
       "truths": [
         "Most Doolittle crews survived emergency bailouts in Zhejiang thanks to local Chinese villagers hiding them.",
-        "Cold War disagreements kept both Beijing and Taipei absent from the 1951 peace conference."
+        "Cold War disagreements kept both Beijing and Taipei absent from the 1951 San Francisco peace conference."
       ],
       "lie": "Allied occupation over Tokyo ended immediately in 1947 once the new constitution took effect.",
       "explanation": "The Allied occupation of Japan continued until April 28, 1952, when the Treaty of San Francisco formally entered into force.",
@@ -1017,7 +1017,7 @@
     {
       "id": "wwii-0045",
       "truths": [
-        "Nearly twenty-six thousand Brazilian soldiers nicknamed Smoking Snakes fought alongside Fifth Army units in Italy.",
+        "Nearly twenty-six thousand Brazilian soldiers nicknamed Smoking Snakes fought alongside U.S. Fifth Army units in Italy.",
         "Canadian prairie airfields trained over 130,000 Commonwealth aircrew under the wartime Air Training Plan."
       ],
       "lie": "Japanese Fu-Go paper balloons ignited wildfires across vast swaths of western Oregon timberland.",
@@ -1132,7 +1132,7 @@
     {
       "id": "wwii-0050",
       "truths": [
-        "Torpedo damage to USS Kearny in October 1941 caused America's first naval fatalities before Pearl Harbor.",
+        "Torpedo damage to destroyer USS Kearny in October 1941 caused America's first naval fatalities before Pearl Harbor.",
         "American factories manufactured over eighty-five thousand military warplanes during 1943 alone."
       ],
       "lie": "Axis armies captured Greenland's cryolite mines at Ivigtut to smelt German aircraft aluminum.",
@@ -1156,7 +1156,7 @@
       "id": "wwii-0051",
       "truths": [
         "Australian and New Zealand flight cadets crossed oceanic routes to train on Saskatchewan airfields.",
-        "Submarine crews landed German espionage agents along Quebec's Gaspé Peninsula shoreline during late autumn."
+        "German submarine U-518 landed spy Werner von Janowski on Quebec's Gaspé Peninsula during the St. Lawrence campaign."
       ],
       "lie": "Patrolling blimps kept Axis U-boats completely out of the Gulf of Mexico throughout 1942.",
       "explanation": "German submarines sank dozens of unescorted merchant tankers inside the Gulf of Mexico in 1942 before coastal convoy systems tightened.",
@@ -1386,7 +1386,7 @@
       "id": "wwii-0061",
       "truths": [
         "Ethiopian Arbegnoch patriots fought beside Commonwealth and Congolese columns liberating Addis Ababa in 1941.",
-        "Free French defenders held Bir Hakeim's fortified sand box for two weeks during Gazala fighting."
+        "Free French defenders held Bir Hakeim's fortified desert box for two weeks during Gazala fighting."
       ],
       "lie": "Rommel's Afrika Korps strictly refused to operate captured enemy tanks in North African combat.",
       "explanation": "Chronically short of armor, the Afrika Korps routinely repaired and drove captured British Stuart, Matilda, and Crusader tanks.",
@@ -1524,7 +1524,7 @@
       "id": "wwii-0067",
       "truths": [
         "Blinding sandstorms, flies, and strict water rations plagued tank crews along Cyrenaica's desert tracks.",
-        "Following Tunisian setbacks, General George Patton took command of II Corps to restore discipline."
+        "Following Tunisian setbacks, General George Patton took command of U.S. II Corps to restore discipline."
       ],
       "lie": "Auchinleck's Eighth Army held the Gazala line unbroken and chased Rommel back into Tripoli in June 1942.",
       "explanation": "Rommel's Operation Venezia outflanked the Gazala line in June 1942, forcing Eighth Army into a deep retreat into Egypt.",
@@ -1639,7 +1639,7 @@
       "id": "wwii-0072",
       "truths": [
         "Clearing Axis troops from Tunisia reopened direct Mediterranean convoys to Malta without rounding Cape Town.",
-        "Painful tactical setbacks reshaped American armored doctrine and air-ground coordination ahead of Europe."
+        "Setbacks at Kasserine Pass reshaped U.S. armored and air-ground doctrine before European landings."
       ],
       "lie": "London annexed Madagascar permanently as a Crown Colony after the November 1942 armistice.",
       "explanation": "British authorities transferred civil administration of Madagascar to Free French governance in early 1943.",
@@ -1708,7 +1708,7 @@
       "id": "wwii-0075",
       "truths": [
         "Engineers tested building a giant aircraft carrier from frozen wood-pulp pykrete on Alberta's Patricia Lake.",
-        "Porton Down researchers produced millions of anthrax-laced cattle cakes that were never dropped."
+        "UK researchers at Porton Down secretly produced millions of anthrax-laced cattle cakes for Operation Vegetarian."
       ],
       "lie": "British commandos sank three Axis freighters using midget submarines inside Gibraltar harbor.",
       "explanation": "In Operation Postmaster (Jan 1942), SOE commandos silently boarded and towed three Italian and German ships out of Spanish Fernando Po harbor.",
@@ -1731,7 +1731,7 @@
       "id": "wwii-0076",
       "truths": [
         "Several hundred Australian commandos waged a year-long guerrilla campaign across Timor supplied from Darwin.",
-        "Royal Navy destroyers drove off heavier cruisers escorting Arctic Convoy JW 51B on New Year's Eve 1942."
+        "While escorting Arctic Convoy JW 51B on New Year's Eve 1942, Royal Navy destroyers drove off heavier enemy cruisers."
       ],
       "lie": "German weather troops on Svalbard surrendered in Berlin on May 8, 1945 when radio contact ended.",
       "explanation": "Stranded on Arctic Svalbard, the Operation Haudegen station survived until September 4, 1945, becoming the last Wehrmacht unit to surrender.",
@@ -1822,7 +1822,7 @@
     {
       "id": "wwii-0080",
       "truths": [
-        "Commonwealth and Soviet columns jointly invaded Persia in August 1941 to secure oil and rail links.",
+        "Commonwealth and Soviet columns jointly invaded Iran in August 1941 to secure oilfields and rail links.",
         "Indian Army gunners mutinied against British officers on Christmas Island just before landings began."
       ],
       "lie": "Japanese paratroopers dropped onto the Keeling archipelago in May 1942 to rescue mutinying garrison troops.",
@@ -1915,7 +1915,7 @@
       "id": "wwii-0084",
       "truths": [
         "Recovered forged documents fooled Axis planners long enough for Sicily's landing beaches to face lighter resistance.",
-        "Svalbard's stranded weather detachment capitulated to a Norwegian seal-hunting captain in September after VE Day."
+        "Svalbard's stranded German weather detachment capitulated to a Norwegian seal-hunting captain in September after VE Day."
       ],
       "lie": "Allied occupation troops withdrew completely from Iran within weeks of Germany's May 1945 surrender.",
       "explanation": "Britain withdrew in March 1946 while Soviet troops lingered until May 1946, triggering the early Cold War Iran Crisis.",
@@ -1938,7 +1938,7 @@
       "id": "wwii-0085",
       "truths": [
         "Destroying Vemork's electrolysis cells and ferry cargo ended German heavy-water nuclear reactor prospects.",
-        "Grand Admiral Erich Raeder resigned Kriegsmarine command after Hitler condemned surface raiders after New Year."
+        "Grand Admiral Erich Raeder resigned after Hitler rebuked the Kriegsmarine's surface fleet in January."
       ],
       "lie": "All three Japanese midget submarines from Sydney Harbour were raised and scrapped before 1943.",
       "explanation": "Two submarines were recovered in 1942, while the third—M-24—remained missing until divers discovered its wreck off Sydney in 2006.",

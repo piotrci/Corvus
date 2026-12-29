@@ -2,14 +2,23 @@
    5. GAME STATE & SCORING LOGIC
    ========================================================================= */
 export const TOTAL_TIME = 45.0;
+export const PERFECT_WINDOW = 15.0; // Full 100 pts when answered within first 15s (remaining >= 30s)
+
+export function isPerfectAnswer(timeRemaining) {
+  return timeRemaining >= Math.max(0, TOTAL_TIME - PERFECT_WINDOW);
+}
 
 export function calcPoints(timeRemaining) {
   if (timeRemaining <= 0) return 0;
-  return Math.round(20 + 80 * Math.min(1, timeRemaining / Math.max(1, TOTAL_TIME - 2.0)));
+  const decayWindow = Math.max(1, TOTAL_TIME - PERFECT_WINDOW); // 30.0s remaining
+  if (timeRemaining >= decayWindow) return 100;
+  // Cap at 99 outside the 15s Perfect window so pts === 100 strictly equals Perfect
+  return Math.min(99, Math.round(20 + 80 * Math.max(0, timeRemaining / decayWindow)));
 }
 
 export const SPEED_TIER_LEGEND = [
-  { key: 'apex', label: '90+', name: 'Apex Corvid', emoji: '🟩', color: '#22c55e', cls: 'tier-apex' },
+  { key: 'perfect', label: '100 (≤15s)', name: 'Perfect', emoji: '⭐', color: '#fbbf24', cls: 'tier-perfect' },
+  { key: 'apex', label: '90–99', name: 'Apex Corvid', emoji: '🟩', color: '#22c55e', cls: 'tier-apex' },
   { key: 'razor', label: '75–89', name: 'Razor Beak', emoji: '🟨', color: '#facc15', cls: 'tier-razor' },
   { key: 'scout', label: '55–74', name: 'Night Scout', emoji: '🟧', color: '#f97316', cls: 'tier-scout' },
   { key: 'perch', label: '35–54', name: 'Perch Watcher', emoji: '🟦', color: '#38bdf8', cls: 'tier-perch' },
@@ -18,6 +27,7 @@ export const SPEED_TIER_LEGEND = [
 ];
 
 export function getTier(pts) {
+  if (pts >= 100) return { name: 'PERFECT!', cls: 'tier-perfect', emoji: '⭐', color: '#fbbf24' };
   if (pts >= 90) return { name: 'APEX CORVID', cls: 'tier-apex', emoji: '🟩', color: '#22c55e' };
   if (pts >= 75) return { name: 'RAZOR BEAK', cls: 'tier-razor', emoji: '🟨', color: '#facc15' };
   if (pts >= 55) return { name: 'NIGHT SCOUT', cls: 'tier-scout', emoji: '🟧', color: '#f97316' };

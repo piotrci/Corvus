@@ -23,7 +23,10 @@ CREATE TABLE IF NOT EXISTS users (
   total_correct INTEGER NOT NULL DEFAULT 0,
   total_questions INTEGER NOT NULL DEFAULT 0,
   best_flight_score INTEGER NOT NULL DEFAULT 0,
-  perfect_flights INTEGER NOT NULL DEFAULT 0
+  perfect_flights INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  clean_sheet_flights INTEGER NOT NULL DEFAULT 0,
+  ultimate_flights INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS flight_sessions (
@@ -42,6 +45,9 @@ CREATE TABLE IF NOT EXISTS flight_sessions (
   avg_time_sec REAL NOT NULL,
   max_streak INTEGER NOT NULL,
   is_perfect INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  is_clean_sheet INTEGER NOT NULL DEFAULT 0,
+  is_ultimate_flight INTEGER NOT NULL DEFAULT 0,
   played_date_utc TEXT NOT NULL,
   played_at TEXT NOT NULL,
   country TEXT,
@@ -74,6 +80,9 @@ CREATE TABLE IF NOT EXISTS user_category_stats (
   total_questions INTEGER NOT NULL DEFAULT 0,
   total_duration_ms INTEGER NOT NULL DEFAULT 0,
   perfect_flights INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  clean_sheet_flights INTEGER NOT NULL DEFAULT 0,
+  ultimate_flights INTEGER NOT NULL DEFAULT 0,
   last_played_date_utc TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   PRIMARY KEY (user_id, category_id)
@@ -106,6 +115,9 @@ CREATE TABLE IF NOT EXISTS global_stats (
   total_correct INTEGER NOT NULL DEFAULT 0,
   total_questions INTEGER NOT NULL DEFAULT 0,
   perfect_flights INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  clean_sheet_flights INTEGER NOT NULL DEFAULT 0,
+  ultimate_flights INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
 
@@ -125,6 +137,9 @@ CREATE TABLE IF NOT EXISTS global_category_stats (
   total_questions INTEGER NOT NULL DEFAULT 0,
   best_score INTEGER NOT NULL DEFAULT 0,
   perfect_flights INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  clean_sheet_flights INTEGER NOT NULL DEFAULT 0,
+  ultimate_flights INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
 
@@ -141,6 +156,9 @@ CREATE TABLE IF NOT EXISTS global_daily_set_stats (
   total_questions INTEGER NOT NULL DEFAULT 0,
   best_score INTEGER NOT NULL DEFAULT 0,
   perfect_flights INTEGER NOT NULL DEFAULT 0,
+  perfect_answers INTEGER NOT NULL DEFAULT 0,
+  clean_sheet_flights INTEGER NOT NULL DEFAULT 0,
+  ultimate_flights INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
 

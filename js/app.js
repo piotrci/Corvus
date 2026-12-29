@@ -15,7 +15,7 @@ import {
   resolveChallenge
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
-import { TOTAL_TIME, SPEED_TIER_LEGEND, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
+import { TOTAL_TIME, PERFECT_WINDOW, SPEED_TIER_LEGEND, isPerfectAnswer, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import {
   STATS_REFRESH_COOLDOWN_MS,
@@ -989,7 +989,8 @@ let game = {
   startTime: 0,
   remaining: TOTAL_TIME,
   rafId: null,
-  lastUrgentSec: 16
+  lastUrgentSec: 16,
+  perfectWindowBeeped: false
 };
 
 /* =========================================================================
@@ -1021,8 +1022,12 @@ function showCelebrationPopup(title, subtitle, variant = 'streak') {
   if (popupHideTimer) clearTimeout(popupHideTimer);
   badge.textContent = title;
   sub.textContent = subtitle;
-  popup.classList.remove('hidden', 'show', 'popup-streak', 'popup-hard');
-  popup.classList.add(variant === 'hard' ? 'popup-hard' : 'popup-streak');
+  popup.classList.remove('hidden', 'show', 'popup-streak', 'popup-hard', 'popup-perfect');
+  popup.classList.add(
+    variant === 'hard'
+      ? 'popup-hard'
+      : (variant === 'perfect' ? 'popup-perfect' : 'popup-streak')
+  );
   void popup.offsetWidth; // Restart keyframe animation cleanly
   popup.classList.add('show');
 
@@ -1034,6 +1039,7 @@ function showCelebrationPopup(title, subtitle, variant = 'streak') {
 
 const CORVUS_ANIM_CLASSES = [
   'corvus-anim-correct',
+  'corvus-anim-perfect',
   'corvus-anim-wrong',
   'corvus-anim-streak',
   'corvus-anim-hard'
@@ -1041,6 +1047,7 @@ const CORVUS_ANIM_CLASSES = [
 
 const ALT_PANEL_CLASSES = [
   'alt-react-correct',
+  'alt-celebrate-perfect',
   'alt-react-wrong',
   'alt-celebrate-streak',
   'alt-celebrate-hard'
@@ -1097,6 +1104,15 @@ function triggerCorvusAnswerAnimation(variant, { count = 3, playSound = true, bu
       burstCount: 24,
       burstPower: 5.0,
       colors: ['#34d399', '#38bdf8', '#fbbf24', '#a7f3d0']
+    },
+    perfect: {
+      svgState: 'streak',
+      animCls: 'corvus-anim-perfect',
+      panelCls: 'alt-celebrate-perfect',
+      revertMs: 1600,
+      burstCount: 48,
+      burstPower: 6.8,
+      colors: ['#fde047', '#fbbf24', '#f59e0b', '#ffffff', '#38bdf8']
     },
     wrong: {
       svgState: 'ruffled',
@@ -1176,7 +1192,10 @@ function triggerCorvusAnswerAnimation(variant, { count = 3, playSound = true, bu
     hideDisappointedBubble();
   }
 
-  if (variant === 'hard') {
+  if (variant === 'perfect') {
+    showCelebrationPopup('⭐ PERFECT!', 'FULL 100 PTS • UNDER 15S!', 'perfect');
+    if (playSound) SoundFX.perfectAnswer();
+  } else if (variant === 'hard') {
     showCelebrationPopup('💎 HARD QUESTION!', 'MASTERFUL DEDUCTION!', 'hard');
     if (playSound) SoundFX.hardWin();
   } else if (variant === 'streak') {
@@ -1205,29 +1224,47 @@ function triggerAltitudeCelebration(variant, options = {}) {
   return triggerCorvusAnswerAnimation(variant, options);
 }
 
-function showPerfectSplash({ score = 700, isPreview = false } = {}) {
+function showPerfectSplash({ score = 700, variant = 'ultimate', isPreview = false } = {}) {
   const splash = document.getElementById('perfect-splash');
+  const eyebrow = document.getElementById('perfect-eyebrow');
+  const pill = document.getElementById('perfect-pill');
+  const title = document.getElementById('perfect-title');
   const mascot = document.getElementById('perfect-mascot');
   const stats = document.getElementById('perfect-stats');
   const quote = document.getElementById('perfect-quote');
   const btn = document.getElementById('btn-close-perfect');
   if (!splash) return;
 
+  const isUltimate = variant === 'ultimate';
+  splash.dataset.variant = isUltimate ? 'ultimate' : 'clean-sheet';
+
+  if (eyebrow) {
+    eyebrow.textContent = isUltimate ? '👑 ULTIMATE TELEMETRY 👑' : '🛡️ FLAWLESS ACCURACY 🛡️';
+  }
+  if (pill) {
+    pill.textContent = isUltimate ? '7 / 7 PERFECT • 700 / 700' : '7 / 7 CLEAN SHEET';
+  }
+  if (title) {
+    title.textContent = isUltimate ? 'ULTIMATE FLIGHT!' : 'CLEAN SHEET!';
+  }
   if (mascot) mascot.innerHTML = renderCorvusSVG('champion', 172);
   if (stats) {
     const meters = (score * 10).toLocaleString();
     stats.textContent = `${score} / 700 PTS • ${meters}m • ${getOverallRank(score)}`;
   }
   if (quote) {
-    quote.textContent = '"Every single lie spotted without a ruffled feather! Truly legendary, scholar!"';
+    quote.textContent = isUltimate
+      ? '"Every single lie spotted inside the 15-second Perfect window! Truly legendary, scholar!"'
+      : '"Every single lie spotted without a miss! Now chase all seven ⭐ stars for an Ultimate Flight!"';
   }
   if (btn) {
     btn.textContent = isPreview ? 'CLOSE PREVIEW' : 'CONTINUE TO REPORT →';
   }
 
   splash.classList.remove('hidden');
-  startConfettiShower(4400);
-  SoundFX.perfectFlight();
+  startConfettiShower(isUltimate ? 5200 : 3800);
+  if (isUltimate) SoundFX.perfectFlight();
+  else SoundFX.cleanSheet();
 }
 
 function hidePerfectSplash() {
@@ -1299,11 +1336,13 @@ function buildSampleSummaryRecord(opts = {}) {
   ];
 
   const PRESETS = {
-    mixed: [1.8, 7.4, 13.0, 21.5, 31.0, null, 40.2],   // 6/7, 409 pts, showcases all 6 tier colors
-    history: [2.0, 3.6, 4.7, 5.2, 8.4, 16.5, null],    // 6/7, 547 pts, matches sample shared result
-    perfect: [1.2, 1.5, 1.8, 1.4, 1.9, 1.6, 1.7],       // 7/7, 700 pts
-    high: [1.5, 3.8, 5.2, 7.9, 6.4, 10.6, 2.0],         // 7/7, ~641 pts
-    low: [28.0, null, null, 37.5, null, null, null]     // 2/7, ~85 pts
+    mixed: [6.5, 17.8, 22.4, 29.0, 36.2, null, 42.1],       // 6/7, showcases ⭐ + all 6 other tiers
+    history: [4.2, 12.1, 17.6, 21.5, 27.8, 34.4, null],    // 6/7, 2 ⭐ Perfect answers
+    'clean-sheet': [9.4, 18.2, 23.0, 12.8, 28.5, 19.6, 33.4], // 7/7 Clean Sheet (mixed speeds)
+    ultimate: [4.2, 8.5, 11.1, 6.7, 13.8, 9.2, 14.9],      // 7/7 Ultimate Flight (all ⭐, 700/700)
+    perfect: [4.2, 8.5, 11.1, 6.7, 13.8, 9.2, 14.9],       // Alias for ultimate
+    high: [6.0, 10.5, 14.2, 18.8, 13.4, 21.0, 7.1],        // 7/7, 5 ⭐ + 2 fast
+    low: [28.0, null, null, 37.5, null, null, null]        // 2/7, ~97 pts
   };
 
   const presetName = typeof opts.preset === 'string' && PRESETS[opts.preset.toLowerCase()]
@@ -1319,13 +1358,18 @@ function buildSampleSummaryRecord(opts = {}) {
       const pts = Math.min(100, remaining);
       remaining -= pts;
       const correct = pts > 0;
-      const timeUsed = correct
-        ? Number(Math.max(1.0, (TOTAL_TIME - 2.0) * (1 - Math.max(0, pts - 20) / 80)).toFixed(1))
-        : 18.4;
+      const isPerfect = correct && pts === 100;
+      const decayWindow = Math.max(1, TOTAL_TIME - PERFECT_WINDOW);
+      const timeUsed = !correct
+        ? 18.4
+        : (isPerfect
+          ? 8.5
+          : Number((PERFECT_WINDOW + decayWindow * (1 - Math.max(0, pts - 20) / 80)).toFixed(1)));
       const tier = getTier(correct ? pts : 0);
       return {
         qIndex: i,
         correct,
+        isPerfect,
         pts,
         timeUsed,
         tierName: tier.name,
@@ -1340,11 +1384,13 @@ function buildSampleSummaryRecord(opts = {}) {
       const timeVal = PRESETS[presetName][i];
       const correct = timeVal !== null;
       const timeUsed = correct ? timeVal : 18.2;
+      const isPerfect = correct && isPerfectAnswer(TOTAL_TIME - timeUsed);
       const pts = correct ? calcPoints(TOTAL_TIME - timeUsed) : 0;
       const tier = getTier(pts);
       return {
         qIndex: i,
         correct,
+        isPerfect,
         pts,
         timeUsed,
         tierName: tier.name,
@@ -1372,6 +1418,77 @@ function buildSampleSummaryRecord(opts = {}) {
   };
 }
 
+function buildMockStatsData() {
+  const identity = getOrCreateClientIdentity();
+  const today = getTodayKey();
+  return {
+    ok: true,
+    generatedAt: new Date().toISOString(),
+    user: {
+      userId: identity.userId,
+      username: identity.username || 'Starlight Raven #42',
+      location: { country: 'US', region: 'California', city: 'San Francisco' },
+      totalFlights: 18,
+      dailyFlights: 11,
+      endlessFlights: 7,
+      totalScore: 10840,
+      totalPossibleScore: 12600,
+      totalCorrect: 114,
+      totalQuestions: 126,
+      accuracyPct: 90.5,
+      avgScore: 602,
+      bestFlightScore: 700,
+      perfectFlights: 6,
+      perfectAnswers: 68,
+      cleanSheetFlights: 6,
+      ultimateFlights: 2,
+      percentiles: {
+        totalScore: 88,
+        totalFlights: 76,
+        accuracyPct: 94,
+        bestFlightScore: 100,
+        perfectAnswers: 91,
+        cleanSheetFlights: 84,
+        ultimateFlights: 100,
+        populationSize: 42
+      }
+    },
+    userCategories: [
+      { categoryId: 'physics', flightsCount: 6, dailyFlights: 4, endlessFlights: 2, totalScore: 3790, avgScore: 632, bestScore: 700, accuracyPct: 95.2, perfectAnswers: 27, cleanSheetFlights: 3, ultimateFlights: 1, standingPercentile: 95, standingPopulation: 28 },
+      { categoryId: 'history', flightsCount: 5, dailyFlights: 3, endlessFlights: 2, totalScore: 3010, avgScore: 602, bestScore: 700, accuracyPct: 88.6, perfectAnswers: 19, cleanSheetFlights: 2, ultimateFlights: 1, standingPercentile: 72, standingPopulation: 24 },
+      { categoryId: 'aviation', flightsCount: 4, dailyFlights: 2, endlessFlights: 2, totalScore: 2290, avgScore: 573, bestScore: 660, accuracyPct: 85.7, perfectAnswers: 13, cleanSheetFlights: 1, ultimateFlights: 0, standingPercentile: 58, standingPopulation: 19 },
+      { categoryId: 'space', flightsCount: 3, dailyFlights: 2, endlessFlights: 1, totalScore: 1750, avgScore: 583, bestScore: 645, accuracyPct: 90.5, perfectAnswers: 9, cleanSheetFlights: 0, ultimateFlights: 0, standingPercentile: 100, standingPopulation: 22 }
+    ],
+    userHeatmap: [
+      { date: today, categoryId: 'physics', flightsCount: 1, dailyFlights: 1, endlessFlights: 0, bestScore: 700, accuracyPct: 100.0 },
+      { date: today, categoryId: 'history', flightsCount: 2, dailyFlights: 1, endlessFlights: 1, bestScore: 654, accuracyPct: 92.9 }
+    ],
+    global: {
+      totalFlights: 412,
+      dailyFlights: 268,
+      endlessFlights: 144,
+      uniqueUsers: 42,
+      totalScore: 214650,
+      avgScore: 521,
+      accuracyPct: 79.4,
+      perfectFlights: 74,
+      perfectAnswers: 1128,
+      cleanSheetFlights: 71,
+      ultimateFlights: 9,
+      categories: [
+        { categoryId: 'physics', flightsCount: 98, dailyFlights: 64, endlessFlights: 34, avgScore: 548, bestScore: 700, accuracyPct: 81.2, perfectAnswers: 312, cleanSheetFlights: 21, ultimateFlights: 4 },
+        { categoryId: 'history', flightsCount: 84, dailyFlights: 55, endlessFlights: 29, avgScore: 516, bestScore: 700, accuracyPct: 78.9, perfectAnswers: 228, cleanSheetFlights: 16, ultimateFlights: 2 },
+        { categoryId: 'aviation', flightsCount: 72, dailyFlights: 46, endlessFlights: 26, avgScore: 503, bestScore: 695, accuracyPct: 77.4, perfectAnswers: 194, cleanSheetFlights: 12, ultimateFlights: 1 },
+        { categoryId: 'space', flightsCount: 65, dailyFlights: 43, endlessFlights: 22, avgScore: 534, bestScore: 700, accuracyPct: 80.6, perfectAnswers: 189, cleanSheetFlights: 11, ultimateFlights: 2 }
+      ],
+      dailySets: [
+        { challengeId: `utc-${today}-physics`, playedDateUtc: today, categoryId: 'physics', flightsCount: 18, avgScore: 562, bestScore: 700, accuracyPct: 84.1, perfectAnswers: 64, cleanSheetFlights: 5, ultimateFlights: 1 },
+        { challengeId: `utc-${today}-history`, playedDateUtc: today, categoryId: 'history', flightsCount: 14, avgScore: 524, bestScore: 688, accuracyPct: 79.6, perfectAnswers: 41, cleanSheetFlights: 3, ultimateFlights: 0 }
+      ]
+    }
+  };
+}
+
 const corvusTest = {
   correct: () => {
     SoundFX.unlock();
@@ -1382,6 +1499,33 @@ const corvusTest = {
     if (msgEl) msgEl.textContent = pickQuote('soaring');
     SoundFX.correct(true);
     triggerCorvusAnswerAnimation('correct', { playSound: false });
+  },
+  perfectAnswer: () => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    ensureCelebrationTestStage();
+    const msgEl = document.getElementById('play-corvus-msg');
+    if (msgEl) msgEl.textContent = '⭐ Lightning fast! Full 100 points inside 15 seconds!';
+    triggerCorvusAnswerAnimation('perfect');
+  },
+  beep: () => {
+    SoundFX.unlock();
+    ensureCelebrationTestStage();
+    SoundFX.perfectWindowEnd();
+    const chip = document.getElementById('timer-perfect-chip');
+    const readout = document.getElementById('timer-readout');
+    const fill = document.getElementById('timer-fill');
+    if (chip) chip.classList.add('ended');
+    if (readout) {
+      readout.textContent = '29.9s';
+      readout.classList.remove('perfect', 'danger', 'warn');
+    }
+    if (fill) {
+      fill.style.width = '66.4%';
+      fill.classList.remove('perfect', 'danger', 'warn');
+    }
+    showToast('15s Perfect window ended — decay started!');
   },
   wrong: () => {
     SoundFX.unlock();
@@ -1412,14 +1556,34 @@ const corvusTest = {
     hidePerfectSplash();
     clearCelebrationTimers();
     ensureCelebrationTestStage();
-    triggerAltitudeCelebration('streak', { count });
-    const queued = setTimeout(() => triggerAltitudeCelebration('hard'), 1400);
-    celebrationTimers.push(queued);
+    triggerAltitudeCelebration('perfect');
+    const q1 = setTimeout(() => triggerAltitudeCelebration('streak', { count }), 1250);
+    const q2 = setTimeout(() => triggerAltitudeCelebration('hard'), 2600);
+    celebrationTimers.push(q1, q2);
+  },
+  cleanSheet: (score = 628) => {
+    SoundFX.unlock();
+    clearCelebrationTimers();
+    showPerfectSplash({ score, variant: 'clean-sheet', isPreview: true });
+  },
+  ultimate: (score = 700) => {
+    SoundFX.unlock();
+    clearCelebrationTimers();
+    showPerfectSplash({ score, variant: 'ultimate', isPreview: true });
   },
   perfect: (score = 700) => {
     SoundFX.unlock();
     clearCelebrationTimers();
-    showPerfectSplash({ score, isPreview: true });
+    showPerfectSplash({ score, variant: 'ultimate', isPreview: true });
+  },
+  stats: () => {
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    const identity = getOrCreateClientIdentity();
+    showView('stats');
+    renderStatsView(buildMockStatsData(), identity);
+    const syncEl = document.getElementById('stats-sync-status');
+    if (syncEl) syncEl.textContent = 'Preview mode — sample data (no cloud writes)';
   },
   summary: (presetOrOpts = 'mixed') => {
     hidePerfectSplash();
@@ -1598,15 +1762,25 @@ function renderStatsView(statsData, identity) {
   const pFlights = document.getElementById('stats-p-flights');
   const pAcc = document.getElementById('stats-p-accuracy');
   const pBest = document.getElementById('stats-p-best');
+  const pPerfect = document.getElementById('stats-p-perfect');
+  const pCleanSheet = document.getElementById('stats-p-cleansheet');
+  const pUltimate = document.getElementById('stats-p-ultimate');
+  const pCleanSheetVal = user.cleanSheetFlights !== undefined ? Number(user.cleanSheetFlights) : Number(user.perfectFlights);
   if (pScore) pScore.textContent = (Number(user.totalScore) || 0).toLocaleString();
   if (pFlights) pFlights.textContent = (Number(user.totalFlights) || 0).toLocaleString();
   if (pAcc) pAcc.textContent = `${(Number(user.accuracyPct) || 0).toFixed(1)}%`;
-  if (pBest) pBest.textContent = `${(Number(user.bestFlightScore) || 0).toLocaleString()} / ${Number(user.perfectFlights) || 0}★`;
+  if (pBest) pBest.textContent = `${(Number(user.bestFlightScore) || 0).toLocaleString()}`;
+  if (pPerfect) pPerfect.textContent = (Number(user.perfectAnswers) || 0).toLocaleString();
+  if (pCleanSheet) pCleanSheet.textContent = (pCleanSheetVal || 0).toLocaleString();
+  if (pUltimate) pUltimate.textContent = (Number(user.ultimateFlights) || 0).toLocaleString();
 
   applyKpiPercentile('stats-p-score-pct', pctPop > 0 ? pct.totalScore : null, pctPop);
   applyKpiPercentile('stats-p-flights-pct', pctPop > 0 ? pct.totalFlights : null, pctPop);
   applyKpiPercentile('stats-p-accuracy-pct', pctPop > 0 ? pct.accuracyPct : null, pctPop);
   applyKpiPercentile('stats-p-best-pct', pctPop > 0 ? pct.bestFlightScore : null, pctPop);
+  applyKpiPercentile('stats-p-perfect-pct', pctPop > 0 ? pct.perfectAnswers : null, pctPop);
+  applyKpiPercentile('stats-p-cleansheet-pct', pctPop > 0 ? pct.cleanSheetFlights : null, pctPop);
+  applyKpiPercentile('stats-p-ultimate-pct', pctPop > 0 ? pct.ultimateFlights : null, pctPop);
 
   const pBody = document.getElementById('stats-personal-cats-body');
   if (pBody) {
@@ -1614,7 +1788,7 @@ function renderStatsView(statsData, identity) {
     if (!userCategories.length) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 7;
+      td.colSpan = 10;
       td.className = 'stats-empty-cell';
       td.textContent = 'Complete a flight to record your category statistics.';
       tr.appendChild(td);
@@ -1625,12 +1799,16 @@ function renderStatsView(statsData, identity) {
         const totalF = Number(row.flightsCount) || 0;
         const dailyF = Number(row.dailyFlights) || 0;
         const endlessF = Number(row.endlessFlights) || 0;
+        const cleanVal = row.cleanSheetFlights !== undefined ? Number(row.cleanSheetFlights) : Number(row.perfectFlights);
         tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
         tr.appendChild(createTableCell(`${totalF.toLocaleString()} (${dailyF}/${endlessF})`, 'num'));
         tr.appendChild(createTableCell((Number(row.totalScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        tr.appendChild(createTableCell((Number(row.perfectAnswers) || 0).toLocaleString(), 'num col-star'));
+        tr.appendChild(createTableCell((cleanVal || 0).toLocaleString(), 'num col-cs'));
+        tr.appendChild(createTableCell((Number(row.ultimateFlights) || 0).toLocaleString(), 'num col-uf'));
 
         const standingTd = document.createElement('td');
         standingTd.className = 'num';
@@ -1692,10 +1870,17 @@ function renderStatsView(statsData, identity) {
   const gUsers = document.getElementById('stats-g-users');
   const gAvg = document.getElementById('stats-g-avg');
   const gAcc = document.getElementById('stats-g-accuracy');
+  const gPerfect = document.getElementById('stats-g-perfect');
+  const gCleanSheet = document.getElementById('stats-g-cleansheet');
+  const gUltimate = document.getElementById('stats-g-ultimate');
+  const gCleanVal = global.cleanSheetFlights !== undefined ? Number(global.cleanSheetFlights) : Number(global.perfectFlights);
   if (gFlights) gFlights.textContent = (Number(global.totalFlights) || 0).toLocaleString();
   if (gUsers) gUsers.textContent = (Number(global.uniqueUsers) || 0).toLocaleString();
   if (gAvg) gAvg.textContent = Math.round(Number(global.avgScore) || 0).toLocaleString();
   if (gAcc) gAcc.textContent = `${(Number(global.accuracyPct) || 0).toFixed(1)}%`;
+  if (gPerfect) gPerfect.textContent = (Number(global.perfectAnswers) || 0).toLocaleString();
+  if (gCleanSheet) gCleanSheet.textContent = (gCleanVal || 0).toLocaleString();
+  if (gUltimate) gUltimate.textContent = (Number(global.ultimateFlights) || 0).toLocaleString();
 
   const gBody = document.getElementById('stats-global-cats-body');
   if (gBody) {
@@ -1703,7 +1888,7 @@ function renderStatsView(statsData, identity) {
     if (!globalCats.length) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 5;
+      td.colSpan = 8;
       td.className = 'stats-empty-cell';
       td.textContent = 'No global category statistics recorded yet.';
       tr.appendChild(td);
@@ -1714,11 +1899,15 @@ function renderStatsView(statsData, identity) {
         const totalF = Number(row.flightsCount) || 0;
         const dailyF = Number(row.dailyFlights) || 0;
         const endlessF = Number(row.endlessFlights) || 0;
+        const cleanVal = row.cleanSheetFlights !== undefined ? Number(row.cleanSheetFlights) : Number(row.perfectFlights);
         tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
         tr.appendChild(createTableCell(`${totalF.toLocaleString()} (${dailyF}/${endlessF})`, 'num'));
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        tr.appendChild(createTableCell((Number(row.perfectAnswers) || 0).toLocaleString(), 'num col-star'));
+        tr.appendChild(createTableCell((cleanVal || 0).toLocaleString(), 'num col-cs'));
+        tr.appendChild(createTableCell((Number(row.ultimateFlights) || 0).toLocaleString(), 'num col-uf'));
         gBody.appendChild(tr);
       });
     }
@@ -1731,7 +1920,7 @@ function renderStatsView(statsData, identity) {
     if (!globalDailySets.length) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 6;
+      td.colSpan = 9;
       td.className = 'stats-empty-cell';
       td.textContent = 'No fixed daily question sets recorded yet.';
       tr.appendChild(td);
@@ -1739,12 +1928,16 @@ function renderStatsView(statsData, identity) {
     } else {
       globalDailySets.forEach(row => {
         const tr = document.createElement('tr');
+        const cleanVal = row.cleanSheetFlights !== undefined ? Number(row.cleanSheetFlights) : Number(row.perfectFlights);
         tr.appendChild(createTableCell(row.challengeId || `${row.playedDateUtc || ''}-${row.categoryId || ''}`));
         tr.appendChild(createTableCell(formatCloudCategoryLabel(row.categoryId)));
         tr.appendChild(createTableCell((Number(row.flightsCount) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(Math.round(Number(row.avgScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell((Number(row.bestScore) || 0).toLocaleString(), 'num'));
         tr.appendChild(createTableCell(`${(Number(row.accuracyPct) || 0).toFixed(1)}%`, 'num'));
+        tr.appendChild(createTableCell((Number(row.perfectAnswers) || 0).toLocaleString(), 'num col-star'));
+        tr.appendChild(createTableCell((cleanVal || 0).toLocaleString(), 'num col-cs'));
+        tr.appendChild(createTableCell((Number(row.ultimateFlights) || 0).toLocaleString(), 'num col-uf'));
         dsBody.appendChild(tr);
       });
     }
@@ -2100,7 +2293,8 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     startTime: 0,
     remaining: TOTAL_TIME,
     rafId: null,
-    lastUrgentSec: 16
+    lastUrgentSec: 16,
+    perfectWindowBeeped: false
   };
   clearCelebrationTimers();
   hidePerfectSplash();
@@ -2253,6 +2447,9 @@ function renderQuestion() {
   game.locked = false;
   game.remaining = TOTAL_TIME;
   game.lastUrgentSec = 16;
+  game.perfectWindowBeeped = false;
+  const chipEl = document.getElementById('timer-perfect-chip');
+  if (chipEl) chipEl.classList.remove('ended');
 
   if (q) {
     if (q.id) {
@@ -2315,15 +2512,24 @@ function runTimer() {
   const readout = document.getElementById('timer-readout');
   const fill = document.getElementById('timer-fill');
   const livePts = document.getElementById('live-pts-pill');
+  const chip = document.getElementById('timer-perfect-chip');
 
   readout.textContent = `${game.remaining.toFixed(1)}s`;
   fill.style.width = `${(game.remaining / TOTAL_TIME) * 100}%`;
 
+  const inPerfectWindow = isPerfectAnswer(game.remaining);
   const pot = calcPoints(game.remaining);
-  livePts.textContent = `POTENTIAL: +${pot} PTS`;
+  livePts.textContent = inPerfectWindow ? `⭐ PERFECT: +${pot} PTS` : `POTENTIAL: +${pot} PTS`;
+  livePts.classList.toggle('perfect', inPerfectWindow);
 
-  readout.classList.remove('warn', 'danger');
-  fill.classList.remove('warn', 'danger');
+  readout.classList.remove('perfect', 'warn', 'danger');
+  fill.classList.remove('perfect', 'warn', 'danger');
+
+  if (!inPerfectWindow && !game.perfectWindowBeeped) {
+    game.perfectWindowBeeped = true;
+    SoundFX.perfectWindowEnd();
+  }
+  if (chip) chip.classList.toggle('ended', !inPerfectWindow);
 
   if (game.remaining <= 15) {
     const sec = Math.ceil(game.remaining);
@@ -2337,7 +2543,10 @@ function runTimer() {
     }
   }
 
-  if (game.remaining <= 6) {
+  if (inPerfectWindow) {
+    readout.classList.add('perfect');
+    fill.classList.add('perfect');
+  } else if (game.remaining <= 6) {
     readout.classList.add('danger');
     fill.classList.add('danger');
   } else if (game.remaining <= 15) {
@@ -2362,6 +2571,7 @@ function handleAnswer(pickedIdx) {
   const isTimeout = pickedIdx === -1;
   const isCorrect = pickedIdx === q.lieIndex;
   const timeUsed = Math.min(TOTAL_TIME, TOTAL_TIME - game.remaining);
+  const isPerfect = isCorrect && isPerfectAnswer(game.remaining);
   const pts = isCorrect ? calcPoints(game.remaining) : 0;
   const tier = isTimeout
     ? { name: "TIME'S UP!", cls: 'tier-miss', emoji: '❌', color: '#f43f5e' }
@@ -2370,6 +2580,7 @@ function handleAnswer(pickedIdx) {
   game.score += pts;
   game.results.push({
     correct: isCorrect,
+    isPerfect,
     pts,
     timeUsed: Number(timeUsed.toFixed(1)),
     pickedIndex: pickedIdx,
@@ -2421,16 +2632,32 @@ function handleAnswer(pickedIdx) {
 
     document.getElementById('play-corvus-msg').textContent = hitStreak
       ? `Incredible! That’s ${game.consecutiveCorrect} correct in a row!`
-      : hitHard
-        ? 'Whoa! You cracked a HARD question with ease!'
-        : pickQuote('soaring');
+      : isPerfect
+        ? '⭐ PERFECT! Spotted inside 15 seconds for the full 100 points!'
+        : hitHard
+          ? 'Whoa! You cracked a HARD question with ease!'
+          : pickQuote('soaring');
     if (pts >= 75) spawnParticles(tier.color);
 
     // Trigger synchronized left + center Corvus animations + celebratory jingles
-    if (hitStreak && hitHard) {
+    if (isPerfect && (hitStreak || hitHard)) {
+      triggerCorvusAnswerAnimation('perfect');
+      let delayMs = 1250;
+      if (hitStreak) {
+        const qStreak = setTimeout(() => triggerCorvusAnswerAnimation('streak', { count: game.consecutiveCorrect }), delayMs);
+        celebrationTimers.push(qStreak);
+        delayMs += 1350;
+      }
+      if (hitHard) {
+        const qHard = setTimeout(() => triggerCorvusAnswerAnimation('hard'), delayMs);
+        celebrationTimers.push(qHard);
+      }
+    } else if (hitStreak && hitHard) {
       triggerCorvusAnswerAnimation('streak', { count: game.consecutiveCorrect });
       const queuedHard = setTimeout(() => triggerCorvusAnswerAnimation('hard'), 1400);
       celebrationTimers.push(queuedHard);
+    } else if (isPerfect) {
+      triggerCorvusAnswerAnimation('perfect');
     } else if (hitStreak) {
       triggerCorvusAnswerAnimation('streak', { count: game.consecutiveCorrect });
     } else if (hitHard) {
@@ -2474,9 +2701,13 @@ function nextQuestion() {
 }
 
 function finishFlight() {
-  const isPerfect = game.questions.length >= 7
+  const perfectAnswers = game.results.filter(r => r.correct && r.pts === 100).length;
+  const isCleanSheet = game.questions.length >= 7
     && game.results.length === game.questions.length
     && game.results.every(r => r.correct);
+  const isUltimateFlight = isCleanSheet
+    && perfectAnswers === game.questions.length
+    && game.score === game.questions.length * 100;
   const record = {
     catId: game.catId,
     challengeId: game.challengeId || null,
@@ -2541,6 +2772,7 @@ function finishFlight() {
     score: game.score,
     maxScore: game.questions.length * 100,
     correctCount,
+    perfectAnswers,
     totalQuestions: game.questions.length,
     durationMs,
     avgTimeSec,
@@ -2556,13 +2788,18 @@ function finishFlight() {
     challenge_id: game.challengeId,
     score: game.score,
     correct: correctCount,
+    perfect_answers: perfectAnswers,
     total: game.questions.length,
-    perfect: isPerfect,
+    perfect: isCleanSheet,
+    clean_sheet: isCleanSheet,
+    ultimate_flight: isUltimateFlight,
     duration_sec: durationSec
   });
   renderSummary(record, { pendingSubmit: submitPromise });
-  if (isPerfect) {
-    showPerfectSplash({ score: record.score, isPreview: false });
+  if (isUltimateFlight) {
+    showPerfectSplash({ score: record.score, variant: 'ultimate', isPreview: false });
+  } else if (isCleanSheet) {
+    showPerfectSplash({ score: record.score, variant: 'clean-sheet', isPreview: false });
   } else {
     SoundFX.fanfare();
   }
@@ -2606,13 +2843,16 @@ function renderSummary(rec, { pendingSubmit = null } = {}) {
   chart.innerHTML = '';
   rec.results.forEach((r, i) => {
     const tier = getTier(r.correct ? r.pts : 0);
+    const isPerfect = r.correct && r.pts === 100;
     const col = document.createElement('div');
     col.className = 'chart-col';
     const h = Math.max(6, Math.round((r.pts / 100) * 92));
-    const valLabel = r.correct ? r.pts : '✕';
+    const valLabel = !r.correct ? '✕' : (isPerfect ? '⭐' : r.pts);
+    const valCls = !r.correct ? ' is-miss' : (isPerfect ? ' is-perfect' : '');
+    const barCls = isPerfect ? 'chart-bar is-perfect' : 'chart-bar';
     col.innerHTML = `
-      <span class="chart-bar-val${r.correct ? '' : ' is-miss'}">${valLabel}</span>
-      <div class="chart-bar" style="height:${h}px; background:${tier.color};"></div>
+      <span class="chart-bar-val${valCls}" title="${r.correct ? `${r.pts} pts (${r.timeUsed}s)` : 'Missed'}">${valLabel}</span>
+      <div class="${barCls}" style="height:${h}px; background:${tier.color};"></div>
       <span class="chart-lbl">Q${i + 1}</span>
     `;
     chart.appendChild(col);
@@ -2905,12 +3145,16 @@ function initEvents() {
       btn.addEventListener('click', () => {
         const evt = btn.dataset.testEvent;
         if (evt === 'correct') corvusTest.correct();
+        else if (evt === 'perfect-answer') corvusTest.perfectAnswer();
+        else if (evt === 'beep') corvusTest.beep();
         else if (evt === 'wrong') corvusTest.wrong();
         else if (evt === 'streak') corvusTest.streak(3);
         else if (evt === 'hard') corvusTest.hard();
         else if (evt === 'combo') corvusTest.combo(3);
-        else if (evt === 'perfect') corvusTest.perfect(700);
+        else if (evt === 'clean-sheet') corvusTest.cleanSheet(628);
+        else if (evt === 'ultimate' || evt === 'perfect') corvusTest.ultimate(700);
         else if (evt === 'summary') corvusTest.summary({ preset: 'mixed' });
+        else if (evt === 'stats') corvusTest.stats();
       });
     });
   }
@@ -3021,12 +3265,16 @@ async function bootCorvus() {
       }
     } else if (testParam) {
       const panelParam = (params.get('panel') || '').toLowerCase();
-      const showPanel = testParam === 'summary'
+      const showPanel = (testParam === 'summary' || testParam === 'stats')
         ? (panelParam === '1' || panelParam === 'true')
         : (panelParam !== '0' && panelParam !== 'false');
       toggleTestPanel(showPanel);
       if (testParam === 'correct') {
         corvusTest.correct();
+      } else if (testParam === 'perfect-answer') {
+        corvusTest.perfectAnswer();
+      } else if (testParam === 'beep') {
+        corvusTest.beep();
       } else if (testParam === 'wrong' || testParam === 'incorrect') {
         corvusTest.wrong();
       } else if (testParam === 'streak') {
@@ -3035,8 +3283,12 @@ async function bootCorvus() {
         corvusTest.hard();
       } else if (testParam === 'combo') {
         corvusTest.combo(3);
-      } else if (testParam === 'perfect') {
-        corvusTest.perfect(700);
+      } else if (testParam === 'clean-sheet' || testParam === 'cleansheet') {
+        corvusTest.cleanSheet(Number(params.get('score')) || 628);
+      } else if (testParam === 'ultimate' || testParam === 'perfect') {
+        corvusTest.ultimate(Number(params.get('score')) || 700);
+      } else if (testParam === 'stats') {
+        corvusTest.stats();
       } else if (testParam === 'summary') {
         const logParam = (params.get('log') || '').toLowerCase();
         corvusTest.summary({

@@ -42,7 +42,7 @@
           <h1>SPOT THE LIE. SOAR HIGHER.</h1>
           <p>
             Professor Corvus presents <strong>3 statements</strong>—two are ironclad facts, one is clever fiction.
-            Spot the lie before the <strong>45-second</strong> clock drains. Faster answers lift you higher!
+            Answer in the first <strong>15 seconds</strong> for a <strong>⭐ Perfect 100</strong>; after the beep, points decay over the final 30 seconds!
           </p>
           <div class="telemetry-strip">
             <div class="tele-pill">
@@ -146,11 +146,15 @@
 
           <div class="timer-wrap">
             <div class="timer-meta">
-              <span style="color:var(--text-muted);">TIME REMAINING</span>
-              <span class="timer-readout" id="timer-readout">45.0s</span>
+              <span class="timer-label-wrap">
+                <span style="color:var(--text-muted);">TIME REMAINING</span>
+                <span class="timer-perfect-chip" id="timer-perfect-chip">⭐ PERFECT WINDOW</span>
+              </span>
+              <span class="timer-readout perfect" id="timer-readout">45.0s</span>
             </div>
             <div class="timer-track">
-              <div class="timer-fill" id="timer-fill"></div>
+              <div class="timer-fill perfect" id="timer-fill"></div>
+              <span class="timer-perfect-notch" aria-hidden="true" title="15s Perfect window ends (30.0s remaining)"></span>
             </div>
           </div>
 
@@ -275,9 +279,30 @@
               <div class="s-pct hidden" id="stats-p-accuracy-pct"></div>
             </div>
             <div class="stat-box">
-              <div class="s-label">Best / Perfect</div>
-              <div class="s-val violet" id="stats-p-best">0 / 0★</div>
+              <div class="s-label">Best Flight</div>
+              <div class="s-val violet" id="stats-p-best">0</div>
               <div class="s-pct hidden" id="stats-p-best-pct"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid stats-grid--milestones" id="stats-personal-milestones">
+            <div class="stat-box stat-box--perfect">
+              <div class="s-label">⭐ Perfect Answers</div>
+              <div class="s-val gold" id="stats-p-perfect">0</div>
+              <div class="s-sub">≤15s • 100 pts each</div>
+              <div class="s-pct hidden" id="stats-p-perfect-pct"></div>
+            </div>
+            <div class="stat-box stat-box--cleansheet">
+              <div class="s-label">🛡️ Clean Sheets</div>
+              <div class="s-val emerald" id="stats-p-cleansheet">0</div>
+              <div class="s-sub">All 7/7 correct</div>
+              <div class="s-pct hidden" id="stats-p-cleansheet-pct"></div>
+            </div>
+            <div class="stat-box stat-box--ultimate">
+              <div class="s-label">👑 Ultimate Flights</div>
+              <div class="s-val ultimate" id="stats-p-ultimate">0</div>
+              <div class="s-sub">7/7 Perfect (700/700)</div>
+              <div class="s-pct hidden" id="stats-p-ultimate-pct"></div>
             </div>
           </div>
 
@@ -289,17 +314,20 @@
                   <tr>
                     <th>Category</th>
                     <th class="num">Flights (D/E)</th>
-                    <th class="num">Total Score</th>
-                    <th class="num">Avg Score</th>
+                    <th class="num">Total</th>
+                    <th class="num">Avg</th>
                     <th class="num">Best</th>
-                    <th class="num">Accuracy</th>
+                    <th class="num">Acc</th>
+                    <th class="num" title="Perfect Answers (≤15s, 100 pts)">⭐</th>
+                    <th class="num" title="Clean Sheet Flights (7/7 correct)">CS</th>
+                    <th class="num" title="Ultimate Flights (7/7 Perfect, 700/700)">UF</th>
                     <th class="num">Standing</th>
                   </tr>
                 </thead>
                 <tbody id="stats-personal-cats-body"></tbody>
               </table>
             </div>
-            <div class="stats-table-note">Standing compares accuracy weighted by puzzles solved (accuracy &times; &radic;questions) across all pilots in each category.</div>
+            <div class="stats-table-note">Standing compares accuracy weighted by puzzles solved (accuracy &times; &radic;questions). <strong>⭐</strong> = Perfect answers (&le;15s), <strong>CS</strong> = Clean Sheets (7/7 correct), <strong>UF</strong> = Ultimate Flights (7/7 Perfect).</div>
           </div>
 
           <div class="stats-subsection">
@@ -333,17 +361,38 @@
             </div>
           </div>
 
+          <div class="stats-grid stats-grid--milestones" id="stats-global-milestones">
+            <div class="stat-box stat-box--perfect">
+              <div class="s-label">⭐ Perfect Answers</div>
+              <div class="s-val gold" id="stats-g-perfect">0</div>
+              <div class="s-sub">≤15s • 100 pts each</div>
+            </div>
+            <div class="stat-box stat-box--cleansheet">
+              <div class="s-label">🛡️ Clean Sheets</div>
+              <div class="s-val emerald" id="stats-g-cleansheet">0</div>
+              <div class="s-sub">All 7/7 correct</div>
+            </div>
+            <div class="stat-box stat-box--ultimate">
+              <div class="s-label">👑 Ultimate Flights</div>
+              <div class="s-val ultimate" id="stats-g-ultimate">0</div>
+              <div class="s-sub">7/7 Perfect (700/700)</div>
+            </div>
+          </div>
+
           <div class="stats-subsection">
             <div class="stats-subsection-title">GLOBAL CATEGORY REFERENCE</div>
             <div class="stats-table-wrap">
-              <table class="stats-table" aria-label="Global Category Reference">
+              <table class="stats-table stats-table--global" aria-label="Global Category Reference">
                 <thead>
                   <tr>
                     <th>Category</th>
-                    <th>Flights (D/E)</th>
-                    <th>Avg Score</th>
-                    <th>Best</th>
-                    <th>Accuracy</th>
+                    <th class="num">Flights (D/E)</th>
+                    <th class="num">Avg Score</th>
+                    <th class="num">Best</th>
+                    <th class="num">Acc</th>
+                    <th class="num" title="Perfect Answers (≤15s, 100 pts)">⭐</th>
+                    <th class="num" title="Clean Sheet Flights (7/7 correct)">CS</th>
+                    <th class="num" title="Ultimate Flights (7/7 Perfect, 700/700)">UF</th>
                   </tr>
                 </thead>
                 <tbody id="stats-global-cats-body"></tbody>
@@ -354,15 +403,18 @@
           <div class="stats-subsection">
             <div class="stats-subsection-title">DAILY QUESTION SETS (FIXED)</div>
             <div class="stats-table-wrap">
-              <table class="stats-table" aria-label="Global Daily Question Sets">
+              <table class="stats-table stats-table--global" aria-label="Global Daily Question Sets">
                 <thead>
                   <tr>
                     <th>Set ID</th>
                     <th>Category</th>
-                    <th>Plays</th>
-                    <th>Avg</th>
-                    <th>Best</th>
-                    <th>Accuracy</th>
+                    <th class="num">Plays</th>
+                    <th class="num">Avg</th>
+                    <th class="num">Best</th>
+                    <th class="num">Acc</th>
+                    <th class="num" title="Perfect Answers (≤15s, 100 pts)">⭐</th>
+                    <th class="num" title="Clean Sheet Flights (7/7 correct)">CS</th>
+                    <th class="num" title="Ultimate Flights (7/7 Perfect, 700/700)">UF</th>
                   </tr>
                 </thead>
                 <tbody id="stats-global-daily-sets-body"></tbody>
@@ -389,10 +441,23 @@
   <div class="modal-backdrop" id="modal-help">
     <div class="modal-card">
       <h2>HOW TO PLAY CORVUS</h2>
-      <p>Professor Corvus challenges your sharpest instincts every day across <strong>6 categories</strong>.</p>
+      <p>Professor Corvus challenges your sharpest instincts every day across curated trivia categories.</p>
       <ul>
         <li><strong>Two Truths &amp; One Lie:</strong> Read all 3 statements and pick the <strong>ONE FALSE</strong> statement.</li>
-        <li><strong>45-Second Timer:</strong> Answer quickly to soar higher! Answering within the first 2.0s awards the full <strong>100 pts</strong>, then scales smoothly down to 20 pts.</li>
+        <li><strong>45-Second Timer &amp; Scoring:</strong>
+          <ul class="rules-sublist">
+            <li><strong>First 15s (Golden Bar):</strong> Answer correctly for a <strong>⭐ Perfect Answer</strong> worth the full <strong>100 pts</strong> (marked with a golden star in reports and shared results).</li>
+            <li><strong>After 15s:</strong> A short beep sounds when the Perfect window ends (30s left). Points then drop smoothly from <strong>99 down to 20 pts</strong> over the final 30 seconds.</li>
+            <li><strong>Wrong / Timeout:</strong> Scores <strong>0 pts</strong> and resets your streak.</li>
+          </ul>
+        </li>
+        <li><strong>Flight Milestones (Tracked in 📊 STATS):</strong>
+          <ul class="rules-sublist">
+            <li><strong>⭐ Perfect Answer:</strong> Individual correct answer within the first 15 seconds (100 pts).</li>
+            <li><strong>🛡️ Clean Sheet:</strong> All <strong>7/7</strong> lies spotted in a single flight.</li>
+            <li><strong>👑 Ultimate Flight:</strong> All <strong>7/7</strong> questions answered with a <strong>⭐ Perfect</strong> score (<strong>700/700</strong>).</li>
+          </ul>
+        </li>
         <li><strong>Altitude Telemetry:</strong> Every 1 point lifts Corvus <strong>10 meters</strong> into the night sky (max 700 pts = 7,000m Starlight Apex).</li>
         <li><strong>7 Daily Questions:</strong> Everyone gets the same 7 questions per category each day. Finished? Fly an <strong>Endless Practice</strong> run anytime.</li>
         <li><strong>Shortcuts:</strong> Press <code>1</code>, <code>2</code>, <code>3</code> to select a statement, and <code>Enter</code> or <code>Space</code> for the next question.</li>
@@ -466,16 +531,16 @@
     <div class="cel-sub" id="cel-sub">UNSTOPPABLE STREAK!</div>
   </div>
 
-  <!-- Full-Screen 7/7 Perfect Flight Splash Screen -->
-  <div class="perfect-splash hidden" id="perfect-splash" role="dialog" aria-modal="true" aria-labelledby="perfect-title">
+  <!-- Full-Screen Clean Sheet / Ultimate Flight Splash Screen -->
+  <div class="perfect-splash hidden" id="perfect-splash" data-variant="ultimate" role="dialog" aria-modal="true" aria-labelledby="perfect-title">
     <div class="perfect-rays"></div>
     <div class="perfect-content">
-      <div class="perfect-eyebrow">★ FLAWLESS TELEMETRY ★</div>
+      <div class="perfect-eyebrow" id="perfect-eyebrow">👑 ULTIMATE TELEMETRY 👑</div>
       <div class="perfect-mascot-ring" id="perfect-mascot"></div>
-      <div class="perfect-pill">7 / 7 PERFECT</div>
-      <h2 class="perfect-title" id="perfect-title">PERFECT FLIGHT!</h2>
+      <div class="perfect-pill" id="perfect-pill">7 / 7 PERFECT • 700 / 700</div>
+      <h2 class="perfect-title" id="perfect-title">ULTIMATE FLIGHT!</h2>
       <div class="perfect-stats" id="perfect-stats">700 / 700 PTS • 7,000m • STARLIGHT APEX</div>
-      <p class="perfect-quote" id="perfect-quote">"Every single lie spotted without a ruffled feather! Truly legendary, scholar!"</p>
+      <p class="perfect-quote" id="perfect-quote">"Every single lie spotted within 15 seconds! Flawless perfection, scholar!"</p>
       <button class="btn btn-primary perfect-btn" id="btn-close-perfect">CONTINUE TO REPORT →</button>
     </div>
   </div>
@@ -488,12 +553,16 @@
     </div>
     <div class="test-panel-buttons">
       <button class="btn btn-emerald" data-test-event="correct">✨ Correct</button>
+      <button class="btn btn-gold" data-test-event="perfect-answer">⭐ Perfect (≤15s)</button>
+      <button class="btn btn-secondary" data-test-event="beep">🔔 15s Beep</button>
       <button class="btn btn-crimson" data-test-event="wrong">😢 Wrong</button>
       <button class="btn btn-primary" data-test-event="streak">🔥 3-in-a-Row</button>
       <button class="btn btn-violet" data-test-event="hard">💎 Hard Question</button>
-      <button class="btn btn-secondary" data-test-event="combo">⚡ Combo (Both)</button>
-      <button class="btn btn-gold" data-test-event="perfect">🏆 7/7 Perfect Splash</button>
-      <button class="btn btn-secondary" data-test-event="summary">📊 Flight Summary</button>
+      <button class="btn btn-secondary" data-test-event="combo">⚡ Combo (All)</button>
+      <button class="btn btn-emerald" data-test-event="clean-sheet">🛡️ Clean Sheet</button>
+      <button class="btn btn-gold" data-test-event="ultimate">👑 Ultimate Flight</button>
+      <button class="btn btn-secondary" data-test-event="summary">📊 Summary (⭐)</button>
+      <button class="btn btn-secondary" data-test-event="stats" style="grid-column: 1 / -1;">📈 Stats Screen (Mock)</button>
     </div>
     <div class="test-panel-hint">Click a button to play animation + jingle. Also available via <code>corvusTest.*</code></div>
   </aside>

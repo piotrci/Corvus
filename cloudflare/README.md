@@ -4,7 +4,8 @@ Zero-secret, free-tier cloud telemetry and statistics backend for **Corvus** (`h
 
 ## Files
 
-- `schema.sql` — Idempotent D1/SQLite DDL for 7 normalized and pre-aggregated tables (`users`, `flight_sessions`, `user_category_stats`, `user_daily_category_activity`, `global_stats`, `global_category_stats`, `global_country_stats`).
+- `schema.sql` — Idempotent D1/SQLite DDL for 8 normalized and pre-aggregated tables (`users`, `flight_sessions`, `user_category_stats`, `user_daily_category_activity`, `global_stats`, `global_category_stats`, `global_daily_set_stats`, `global_country_stats`).
+- `migrations/0002_perfect_clean_ultimate.sql` — One-time D1 migration adding `perfect_answers`, `clean_sheet_flights` / `is_clean_sheet`, and `ultimate_flights` / `is_ultimate_flight` plus historical backfills from `flight_sessions`.
 - `worker.js` — Cloudflare Worker API implementing:
   - `GET /api/health`
   - `POST /api/session` (single atomic `env.DB.batch([...])` write per completed flight)
@@ -34,9 +35,13 @@ Prerequisites: Node.js + Wrangler (`npm install -g wrangler` or `npx wrangler`).
    wrangler whoami
    wrangler d1 list
    ```
-3. Apply the idempotent D1 schema to the remote `corvus-stats` database:
+3. Apply the idempotent D1 schema to a fresh remote `corvus-stats` database:
    ```bash
    wrangler d1 execute corvus-stats --remote --file=cloudflare/schema.sql
+   ```
+   *(For an **existing** database created before Perfect / Clean Sheet / Ultimate Flight scoring, run the one-time migration **before** deploying the updated Worker:)*
+   ```bash
+   wrangler d1 execute corvus-stats --remote --file=cloudflare/migrations/0002_perfect_clean_ultimate.sql
    ```
 4. Verify the tables and seeded `global_stats` row exist remotely:
    ```bash

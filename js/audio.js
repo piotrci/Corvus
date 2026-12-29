@@ -50,6 +50,19 @@ export const SoundFX = (() => {
       else if (sec <= 6) tone(780, 0.045, 'square', 0.0442);
       else tone(620, 0.045, 'triangle', 0.0416);
     },
+    // Short crisp beep played once when the 15s Perfect window ends (30s left)
+    perfectWindowEnd: () => {
+      tone(880, 0.09, 'triangle', 0.068, 0);
+      tone(660, 0.11, 'sine', 0.052, 0.075);
+    },
+    // Bright golden-star chime for a Perfect answer (within first 15s, 100 pts)
+    perfectAnswer: () => {
+      tone(587.33, 0.11, 'triangle', 0.085, 0);     // D5
+      tone(880.0, 0.12, 'triangle', 0.09, 0.065);   // A5
+      tone(1174.66, 0.16, 'triangle', 0.095, 0.13); // D6
+      chord([1174.66, 1479.98, 1760.0], 0.36, 'sine', 0.052, 0.2);
+      tone(2349.32, 0.28, 'sine', 0.032, 0.26);     // D7 sparkle
+    },
     correct: (high) => {
       tone(523.25, 0.12, 'triangle', 0.09, 0);
       tone(659.25, 0.12, 'triangle', 0.09, 0.08);
@@ -62,6 +75,18 @@ export const SoundFX = (() => {
     },
     fanfare: () => {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.08, i * 0.09));
+    },
+    // Celebratory fanfare for a Clean Sheet (7/7 correct, mixed speeds) (~1.5s)
+    cleanSheet: () => {
+      tone(523.25, 0.14, 'triangle', 0.085, 0.0);    // C5
+      tone(659.25, 0.14, 'triangle', 0.085, 0.1);    // E5
+      tone(783.99, 0.16, 'triangle', 0.09, 0.2);     // G5
+      chord([1046.5, 1318.5], 0.36, 'triangle', 0.06, 0.32);
+      tone(880.0, 0.14, 'triangle', 0.08, 0.56);     // A5
+      tone(987.77, 0.14, 'triangle', 0.085, 0.68);   // B5
+      tone(261.63, 0.85, 'triangle', 0.06, 0.82);    // C4 bass
+      chord([523.25, 659.25, 783.99, 1046.5], 0.8, 'triangle', 0.05, 0.82);
+      tone(1567.98, 0.55, 'sine', 0.036, 0.9);       // G6 shimmer
     },
     // Short upbeat rising chime for 3-in-a-row streak (~0.75s)
     streak: () => {

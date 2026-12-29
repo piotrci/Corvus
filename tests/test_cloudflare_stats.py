@@ -737,6 +737,9 @@ export default async function(h) {{
             "totalFlights": 0,
             "accuracyPct": 100,
             "bestFlightScore": 100,
+            "perfectAnswers": 0,
+            "cleanSheetFlights": 100,
+            "ultimateFlights": 0,
             "populationSize": 3,
         })
         self.assertEqual(res["s1"]["userCategories"][0]["standingPercentile"], 50)
@@ -748,6 +751,9 @@ export default async function(h) {{
             "totalFlights": 50,
             "accuracyPct": 50,
             "bestFlightScore": 50,
+            "perfectAnswers": 0,
+            "cleanSheetFlights": 0,
+            "ultimateFlights": 0,
             "populationSize": 3,
         })
         self.assertEqual(res["s2"]["userCategories"][0]["standingPercentile"], 100)
@@ -758,6 +764,9 @@ export default async function(h) {{
             "totalFlights": 100,
             "accuracyPct": 0,
             "bestFlightScore": 0,
+            "perfectAnswers": 0,
+            "cleanSheetFlights": 0,
+            "ultimateFlights": 0,
             "populationSize": 3,
         })
         self.assertEqual(res["s3"]["userCategories"][0]["standingPercentile"], 0)
@@ -770,6 +779,182 @@ export default async function(h) {{
         self.assertEqual(res["s4After"]["user"]["percentiles"]["bestFlightScore"], 67)
         # Global section remains untouched (no percentile fields injected on global)
         self.assertNotIn("percentiles", res["s1After"]["global"])
+
+    def test_perfect_answers_clean_sheet_and_ultimate_flight(self):
+        script = f"""
+{JS_WORKER_HELPERS}
+export default async function(h) {{
+  const db = h.createD1Database(":memory:", {json.dumps(str(SCHEMA_PATH))});
+  const env = makeEnv(db);
+  const u1 = crypto.randomUUID();
+  const u2 = crypto.randomUUID();
+
+  // 1. Reject invalid perfectAnswers bounds
+  const badCases = [
+    {{ score: 600, correctCount: 6, perfectAnswers: 7 }},   // > correctCount
+    {{ score: 600, correctCount: 6, perfectAnswers: -1 }},  // negative
+    {{ score: 600, correctCount: 6, perfectAnswers: 2.5 }}, // float
+    {{ score: 600, correctCount: 6, perfectAnswers: 0 }},   // max allowed with 0 perfect is 6*99 = 594
+    {{ score: 299, correctCount: 5, perfectAnswers: 2 }},   // min allowed is 2*100 + 3*20 = 260 (ok) -> test 259
+    {{ score: 0, correctCount: 0, perfectAnswers: 1 }}      // perfectAnswers > 0 on 0 correct
+  ];
+  badCases[4] = {{ score: 259, correctCount: 5, perfectAnswers: 2 }};
+  for (const bc of badCases) {{
+    const r = await postSession(env, await buildSignedPayload({{ mode: "endless", ...bc }}));
+    h.assertEqual(r.status, 400, `expected 400 for ${{JSON.stringify(bc)}}, got ${{r.status}} (${{r.text}})`);
+  }}
+
+  // 2. u1: 5/5 challenge flight (legacy isPerfect=1, NOT cleanSheet or ultimate because < 7)
+  const c5 = await postSession(env, await buildSignedPayload({{
+    userId: u1,
+    username: "Pilot One #01",
+    mode: "challenge",
+    categoryId: "physics",
+    challengeId: "mini-5",
+    totalQuestions: 5,
+    maxScore: 500,
+    correctCount: 5,
+    perfectAnswers: 5,
+    score: 500,
+    maxStreak: 5
+  }}));
+  h.assertEqual(c5.status, 201);
+  h.assertEqual(c5.json.isCleanSheet, false);
+  h.assertEqual(c5.json.isUltimateFlight, false);
+  h.assertEqual(c5.json.perfectAnswers, 5);
+
+  await db.prepare("UPDATE users SET last_flight_at = 0 WHERE user_id = ?").bind(u1).run();
+
+  // 3. u1: 7/7 Clean Sheet (3 perfect, 4 non-perfect -> score 300 + 4*85 = 640)
+  const cs7 = await postSession(env, await buildSignedPayload({{
+    userId: u1,
+    username: "Pilot One #01",
+    mode: "daily",
+    categoryId: "physics",
+    totalQuestions: 7,
+    maxScore: 700,
+    correctCount: 7,
+    perfectAnswers: 3,
+    score: 640,
+    maxStreak: 7
+  }}));
+  h.assertEqual(cs7.status, 201);
+  h.assertEqual(cs7.json.isCleanSheet, true);
+  h.assertEqual(cs7.json.isUltimateFlight, false);
+  h.assertEqual(cs7.json.perfectAnswers, 3);
+
+  // 4. u2: 7/7 Ultimate Flight (all 7 perfect -> 700/700)
+  const uf7 = await postSession(env, await buildSignedPayload({{
+    userId: u2,
+    username: "Pilot Two #02",
+    mode: "daily",
+    categoryId: "physics",
+    totalQuestions: 7,
+    maxScore: 700,
+    correctCount: 7,
+    perfectAnswers: 7,
+    score: 700,
+    maxStreak: 7
+  }}));
+  h.assertEqual(uf7.status, 201);
+  h.assertEqual(uf7.json.isCleanSheet, true);
+  h.assertEqual(uf7.json.isUltimateFlight, true);
+  h.assertEqual(uf7.json.perfectAnswers, 7);
+
+  const s1 = (await getStats(env, `?userId=${{u1}}`)).json;
+  const s2 = (await getStats(env, `?userId=${{u2}}`)).json;
+  print(JSON.stringify({{ s1, s2 }}));
+}}
+"""
+        res = run_gjs_script(script)
+        s1 = res["s1"]
+        s2 = res["s2"]
+
+        self.assertEqual(s1["user"]["perfectAnswers"], 8)
+        self.assertEqual(s1["user"]["cleanSheetFlights"], 1)
+        self.assertEqual(s1["user"]["ultimateFlights"], 0)
+        self.assertEqual(s1["user"]["perfectFlights"], 2)  # legacy 5/5 + 7/7
+        self.assertEqual(s1["user"]["percentiles"]["perfectAnswers"], 100)
+        self.assertEqual(s1["user"]["percentiles"]["cleanSheetFlights"], 0)
+        self.assertEqual(s1["user"]["percentiles"]["ultimateFlights"], 0)
+
+        self.assertEqual(s2["user"]["perfectAnswers"], 7)
+        self.assertEqual(s2["user"]["cleanSheetFlights"], 1)
+        self.assertEqual(s2["user"]["ultimateFlights"], 1)
+        self.assertEqual(s2["user"]["percentiles"]["perfectAnswers"], 0)
+        self.assertEqual(s2["user"]["percentiles"]["cleanSheetFlights"], 0)
+        self.assertEqual(s2["user"]["percentiles"]["ultimateFlights"], 100)
+
+        self.assertEqual(s2["global"]["perfectAnswers"], 15)
+        self.assertEqual(s2["global"]["cleanSheetFlights"], 2)
+        self.assertEqual(s2["global"]["ultimateFlights"], 1)
+        self.assertEqual(s2["global"]["categories"][0]["perfectAnswers"], 15)
+        self.assertEqual(s2["global"]["categories"][0]["cleanSheetFlights"], 2)
+        self.assertEqual(s2["global"]["categories"][0]["ultimateFlights"], 1)
+
+    def test_migration_0002_backfills_legacy_database(self):
+        migration_path = REPO_ROOT / "cloudflare" / "migrations" / "0002_perfect_clean_ultimate.sql"
+        self.assertTrue(migration_path.is_file(), "migration 0002 is missing")
+        migration_sql = migration_path.read_text(encoding="utf-8")
+
+        # Minimal pre-0002 legacy schema
+        legacy_sql = """
+CREATE TABLE users (
+  user_id TEXT PRIMARY KEY, username TEXT NOT NULL,
+  first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL,
+  total_flights INTEGER NOT NULL DEFAULT 0, perfect_flights INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE flight_sessions (
+  session_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, mode TEXT NOT NULL,
+  category_id TEXT NOT NULL, challenge_id TEXT,
+  score INTEGER NOT NULL, max_score INTEGER NOT NULL,
+  correct_count INTEGER NOT NULL, total_questions INTEGER NOT NULL,
+  is_perfect INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE user_category_stats (
+  user_id TEXT NOT NULL, category_id TEXT NOT NULL,
+  flights_count INTEGER NOT NULL DEFAULT 0, perfect_flights INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, category_id)
+);
+CREATE TABLE global_stats (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  total_flights INTEGER NOT NULL DEFAULT 0, perfect_flights INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE global_category_stats (
+  category_id TEXT PRIMARY KEY NOT NULL,
+  flights_count INTEGER NOT NULL DEFAULT 0, perfect_flights INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE global_daily_set_stats (
+  challenge_id TEXT PRIMARY KEY NOT NULL,
+  flights_count INTEGER NOT NULL DEFAULT 0, perfect_flights INTEGER NOT NULL DEFAULT 0
+);
+INSERT INTO users VALUES ('u1', 'Legacy Pilot #1', '2026-12-01', '2026-12-01', 3, 3);
+INSERT INTO flight_sessions VALUES
+  ('s1', 'u1', 'daily', 'physics', 'utc-2026-12-01-physics', 640, 700, 7, 7, 1),
+  ('s2', 'u1', 'daily', 'history', 'utc-2026-12-01-history', 700, 700, 7, 7, 1),
+  ('s3', 'u1', 'challenge', 'physics', 'mini-5', 500, 500, 5, 5, 1);
+INSERT INTO user_category_stats VALUES ('u1', 'physics', 2, 2), ('u1', 'history', 1, 1);
+INSERT INTO global_stats VALUES (1, 3, 3);
+INSERT INTO global_category_stats VALUES ('physics', 2, 2), ('history', 1, 1);
+INSERT INTO global_daily_set_stats VALUES ('utc-2026-12-01-physics', 1, 1), ('utc-2026-12-01-history', 1, 1);
+"""
+        conn = sqlite3.connect(":memory:")
+        try:
+            conn.executescript(legacy_sql)
+            conn.executescript(migration_sql)
+
+            u = conn.execute("SELECT perfect_answers, clean_sheet_flights, ultimate_flights FROM users WHERE user_id='u1'").fetchone()
+            self.assertEqual(u, (7, 2, 1))
+
+            g = conn.execute("SELECT perfect_answers, clean_sheet_flights, ultimate_flights FROM global_stats WHERE id=1").fetchone()
+            self.assertEqual(g, (7, 2, 1))
+
+            phy_cat = conn.execute("SELECT perfect_answers, clean_sheet_flights, ultimate_flights FROM user_category_stats WHERE user_id='u1' AND category_id='physics'").fetchone()
+            his_cat = conn.execute("SELECT perfect_answers, clean_sheet_flights, ultimate_flights FROM user_category_stats WHERE user_id='u1' AND category_id='history'").fetchone()
+            self.assertEqual(phy_cat, (0, 1, 0))
+            self.assertEqual(his_cat, (7, 1, 1))
+        finally:
+            conn.close()
 
 
 class TestFrontendCloudStatsAndIntegration(unittest.TestCase):

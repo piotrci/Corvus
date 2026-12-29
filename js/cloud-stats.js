@@ -386,6 +386,11 @@ export async function buildSessionPayload(flightSummary = {}, identity = null) {
 
   const maxStreak = Math.min(correctCount, Math.max(0, Math.round(Number(flightSummary.maxStreak) || 0)));
 
+  const hasPerfectAnswers = flightSummary.perfectAnswers !== undefined && flightSummary.perfectAnswers !== null;
+  const perfectAnswers = hasPerfectAnswers
+    ? Math.min(correctCount, Math.max(0, Math.round(Number(flightSummary.perfectAnswers) || 0)))
+    : undefined;
+
   const rawDate = typeof flightSummary.playedDateUtc === "string" ? flightSummary.playedDateUtc.trim() : "";
   const playedDateUtc = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getTodayUtcDate();
 
@@ -403,7 +408,7 @@ export async function buildSessionPayload(flightSummary = {}, identity = null) {
     clientTimeMs
   });
 
-  return {
+  const payload = {
     sessionId,
     userId: resolvedIdentity.userId,
     username: resolvedIdentity.username,
@@ -423,6 +428,10 @@ export async function buildSessionPayload(flightSummary = {}, identity = null) {
     proofNonce,
     proofHash
   };
+  if (hasPerfectAnswers) {
+    payload.perfectAnswers = perfectAnswers;
+  }
+  return payload;
 }
 
 export async function submitFlightToCloud(flightSummary = {}) {

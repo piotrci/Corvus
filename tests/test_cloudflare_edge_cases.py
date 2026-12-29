@@ -360,8 +360,15 @@ export default async function(h) {{
   const env = {{ DB: db, ALLOWED_ORIGINS: "https://corvus.expert" }};
   const identity = cs.getOrCreateClientIdentity();
 
-  // Check calcPoints boundary invariants
-  for (const t of [45.0, 43.0, 42.999, 10.0, 1.0, 0.0001]) {{
+  // Check calcPoints & 15s Perfect window boundary invariants
+  h.assertEqual(scoring.PERFECT_WINDOW, 15.0);
+  h.assertEqual(scoring.isPerfectAnswer(45.0), true);
+  h.assertEqual(scoring.isPerfectAnswer(30.0), true);
+  h.assertEqual(scoring.calcPoints(45.0), 100);
+  h.assertEqual(scoring.calcPoints(30.0), 100);
+  h.assertEqual(scoring.isPerfectAnswer(29.999), false);
+  h.assert(scoring.calcPoints(29.999) <= 99, `expected <= 99 after 15s window, got ${{scoring.calcPoints(29.999)}}`);
+  for (const t of [45.0, 43.0, 30.0, 29.999, 10.0, 1.0, 0.0001]) {{
     const pts = scoring.calcPoints(t);
     h.assert(pts >= 20 && pts <= 100, `calcPoints(${{t}})=${{pts}}`);
   }}

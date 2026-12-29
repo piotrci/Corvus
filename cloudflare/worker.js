@@ -50,6 +50,7 @@ const ALLOWED_PAYLOAD_KEYS = new Set([
   'durationMs',
   'avgTimeSec',
   'maxStreak',
+  'perfectAnswers',
   'playedDateUtc',
   'clientTimeMs',
   'proofNonce',
@@ -261,6 +262,7 @@ async function handlePostSession(request, env) {
     durationMs,
     avgTimeSec,
     maxStreak,
+    perfectAnswers: rawPerfectAnswers,
     playedDateUtc,
     clientTimeMs,
     proofNonce,
@@ -320,7 +322,20 @@ async function handlePostSession(request, env) {
   if (!Number.isInteger(score)) {
     return jsonResponse({ ok: false, error: 'Invalid score' }, 400, origin, true);
   }
-  if (correctCount === 0 ? score !== 0 : score < correctCount * 20 || score > correctCount * 100) {
+  const hasExplicitPerfectAnswers = rawPerfectAnswers !== undefined && rawPerfectAnswers !== null;
+  let perfectAnswers = 0;
+  if (hasExplicitPerfectAnswers) {
+    if (!Number.isInteger(rawPerfectAnswers) || rawPerfectAnswers < 0 || rawPerfectAnswers > correctCount) {
+      return jsonResponse({ ok: false, error: 'Invalid perfectAnswers' }, 400, origin, true);
+    }
+    perfectAnswers = rawPerfectAnswers;
+    const nonPerfectCorrect = correctCount - perfectAnswers;
+    const minScore = perfectAnswers * 100 + nonPerfectCorrect * 20;
+    const maxScoreAllowed = perfectAnswers * 100 + nonPerfectCorrect * 99;
+    if (correctCount === 0 ? score !== 0 : score < minScore || score > maxScoreAllowed) {
+      return jsonResponse({ ok: false, error: 'Score violates perfectAnswers scoring bounds' }, 400, origin, true);
+    }
+  } else if (correctCount === 0 ? score !== 0 : score < correctCount * 20 || score > correctCount * 100) {
     return jsonResponse({ ok: false, error: 'Score violates scoring bounds' }, 400, origin, true);
   }
   if (!Number.isInteger(durationMs) || durationMs < 0 || durationMs > totalQuestions * 46000) {
@@ -435,7 +450,9 @@ async function handlePostSession(request, env) {
   const nowIso = new Date(nowMs).toISOString();
   const accuracyPct = round2((correctCount / totalQuestions) * 100);
   const roundedAvgTimeSec = round2(avgTimeSec);
-  const isPerfect = correctCount === totalQuestions ? 1 : 0;
+  const isPerfect = correctCount === totalQuestions ? 1 : 0; // Legacy counter preserved for backward compatibility
+  const isCleanSheet = totalQuestions >= 7 && correctCount === totalQuestions ? 1 : 0;
+  const isUltimateFlight = isCleanSheet && perfectAnswers === totalQuestions && score === maxScore ? 1 : 0;
   const isDaily = mode === 'daily' ? 1 : 0;
   const isEndless = mode === 'endless' ? 1 : 0;
   const dailyScoreDelta = isDaily ? score : 0;
@@ -447,11 +464,11 @@ async function handlePostSession(request, env) {
         `INSERT INTO global_stats (
           id, total_flights, daily_flights, endless_flights, unique_users,
           total_score, total_possible_score, total_correct, total_questions,
-          perfect_flights, updated_at
+          perfect_flights, perfect_answers, clean_sheet_flights, ultimate_flights, updated_at
         ) VALUES (
           1, 1, ?, ?,
           (CASE WHEN EXISTS(SELECT 1 FROM users WHERE user_id = ?) THEN 0 ELSE 1 END),
-          ?, ?, ?, ?, ?, ?
+          ?, ?, ?, ?, ?, ?, ?, ?, ?
         )
         ON CONFLICT(id) DO UPDATE SET
           total_flights = global_stats.total_flights + 1,
@@ -463,6 +480,9 @@ async function handlePostSession(request, env) {
           total_correct = global_stats.total_correct + excluded.total_correct,
           total_questions = global_stats.total_questions + excluded.total_questions,
           perfect_flights = global_stats.perfect_flights + excluded.perfect_flights,
+          perfect_answers = global_stats.perfect_answers + excluded.perfect_answers,
+          clean_sheet_flights = global_stats.clean_sheet_flights + excluded.clean_sheet_flights,
+          ultimate_flights = global_stats.ultimate_flights + excluded.ultimate_flights,
           updated_at = excluded.updated_at`
       )
       .bind(
@@ -474,6 +494,9 @@ async function handlePostSession(request, env) {
         correctCount,
         totalQuestions,
         isPerfect,
+        perfectAnswers,
+        isCleanSheet,
+        isUltimateFlight,
         nowIso
       ),
 
@@ -506,8 +529,9 @@ async function handlePostSession(request, env) {
           session_id, user_id, mode, category_id, challenge_id, puzzle_ids,
           score, max_score, correct_count, total_questions, accuracy_pct,
           duration_ms, avg_time_sec, max_streak, is_perfect,
+          perfect_answers, is_clean_sheet, is_ultimate_flight,
           played_date_utc, played_at, country, region, city
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         sessionId,
@@ -525,6 +549,9 @@ async function handlePostSession(request, env) {
         roundedAvgTimeSec,
         maxStreak,
         isPerfect,
+        perfectAnswers,
+        isCleanSheet,
+        isUltimateFlight,
         playedDateUtc,
         nowIso,
         loc.country,
@@ -540,8 +567,9 @@ async function handlePostSession(request, env) {
           flights_today_date, flights_today_count,
           total_flights, daily_flights, endless_flights,
           total_score, total_possible_score, total_correct, total_questions,
-          best_flight_score, perfect_flights
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?, ?, ?, ?, ?, ?, ?)
+          best_flight_score, perfect_flights,
+          perfect_answers, clean_sheet_flights, ultimate_flights
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id) DO UPDATE SET
           username = excluded.username,
           country = COALESCE(excluded.country, users.country),
@@ -565,7 +593,10 @@ async function handlePostSession(request, env) {
           total_correct = users.total_correct + excluded.total_correct,
           total_questions = users.total_questions + excluded.total_questions,
           best_flight_score = MAX(users.best_flight_score, excluded.best_flight_score),
-          perfect_flights = users.perfect_flights + excluded.perfect_flights`
+          perfect_flights = users.perfect_flights + excluded.perfect_flights,
+          perfect_answers = users.perfect_answers + excluded.perfect_answers,
+          clean_sheet_flights = users.clean_sheet_flights + excluded.clean_sheet_flights,
+          ultimate_flights = users.ultimate_flights + excluded.ultimate_flights`
       )
       .bind(
         userId,
@@ -586,7 +617,10 @@ async function handlePostSession(request, env) {
         correctCount,
         totalQuestions,
         score,
-        isPerfect
+        isPerfect,
+        perfectAnswers,
+        isCleanSheet,
+        isUltimateFlight
       ),
 
     env.DB
@@ -595,8 +629,9 @@ async function handlePostSession(request, env) {
           user_id, category_id, flights_count, daily_flights, endless_flights,
           total_score, daily_total_score, endless_total_score, total_possible_score, best_score,
           total_correct, total_questions, total_duration_ms, perfect_flights,
+          perfect_answers, clean_sheet_flights, ultimate_flights,
           last_played_date_utc, updated_at
-        ) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id, category_id) DO UPDATE SET
           flights_count = user_category_stats.flights_count + 1,
           daily_flights = user_category_stats.daily_flights + excluded.daily_flights,
@@ -610,6 +645,9 @@ async function handlePostSession(request, env) {
           total_questions = user_category_stats.total_questions + excluded.total_questions,
           total_duration_ms = user_category_stats.total_duration_ms + excluded.total_duration_ms,
           perfect_flights = user_category_stats.perfect_flights + excluded.perfect_flights,
+          perfect_answers = user_category_stats.perfect_answers + excluded.perfect_answers,
+          clean_sheet_flights = user_category_stats.clean_sheet_flights + excluded.clean_sheet_flights,
+          ultimate_flights = user_category_stats.ultimate_flights + excluded.ultimate_flights,
           last_played_date_utc = CASE
             WHEN excluded.last_played_date_utc > user_category_stats.last_played_date_utc
             THEN excluded.last_played_date_utc
@@ -631,6 +669,9 @@ async function handlePostSession(request, env) {
         totalQuestions,
         durationMs,
         isPerfect,
+        perfectAnswers,
+        isCleanSheet,
+        isUltimateFlight,
         playedDateUtc,
         nowIso
       ),
@@ -673,8 +714,9 @@ async function handlePostSession(request, env) {
         `INSERT INTO global_category_stats (
           category_id, flights_count, daily_flights, endless_flights,
           total_score, daily_total_score, endless_total_score, total_possible_score,
-          total_correct, total_questions, best_score, perfect_flights, updated_at
-        ) VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          total_correct, total_questions, best_score, perfect_flights,
+          perfect_answers, clean_sheet_flights, ultimate_flights, updated_at
+        ) VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(category_id) DO UPDATE SET
           flights_count = global_category_stats.flights_count + 1,
           daily_flights = global_category_stats.daily_flights + excluded.daily_flights,
@@ -687,6 +729,9 @@ async function handlePostSession(request, env) {
           total_questions = global_category_stats.total_questions + excluded.total_questions,
           best_score = MAX(global_category_stats.best_score, excluded.best_score),
           perfect_flights = global_category_stats.perfect_flights + excluded.perfect_flights,
+          perfect_answers = global_category_stats.perfect_answers + excluded.perfect_answers,
+          clean_sheet_flights = global_category_stats.clean_sheet_flights + excluded.clean_sheet_flights,
+          ultimate_flights = global_category_stats.ultimate_flights + excluded.ultimate_flights,
           updated_at = excluded.updated_at`
       )
       .bind(
@@ -701,6 +746,9 @@ async function handlePostSession(request, env) {
         totalQuestions,
         score,
         isPerfect,
+        perfectAnswers,
+        isCleanSheet,
+        isUltimateFlight,
         nowIso
       )
   ];
@@ -712,8 +760,9 @@ async function handlePostSession(request, env) {
           `INSERT INTO global_daily_set_stats (
             challenge_id, set_type, played_date_utc, category_id, puzzle_ids,
             flights_count, total_score, total_possible_score,
-            total_correct, total_questions, best_score, perfect_flights, updated_at
-          ) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?)
+            total_correct, total_questions, best_score, perfect_flights,
+            perfect_answers, clean_sheet_flights, ultimate_flights, updated_at
+          ) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT(challenge_id) DO UPDATE SET
             puzzle_ids = COALESCE(global_daily_set_stats.puzzle_ids, excluded.puzzle_ids),
             flights_count = global_daily_set_stats.flights_count + 1,
@@ -723,6 +772,9 @@ async function handlePostSession(request, env) {
             total_questions = global_daily_set_stats.total_questions + excluded.total_questions,
             best_score = MAX(global_daily_set_stats.best_score, excluded.best_score),
             perfect_flights = global_daily_set_stats.perfect_flights + excluded.perfect_flights,
+            perfect_answers = global_daily_set_stats.perfect_answers + excluded.perfect_answers,
+            clean_sheet_flights = global_daily_set_stats.clean_sheet_flights + excluded.clean_sheet_flights,
+            ultimate_flights = global_daily_set_stats.ultimate_flights + excluded.ultimate_flights,
             updated_at = excluded.updated_at`
         )
         .bind(
@@ -737,6 +789,9 @@ async function handlePostSession(request, env) {
           totalQuestions,
           score,
           isPerfect,
+          perfectAnswers,
+          isCleanSheet,
+          isUltimateFlight,
           nowIso
         )
     );
@@ -787,6 +842,9 @@ async function handlePostSession(request, env) {
       sessionId,
       mode,
       challengeId,
+      perfectAnswers,
+      isCleanSheet: Boolean(isCleanSheet),
+      isUltimateFlight: Boolean(isUltimateFlight),
       location: {
         country: loc.country,
         region: loc.region,
@@ -824,7 +882,8 @@ async function handleGetStats(request, env, url) {
         `SELECT user_id, username, country, region, city,
           total_flights, daily_flights, endless_flights,
           total_score, total_possible_score, total_correct, total_questions,
-          best_flight_score, perfect_flights
+          best_flight_score, perfect_flights,
+          perfect_answers, clean_sheet_flights, ultimate_flights
         FROM users WHERE user_id = ?`
       )
       .bind(userId),
@@ -834,7 +893,8 @@ async function handleGetStats(request, env, url) {
         `SELECT category_id, flights_count, daily_flights, endless_flights,
           total_score, daily_total_score, endless_total_score, total_possible_score, best_score,
           total_correct, total_questions, total_duration_ms,
-          perfect_flights, last_played_date_utc
+          perfect_flights, perfect_answers, clean_sheet_flights, ultimate_flights,
+          last_played_date_utc
         FROM user_category_stats
         WHERE user_id = ?
         ORDER BY total_score DESC, flights_count DESC`
@@ -857,7 +917,8 @@ async function handleGetStats(request, env, url) {
     env.DB
       .prepare(
         `SELECT total_flights, daily_flights, endless_flights, unique_users,
-          total_score, total_possible_score, total_correct, total_questions, perfect_flights
+          total_score, total_possible_score, total_correct, total_questions,
+          perfect_flights, perfect_answers, clean_sheet_flights, ultimate_flights
         FROM global_stats WHERE id = 1`
       ),
 
@@ -865,7 +926,8 @@ async function handleGetStats(request, env, url) {
       .prepare(
         `SELECT category_id, flights_count, daily_flights, endless_flights,
           total_score, daily_total_score, endless_total_score, total_possible_score,
-          total_correct, total_questions, best_score, perfect_flights
+          total_correct, total_questions, best_score,
+          perfect_flights, perfect_answers, clean_sheet_flights, ultimate_flights
         FROM global_category_stats
         ORDER BY flights_count DESC, total_score DESC`
       ),
@@ -874,7 +936,8 @@ async function handleGetStats(request, env, url) {
       .prepare(
         `SELECT challenge_id, set_type, played_date_utc, category_id, puzzle_ids,
           flights_count, total_score, total_possible_score,
-          total_correct, total_questions, best_score, perfect_flights
+          total_correct, total_questions, best_score,
+          perfect_flights, perfect_answers, clean_sheet_flights, ultimate_flights
         FROM global_daily_set_stats
         WHERE played_date_utc >= date('now', '-30 days')
         ORDER BY played_date_utc DESC, category_id ASC
@@ -884,7 +947,8 @@ async function handleGetStats(request, env, url) {
     env.DB
       .prepare(
         `SELECT challenge_id, mode, played_date_utc, category_id, puzzle_ids,
-          score, max_score, correct_count, total_questions, accuracy_pct, is_perfect
+          score, max_score, correct_count, total_questions, accuracy_pct, is_perfect,
+          perfect_answers, is_clean_sheet, is_ultimate_flight
         FROM flight_sessions
         WHERE user_id = ? AND mode IN ('daily', 'challenge')
         ORDER BY played_at DESC
@@ -907,12 +971,18 @@ async function handleGetStats(request, env, url) {
   const uTotalQuestions = userRow ? Number(userRow.total_questions || 0) : 0;
   const uBestFlightScore = userRow ? Number(userRow.best_flight_score || 0) : 0;
   const uPerfectFlights = userRow ? Number(userRow.perfect_flights || 0) : 0;
+  const uPerfectAnswers = userRow ? Number(userRow.perfect_answers || 0) : 0;
+  const uCleanSheetFlights = userRow ? Number(userRow.clean_sheet_flights || 0) : 0;
+  const uUltimateFlights = userRow ? Number(userRow.ultimate_flights || 0) : 0;
 
   let userPercentiles = {
     totalScore: null,
     totalFlights: null,
     accuracyPct: null,
     bestFlightScore: null,
+    perfectAnswers: null,
+    cleanSheetFlights: null,
+    ultimateFlights: null,
     populationSize: 0
   };
   const categoryStandingByCat = new Map();
@@ -934,7 +1004,10 @@ async function handleGetStats(request, env, url) {
               WHEN best_flight_score < ?
                 OR (best_flight_score = ? AND perfect_flights < ?)
               THEN 1 ELSE 0
-            END) AS below_best
+            END) AS below_best,
+            SUM(CASE WHEN perfect_answers < ? THEN 1 ELSE 0 END) AS below_perfect_answers,
+            SUM(CASE WHEN clean_sheet_flights < ? THEN 1 ELSE 0 END) AS below_clean_sheets,
+            SUM(CASE WHEN ultimate_flights < ? THEN 1 ELSE 0 END) AS below_ultimate_flights
           FROM users
           WHERE total_flights > 0`
         )
@@ -945,7 +1018,10 @@ async function handleGetStats(request, env, url) {
           uTotalCorrect,
           uBestFlightScore,
           uBestFlightScore,
-          uPerfectFlights
+          uPerfectFlights,
+          uPerfectAnswers,
+          uCleanSheetFlights,
+          uUltimateFlights
         ),
 
       env.DB
@@ -976,6 +1052,9 @@ async function handleGetStats(request, env, url) {
         ? computePercentile(pRow ? pRow.below_accuracy : 0, popSize)
         : null,
       bestFlightScore: computePercentile(pRow ? pRow.below_best : 0, popSize),
+      perfectAnswers: computePercentile(pRow ? pRow.below_perfect_answers : 0, popSize),
+      cleanSheetFlights: computePercentile(pRow ? pRow.below_clean_sheets : 0, popSize),
+      ultimateFlights: computePercentile(pRow ? pRow.below_ultimate_flights : 0, popSize),
       populationSize: popSize
     };
 
@@ -1008,6 +1087,9 @@ async function handleGetStats(request, env, url) {
     avgScore: uTotalFlights > 0 ? round2(uTotalScore / uTotalFlights) : 0,
     bestFlightScore: uBestFlightScore,
     perfectFlights: uPerfectFlights,
+    perfectAnswers: uPerfectAnswers,
+    cleanSheetFlights: uCleanSheetFlights,
+    ultimateFlights: uUltimateFlights,
     percentiles: userPercentiles
   };
 
@@ -1052,6 +1134,9 @@ async function handleGetStats(request, env, url) {
       accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
       totalDurationMs: Number(r.total_duration_ms || 0),
       perfectFlights: Number(r.perfect_flights || 0),
+      perfectAnswers: Number(r.perfect_answers || 0),
+      cleanSheetFlights: Number(r.clean_sheet_flights || 0),
+      ultimateFlights: Number(r.ultimate_flights || 0),
       lastPlayedDateUtc: r.last_played_date_utc,
       standingPercentile: standing.standingPercentile,
       standingPopulation: standing.standingPopulation
@@ -1088,7 +1173,10 @@ async function handleGetStats(request, env, url) {
     correctCount: Number(r.correct_count || 0),
     totalQuestions: Number(r.total_questions || 0),
     accuracyPct: Number(r.accuracy_pct || 0),
-    isPerfect: Boolean(r.is_perfect)
+    isPerfect: Boolean(r.is_perfect),
+    perfectAnswers: Number(r.perfect_answers || 0),
+    isCleanSheet: Boolean(r.is_clean_sheet),
+    isUltimateFlight: Boolean(r.is_ultimate_flight)
   }));
 
   const gTotalFlights = globalRow ? Number(globalRow.total_flights || 0) : 0;
@@ -1108,6 +1196,9 @@ async function handleGetStats(request, env, url) {
     avgScore: gTotalFlights > 0 ? round2(gTotalScore / gTotalFlights) : 0,
     accuracyPct: gTotalQuestions > 0 ? round2((gTotalCorrect / gTotalQuestions) * 100) : 0,
     perfectFlights: globalRow ? Number(globalRow.perfect_flights || 0) : 0,
+    perfectAnswers: globalRow ? Number(globalRow.perfect_answers || 0) : 0,
+    cleanSheetFlights: globalRow ? Number(globalRow.clean_sheet_flights || 0) : 0,
+    ultimateFlights: globalRow ? Number(globalRow.ultimate_flights || 0) : 0,
     categories: globalCatRows.map((r) => {
       const fc = Number(r.flights_count || 0);
       const df = Number(r.daily_flights || 0);
@@ -1133,7 +1224,10 @@ async function handleGetStats(request, env, url) {
         totalCorrect: tc,
         totalQuestions: tq,
         accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
-        perfectFlights: Number(r.perfect_flights || 0)
+        perfectFlights: Number(r.perfect_flights || 0),
+        perfectAnswers: Number(r.perfect_answers || 0),
+        cleanSheetFlights: Number(r.clean_sheet_flights || 0),
+        ultimateFlights: Number(r.ultimate_flights || 0)
       };
     }),
     dailySets: globalDailySetRows.map((r) => {
@@ -1155,7 +1249,10 @@ async function handleGetStats(request, env, url) {
         totalCorrect: tc,
         totalQuestions: tq,
         accuracyPct: tq > 0 ? round2((tc / tq) * 100) : 0,
-        perfectFlights: Number(r.perfect_flights || 0)
+        perfectFlights: Number(r.perfect_flights || 0),
+        perfectAnswers: Number(r.perfect_answers || 0),
+        cleanSheetFlights: Number(r.clean_sheet_flights || 0),
+        ultimateFlights: Number(r.ultimate_flights || 0)
       };
     })
   };

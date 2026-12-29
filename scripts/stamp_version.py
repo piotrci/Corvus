@@ -41,7 +41,19 @@ def stamp_site(
         updated_html = LOCAL_HTML_ASSET_RE.sub(rf"\g<1>\g<2>?v={short_sha}\g<3>", html)
         index_path.write_text(updated_html, encoding="utf-8")
 
-    # 2. Stamp relative ES module imports inside js/*.js
+    # 2. Stamp CSS/icon/manifest references inside generated categories/**/*.html
+    categories_dir = site_dir / "categories"
+    if categories_dir.is_dir():
+        cat_asset_re = re.compile(
+            r'((?:href|src)=")((?:\.\./)+(?:css/styles\.css|assets/favicon\.svg|assets/favicon-32x32\.png|assets/apple-touch-icon\.png|favicon\.ico|site\.webmanifest))(?:\?v=[0-9a-fA-F]+)?(")'
+        )
+        for hp in sorted(categories_dir.rglob("*.html")):
+            cat_html = hp.read_text(encoding="utf-8")
+            updated_cat_html = cat_asset_re.sub(rf"\g<1>\g<2>?v={short_sha}\g<3>", cat_html)
+            if updated_cat_html != cat_html:
+                hp.write_text(updated_cat_html, encoding="utf-8")
+
+    # 3. Stamp relative ES module imports inside js/*.js
     js_dir = site_dir / "js"
     stamped_js_files = 0
     if js_dir.is_dir():

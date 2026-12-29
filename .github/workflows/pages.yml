@@ -38,6 +38,9 @@ jobs:
       - name: Check static app integrity, secrets & category allowlists
         run: python3 scripts/bank_tool.py check-app
 
+      - name: Verify generated category landing pages & sitemap
+        run: python3 scripts/generate_category_pages.py --check
+
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
 
@@ -60,7 +63,7 @@ jobs:
           rm -rf _site
           mkdir -p _site/data/categories _site/data/challenges
           cp index.html CNAME favicon.ico site.webmanifest robots.txt sitemap.xml google826d6123bf79a20f.html _site/
-          cp -r assets css js _site/
+          cp -r assets css js categories _site/
           cp data/categories.json data/SOURCES.md _site/data/
           cp data/categories/*.json _site/data/categories/
           cp data/challenges/*.json _site/data/challenges/

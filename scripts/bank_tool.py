@@ -237,7 +237,8 @@ def cmd_check_app(root: Path) -> int:
         for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
             if ref.startswith(("http://", "https://", "data:", "#")):
                 continue
-            if not (root / ref).is_file():
+            target = root / ref
+            if not (target.is_file() or (ref.endswith("/") and (target / "index.html").is_file())):
                 errors.append(f"index.html references missing local file '{ref}'")
         if "trivia-bank" in html:
             errors.append("index.html contains stale reference to 'trivia-bank'")

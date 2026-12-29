@@ -519,6 +519,13 @@
 
   <div class="toast" id="toast">Copied to clipboard!</div>
 
+  <!-- Non-intrusive Auto-Update Banner (shown when a new deploy is ready during a flight or after guard) -->
+  <div class="update-banner hidden" id="update-banner" role="status" aria-live="polite">
+    <span class="update-banner-text" id="update-banner-text">✨ New Corvus update available</span>
+    <button class="btn btn-primary update-banner-btn" id="btn-update-reload" type="button">REFRESH</button>
+    <button class="update-banner-dismiss" id="btn-update-dismiss" type="button" aria-label="Dismiss update notice">✕</button>
+  </div>
+
   <!-- Floating Celebration Popup (3-in-a-Row & Hard Question) -->
   <div class="celebration-popup hidden" id="celebration-popup" aria-live="polite">
     <div class="cel-badge" id="cel-badge">🔥 3 IN A ROW!</div>

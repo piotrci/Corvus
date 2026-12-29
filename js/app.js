@@ -17,6 +17,7 @@ import {
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
 import { TOTAL_TIME, PERFECT_WINDOW, SPEED_TIER_LEGEND, isPerfectAnswer, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
+import { createAutoUpdater, stripUpdateQueryParam, shouldReloadImmediately } from "./auto-update.js";
 import {
   STATS_REFRESH_COOLDOWN_MS,
   setCloudStatsEnabled,
@@ -1585,6 +1586,9 @@ const corvusTest = {
     const syncEl = document.getElementById('stats-sync-status');
     if (syncEl) syncEl.textContent = 'Preview mode — sample data (no cloud writes)';
   },
+  updateBanner: (shortSha = 'abc1234') => {
+    showUpdateBanner({ shortSha });
+  },
   summary: (presetOrOpts = 'mixed') => {
     hidePerfectSplash();
     clearCelebrationTimers();
@@ -1660,6 +1664,9 @@ function showView(view) {
   }
   if (view !== 'game') {
     clearCelebrationTimers();
+  }
+  if ((view === 'hub' || view === 'stats') && autoUpdater) {
+    autoUpdater.maybeApplyPendingOnSafeBoundary();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -3178,47 +3185,76 @@ function initEvents() {
     }
   });
 
+  // Update Banner controls
+  const updateReloadBtn = document.getElementById('btn-update-reload');
+  if (updateReloadBtn) {
+    updateReloadBtn.addEventListener('click', () => {
+      SoundFX.click();
+      if (autoUpdater && !autoUpdater.applyUpdate({ manual: true })) {
+        window.location.reload();
+      }
+    });
+  }
+  const updateDismissBtn = document.getElementById('btn-update-dismiss');
+  if (updateDismissBtn) {
+    updateDismissBtn.addEventListener('click', () => {
+      SoundFX.click();
+      hideUpdateBanner();
+    });
+  }
+
   window.addEventListener('resize', resizeCanvases);
 }
 
-async function loadBuildVersion() {
+let autoUpdater = null;
+
+function applyBuildVersionFooter(info) {
   const shaEl = document.getElementById('build-sha');
   const timeEl = document.getElementById('build-timestamp');
-  if (!shaEl || !timeEl) return;
+  if (!shaEl || !timeEl || !info) return;
 
-  try {
-    const res = await fetch('version.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!data || typeof data !== 'object') return;
-
-    const rawSha = typeof data.sha === 'string' ? data.sha.trim() : '';
-    const shortSha = typeof data.shortSha === 'string' && data.shortSha.trim()
-      ? data.shortSha.trim()
-      : (rawSha ? rawSha.slice(0, 7) : 'local');
-
-    shaEl.textContent = shortSha;
-    if (/^[0-9a-f]{7,40}$/i.test(rawSha)) {
-      shaEl.title = `Commit ${rawSha}`;
-    } else {
-      shaEl.removeAttribute('title');
-    }
-
-    const rawBuiltAt = typeof data.builtAt === 'string' ? data.builtAt.trim() : '';
-    const parsedMs = rawBuiltAt ? Date.parse(rawBuiltAt) : NaN;
-    if (Number.isFinite(parsedMs)) {
-      const iso = new Date(parsedMs).toISOString().replace('.000Z', 'Z');
-      timeEl.dateTime = iso;
-      timeEl.textContent = `${iso.slice(0, 19).replace('T', ' ')} UTC`;
-      timeEl.title = `Deployed ${iso}`;
-    } else {
-      timeEl.removeAttribute('datetime');
-      timeEl.textContent = rawBuiltAt || 'dev';
-      timeEl.removeAttribute('title');
-    }
-  } catch {
-    // Keep default local/dev footer text silently when offline or unavailable.
+  shaEl.textContent = info.shortSha || 'local';
+  if (/^[0-9a-f]{7,40}$/i.test(info.rawSha || '')) {
+    shaEl.title = `Commit ${info.rawSha}`;
+  } else {
+    shaEl.removeAttribute('title');
   }
+
+  const parsedMs = info.builtAt ? Date.parse(info.builtAt) : NaN;
+  if (Number.isFinite(parsedMs)) {
+    const iso = new Date(parsedMs).toISOString().replace('.000Z', 'Z');
+    timeEl.dateTime = iso;
+    timeEl.textContent = `${iso.slice(0, 19).replace('T', ' ')} UTC`;
+    timeEl.title = `Deployed ${iso}`;
+  } else {
+    timeEl.removeAttribute('datetime');
+    timeEl.textContent = info.builtAt || 'dev';
+    timeEl.removeAttribute('title');
+  }
+}
+
+function showUpdateBanner(info) {
+  const banner = document.getElementById('update-banner');
+  const textEl = document.getElementById('update-banner-text');
+  if (!banner) return;
+  if (textEl) {
+    const shortTag = info?.shortSha && info.shortSha !== 'local' ? ` (${info.shortSha})` : '';
+    textEl.textContent = `✨ New Corvus update available`;
+  }
+  banner.classList.remove('hidden');
+}
+
+function hideUpdateBanner() {
+  const banner = document.getElementById('update-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+function isSafeToAutoReload() {
+  const isInGameplay = Boolean(elGame && !elGame.classList.contains('hidden'));
+  const splashEl = document.getElementById('perfect-splash');
+  const isSplashOpen = Boolean(splashEl && !splashEl.classList.contains('hidden'));
+  const isModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+  return shouldReloadImmediately({ isInGameplay, isSplashOpen, isModalOpen });
 }
 
 async function bootCorvus() {
@@ -3228,14 +3264,24 @@ async function bootCorvus() {
   setAnalyticsEnabled(!isTestMode);
   setCloudStatsEnabled(!isTestMode);
   getOrCreateClientIdentity();
-  if (!isTestMode) initAnalytics();
+  if (!isTestMode) {
+    stripUpdateQueryParam(window);
+    initAnalytics();
+  }
 
   resizeCanvases();
   animateVisuals();
   initEvents();
   updateCountdown();
   setInterval(updateCountdown, 1000);
-  loadBuildVersion();
+
+  autoUpdater = createAutoUpdater({
+    onVersionInfo: applyBuildVersionFooter,
+    onUpdateAvailable: showUpdateBanner,
+    isSafeToReload: isSafeToAutoReload
+  });
+  autoUpdater.checkVersion({ force: true, trigger: 'boot' });
+  if (!isTestMode) autoUpdater.start();
 
   try {
     await loadManifest();
@@ -3289,6 +3335,8 @@ async function bootCorvus() {
         corvusTest.ultimate(Number(params.get('score')) || 700);
       } else if (testParam === 'stats') {
         corvusTest.stats();
+      } else if (testParam === 'update-banner') {
+        corvusTest.updateBanner(params.get('sha') || 'bf47be9');
       } else if (testParam === 'summary') {
         const logParam = (params.get('log') || '').toLowerCase();
         corvusTest.summary({

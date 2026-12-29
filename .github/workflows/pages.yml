@@ -64,24 +64,7 @@ jobs:
           cp data/categories.json data/SOURCES.md _site/data/
           cp data/categories/*.json _site/data/categories/
           cp data/challenges/*.json _site/data/challenges/
-          python3 - <<'PY'
-          import json
-          import os
-          from datetime import datetime, timezone
-
-          sha = os.environ["BUILD_SHA"].strip()
-          payload = {
-              "sha": sha,
-              "shortSha": sha[:7],
-              "builtAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "runId": os.environ.get("BUILD_RUN_ID", "").strip(),
-              "runNumber": os.environ.get("BUILD_RUN_NUMBER", "").strip(),
-          }
-          with open("_site/version.json", "w", encoding="utf-8") as f:
-              json.dump(payload, f, indent=2)
-              f.write("\n")
-          print("Generated _site/version.json:", payload)
-          PY
+          python3 scripts/stamp_version.py _site --sha "$BUILD_SHA" --run-id "$BUILD_RUN_ID" --run-number "$BUILD_RUN_NUMBER"
 
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v5

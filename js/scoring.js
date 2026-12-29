@@ -89,6 +89,56 @@ export const DISAPPOINTED_BUBBLES = [
   'Professor Corvus shakes his head with scholarly regret.'
 ];
 
+export const HUB_POKE_PHRASES = [
+  // Generic professorial wit & encouragement (12)
+  'Ahem! Kindly direct those taps toward the lies, not my plumage.',
+  'Easy now—these spectacles are heirloom brass, scholar!',
+  'Splendid curiosity! Now apply it to today’s flight paths.',
+  'A sharp beak catches the worm; a sharper mind catches the lie.',
+  'Two truths, one fib. Do keep the faculty entertained.',
+  'My feathers are impeccably ordered—unlike some hasty guesses.',
+  'Do not judge a raven by his bowtie; judge him by his syllabus.',
+  'Coffee is optional; skepticism is strictly mandatory.',
+  'Even the finest scholars double-check before locking an answer.',
+  'Tapping the professor yields bonus wisdom—not bonus points!',
+  'Confidence is charming; verification is tenured.',
+  'Ah, an eager pupil! Shall we debunk something delightful?',
+
+  // Category invitations covering all 10 enabled categories (16)
+  'Care to test your intuition against Newton in Physics today?',
+  'Atoms and relativity await in Physics—do mind the quantum quirks.',
+  'The Animals flight beckons! Even clever corvids hide a few fibs.',
+  'Careful in Animals—nature is stranger than most fiction.',
+  'Step into Tech, scholar. Spot the bug hidden in plain sight.',
+  'Algorithms never lie, though my Tech trivia certainly does.',
+  'Pop Culture is in session—let us separate canon from rumor.',
+  'Lights, camera, falsehood! Give Pop Culture a scholarly spin.',
+  'Ancient empires await in History. Question every chronicler!',
+  'Those who skip History are doomed to pick the wrong statement.',
+  'The cosmos calls in Space! Mind the gravity of each claim.',
+  'Chart a course through Space—no telescope required today.',
+  'Cleared for takeoff in Aviation! Watch out for crosswind myths.',
+  'Check your instruments and try Aviation—smooth skies ahead.',
+  'Feeling bold? Flat Earth Science is strictly all-hard terrain.',
+  'Globe Model Challenge awaits—only seasoned navigators survive!',
+
+  // Remaining category invitations + WW2 (2)
+  'History turns sharply in World War 2—verify every dispatch.',
+  'World War 2 History demands a cool head and a sharp eye.',
+
+  // Accomplishment dares (10)
+  'Dare to claim a ⭐ Perfect Answer? Beat the 15-second chime!',
+  'First 15 seconds, full 100 points. Show me your reflexes!',
+  'A 🛡️ Clean Sheet demands all seven lies caught. Ready?',
+  'Seven for seven earns a Clean Sheet—no ruffled feathers allowed.',
+  'The fabled 👑 Ultimate Flight: 700/700. Think you have it?',
+  'Seven golden ⭐ stars in one run—immortalize your record!',
+  '7,000 meters crowns the Starlight Apex. Care to ascend?',
+  'Protect that Daily Streak! A wise bird flies every single UTC day.',
+  'Already finished a Daily? Endless Practice keeps talons sharp.',
+  'Your global percentile awaits. Climb a notch above the flock!'
+];
+
 export function pickQuote(type) {
   const arr = QUOTES[type];
   return arr[Math.floor(Math.random() * arr.length)];
@@ -103,4 +153,22 @@ export function pickDisappointedBubble() {
   }
   lastDisappointedIdx = idx;
   return DISAPPOINTED_BUBBLES[idx];
+}
+
+const recentPokeIndices = [];
+export function pickHubPokePhrase(randFn = Math.random) {
+  const total = HUB_POKE_PHRASES.length;
+  if (total === 0) return '';
+  if (total === 1) return HUB_POKE_PHRASES[0];
+  const maxRecent = Math.min(8, total - 1);
+  let idx = Math.floor(randFn() * total);
+  for (let tries = 0; tries < 12 && recentPokeIndices.includes(idx); tries++) {
+    idx = (idx + 1 + Math.floor(randFn() * (total - 1))) % total;
+  }
+  if (recentPokeIndices.includes(idx)) {
+    idx = (recentPokeIndices[recentPokeIndices.length - 1] + 1) % total;
+  }
+  recentPokeIndices.push(idx);
+  while (recentPokeIndices.length > maxRecent) recentPokeIndices.shift();
+  return HUB_POKE_PHRASES[idx];
 }

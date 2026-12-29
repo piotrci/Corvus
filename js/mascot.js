@@ -66,6 +66,14 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
          <path d="M84 26 Q89 22 87 16"/>
          <path d="M18 16 L18 22 M24 12 L24 18" stroke="#60a5fa" opacity="0.7"/>
        </g>`
+    : state === 'poked'
+    ? `<g class="raven-ruffle-marks" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" fill="none">
+         <path d="M14 28 L6 23"/>
+         <path d="M13 36 L4 36"/>
+         <path d="M86 28 L94 23"/>
+         <path d="M87 36 L96 36"/>
+         <text x="50" y="13" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#fde047" stroke="none">!</text>
+       </g>`
     : '';
 
   const eyes = state === 'ruffled'
@@ -73,6 +81,19 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
        <line x1="64" y1="40.5" x2="55" y2="37.5" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
        <path d="M37 43 Q41 45 45 43" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
        <path d="M55 43 Q59 45 63 43" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>`
+    : state === 'poked'
+    ? `<g class="raven-eye-group">
+         <path d="M34 32.5 Q41 28 46.5 31.5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+         <path d="M53.5 33.5 Q59 31.5 66 32.5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+         <circle cx="41" cy="40" r="4.8" fill="#ffffff"/>
+         <circle cx="59" cy="40" r="4.8" fill="#ffffff"/>
+         <g class="raven-pupils">
+           <circle cx="41" cy="40" r="2.0" fill="#0b0e1a"/>
+           <circle cx="59" cy="40" r="2.0" fill="#0b0e1a"/>
+           <circle cx="42" cy="38.8" r="0.8" fill="#ffffff"/>
+           <circle cx="60" cy="38.8" r="0.8" fill="#ffffff"/>
+         </g>
+       </g>`
     : state === 'urgent'
     ? `<circle cx="41" cy="40" r="4.5" fill="#ffffff"/><circle cx="41" cy="40" r="2" fill="#0b0e1a"/>
        <circle cx="59" cy="40" r="4.5" fill="#ffffff"/><circle cx="59" cy="40" r="2" fill="#0b0e1a"/>`
@@ -84,6 +105,8 @@ export function renderCorvusSVG(state = 'idle', size = 84) {
 
   const wingStroke = state === 'streak'
     ? '#fbbf24'
+    : state === 'poked'
+    ? '#fde047'
     : state === 'heroic'
     ? '#a78bfa'
     : state === 'champion'

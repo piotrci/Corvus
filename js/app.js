@@ -15,7 +15,7 @@ import {
   resolveChallenge
 } from "./trivia-store.js";
 import { getTodayKey, getDailyPuzzleNumber, hashString, mulberry32 } from "./rng.js";
-import { TOTAL_TIME, PERFECT_WINDOW, SPEED_TIER_LEGEND, isPerfectAnswer, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble } from "./scoring.js";
+import { TOTAL_TIME, PERFECT_WINDOW, SPEED_TIER_LEGEND, isPerfectAnswer, calcPoints, getTier, getAltitudeZone, getOverallRank, pickQuote, pickDisappointedBubble, pickHubPokePhrase } from "./scoring.js";
 import { setAnalyticsEnabled, trackEvent, recordFlightCompleted, initAnalytics } from "./analytics.js";
 import { createAutoUpdater, stripUpdateQueryParam, shouldReloadImmediately } from "./auto-update.js";
 import {
@@ -1589,6 +1589,13 @@ const corvusTest = {
   updateBanner: (shortSha = 'abc1234') => {
     showUpdateBanner({ shortSha });
   },
+  poke: (phrase = null) => {
+    SoundFX.unlock();
+    hidePerfectSplash();
+    clearCelebrationTimers();
+    if (elHub.classList.contains('hidden')) renderHub();
+    triggerHubPoke(phrase);
+  },
   summary: (presetOrOpts = 'mixed') => {
     hidePerfectSplash();
     clearCelebrationTimers();
@@ -1664,6 +1671,9 @@ function showView(view) {
   }
   if (view !== 'game') {
     clearCelebrationTimers();
+  }
+  if (view !== 'hub') {
+    hideHubPokeBubble();
   }
   if ((view === 'hub' || view === 'stats') && autoUpdater) {
     autoUpdater.maybeApplyPendingOnSafeBoundary();
@@ -2058,7 +2068,9 @@ function renderHub() {
   const today = getTodayKey();
   const todayData = store.days?.[today] || {};
 
-  document.getElementById('hub-mascot').innerHTML = renderCorvusSVG('idle', 102);
+  const hubMascotEl = document.getElementById('hub-mascot');
+  if (hubMascotEl) hubMascotEl.innerHTML = renderCorvusSVG('idle', 102);
+  hideHubPokeBubble();
   document.getElementById('hub-puzzle-num').textContent = `#${String(getDailyPuzzleNumber()).padStart(3, '0')}`;
   document.getElementById('hub-streak').textContent = `${store.streak || 0} DAY${(store.streak || 0) === 1 ? '' : 'S'}`;
 
@@ -2985,6 +2997,22 @@ function initEvents() {
     SoundFX.click();
     renderHub();
   });
+
+  // Playful click/tap interaction for Professor Corvus on the Hub
+  const hubMascotWrap = document.getElementById('hub-mascot-wrap');
+  if (hubMascotWrap) {
+    hubMascotWrap.addEventListener('click', () => {
+      SoundFX.unlock();
+      triggerHubPoke();
+    });
+    hubMascotWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        SoundFX.unlock();
+        triggerHubPoke();
+      }
+    });
+  }
   document.getElementById('btn-back-hub').addEventListener('click', () => {
     SoundFX.click();
     renderHub();
@@ -3206,6 +3234,61 @@ function initEvents() {
   window.addEventListener('resize', resizeCanvases);
 }
 
+let hubPokeRevertTimer = null;
+let hubPokeBubbleTimer = null;
+
+function hideHubPokeBubble() {
+  if (hubPokeRevertTimer) {
+    clearTimeout(hubPokeRevertTimer);
+    hubPokeRevertTimer = null;
+  }
+  if (hubPokeBubbleTimer) {
+    clearTimeout(hubPokeBubbleTimer);
+    hubPokeBubbleTimer = null;
+  }
+  const bubble = document.getElementById('hub-poke-bubble');
+  if (bubble) {
+    bubble.classList.remove('show');
+    bubble.classList.add('hidden');
+  }
+}
+
+function triggerHubPoke(forcedPhrase = null) {
+  const mascotEl = document.getElementById('hub-mascot');
+  const bubble = document.getElementById('hub-poke-bubble');
+  if (!mascotEl || !bubble) return;
+
+  if (hubPokeRevertTimer) clearTimeout(hubPokeRevertTimer);
+  if (hubPokeBubbleTimer) clearTimeout(hubPokeBubbleTimer);
+
+  const phrase = typeof forcedPhrase === 'string' && forcedPhrase.trim()
+    ? forcedPhrase.trim()
+    : pickHubPokePhrase();
+
+  // Re-render fresh 'poked' SVG so shake, glasses wobble, wing flutter & eye animations restart cleanly
+  mascotEl.innerHTML = '';
+  void mascotEl.offsetWidth;
+  mascotEl.innerHTML = renderCorvusSVG('poked', 102);
+
+  bubble.textContent = phrase;
+  bubble.classList.remove('hidden', 'show');
+  void bubble.offsetWidth;
+  bubble.classList.add('show');
+
+  SoundFX.poke();
+
+  hubPokeRevertTimer = setTimeout(() => {
+    mascotEl.innerHTML = renderCorvusSVG('idle', 102);
+    hubPokeRevertTimer = null;
+  }, 1500);
+
+  hubPokeBubbleTimer = setTimeout(() => {
+    bubble.classList.remove('show');
+    bubble.classList.add('hidden');
+    hubPokeBubbleTimer = null;
+  }, 5400);
+}
+
 let autoUpdater = null;
 
 function applyBuildVersionFooter(info) {
@@ -3337,6 +3420,9 @@ async function bootCorvus() {
         corvusTest.stats();
       } else if (testParam === 'update-banner') {
         corvusTest.updateBanner(params.get('sha') || 'bf47be9');
+      } else if (testParam === 'poke') {
+        const phraseParam = params.get('phrase');
+        corvusTest.poke(phraseParam || null);
       } else if (testParam === 'summary') {
         const logParam = (params.get('log') || '').toLowerCase();
         corvusTest.summary({

@@ -209,7 +209,8 @@ html, body {
   grid-template-columns: 1fr;
   gap: 18px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 5;
 }
 
 @media (min-width: 768px) {
@@ -221,10 +222,128 @@ html, body {
 }
 
 .hero-mascot-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-self: center;
+  width: fit-content;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 16px;
+  padding: 4px;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.hero-mascot-wrap:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.35));
+}
+
+.hero-mascot-wrap:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.hub-poke-bubble {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: min(260px, calc(100vw - 118px));
+  padding: 9px 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 2.5px solid #1e293b;
+  border-radius: 15px;
+  box-shadow: 0 5px 0 #0b0e1a, 0 12px 26px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: break-word;
+  z-index: 30;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: left center;
+}
+
+.hub-poke-bubble::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-right-color: #1e293b;
+  border-left: 0;
+  border-right-width: 11px;
+}
+
+.hub-poke-bubble::after {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #f8fafc;
+  border-left: 0;
+  border-right-width: 8px;
+}
+
+.hub-poke-bubble.show {
+  animation: cartoonBubblePopSide 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+/* Single-column tablet/phablet hero (640–767px): keep balloon centered directly under Corvus */
+@media (min-width: 640px) and (max-width: 767px) {
+  .hub-poke-bubble {
+    left: 50%;
+    top: calc(100% + 10px);
+    transform: translateX(-50%);
+    transform-origin: center top;
+    max-width: min(320px, calc(100vw - 48px));
+    text-align: center;
+  }
+
+  .hub-poke-bubble::before {
+    left: 50%;
+    top: -11px;
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-bottom-color: #1e293b;
+    border-top: 0;
+    border-bottom-width: 11px;
+  }
+
+  .hub-poke-bubble::after {
+    left: 50%;
+    top: -7px;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: #f8fafc;
+    border-top: 0;
+    border-bottom-width: 8px;
+  }
+
+  .hub-poke-bubble.show {
+    animation: cartoonBubblePop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  }
+}
+
+@media (min-width: 768px) {
+  .hub-poke-bubble {
+    left: calc(100% + 14px);
+    top: 22%;
+    max-width: 280px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
 }
 
 .hero-info h1 {
@@ -1946,6 +2065,81 @@ html, body {
   animation: sighDrift 1.8s ease-out infinite;
 }
 
+/* Hub Poke Animation: startled shake, ruffled wings, tilted spectacles & expressive eyes */
+.raven-state-poked .raven-body-group {
+  transform-origin: 50px 76px;
+  animation: ravenPokeShake 0.62s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.raven-state-poked .raven-wing-left {
+  transform-origin: 36px 56px;
+  animation: flapLeftFast 0.14s ease-in-out 5 alternate;
+}
+
+.raven-state-poked .raven-wing-right {
+  transform-origin: 64px 56px;
+  animation: flapRightFast 0.14s ease-in-out 5 alternate;
+}
+
+.raven-state-poked .raven-glasses {
+  transform-origin: 50px 40px;
+  animation: glassesWobble 0.72s ease-in-out both;
+}
+
+.raven-state-poked .raven-pupils {
+  animation: pokeEyeDart 1.1s ease-in-out both;
+}
+
+.raven-state-poked .raven-eye-group {
+  transform-origin: 50px 40px;
+  animation: pokeEyeBlink 1.3s ease-in-out both;
+}
+
+.raven-state-poked .raven-ruffle-marks {
+  transform-origin: 50px 30px;
+  animation: rufflePop 0.72s ease-out both;
+}
+
+@keyframes ravenPokeShake {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  12%  { transform: translate(-4px, -7px) rotate(-8deg) scale(1.06); }
+  25%  { transform: translate(5px, -5px) rotate(9deg) scale(1.05); }
+  38%  { transform: translate(-5px, -2px) rotate(-7deg) scale(1.03); }
+  52%  { transform: translate(4px, -1px) rotate(6deg) scale(1.02); }
+  68%  { transform: translate(-3px, 0) rotate(-3deg) scale(1.01); }
+  84%  { transform: translate(2px, 0) rotate(2deg) scale(1); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes glassesWobble {
+  0%   { transform: translateY(0) rotate(0deg); }
+  18%  { transform: translateY(-2.5px) rotate(-13deg); }
+  40%  { transform: translateY(1.2px) rotate(9deg); }
+  65%  { transform: translateY(-0.5px) rotate(-4deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes pokeEyeDart {
+  0%   { transform: translate(0, 0); }
+  18%  { transform: translate(-2.2px, -1.2px); }
+  42%  { transform: translate(2.4px, -0.5px); }
+  66%  { transform: translate(0, 1.4px); }
+  84%  { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes pokeEyeBlink {
+  0%, 72%, 82%, 100% { transform: scaleY(1); }
+  77% { transform: scaleY(0.12); }
+}
+
+@keyframes rufflePop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  20%  { opacity: 1; transform: scale(1.12); }
+  70%  { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
 @keyframes ravenFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-4px); }
@@ -3435,7 +3629,15 @@ html, body {
   .corvus-anim-wrong,
   .corvus-anim-streak,
   .corvus-anim-hard,
-  .alt-raven-bubble.show {
+  .alt-raven-bubble.show,
+  .hub-poke-bubble.show,
+  .raven-state-poked .raven-body-group,
+  .raven-state-poked .raven-wing-left,
+  .raven-state-poked .raven-wing-right,
+  .raven-state-poked .raven-glasses,
+  .raven-state-poked .raven-pupils,
+  .raven-state-poked .raven-eye-group,
+  .raven-state-poked .raven-ruffle-marks {
     animation: none !important;
   }
 }

@@ -45,6 +45,12 @@ export const SoundFX = (() => {
       return enabled;
     },
     click: () => tone(440, 0.06, 'triangle', 0.05),
+    // Playful startled chirp when the user pokes Professor Corvus on the Hub
+    poke: () => {
+      tone(520, 0.06, 'triangle', 0.058, 0);
+      tone(780, 0.08, 'sine', 0.064, 0.055);
+      tone(660, 0.09, 'triangle', 0.048, 0.12);
+    },
     tick: (sec = 5) => {
       if (sec <= 3) tone(960, 0.055, 'square', 0.0546);
       else if (sec <= 6) tone(780, 0.045, 'square', 0.0442);

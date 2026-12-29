@@ -59,7 +59,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data/categories _site/data/challenges
-          cp index.html CNAME _site/
+          cp index.html CNAME favicon.ico site.webmanifest robots.txt sitemap.xml _site/
           cp -r assets css js _site/
           cp data/categories.json data/SOURCES.md _site/data/
           cp data/categories/*.json _site/data/categories/

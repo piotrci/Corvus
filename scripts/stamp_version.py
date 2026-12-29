@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOCAL_HTML_ASSET_RE = re.compile(
-    r'((?:href|src)=")((?:css/styles\.css|js/app\.js|assets/favicon\.svg))(?:\?v=[0-9a-fA-F]+)?(")'
+    r'((?:href|src)=")((?:css/styles\.css|js/app\.js|assets/favicon\.svg|assets/favicon-32x32\.png|assets/apple-touch-icon\.png|favicon\.ico|site\.webmanifest))(?:\?v=[0-9a-fA-F]+)?(")'
 )
 
 RELATIVE_JS_IMPORT_RE = re.compile(

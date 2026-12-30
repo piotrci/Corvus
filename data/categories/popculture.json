@@ -140,10 +140,10 @@
     {
       "id": "pop-0010",
       "truths": [
-        "\"Avatar\" (2009) held the record for highest-grossing film worldwide for nearly a decade.",
-        "The first music video aired on MTV in 1981 was \"Video Killed the Radio Star.\""
+        "\"Avatar\" (2009) held the worldwide box-office record for nearly a decade.",
+        "MTV's first music video broadcast in 1981 was \"Video Killed the Radio Star.\""
       ],
-      "lie": "Elvis Presley wrote all of his own hit songs.",
+      "lie": "Elvis Presley personally wrote the lyrics and melodies to all of his hit songs.",
       "explanation": "Elvis rarely wrote songs; hits like \"Hound Dog\" and \"Jailhouse Rock\" were written by professional songwriters like Leiber and Stoller.",
       "tags": [],
       "difficulty": "medium",
@@ -501,10 +501,10 @@
     {
       "id": "pop-0028",
       "truths": [
-        "Star Wars is an American media franchise created by George Lucas.",
-        "John Lasseter, Andrew Stanton, and Pete Docter wrote early story treatments for Toy Story, which were rejected by Disney, who wanted the film's tone to be edgier."
+        "Star Wars is an American space opera media franchise created by George Lucas.",
+        "Disney rejected early Toy Story treatments by Lasseter, Stanton, and Docter, wanting an edgier tone."
       ],
-      "lie": "Johann Sebastian Bach composed the famous piano piece Minuet in G major.",
+      "lie": "Johann Sebastian Bach composed the famous keyboard piece known as the Minuet in G major.",
       "explanation": "Musicologists in the 1970s traced the familiar minuet to Christian Petzold's harpsichord suite, merely copied into Bach's family notebook.",
       "tags": [
         "music",
@@ -523,10 +523,10 @@
     {
       "id": "pop-0029",
       "truths": [
-        "Casablanca is a 1942 American romantic drama film directed by Michael Curtiz and starring Humphrey Bogart, Ingrid Bergman, and Paul Henreid.",
-        "David Koepp wrote the final screenplay for Jurassic Park, streamlining the novel and revising several characters."
+        "Casablanca is a 1942 romantic drama directed by Michael Curtiz and starring Humphrey Bogart and Ingrid Bergman.",
+        "David Koepp wrote the final screenplay for Jurassic Park, streamlining the novel and revising characters."
       ],
-      "lie": "The Beatles' 1965 Shea Stadium show was America's first outdoor stadium rock concert.",
+      "lie": "The Beatles' 1965 Shea Stadium concert was the first outdoor stadium rock show in the United States.",
       "explanation": "Outdoor stadium rock performances had already taken place during the 1950s, including headline concerts staged by Elvis Presley.",
       "tags": [
         "music",
@@ -545,10 +545,10 @@
     {
       "id": "pop-0030",
       "truths": [
-        "Pac-Man, originally titled Puck Man in Japan, is a 1980 maze video game developed and published by Namco for arcades.",
+        "Pac-Man, originally titled Puck Man in Japan, is a 1980 Namco arcade maze video game.",
         "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer."
       ],
-      "lie": "The Monkees outsold the Beatles and Rolling Stones combined during 1967.",
+      "lie": "In 1967, the Monkees outsold the Beatles and the Rolling Stones combined worldwide.",
       "explanation": "Monkees member Michael Nesmith invented that statistic as a prank in a 1977 interview, and publications repeated it for decades.",
       "tags": [
         "music",
@@ -567,10 +567,10 @@
     {
       "id": "pop-0031",
       "truths": [
-        "Jaws is a 1975 American thriller film directed by Steven Spielberg, based on the 1974 novel by Peter Benchley.",
-        "Minecraft is a sandbox video game developed and published by the Swedish company Mojang Studios."
+        "Jaws is a 1975 thriller directed by Steven Spielberg, based on Peter Benchley's novel.",
+        "Minecraft is a sandbox video game developed and published by Sweden's Mojang Studios."
       ],
-      "lie": "The Rolling Stones were playing Sympathy for the Devil when Altamont turned fatal.",
+      "lie": "The Rolling Stones were playing \"Sympathy for the Devil\" when the Altamont concert turned fatal.",
       "explanation": "The stabbing of Meredith Hunter took place during Under My Thumb; the earlier confusion arose from the sequence in the documentary film.",
       "tags": [
         "music",
@@ -589,10 +589,10 @@
     {
       "id": "pop-0032",
       "truths": [
-        "The popularity of Snow White and the Seven Dwarfs led to its being re-released theatrically many times, until its home video release in the 1990s.",
-        "Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker."
+        "Snow White and the Seven Dwarfs saw repeated theatrical re-releases until its 1990s home video debut.",
+        "Dracula is an 1897 epistolary Gothic horror novel written by Irish author Bram Stoker."
       ],
-      "lie": "Rock bands in the late 1960s invented the very first concept album format.",
+      "lie": "Late-1960s rock bands invented the very first unified thematic concept album format.",
       "explanation": "Vocalists including Frank Sinatra released unified thematic concept albums throughout the 1940s and 1950s, well before psychedelic rock.",
       "tags": [
         "music",
@@ -611,10 +611,10 @@
     {
       "id": "pop-0033",
       "truths": [
-        "Donkey Kong is a video game series and media franchise created by the Japanese game designer Shigeru Miyamoto for Nintendo.",
+        "Donkey Kong is a video game franchise created by Japanese designer Shigeru Miyamoto for Nintendo.",
         "The 2019 film Parasite follows a poor family who infiltrates the home of a wealthy family."
       ],
-      "lie": "Phil Collins wrote In the Air Tonight about watching someone ignore a drowning.",
+      "lie": "Phil Collins wrote \"In the Air Tonight\" about witnessing someone ignore a drowning man.",
       "explanation": "Collins has repeatedly explained the lyrics reflect raw personal anger after his divorce rather than witnessing a real drowning incident.",
       "tags": [
         "music",
@@ -633,10 +633,10 @@
     {
       "id": "pop-0034",
       "truths": [
-        "Directed and produced by Shigeru Miyamoto, Super Mario Bros. is the successor to the 1983 arcade game Mario Bros. and the first game in the Super Mario series.",
+        "Directed by Shigeru Miyamoto, Super Mario Bros. succeeded the 1983 arcade game Mario Bros.",
         "In Monopoly, players collect rent from their opponents and aim to drive them into bankruptcy."
       ],
-      "lie": "Statistical studies prove rock musicians die far more often at age twenty-seven.",
+      "lie": "Statistical studies prove that rock musicians die far more often at age twenty-seven.",
       "explanation": "Demographic analyses show no unusual spike at age 27; the 27 Club reflects memorable coincidences among a handful of iconic stars.",
       "tags": [
         "music",
@@ -655,10 +655,10 @@
     {
       "id": "pop-0035",
       "truths": [
-        "The Olympic Games often, but not always, substitute for any world championships during the year in which they take place.",
+        "The Olympic Games often substitute for world championships during the years they take place.",
         "The character Sherlock Holmes first appeared in print in 1887's A Study in Scarlet."
       ],
-      "lie": "Abner Doubleday single-handedly invented baseball in Cooperstown, New York.",
+      "lie": "Abner Doubleday single-handedly invented baseball in Cooperstown, New York, in 1839.",
       "explanation": "Baseball evolved gradually from earlier bat-and-ball games like rounders; a 1907 commission wrongly credited Doubleday.",
       "tags": [
         "sports",
@@ -699,10 +699,10 @@
     {
       "id": "pop-0037",
       "truths": [
-        "The Lord of the Rings is a high fantasy novel written by the English author and scholar J. R. R. Tolkien.",
-        "Born in Salzburg, Mozart quickly emerged as a child prodigy under the training of his father Leopold, a skilled pedagogue."
+        "The Lord of the Rings is a high fantasy novel by English author and scholar J. R. R. Tolkien.",
+        "Born in Salzburg, Mozart emerged as a child prodigy trained by his father Leopold."
       ],
-      "lie": "India withdrew from the 1950 World Cup mainly because FIFA banned barefoot play.",
+      "lie": "India withdrew from the 1950 World Cup mainly because FIFA prohibited barefoot play.",
       "explanation": "India's football federation cited travel costs, training time, and Olympic priorities rather than footwear rules as the decisive reasons.",
       "tags": [
         "sports",
@@ -721,10 +721,10 @@
     {
       "id": "pop-0038",
       "truths": [
-        "In just over a decade, Vincent van Gogh created about 2,100 artworks, including around 860 oil paintings, most of them in the last two years of his life.",
-        "Lucas conceived Raiders of the Lost Ark in the early 1970s."
+        "Vincent van Gogh made about 2,100 artworks, including some 860 oil paintings, in just over a decade.",
+        "George Lucas first conceived the story for Raiders of the Lost Ark in the early 1970s."
       ],
-      "lie": "An integer underflow glitch caused Civilization's Gandhi to become ultra-aggressive.",
+      "lie": "An integer underflow glitch caused Civilization's Gandhi to turn ultra-aggressive.",
       "explanation": "Series designer Sid Meier confirmed the original game lacked an aggression underflow bug; the Nuclear Gandhi legend grew out of internet memes.",
       "tags": [
         "games",
@@ -743,10 +743,10 @@
     {
       "id": "pop-0039",
       "truths": [
-        "The event most associated with the name \"World Cup\" is the FIFA World Cup for association football, which dates back to 1930.",
-        "\"Bohemian Rhapsody\" is the penultimate song from British rock band Queen's fourth studio album, A Night at the Opera."
+        "The FIFA World Cup, the tournament most associated with the name \"World Cup,\" began in 1930.",
+        "\"Bohemian Rhapsody\" is the penultimate track on Queen's fourth studio album, A Night at the Opera."
       ],
-      "lie": "Space Invaders' arcade boom literally exhausted Japan's supply of 100-yen coins.",
+      "lie": "Space Invaders' arcade boom literally exhausted Japan's national supply of 100-yen coins.",
       "explanation": "Japanese mint records show no coin shortage in 1978; the story spread from a promotional campaign and a misreported 1980 article.",
       "tags": [
         "games",
@@ -765,10 +765,10 @@
     {
       "id": "pop-0040",
       "truths": [
-        "In The Empire Strikes Back (1980), Luke Skywalker trains with Yoda on Dagobah while preparing to face Darth Vader.",
+        "In The Empire Strikes Back (1980), Luke Skywalker trains with Yoda on Dagobah to face Darth Vader.",
         "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki."
       ],
-      "lie": "Listening to Mozart reliably produces a lasting increase in overall human IQ.",
+      "lie": "Listening to Mozart reliably produces a lasting increase in overall human intelligence and IQ.",
       "explanation": "A 1993 study found only a brief spatial-task boost; later meta-analyses showed little to no lasting IQ gain from classical music.",
       "tags": [
         "music",
@@ -787,10 +787,10 @@
     {
       "id": "pop-0041",
       "truths": [
-        "Chess is a board game for two players, played on a square board consisting of 64 squares arranged in an 8×8 grid.",
-        "A seminal figure in the history of music, Ludwig van Beethoven's style was a key driver of the transition from Classical to Romantic music."
+        "Chess is a two-player board game played on 64 squares arranged in an 8×8 grid.",
+        "Beethoven's style was a key driver in the shift from Classical to Romantic music."
       ],
-      "lie": "The word golf originated as an acronym for Gentlemen Only, Ladies Forbidden.",
+      "lie": "The word \"golf\" originated as an acronym for \"Gentlemen Only, Ladies Forbidden.\"",
       "explanation": "Golf derives from older Dutch or Scots words meaning club, such as kolf; the acronym story is a modern backronym.",
       "tags": [
         "sports",
@@ -809,10 +809,10 @@
     {
       "id": "pop-0042",
       "truths": [
-        "Shakespeare remains arguably the most influential writer in the English language, and his works continue to be studied and reinterpreted.",
-        "The Game Boy is a handheld game console developed and marketed by Nintendo."
+        "Shakespeare remains widely regarded as the most influential writer in the English language.",
+        "The Game Boy is an 8-bit handheld console developed and marketed by Nintendo in 1989."
       ],
-      "lie": "Japan passed a law banning weekday releases of Dragon Quest to stop truancy.",
+      "lie": "Japan passed a national law banning weekday Dragon Quest launches to curb student truancy.",
       "explanation": "Publisher Enix voluntarily shifted releases to weekends after crowded lineups; no Japanese government statute ever restricted launch days.",
       "tags": [
         "games",
@@ -875,10 +875,10 @@
     {
       "id": "pop-0045",
       "truths": [
-        "Citizen Kane is a 1941 American drama film directed, produced by, and starring Orson Welles, who co-wrote the screenplay with Herman J. Mankiewicz.",
-        "\"Star Wars\" debuted in theaters in May 1977 and grew into one of history's highest-grossing franchises."
+        "Orson Welles directed, produced, starred in, and co-wrote the 1941 drama Citizen Kane.",
+        "\"Star Wars\" debuted in theaters in May 1977 and grew into a top-grossing franchise."
       ],
-      "lie": "Alfred Hitchcock won five competitive Best Director Academy Awards during his career.",
+      "lie": "Alfred Hitchcock won five competitive Academy Awards for Best Director in his career.",
       "explanation": "Surprisingly, Alfred Hitchcock never won a competitive Academy Award for Best Director despite five nominations.",
       "tags": [
         "cinema",
@@ -1007,10 +1007,10 @@
     {
       "id": "pop-0051",
       "truths": [
-        "Noel Langley, Florence Ryerson, and Edgar Allan Woolf received screenwriting credit for \"The Wizard of Oz\" (1939).",
+        "Noel Langley, Florence Ryerson, and Edgar Allan Woolf shared script credit for \"The Wizard of Oz\" (1939).",
         "Bram Stoker's 1897 novel \"Dracula\" opens with solicitor Jonathan Harker traveling to Transylvania."
       ],
-      "lie": "James Cameron directed both the original \"Alien\" (1979) and its 1986 sequel \"Aliens.\"",
+      "lie": "James Cameron directed both the original 1979 \"Alien\" film and its 1986 sequel \"Aliens.\"",
       "explanation": "Ridley Scott directed the 1979 sci-fi horror original \"Alien,\" while James Cameron stepped in to direct the action-heavy sequel \"Aliens.\"",
       "tags": [
         "cinema",
@@ -1029,10 +1029,10 @@
     {
       "id": "pop-0052",
       "truths": [
-        "Beethoven is widely revered as one of the greatest composers of all time, and his compositions are among the most frequently performed in the world.",
-        "In the board game \"Monopoly,\" Chance and Community Chest cards can grant bonuses or impose fines."
+        "Ludwig van Beethoven is one of the most frequently performed classical composers worldwide.",
+        "In \"Monopoly,\" Chance and Community Chest cards can award bonuses or impose fines."
       ],
-      "lie": "Spirited Away became the first non-English animated feature to win the Best Picture Oscar.",
+      "lie": "Spirited Away was the first non-English animated feature to win the Best Picture Oscar.",
       "explanation": "Spirited Away won Best Animated Feature (2003), not Best Picture; Parasite later became the first non-English Best Picture winner.",
       "tags": [
         "cinema",
@@ -1074,9 +1074,9 @@
       "id": "pop-0054",
       "truths": [
         "Arthur Conan Doyle published 56 Sherlock Holmes short stories alongside four full-length novels.",
-        "Born into an upper-middle-class family in Zundert, Vincent van Gogh began painting seriously only in his late twenties."
+        "Raised in Zundert, Vincent van Gogh began painting seriously only in his late twenties."
       ],
-      "lie": "Shrek lost the inaugural Academy Award for Best Animated Feature to Finding Nemo.",
+      "lie": "Shrek lost the very first Best Animated Feature Academy Award to Pixar's Finding Nemo.",
       "explanation": "Shrek won the very first Best Animated Feature Oscar in 2002; Finding Nemo won two years later in 2004.",
       "tags": [
         "animation",
@@ -1205,10 +1205,10 @@
     {
       "id": "pop-0060",
       "truths": [
-        "Blade Runner is a 1982 science fiction film directed by Ridley Scott from a screenplay by Hampton Fancher and David Peoples.",
-        "In Steven Spielberg's \"E.T. the Extra-Terrestrial,\" a young Drew Barrymore plays Elliott's sister Gertie."
+        "Blade Runner is a 1982 sci-fi film directed by Ridley Scott, written by Hampton Fancher and David Peoples.",
+        "In Spielberg's \"E.T. the Extra-Terrestrial,\" young Drew Barrymore plays Elliott's sister Gertie."
       ],
-      "lie": "\"Abbey Road\" (1969) was the final studio album released by The Beatles before their breakup.",
+      "lie": "\"Abbey Road\" (1969) was the final studio album The Beatles released before they broke up.",
       "explanation": "While \"Abbey Road\" was the last album the band recorded together, \"Let It Be\" was released later in May 1970—after Paul McCartney announced the split.",
       "tags": [
         "music",
@@ -1227,10 +1227,10 @@
     {
       "id": "pop-0061",
       "truths": [
-        "My Neighbor Totoro is a 1988 Japanese animated fantasy film written and directed by Hayao Miyazaki and animated by Studio Ghibli for Tokuma Shoten.",
-        "Rush is a Canadian rock band, formed in Toronto, Ontario in 1968."
+        "My Neighbor Totoro is a 1988 Japanese animated fantasy film written and directed by Hayao Miyazaki.",
+        "Rush is a Canadian progressive rock band formed in Toronto, Ontario in 1968."
       ],
-      "lie": "Queen's Bohemian Rhapsody won Record of the Year at the 1976 Grammy Awards.",
+      "lie": "Queen's \"Bohemian Rhapsody\" won Record of the Year at the 1976 Grammy Awards.",
       "explanation": "Bohemian Rhapsody did not win a Grammy upon release despite becoming a classic rock anthem.",
       "tags": [
         "music",
@@ -1293,8 +1293,8 @@
     {
       "id": "pop-0064",
       "truths": [
-        "Back to the Future is a 1985 American science fiction film directed by Robert Zemeckis and written by Zemeckis and Bob Gale.",
-        "In The Lion King, Simba must decide whether to return to his homeland to confront Scar and reclaim his throne."
+        "Back to the Future is a 1985 sci-fi film directed by Robert Zemeckis and co-written with Bob Gale.",
+        "In The Lion King, Simba decides whether to return home to confront Scar and reclaim his throne."
       ],
       "lie": "Aretha Franklin became the first woman inducted into the Rock and Roll Hall of Fame in 2010.",
       "explanation": "Aretha Franklin became the very first female inductee into the Rock and Roll Hall of Fame in 1987.",
@@ -1315,10 +1315,10 @@
     {
       "id": "pop-0065",
       "truths": [
-        "Seeking to modernize early 20th-century film serials, George Lucas conceived Raiders of the Lost Ark with Philip Kaufman.",
-        "Tool is an American rock band formed in Los Angeles in 1990."
+        "George Lucas conceived Raiders of the Lost Ark with Philip Kaufman to modernize classic serials.",
+        "Tool is an American rock band formed in Los Angeles in 1990 by Maynard James Keenan and Adam Jones."
       ],
-      "lie": "Miles Davis's 1959 jazz landmark \"Kind of Blue\" featured John Coltrane on tenor sax and Charlie Parker on alto.",
+      "lie": "Miles Davis's 1959 album \"Kind of Blue\" paired John Coltrane on tenor sax with Charlie Parker on alto.",
       "explanation": "Charlie Parker had died in 1955; Julian \"Cannonball\" Adderley played alto saxophone alongside Coltrane on \"Kind of Blue.\"",
       "tags": [
         "music",
@@ -1381,10 +1381,10 @@
     {
       "id": "pop-0068",
       "truths": [
-        "Finding Nemo is a 2003 American animated comedy-drama film directed by Andrew Stanton, who co-wrote it with Bob Peterson and David Reynolds.",
+        "Finding Nemo (2003) was directed by Andrew Stanton and co-written with Bob Peterson and David Reynolds.",
         "Rock of Ages: The Band in Concert is a live album by the Band, released in 1972."
       ],
-      "lie": "French electronic duo Daft Punk wore their signature robot helmets onstage starting with their 1997 debut \"Homework.\"",
+      "lie": "Daft Punk wore their signature robot helmets onstage starting with their 1997 debut \"Homework.\"",
       "explanation": "During the \"Homework\" era they wore bags or Halloween masks; the iconic robot helmets debuted during their \"Discovery\" era in 2001.",
       "tags": [
         "music",
@@ -1425,10 +1425,10 @@
     {
       "id": "pop-0070",
       "truths": [
-        "Alien is a 1979 science fiction horror film directed by Ridley Scott and written by Dan O'Bannon, based on a story by O'Bannon and Ronald Shusett.",
-        "Creed is an American rock band formed in Tallahassee, Florida, in 1994."
+        "Alien (1979) is a sci-fi horror film directed by Ridley Scott and written by Dan O'Bannon.",
+        "Creed is an American post-grunge rock band formed in Tallahassee, Florida, in 1994."
       ],
-      "lie": "Antonio Vivaldi originally scored \"The Four Seasons\" as a single four-movement orchestral symphony.",
+      "lie": "Antonio Vivaldi originally scored \"The Four Seasons\" as one four-movement orchestral symphony.",
       "explanation": "Published around 1725, \"The Four Seasons\" is a group of four distinct violin concertos for solo violin and string ensemble, not a symphony.",
       "tags": [
         "music",
@@ -1447,10 +1447,10 @@
     {
       "id": "pop-0071",
       "truths": [
-        "The Oscars traditionally present Best Picture as the final and most prestigious award of the ceremony.",
-        "Sublime is an American rock band from Long Beach, California."
+        "The Oscars traditionally present Best Picture as the final and most prestigious award of the night.",
+        "Sublime is an American ska punk and rock band formed in Long Beach, California, in 1988."
       ],
-      "lie": "Pyotr Ilyich Tchaikovsky's \"The Nutcracker\" ballet was an instant critical triumph at its 1892 St. Petersburg premiere.",
+      "lie": "Tchaikovsky's \"The Nutcracker\" ballet was an instant critical triumph at its 1892 premiere.",
       "explanation": "Early critics panned the ballet's plotless structure and prominent use of child dancers; it became a holiday staple only decades later.",
       "tags": [
         "music",
@@ -1469,10 +1469,10 @@
     {
       "id": "pop-0072",
       "truths": [
-        "2001: A Space Odyssey is a 1968 epic science fiction film produced and directed by Stanley Kubrick, who co-wrote the screenplay with Arthur C. Clarke.",
-        "Chicago is an American rock band formed in Chicago, Illinois, in 1967."
+        "Stanley Kubrick directed 2001: A Space Odyssey (1968), co-written with Arthur C. Clarke.",
+        "Chicago is an American rock band formed in 1967, known for its prominent horn section."
       ],
-      "lie": "Johann Sebastian Bach composed twelve Brandenburg Concertos, one dedicated to each month of the year.",
+      "lie": "Johann Sebastian Bach composed twelve Brandenburg Concertos, one for each month of the year.",
       "explanation": "Bach wrote six Brandenburg Concertos (BWV 1046–1051), compiling them in 1721 as a presentation manuscript for the Margrave of Brandenburg.",
       "tags": [
         "music",
@@ -1513,10 +1513,10 @@
     {
       "id": "pop-0074",
       "truths": [
-        "Peter Jackson's \"The Return of the King\" (2003) won all eleven Academy Awards for which it was nominated.",
-        "Rock band Heart achieved stardom in the 1970s led by sisters Ann and Nancy Wilson."
+        "Peter Jackson's \"The Return of the King\" (2003) won all eleven Academy Awards it was nominated for.",
+        "Rock band Heart rose to stardom in the 1970s led by sisters Ann and Nancy Wilson."
       ],
-      "lie": "The Legend of Zelda's green-clad playable hero is officially named Zelda.",
+      "lie": "The Legend of Zelda's green-clad playable protagonist is officially named Zelda.",
       "explanation": "The protagonist is Link; Princess Zelda is the royal character whose name gives the series its title.",
       "tags": [
         "games",
@@ -1535,10 +1535,10 @@
     {
       "id": "pop-0075",
       "truths": [
-        "\"The Fellowship of the Ring\" (2001) follows Frodo Baggins on a quest to destroy the Dark Lord Sauron's One Ring.",
+        "\"The Fellowship of the Ring\" (2001) follows Frodo Baggins on a quest to destroy the One Ring.",
         "The Classical period was an era of classical music between roughly 1750 and 1820."
       ],
-      "lie": "Tetris pieces are made from five connected square blocks called pentominoes.",
+      "lie": "Standard Tetris pieces consist of five connected square blocks called pentominoes.",
       "explanation": "Standard Tetris pieces consist of four connected squares, known as tetrominoes.",
       "tags": [
         "games",
@@ -1623,8 +1623,8 @@
     {
       "id": "pop-0079",
       "truths": [
-        "Dune: Part Two is a 2024 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Jon Spaihts.",
-        "Justice are a French electronic music duo from Paris consisting of Gaspard Augé and Xavier de Rosnay."
+        "Dune: Part Two (2024) was directed by Denis Villeneuve from a script co-written with Jon Spaihts.",
+        "Justice are a French electronic duo from Paris consisting of Gaspard Augé and Xavier de Rosnay."
       ],
       "lie": "Atari's 1972 hit \"Pong\" was the very first home video game ever released commercially.",
       "explanation": "Ralph Baer's Magnavox Odyssey—which included a table tennis game—reached stores in September 1972, months before Atari's arcade hit and years before Home Pong.",
@@ -1689,10 +1689,10 @@
     {
       "id": "pop-0082",
       "truths": [
-        "The Brutalist is a 2024 epic period drama film directed and produced by Brady Corbet, who co-wrote the screenplay with Mona Fastvold.",
+        "The Brutalist (2024) was directed by Brady Corbet, who co-wrote the script with Mona Fastvold.",
         "Nintendo began developing the N64 in 1993 in collaboration with Silicon Graphics."
       ],
-      "lie": "Capcom's original 1991 arcade \"Street Fighter II\" let players select all four Grand Master bosses.",
+      "lie": "Capcom's original 1991 \"Street Fighter II\" let players select all four Grand Master bosses.",
       "explanation": "Balrog, Vega, Sagat, and M. Bison were unplayable CPU bosses in the 1991 original and only became playable in 1992's \"Champion Edition.\"",
       "tags": [
         "games",
@@ -1865,10 +1865,10 @@
     {
       "id": "pop-0090",
       "truths": [
-        "Walt Disney Animation Studios operates alongside Pixar and 20th Century Animation under Disney.",
+        "Walt Disney Animation Studios operates alongside Pixar and 20th Century Animation.",
         "Atari released a modern retro-styled home console called the Atari VCS in 2021."
       ],
-      "lie": "George Orwell wrote the dystopian novel 1984 in the year 1984.",
+      "lie": "George Orwell wrote and published his dystopian novel \"1984\" in the year 1984.",
       "explanation": "Orwell finished and published Nineteen Eighty-Four in 1949—reversing the final two digits of the year 1948.",
       "tags": [
         "literature",
@@ -2019,10 +2019,10 @@
     {
       "id": "pop-0097",
       "truths": [
-        "Maxim Berezovsky wrote sacred choral concertos and Italian-style operas during the eighteenth century.",
-        "Joseph Bologne, Chevalier de Saint-Georges, was the first classical composer of African descent to gain wide European acclaim."
+        "Maxim Berezovsky composed sacred choral concertos and Italian-style operas in the 18th century.",
+        "Chevalier de Saint-Georges was the first classical composer of African descent to win wide European acclaim."
       ],
-      "lie": "Edvard Munch created only one single version of \"The Scream\" during his entire career.",
+      "lie": "Edvard Munch created only a single version of \"The Scream\" throughout his entire career.",
       "explanation": "Between 1893 and 1910, Munch produced four distinct versions of the motif—two paintings and two pastels—plus a lithograph stone.",
       "tags": [
         "art",
@@ -2041,10 +2041,10 @@
     {
       "id": "pop-0098",
       "truths": [
-        "\"Rock & Roll Band\" is a song by American rock band Boston written by main songwriter and guitarist Tom Scholz, with help from lead vocalist Brad Delp.",
-        "Berzerk is a 1980 maze and shooter video game developed and published by Stern Electronics for arcades."
+        "\"Rock & Roll Band\" by Boston was written by Tom Scholz with help from lead vocalist Brad Delp.",
+        "Berzerk is a 1980 maze and shooter video game developed by Stern Electronics for arcades."
       ],
-      "lie": "Pablo Picasso hung \"Guernica\" in Madrid shortly after painting it in 1937 and kept it in Spain ever since.",
+      "lie": "Pablo Picasso hung \"Guernica\" in Madrid in 1937 and kept the painting in Spain ever since.",
       "explanation": "Picasso refused to let the painting enter Spain under Francisco Franco; it resided largely at MoMA in New York until moving to Madrid in 1981.",
       "tags": [
         "art",
@@ -2063,10 +2063,10 @@
     {
       "id": "pop-0099",
       "truths": [
-        "The Symphony No. 9 in D minor, Op. 125, is a choral symphony, the final complete symphony by Ludwig van Beethoven, composed between 1822 and 1824.",
+        "Beethoven's Symphony No. 9 in D minor, his final complete symphony, was composed in 1822–1824.",
         "In 2018, Missy Mazzoli became one of the first two women commissioned by the Metropolitan Opera."
       ],
-      "lie": "The modern Summer Olympic Games have been held every four years since 1896 without a single cancellation.",
+      "lie": "Modern Summer Olympic Games have run every four years since 1896 without a cancellation.",
       "explanation": "World Wars I and II forced the cancellation of the 1916, 1940, and 1944 Summer Games, and COVID-19 postponed the 2020 Games to 2021.",
       "tags": [
         "sports",
@@ -2085,10 +2085,10 @@
     {
       "id": "pop-0100",
       "truths": [
-        "Bengali band music is a form of modern music performed in the Bengali language that incorporates elements of Western rock, pop, jazz, and folk music.",
-        "Asteroids is a 1979 multidirectional shooter video game developed and published by Atari, Inc. for arcades."
+        "Bengali band music blends Bengali lyrics with elements of Western rock, pop, jazz, and folk.",
+        "Asteroids is a 1979 shooter video game developed and published by Atari, Inc. for arcades."
       ],
-      "lie": "Brazil won the very first FIFA World Cup tournament, hosted in Rio de Janeiro in 1930.",
+      "lie": "Brazil won the inaugural FIFA World Cup tournament, hosted in Rio de Janeiro in 1930.",
       "explanation": "Uruguay hosted and won the inaugural 1930 FIFA World Cup, defeating Argentina 4–2 in the final in Montevideo.",
       "tags": [
         "sports",

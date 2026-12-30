@@ -140,10 +140,10 @@
     {
       "id": "spa-0010",
       "truths": [
-        "Neptune was the first planet discovered through mathematical prediction before being seen.",
+        "Neptune was the first planet predicted by mathematics before being observed.",
         "The International Space Station orbits Earth roughly 16 times every day."
       ],
-      "lie": "The Moon produces its own faint silver light.",
+      "lie": "The Moon shines by producing its own faint silver light across its surface.",
       "explanation": "The Moon produces no visible light of its own; it shines purely by reflecting sunlight.",
       "tags": [],
       "difficulty": "medium",
@@ -457,7 +457,7 @@
     {
       "id": "spa-0026",
       "truths": [
-        "The Kuiper belt is home to most of the objects that astronomers generally accept as dwarf planets: Orcus, Pluto, Haumea, Quaoar, and Makemake.",
+        "The Kuiper belt holds most recognized dwarf planets, including Pluto, Haumea, and Makemake.",
         "In 2012, Voyager 1 crossed the heliopause to become the first spacecraft in interstellar space."
       ],
       "lie": "Uranus spins with its rotational axis pointing nearly straight up perpendicular to its orbit.",
@@ -479,7 +479,7 @@
     {
       "id": "spa-0027",
       "truths": [
-        "A neutron star is the second-smallest and second-densest known class of stellar object, surpassed only by black holes.",
+        "Neutron stars are the second-densest stellar remnants, surpassed only by black holes.",
         "Sagittarius A* is a bright and very compact astronomical radio source."
       ],
       "lie": "Pluto remains officially classified as the ninth major planet by the IAU.",
@@ -546,7 +546,7 @@
       "id": "spa-0030",
       "truths": [
         "Jupiter is the fifth planet from the Sun, and the largest in the Solar System.",
-        "A supernova occurs during the last evolutionary stages of a massive star, or when a white dwarf undergoes runaway nuclear fusion."
+        "A supernova occurs at a massive star's death or during runaway white-dwarf fusion."
       ],
       "lie": "The Moon's gravitational pull alone creates high tide exclusively on the side facing it.",
       "explanation": "Tidal forces produce two ocean bulges simultaneously—one facing the Moon and a second on Earth's opposite side.",
@@ -678,7 +678,7 @@
       "id": "spa-0036",
       "truths": [
         "Enceladus is the sixth-largest moon of Saturn and the 18th largest in the Solar System.",
-        "A white dwarf is a very dense type of star: in an Earth-sized volume, it packs a mass that is comparable to the Sun."
+        "A white dwarf packs roughly the mass of the Sun into an Earth-sized volume."
       ],
       "lie": "Triton orbits Neptune in the same prograde direction as Neptune's rotation.",
       "explanation": "Triton has a retrograde orbit opposite Neptune's spin, indicating it is likely a captured Kuiper belt object.",
@@ -699,8 +699,8 @@
     {
       "id": "spa-0037",
       "truths": [
-        "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, appearing roughly every 74–79 years.",
-        "Confirmed in 1995, 51 Pegasi b became the first planet discovered orbiting a normal Sun-like star outside our Solar System."
+        "Halley's Comet is the only known short-period comet regularly visible to the naked eye.",
+        "Confirmed in 1995, 51 Pegasi b was the first exoplanet found orbiting a normal Sun-like star."
       ],
       "lie": "Saturn's rings are mostly composed of silicate rock dust rather than bright water ice.",
       "explanation": "Saturn's main rings are over 95% water ice particles, which is why they appear so bright compared with darker rocky asteroids.",
@@ -942,7 +942,7 @@
       "id": "spa-0048",
       "truths": [
         "Our Sun fuses roughly 600 million metric tons of hydrogen into helium each second inside its core.",
-        "Charon is a planetary-mass moon and the sixth-largest known trans-Neptunian object after Pluto, Eris, Haumea, Makemake, and Gonggong."
+        "Charon is the sixth-largest known trans-Neptunian object, after Pluto, Eris, Haumea, Makemake, and Gonggong."
       ],
       "lie": "A pulsar's rapid radio blinks are caused by the neutron star physically swelling and shrinking.",
       "explanation": "Despite the name, pulsars do not physically pulsate; they are rapidly rotating neutron stars sweeping beams of radiation past Earth like lighthouses.",
@@ -1008,7 +1008,7 @@
       "id": "spa-0051",
       "truths": [
         "New Horizons is an interplanetary space probe launched as a part of NASA's New Frontiers program.",
-        "The Big Bang is a physical theory that describes how the universe expanded from an early state of high density and temperature."
+        "The Big Bang theory describes the universe expanding from an early state of high density and heat."
       ],
       "lie": "Every star in the Milky Way, including average yellow dwarfs, ends its life as a supernova.",
       "explanation": "Only massive stars (above ~8 solar masses) or accreting white dwarfs go supernova; Sun-like stars shed their outer layers into planetary nebulae.",
@@ -1029,7 +1029,7 @@
     {
       "id": "spa-0052",
       "truths": [
-        "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+        "NASA's autonomous helicopter Ingenuity operated on Mars from 2021 to 2024.",
         "Sunspots are temporary spots on the Sun's surface that are darker than the surrounding area."
       ],
       "lie": "Halley's Comet returns to the inner Solar System roughly once every 10 to 15 years.",
@@ -1051,8 +1051,8 @@
     {
       "id": "spa-0053",
       "truths": [
-        "Perseverance is a NASA rover that has been exploring Mars since February 18, 2021, as part of the Mars 2020 mission.",
-        "Blueshift occurs when light from an approaching star compresses to shorter wavelengths and higher frequencies."
+        "NASA's Perseverance rover has explored Mars since February 2021 under the Mars 2020 mission.",
+        "Blueshift occurs as light from an approaching star compresses to shorter wavelengths."
       ],
       "lie": "A comet's bright tail always trails straight behind its direction of orbital motion.",
       "explanation": "Solar wind and radiation pressure push a comet's tails directly away from the Sun, even when heading outward.",
@@ -1139,7 +1139,7 @@
     {
       "id": "spa-0057",
       "truths": [
-        "A solar flare is a relatively intense, localized emission of electromagnetic radiation in the Sun's atmosphere.",
+        "A solar flare is a localized burst of electromagnetic radiation in the Sun's atmosphere.",
         "In June 2018, Japan's Hayabusa2 spacecraft reached the near-Earth asteroid Ryugu."
       ],
       "lie": "A parsec is a unit of elapsed time rather than interstellar distance.",
@@ -1161,8 +1161,8 @@
     {
       "id": "spa-0058",
       "truths": [
-        "Inside the Roche limit, orbiting material disperses and forms rings, whereas outside the limit, material tends to coalesce.",
-        "The Carrington Event of 1859 remains the strongest recorded geomagnetic storm driven by a coronal mass ejection."
+        "Inside the Roche limit, loose orbiting material disperses into rings instead of coalescing.",
+        "The 1859 Carrington Event remains the strongest geomagnetic storm on record."
       ],
       "lie": "A lunar eclipse occurs when the Moon passes squarely between Earth and the Sun.",
       "explanation": "Earth casts its shadow on the Moon during a lunar eclipse; the Moon passing before the Sun causes a solar eclipse.",
@@ -1205,8 +1205,8 @@
     {
       "id": "spa-0060",
       "truths": [
-        "The heliosphere is the vast plasma bubble carved out by the Sun's solar wind within the surrounding interstellar medium.",
-        "Makemake's surface is similar to that of Pluto: it is highly reflective, covered largely by frozen methane, and stained reddish-brown by tholins."
+        "The heliosphere is the plasma bubble carved by the solar wind in the interstellar medium.",
+        "Like Pluto, Makemake's bright surface is largely covered in frozen methane and reddish tholins."
       ],
       "lie": "The Moon rotates zero times relative to the distant stars, keeping its face fixed in space.",
       "explanation": "Tidally locked to Earth, the Moon rotates once on its axis for every single orbit around Earth.",
@@ -1557,10 +1557,10 @@
     {
       "id": "spa-0076",
       "truths": [
-        "SN 1181 was a supernova, first observed between August 4 and August 6, 1181, recorded by Chinese and Japanese astronomers in eight separate texts.",
+        "Supernova SN 1181 was recorded in August 1181 by Chinese and Japanese astronomers in eight texts.",
         "During its post-AGB phase, a dying cool giant star shrinks and rapidly heats up."
       ],
-      "lie": "Cosmic microwave background radiation fills only one small direction of the sky rather than arriving uniformly.",
+      "lie": "Cosmic microwave background radiation comes from one small patch of sky instead of uniformly.",
       "explanation": "The cosmic microwave background arrives almost uniformly from every direction in the sky—remnant thermal glow from roughly 380,000 years after the Big Bang.",
       "tags": [
         "cosmology",
@@ -1734,7 +1734,7 @@
       "id": "spa-0084",
       "truths": [
         "The M–sigma relation links a galaxy's central black hole mass to the velocity spread of nearby bulge stars.",
-        "The James Webb Space Telescope spotted hundreds of compact, luminous crimson objects in the early universe nicknamed Little Red Dots."
+        "JWST spotted hundreds of compact crimson objects in the early universe nicknamed Little Red Dots."
       ],
       "lie": "Auroras occur when sunlight refracts off ice crystals floating in Earth's polar stratosphere.",
       "explanation": "Unlike optical halos caused by ice crystals, auroras glow when charged solar-wind particles excite atmospheric oxygen and nitrogen atoms.",
@@ -1755,7 +1755,7 @@
     {
       "id": "spa-0085",
       "truths": [
-        "Space telescopes can also observe dim objects during the daytime, and they avoid light pollution which ground-based observatories encounter.",
+        "Space telescopes can observe dim objects during daytime and avoid ground light pollution.",
         "High-altitude aircraft can lift astronomical cameras above most atmospheric water vapor."
       ],
       "lie": "Valles Marineris on Mars is slightly shorter and shallower than Earth's Grand Canyon.",
@@ -1799,8 +1799,8 @@
     {
       "id": "spa-0087",
       "truths": [
-        "Charles Messier cataloged Virgo Cluster galaxies as starless nebulae long before their extragalactic nature was recognized in the 1920s.",
-        "Chandra is sensitive to X-ray sources 100 times fainter than any previous X-ray telescope, enabled by the high angular resolution of its mirrors."
+        "Charles Messier cataloged Virgo Cluster galaxies as starless nebulae well before the 1920s.",
+        "Chandra can detect X-ray sources 100 times fainter than any earlier X-ray telescope."
       ],
       "lie": "Sunspots appear black because they emit zero thermal radiation or visible light.",
       "explanation": "Sunspots still glow at roughly 3,500–4,000 K; they look dark only in contrast against the hotter surrounding photosphere (~5,800 K).",
@@ -1865,8 +1865,8 @@
     {
       "id": "spa-0090",
       "truths": [
-        "Perched on Mount Hollywood in Los Angeles, Griffith Observatory opened in 1935 as a public astronomy center and planetarium.",
-        "Lunar eclipses are safe to observe without eye protection."
+        "Griffith Observatory opened on Mount Hollywood in Los Angeles in 1935 as a public planetarium.",
+        "Unlike solar eclipses, lunar eclipses are safe to observe without eye protection."
       ],
       "lie": "A spacecraft orbiting inside Earth's Roche limit is instantly shredded by tidal forces.",
       "explanation": "The Roche limit applies only to bodies held together by self-gravity; small rigid spacecraft stay intact thanks to structural material strength.",
@@ -1887,7 +1887,7 @@
     {
       "id": "spa-0091",
       "truths": [
-        "NASA's series of Great Observatories satellites are four large, powerful space-based astronomical telescopes launched between 1990 and 2003.",
+        "NASA's Great Observatories are four large space telescopes launched between 1990 and 2003.",
         "Six robotic rovers have successfully operated on Mars, beginning with Sojourner in 1997."
       ],
       "lie": "A planetary nebula is literally the dusty cloud of gas left behind by a newborn planet.",
@@ -1931,8 +1931,8 @@
     {
       "id": "spa-0093",
       "truths": [
-        "The Herschel Space Observatory was the fourth and final cornerstone mission in the Horizon 2000 programme, following SOHO, Cluster II, XMM-Newton and Rosetta.",
-        "NASA's Viking 1 touched down in Chryse Planitia on Mars in July 1976 and operated for over six Earth years."
+        "The Herschel Space Observatory was the fourth and final Horizon 2000 cornerstone mission.",
+        "NASA's Viking 1 landed on Mars in July 1976 and operated for over six Earth years."
       ],
       "lie": "The Orion Nebula is a supernova remnant glowing around a dead central pulsar.",
       "explanation": "The Orion Nebula is an active star-forming nursery glowing from young hot stars, not a dead supernova remnant like the Crab Nebula.",
@@ -1975,8 +1975,8 @@
     {
       "id": "spa-0095",
       "truths": [
-        "Mars 3 was a robotic space probe of the Soviet Mars program, launched May 28, 1971, nine days after its twin spacecraft Mars 2.",
-        "Axial parallelism keeps Earth's tilted rotational axis pointed toward roughly the same celestial direction throughout each orbit."
+        "The Soviet probe Mars 3 launched on May 28, 1971, nine days after its twin Mars 2.",
+        "Axial parallelism keeps Earth's axis pointed in nearly the same direction each orbit."
       ],
       "lie": "Quasars are ultra-bright single stars scattered across the spiral arms of our Milky Way.",
       "explanation": "Though they appear star-like in telescopes, quasars are intensely luminous galactic cores far outside the Milky Way powered by feeding black holes.",
@@ -2041,8 +2041,8 @@
     {
       "id": "spa-0098",
       "truths": [
-        "Mars Express consisted of two parts, the Mars Express Orbiter and Beagle 2, a lander designed to perform exobiology and geochemistry research.",
-        "NASA's Dawn probe spent over a year circling the giant asteroid Vesta before heading onward to the dwarf planet Ceres."
+        "Mars Express paired an orbiter with Beagle 2, a lander for exobiology and geochemistry research.",
+        "NASA's Dawn probe orbited the asteroid Vesta for over a year before visiting dwarf planet Ceres."
       ],
       "lie": "The Kepler space telescope discovered thousands of exoplanets mainly via stellar wobble measurements.",
       "explanation": "Kepler primarily used the transit method, detecting faint periodic dips in starlight when planets crossed in front of their stars.",
@@ -2085,8 +2085,8 @@
     {
       "id": "spa-0100",
       "truths": [
-        "Engineering interplanetary journeys is complicated and the exploration of Mars has experienced a high failure rate, especially the early attempts.",
-        "Tau Ceti is a single star in the constellation Cetus."
+        "Exploring Mars is notoriously difficult, with early missions suffering a high failure rate.",
+        "Tau Ceti is a single star in the constellation Cetus, about 11.9 light-years away."
       ],
       "lie": "The Spitzer Space Telescope observed ultraviolet galaxies from a low orbit close to Earth.",
       "explanation": "Spitzer operated in an Earth-trailing solar orbit, studying infrared radiation from cool dust, brown dwarfs, and distant galaxies.",

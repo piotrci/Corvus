@@ -50,10 +50,10 @@
     {
       "id": "phy-0004",
       "truths": [
-        "Diamonds are made almost entirely of carbon atoms.",
-        "Superconductors can conduct electricity with zero electrical resistance below a critical temperature."
+        "Diamonds consist of carbon atoms arranged in a rigid tetrahedral crystal lattice.",
+        "Superconductors conduct electricity with zero resistance below a critical temperature."
       ],
-      "lie": "Gravity is the strongest of the four fundamental forces of nature.",
+      "lie": "Gravity is the strongest of the four fundamental forces governing the universe.",
       "explanation": "Gravity is actually the weakest of the four fundamental forces—the strong nuclear force is the strongest.",
       "tags": [],
       "difficulty": "medium",
@@ -80,10 +80,10 @@
     {
       "id": "phy-0006",
       "truths": [
-        "A prism splits white light into colors because different wavelengths refract by different amounts.",
-        "The SI unit of electrical resistance is the ohm."
+        "A prism splits white light into colors as wavelengths bend by different angles.",
+        "The SI unit of electrical resistance is the ohm, defined as one volt per ampere."
       ],
-      "lie": "Sound waves can travel freely through the vacuum of outer space.",
+      "lie": "Sound waves can propagate freely through the empty vacuum of outer space.",
       "explanation": "Sound is a mechanical wave that requires a medium like air, water, or solid matter—it cannot travel through a vacuum.",
       "tags": [],
       "difficulty": "medium",
@@ -110,10 +110,10 @@
     {
       "id": "phy-0008",
       "truths": [
-        "The Doppler effect explains why a siren sounds higher-pitched as it approaches you.",
-        "Friction converts kinetic energy into thermal energy."
+        "The Doppler effect makes an approaching siren sound higher in pitch.",
+        "Sliding friction converts kinetic energy into thermal energy."
       ],
-      "lie": "Electrons carry a positive electrical charge.",
+      "lie": "Electrons carry a positive electrical charge equal to a proton's.",
       "explanation": "Electrons carry a negative electrical charge; protons carry a positive charge.",
       "tags": [],
       "difficulty": "medium",
@@ -140,10 +140,10 @@
     {
       "id": "phy-0010",
       "truths": [
-        "A gyroscope resists changes to its axis of rotation due to conservation of angular momentum.",
-        "Dry ice is solid carbon dioxide."
+        "A spinning gyroscope resists tilting because angular momentum is conserved.",
+        "Dry ice is solid carbon dioxide, sublimating directly to gas at standard pressure."
       ],
-      "lie": "A magnetic monopole—a magnet with only a north pole—can be made by snapping a bar magnet in half.",
+      "lie": "Snapping a bar magnet in half yields a magnetic monopole with only a north pole.",
       "explanation": "Snapping a bar magnet in half simply creates two smaller magnets, each with both a north and a south pole.",
       "tags": [],
       "difficulty": "medium",
@@ -215,10 +215,10 @@
     {
       "id": "phy-0015",
       "truths": [
-        "A common example of a Doppler shift is the change of pitch heard when a vehicle approaches and recedes from an observer.",
-        "Electromagnetic radiation in a vacuum always propagates at the same constant speed regardless of wavelength."
+        "A Doppler shift changes a vehicle's perceived pitch as it approaches and recedes.",
+        "Electromagnetic waves in a vacuum travel at one constant speed regardless of wavelength."
       ],
-      "lie": "The heat of entry of a meteor is primarily caused by friction.",
+      "lie": "The intense heat of a meteor entering Earth's atmosphere comes primarily from friction.",
       "explanation": "The intense heat of atmospheric entry is primarily caused by adiabatic compression of the air in front of the meteoroid, not friction.",
       "tags": [
         "thermodynamics",
@@ -501,10 +501,10 @@
     {
       "id": "phy-0028",
       "truths": [
-        "The Kelvin and Rankine temperature scales set their zero points at absolute zero by definition.",
-        "Newton's second law of motion states that the rate of change of a body's momentum is equal to the net force acting on it."
+        "The Kelvin and Rankine scales place their zero points at absolute zero by definition.",
+        "Newton's second law equates a body's rate of momentum change to the net applied force."
       ],
-      "lie": "Gyroscopic forces are strictly required for a moving bicycle to balance upright.",
+      "lie": "Gyroscopic forces are strictly required for a moving bicycle to stay balanced upright.",
       "explanation": "Experiments with counter-rotating wheels show neither gyroscopic forces nor geometric trail are strictly necessary for a bicycle's self-stability.",
       "tags": [
         "mechanics",
@@ -523,10 +523,10 @@
     {
       "id": "phy-0029",
       "truths": [
-        "General relativity models gravity through the Einstein field equations, a system of second-order partial differential equations.",
-        "In a vacuum, light travels at an exact speed of 299,792,458 meters per second."
+        "General relativity describes gravity via Einstein's second-order field equations.",
+        "In a vacuum, light travels at an exact defined speed of 299,792,458 meters per second."
       ],
-      "lie": "Pink Himalayan salt contains dramatically lower sodium than ordinary table salt.",
+      "lie": "Pink Himalayan salt contains dramatically lower sodium by weight than ordinary table salt.",
       "explanation": "Himalayan salt consists almost entirely of sodium chloride and contains essentially the same sodium level by weight as standard table salt.",
       "tags": [
         "chemistry",
@@ -545,10 +545,10 @@
     {
       "id": "phy-0030",
       "truths": [
-        "A laser is a device that emits light through a process of optical amplification based on the stimulated emission of electromagnetic radiation.",
-        "Thermodynamics governs how heat, work, temperature, and energy transform across physical systems."
+        "A laser produces light through optical amplification based on stimulated emission.",
+        "Thermodynamics governs how heat, work, temperature, and energy transform in systems."
       ],
-      "lie": "Swimming pools commonly use a special dye that turns bright blue around urine.",
+      "lie": "Swimming pools commonly use a special dye that turns bright blue in contact with urine.",
       "explanation": "No chemical indicator dye exists that safely detects urine in swimming pool water; the story is an urban legend meant to discourage pool misuse.",
       "tags": [
         "chemistry",
@@ -655,10 +655,10 @@
     {
       "id": "phy-0035",
       "truths": [
-        "Helium-4 is unusual in that it has no sublimation/deposition curve and therefore no triple points where its solid phase meets its gas phase.",
-        "An inductor typically consists of an insulated wire wound into a coil."
+        "Helium-4 lacks a sublimation curve, so its solid phase never meets its gas phase.",
+        "An inductor is a passive component formed from insulated wire wound into a coil."
       ],
-      "lie": "Doubling the extension of an ideal spring quadruples the elastic restoring force predicted by Hooke's law.",
+      "lie": "Doubling an ideal spring's extension quadruples the restoring force in Hooke's law.",
       "explanation": "Elastic potential energy quadruples when stretch doubles, but Hooke's law states the restoring force scales only linearly with displacement (F = -kx).",
       "tags": [
         "mechanics",
@@ -677,10 +677,10 @@
     {
       "id": "phy-0036",
       "truths": [
-        "A magnetic field quantifies the vector force experienced by moving charges or magnetic dipoles across space.",
-        "Fluid pressure increases with depth, pushing harder on the bottom of a submerged object than on its top."
+        "A magnetic field defines the vector force on moving charges or dipoles in space.",
+        "Fluid pressure increases with depth, pushing harder beneath a submerged object than above."
       ],
-      "lie": "A rise of one kelvin equals a larger thermal jump than a rise of one degree Celsius.",
+      "lie": "A temperature rise of one kelvin equals a larger thermal jump than one degree Celsius.",
       "explanation": "Kelvin and Celsius share the exact same unit step size; the scales differ solely by a fixed offset of 273.15.",
       "tags": [
         "thermodynamics",
@@ -743,8 +743,8 @@
     {
       "id": "phy-0039",
       "truths": [
-        "Stars are almost pure balls of plasma, and plasma dominates the rarefied intracluster medium and intergalactic medium.",
-        "Bernoulli's principle is a concept in fluid dynamics that relates pressure, speed and height."
+        "Stars are nearly pure plasma, which also dominates the intergalactic medium.",
+        "Bernoulli's principle relates pressure, flow speed, and height in fluid dynamics."
       ],
       "lie": "Solid lead ranks as the densest naturally occurring metallic element on Earth.",
       "explanation": "Despite its reputation, lead (11.3 g/cm³) is beaten in density by gold, tungsten, uranium, mercury, and osmium (22.6 g/cm³).",
@@ -919,10 +919,10 @@
     {
       "id": "phy-0047",
       "truths": [
-        "Boyle's law states that for a fixed mass of gas at constant temperature, pressure times volume stays constant.",
-        "In physics, the kinetic energy of an object is the form of energy that it possesses due to its motion."
+        "Boyle's law says pressure times volume stays constant for a fixed gas at constant temperature.",
+        "Kinetic energy is the form of energy an object possesses as a result of its motion."
       ],
-      "lie": "A concave lens bends parallel light rays together to converge at a real focal point.",
+      "lie": "A concave lens bends incoming parallel light rays together to meet at a real focal point.",
       "explanation": "A concave (diverging) lens spreads parallel light rays outward; a convex lens converges them.",
       "tags": [
         "optics",
@@ -963,8 +963,8 @@
     {
       "id": "phy-0049",
       "truths": [
-        "An acoustically resonant object usually has more than one resonance frequency, especially at harmonics of the strongest resonance.",
-        "Superfluidity is the characteristic property of a fluid with zero viscosity which therefore flows without any loss of kinetic energy."
+        "Acoustically resonant objects usually have multiple resonant frequencies, often harmonics of the main mode.",
+        "Superfluidity lets a fluid with zero viscosity flow continuously without losing kinetic energy."
       ],
       "lie": "Superconductors remain free of resistive heat dissipation when carrying oscillating alternating current.",
       "explanation": "DC resistance vanishes in superconductors, yet alternating current still causes heat dissipation from moving magnetic vortices and thermally excited normal electrons.",
@@ -1029,10 +1029,10 @@
     {
       "id": "phy-0052",
       "truths": [
-        "Special relativity unifies space and time into a single four-dimensional geometry for non-accelerating observers.",
-        "Rayleigh scattering results from the electric polarizability of particles much smaller than the light's wavelength."
+        "Special relativity unifies space and time into one 4D geometry for inertial observers.",
+        "Rayleigh scattering arises from polarizable particles smaller than light's wavelength."
       ],
-      "lie": "Beta radiation emitted in radioactive decay consists of heavy helium nuclei.",
+      "lie": "Beta radiation emitted during radioactive decay consists of heavy helium nuclei.",
       "explanation": "Beta particles are high-energy electrons or positrons, far lighter than helium nuclei.",
       "tags": [
         "nuclear",
@@ -1117,8 +1117,8 @@
     {
       "id": "phy-0056",
       "truths": [
-        "In thermodynamic equilibrium, there are no net macroscopic flows of mass nor of energy within a system or between systems.",
-        "Navier–Stokes equations describe the motion of viscous fluids by balancing momentum, pressure, and friction."
+        "In thermodynamic equilibrium, a system exhibits no net macroscopic flows of mass or energy.",
+        "Navier–Stokes equations describe viscous fluid motion by balancing momentum, pressure, and friction."
       ],
       "lie": "Snell's law predicts light rays bend away from the normal when entering denser glass from air.",
       "explanation": "Entering an optically denser medium slows light down, bending the refracted ray toward the normal line.",
@@ -1227,8 +1227,8 @@
     {
       "id": "phy-0061",
       "truths": [
-        "In electromagnetism, Gauss's law, also known as Gauss's flux theorem or sometimes Gauss's theorem, is one of Maxwell's equations.",
-        "An optical polarizer transmits light waves oscillating along one selected axis while absorbing orthogonal rays."
+        "Gauss's law (also called Gauss's flux theorem) is one of Maxwell's equations of electromagnetism.",
+        "An optical polarizer transmits light oscillating on one axis and absorbs orthogonal rays."
       ],
       "lie": "Kinetic energy scales linearly with speed, so doubling velocity exactly doubles kinetic energy.",
       "explanation": "Classical kinetic energy equals half mass times velocity squared, so doubling speed quadruples kinetic energy.",
@@ -1249,10 +1249,10 @@
     {
       "id": "phy-0062",
       "truths": [
-        "Wave scattering deflects radiation or particles off straight paths when they hit medium irregularities.",
-        "Galileo Galilei demonstrated in the early 1600s that rolling balls accelerate uniformly down inclined planes."
+        "Wave scattering deflects radiation or particles when they strike medium irregularities.",
+        "Galileo showed in the early 1600s that balls accelerate uniformly down inclined planes."
       ],
-      "lie": "A simple pendulum's swing period depends strongly on the mass hanging at its end.",
+      "lie": "A simple pendulum's swing period depends strongly on the bob mass hanging at its end.",
       "explanation": "For small angles, a simple pendulum's period depends only on string length and local gravity, not bob mass.",
       "tags": [
         "mechanics",
@@ -1447,7 +1447,7 @@
     {
       "id": "phy-0071",
       "truths": [
-        "Analytical mechanics uses scalar properties of motion representing the system as a whole—usually its kinetic energy and potential energy.",
+        "Analytical mechanics uses global scalar properties, usually kinetic and potential energy.",
         "Specific heat capacity equals a substance's total heat capacity divided by the sample's mass."
       ],
       "lie": "Two coherent waves arriving exactly out of phase add together to double their peak amplitude.",
@@ -1535,7 +1535,7 @@
     {
       "id": "phy-0075",
       "truths": [
-        "The second law of thermodynamics governs allowed directions of spontaneous heat flow and macroscopic energy conversion.",
+        "The second law of thermodynamics governs spontaneous heat flow and energy conversion.",
         "Entropy approaches an exact minimum of zero in a perfect crystal cooled toward absolute zero."
       ],
       "lie": "Adding soap to pure liquid water sharply increases the water's surface tension.",
@@ -1601,8 +1601,8 @@
     {
       "id": "phy-0078",
       "truths": [
-        "Above its critical temperature, a substance enters a supercritical fluid state and cannot liquefy from pressure alone.",
-        "In thermodynamics, heat counts strictly as thermal energy transferring across a boundary between hotter and cooler zones."
+        "Above its critical temperature, a supercritical fluid cannot liquefy from pressure alone.",
+        "In thermodynamics, heat is thermal energy crossing a boundary between hotter and cooler zones."
       ],
       "lie": "Positrons carry positive charge like protons and share nearly the same mass as a hydrogen nucleus.",
       "explanation": "A positron is the electron's antiparticle: it carries +1 positive charge but shares an electron's tiny mass, roughly 1/1,836 of a proton's.",
@@ -1667,8 +1667,8 @@
     {
       "id": "phy-0081",
       "truths": [
-        "Action principles are fundamental to physics, from classical mechanics through quantum mechanics, particle physics, and general relativity.",
-        "Unlike an isothermal process, an adiabatic process transfers energy to the surroundings only as work and/or as mass flow."
+        "Action principles underpin classical mechanics, quantum theory, and general relativity.",
+        "Unlike an isothermal process, an adiabatic one transfers energy only via work or mass flow."
       ],
       "lie": "Total internal reflection can occur whenever light enters dense glass from air past a critical angle.",
       "explanation": "Total internal reflection requires light traveling from a higher refractive index (like glass) toward a lower one (like air), never the reverse.",
@@ -1711,8 +1711,8 @@
     {
       "id": "phy-0083",
       "truths": [
-        "The electromagnetic spectrum is the full range of electromagnetic radiation, organized by frequency or wavelength.",
-        "In a standing wave, the amplitude of vibration has nulls at some positions where the wave amplitude appears smaller or even zero."
+        "The electromagnetic spectrum orders all electromagnetic radiation by frequency or wavelength.",
+        "A standing wave features fixed nodes where vibration amplitude stays minimal or zero."
       ],
       "lie": "Specific heat capacity measures how quickly a solid transfers heat across a wall, not energy stored.",
       "explanation": "Specific heat capacity quantifies how much energy warms unit mass by one degree; how rapidly heat moves across a material is thermal conductivity.",
@@ -1909,8 +1909,8 @@
     {
       "id": "phy-0092",
       "truths": [
-        "Quantum statistical mechanics replaces classical counting rules with Bose–Einstein or Fermi–Dirac distributions.",
-        "A point particle is an appropriate representation of any object whenever its size, shape, and structure are irrelevant in a given context."
+        "Quantum statistical mechanics uses Bose–Einstein or Fermi–Dirac distributions instead of classical rules.",
+        "A point particle models any object whose size, shape, and structure are irrelevant to the problem."
       ],
       "lie": "In an ideal elastic collision, total momentum is conserved while kinetic energy turns into heat.",
       "explanation": "By definition, ideal elastic collisions conserve both total linear momentum and total kinetic energy.",
@@ -1931,7 +1931,7 @@
     {
       "id": "phy-0093",
       "truths": [
-        "In physics, complementarity is a conceptual aspect of quantum mechanics that Niels Bohr regarded as an essential feature of the theory.",
+        "Complementarity is a quantum mechanics principle that Niels Bohr considered essential.",
         "In physics, the observer effect is the disturbance of a system by the act of observation."
       ],
       "lie": "Inelastic collisions violate the fundamental law of conservation of linear momentum.",
@@ -1953,7 +1953,7 @@
     {
       "id": "phy-0094",
       "truths": [
-        "In rotordynamics, as the speed of rotation of a shaft or rotor increases, the amplitude of vibration often passes through a maximum called a critical speed.",
+        "In rotordynamics, a shaft's vibration amplitude often peaks at a rotation rate called critical speed.",
         "Max Planck launched quantum theory in 1900 by proposing black-body energy travels in discrete packets."
       ],
       "lie": "The center of mass of every rigid solid object must always lie inside its physical material.",

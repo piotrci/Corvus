@@ -226,7 +226,7 @@
       "id": "gmc-0011",
       "truths": [
         "Vertical density gradients increase air's refractive index close to sea level, curving grazing solar rays concave-downward.",
-        "Differential optical deflection elevates the Sun's bottom limb more strongly than its upper edge, visibly squashing setting disks vertically."
+        "Differential optical deflection lifts the Sun's lower limb more than its upper edge, visibly squashing setting disks vertically."
       ],
       "lie": "Standard atmospheric refraction bends incoming starlight upward so stars near the horizon appear slightly lower than geometric position.",
       "explanation": "Because air grows denser toward the surface, starlight curves downward toward Earth, making celestial objects near the horizon appear roughly 34 arcminutes higher than their true geometric altitude.",
@@ -951,8 +951,8 @@
     {
       "id": "gmc-0044",
       "truths": [
-        "Medium-Earth altitude weakens spacetime curvature, accelerating GPS satellites' onboard cesium clocks by forty-five microseconds daily.",
-        "Uncorrected GPS satellite timing offsets would accumulate roughly eleven kilometers of horizontal positioning drift every twenty-four hours."
+        "Medium-Earth altitude weakens spacetime curvature, speeding GPS satellites' cesium clocks by forty-five microseconds daily.",
+        "Uncorrected GPS satellite timing offsets would add roughly eleven kilometers of horizontal positioning drift per day."
       ],
       "lie": "GPS atomic clocks skip relativistic adjustments because orbital velocity dilation cancels height blueshift completely.",
       "explanation": "GPS satellite speed slows onboard clocks by ~7 microseconds per day while weaker gravity at 20,200 km altitude speeds them up by ~45 microseconds per day, leaving a net +38 microsecond daily offset that must be corrected.",
@@ -1831,8 +1831,8 @@
     {
       "id": "gmc-0084",
       "truths": [
-        "Atomic Dark Ages gas filled intergalactic space long before the earliest luminous quasars ignited.",
-        "Ultraviolet radiation from nascent galaxies stripped bound electrons from intergalactic hydrogen roughly half a billion years after the Big Bang."
+        "Atomic gas filled intergalactic space during the Dark Ages, long before the earliest luminous quasars ignited.",
+        "Ultraviolet light from early galaxies stripped electrons from intergalactic hydrogen roughly 500 million years after the Big Bang."
       ],
       "lie": "Following primordial recombination, cosmic hydrogen stayed permanently ionized without ever forming neutral atoms.",
       "explanation": "Hydrogen turned neutral at recombination (z ≈ 1100) for hundreds of millions of years during the Dark Ages until early stars and quasars reionized it.",

@@ -644,7 +644,7 @@
     {
       "id": "avi-0027",
       "truths": [
-        "VHF Omnidirectional Range ground beacons transmit phase-compared radio signals that let aircraft measure magnetic bearings to or from stations.",
+        "VHF Omnidirectional Range beacons send phase-compared radio signals for magnetic bearings to or from each station.",
         "American Navy dirigibles USS Akron and USS Macon carried Curtiss Sparrowhawk biplanes inside airborne hangars."
       ],
       "lie": "Digital glass cockpit screens completely eliminate the pitot-static blockages and electrical failure hazards of analog gauges.",
@@ -695,7 +695,7 @@
       "id": "avi-0029",
       "truths": [
         "Major United States hub Class B airspace expands outward in stepped circular altitude tiers shaped like an upside-down wedding cake.",
-        "Helicopters experiencing engine failure enter autorotation as upward airflow spins the main rotor blades to preserve energy for a cushioned flare."
+        "During engine failure, helicopters enter autorotation as upward airflow spins the main rotor, storing energy for a cushioned flare."
       ],
       "lie": "Visual daytime flight rules allow pilots to depart carrying only enough fuel to reach their destination runway with empty tanks.",
       "explanation": "Under 14 CFR 91.151, VFR flights must carry enough fuel to reach the intended landing point plus at least 30 minutes of reserve by day or 45 minutes at night.",
@@ -993,8 +993,8 @@
     {
       "id": "avi-0041",
       "truths": [
-        "Turboprop engines route most gas expansion through extra turbine stages to drive a reduction gearbox instead of accelerating exhaust directly.",
-        "Naval carrier jets drop forged tailhooks to snag hydraulic steel deck cables, bringing heavy landings to a halt within roughly two seconds."
+        "Turboprop engines send most gas expansion through extra turbine stages to drive a reduction gearbox instead of accelerating exhaust.",
+        "Carrier jets drop forged tailhooks to snag hydraulic steel deck cables, halting heavy landings within roughly two seconds."
       ],
       "lie": "Subsonic airplane wings generate lift solely from air molecules bouncing off the lower surface while the upper surface plays no role.",
       "explanation": "NASA wind-tunnel studies confirm both upper and lower wing surfaces turn airflow downward, with low pressure above the wing contributing major lift.",
@@ -1041,7 +1041,7 @@
     {
       "id": "avi-0043",
       "truths": [
-        "Centrifugal compressors fling incoming airstreams radially outward from an impeller to achieve high compression ratios in a single compact stage.",
+        "Centrifugal compressors fling intake air radially outward via an impeller for high compression ratios in a single compact stage.",
         "Nickel-based superalloys resist thermal creep inside jet turbine sections where hot combustion gases reach eighteen hundred kelvins."
       ],
       "lie": "Bernoulli pressure differences and Newtonian downward flow deflection are mutually exclusive physical explanations of wing lift.",
@@ -1193,7 +1193,7 @@
     {
       "id": "avi-0049",
       "truths": [
-        "Commercial hydraulic flight actuators use fire-resistant phosphate-ester fluid pressurized to roughly three thousand pounds per square inch.",
+        "Commercial hydraulic actuators use fire-resistant phosphate-ester fluid at roughly three thousand pounds per square inch.",
         "Constant-speed propeller governors adjust oil-driven blade angles automatically to hold steady engine RPM across changing regimes."
       ],
       "lie": "Slowing an airplane below its best lift-to-drag velocity reduces total aerodynamic drag because all drag forces decrease steadily.",
@@ -1444,7 +1444,7 @@
     {
       "id": "avi-0059",
       "truths": [
-        "Exhaust-driven turbochargers compress thin high-elevation atmosphere so piston engines preserve sea-level manifold pressure up to critical altitude.",
+        "Exhaust-driven turbochargers compress thin high-elevation air so piston engines keep sea-level manifold pressure to critical altitude.",
         "Upper-wing ground spoilers pop upright upon touchdown to dump aerodynamic lift and press landing gear tires firmly onto pavement."
       ],
       "lie": "Standard nose-mounted airliner weather radar reliably detects dry volcanic ash clouds far ahead just like heavy rainstorms.",
@@ -2317,10 +2317,10 @@
     {
       "id": "avi-0095",
       "truths": [
-        "Propeller-driven single-engine aircraft experience asymmetric P-factor yaw at high angles of attack because descending blades make more thrust.",
-        "A Northern Hemisphere magnetic compass temporarily swings north during east-west acceleration because magnetic dip tilts the suspended card."
+        "Single-engine prop aircraft experience P-factor yaw at high angles of attack because descending blades produce more thrust.",
+        "A Northern Hemisphere magnetic compass briefly swings north on east-west acceleration because magnetic dip tilts the card."
       ],
-      "lie": "Every replacement bracket installed on a certificated American airplane must be manufactured by an FAA-approved Parts Manufacturer holder.",
+      "lie": "Every replacement bracket on a certificated American airplane must be made by an FAA-approved Parts Manufacturer holder.",
       "explanation": "Under 14 CFR 21.9(a)(5), aircraft owners may produce replacement parts for their own aircraft without PMA approval when controlling design or manufacture and obtaining Part 43 installation sign-off.",
       "tags": [
         "maintenance",

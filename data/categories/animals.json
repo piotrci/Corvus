@@ -38,7 +38,7 @@
         "Honeybees communicate the direction of flowers using a \"waggle dance.\"",
         "The blue whale is the largest animal known to have ever lived on Earth."
       ],
-      "lie": "Goldfish only have a three-second memory span.",
+      "lie": "Goldfish can only retain memories for about three seconds at a time.",
       "explanation": "Goldfish can actually remember things for months and can be trained to recognize shapes, colors, and feeding routines.",
       "tags": [],
       "difficulty": "medium",
@@ -435,10 +435,10 @@
     {
       "id": "ani-0025",
       "truths": [
-        "The largest extant population of Komodo dragons lives within the Komodo National Park in Eastern Indonesia.",
+        "The largest wild population of Komodo dragons lives in Komodo National Park, Indonesia.",
         "A raven is any of several large-bodied passerine bird species in the genus Corvus."
       ],
-      "lie": "Wolves howl specifically toward the Moon's changing phases at night.",
+      "lie": "Wolves howl specifically toward the changing phases of the Moon throughout the night.",
       "explanation": "Wolves howl to rally pack mates, mark territory, or raise alarms; lunar phases have no documented effect on their vocalizations.",
       "tags": [
         "mammals",
@@ -457,8 +457,8 @@
     {
       "id": "ani-0026",
       "truths": [
-        "The unusual appearance of the platypus—an egg-laying, duck-billed, beaver-tailed mammal—at first baffled European naturalists.",
-        "The cheetah has tawny to creamy white or pale buff fur which is marked with evenly spaced, solid black spots."
+        "The platypus—an egg-laying, duck-billed, beaver-tailed mammal—at first baffled European naturalists.",
+        "The cheetah has tawny to pale buff fur marked with evenly spaced, solid black spots."
       ],
       "lie": "Despite their modern reputation, extinct dodos possessed remarkably low bird intelligence.",
       "explanation": "As large island pigeons in Columbidae, dodos likely had typical or above-average avian brain size; tameness toward humans led to their demise.",
@@ -479,8 +479,8 @@
     {
       "id": "ani-0027",
       "truths": [
-        "A lyrebird is either of two species of ground-dwelling Australian birds that compose the genus Menura, and the family Menuridae.",
-        "A large, crow-sized raptor, the peregrine falcon has a blue-grey back, barred white underparts, and a black head."
+        "Lyrebirds are two ground-dwelling Australian bird species forming the genus Menura in Menuridae.",
+        "A crow-sized raptor, the peregrine falcon has a blue-grey back, barred underparts, and black head."
       ],
       "lie": "European settlers hunted the dodo to extinction mainly because its meat tasted delicious.",
       "explanation": "Historical accounts repeatedly described dodo flesh as tough and unpleasant; introduced predators like pigs, rats, and dogs drove its extinction.",
@@ -501,10 +501,10 @@
     {
       "id": "ani-0028",
       "truths": [
-        "Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.",
-        "All living mantis shrimp species are in the suborder Unipeltata, which arose around 250 million years ago."
+        "Axolotls originally inhabited a system of connected wetlands and lakes in highland Mexico.",
+        "Living mantis shrimp belong to the suborder Unipeltata, which arose around 250 million years ago."
       ],
-      "lie": "Sharks are biologically immune to developing cancer throughout their lifetimes.",
+      "lie": "Sharks are immune to developing malignant tumors or cancer throughout their lifetimes.",
       "explanation": "Sharks do develop tumors and cancers; the immunity myth was popularized by a 1992 book promoting shark-cartilage supplements.",
       "tags": [
         "fish",
@@ -523,7 +523,7 @@
     {
       "id": "ani-0029",
       "truths": [
-        "Bombardier beetles mix hydroquinones and hydrogen peroxide with catalytic enzymes, triggering an exothermic burst near boiling.",
+        "Bombardier beetles mix hydroquinones, hydrogen peroxide, and enzymes to spray near-boiling bursts.",
         "The archerfish family is small, consisting of ten species in two genera, Toxotes and Protoxotes."
       ],
       "lie": "Snakes are completely deaf and can only detect ground vibrations through their bellies.",
@@ -567,8 +567,8 @@
     {
       "id": "ani-0031",
       "truths": [
-        "A hammerhead shark's eyes are placed one on each end of its T-shaped head, with its small mouth directly centered and underneath.",
-        "Kiwi are flightless birds endemic to New Zealand of the order Apterygiformes."
+        "A hammerhead shark has one eye on each end of its T-shaped head, with a small mouth beneath.",
+        "Kiwi are flightless birds endemic to New Zealand in the order Apterygiformes."
       ],
       "lie": "Almost every species of bee dies immediately after stinging an attacker once.",
       "explanation": "Only a small minority of bees, notably honey bees stinging elastic mammal skin, lose their barbed stingers; most bees can sting repeatedly.",
@@ -655,10 +655,10 @@
     {
       "id": "ani-0035",
       "truths": [
-        "Wombats are short-legged, muscular quadrupedal marsupials of the family Vombatidae that are native to Australia.",
+        "Wombats are muscular, short-legged marsupials of the family Vombatidae, native to Australia.",
         "Male snow leopards are larger than females, and both sexes have long canine teeth."
       ],
-      "lie": "Forest ticks wait high in tree branches and drop down onto passing animals.",
+      "lie": "Forest ticks wait high in tree branches and drop down onto passing animals below.",
       "explanation": "Ticks climb low grass or shrubs and use a questing posture to grasp passing hosts directly rather than falling or leaping from trees.",
       "tags": [
         "arachnids",
@@ -677,8 +677,8 @@
     {
       "id": "ani-0036",
       "truths": [
-        "The diet of some echidna species consists of ants and termites, though echidnas are not closely related to the American true anteaters or to hedgehogs.",
-        "Clownfish are omnivorous and mostly feed on plankton."
+        "Some echidnas eat ants and termites, though not closely related to true anteaters or hedgehogs.",
+        "Clownfish are omnivorous reef fish that feed mostly on drifting plankton."
       ],
       "lie": "Marine reptiles like plesiosaurs and mosasaurs are classified as aquatic dinosaurs.",
       "explanation": "Plesiosaurs, ichthyosaurs, and mosasaurs were distinct Mesozoic reptiles; dinosaurs were strictly terrestrial (apart from modern birds).",
@@ -721,7 +721,7 @@
     {
       "id": "ani-0038",
       "truths": [
-        "Vampire bats, members of the subfamily Desmodontinae, are leaf-nosed bats currently found in Central and South America.",
+        "Vampire bats belong to the subfamily Desmodontinae and live in Central and South America.",
         "Like other octopuses, the mimic octopus uses its chromatophores to disguise itself."
       ],
       "lie": "The sail-backed Dimetrodon lived alongside dinosaurs during the Jurassic era.",
@@ -743,8 +743,8 @@
     {
       "id": "ani-0039",
       "truths": [
-        "Sloths are considered to be most closely related to anteaters, together making up the xenarthran order Pilosa.",
-        "When alive, the colossal squid's tentacles are hidden, only released when capturing prey."
+        "Sloths are closely related to anteaters, together comprising the order Pilosa.",
+        "When alive, the colossal squid's tentacles stay tucked away until it captures prey."
       ],
       "lie": "Most crude petroleum deposits formed primarily from decayed dinosaur carcasses.",
       "explanation": "Commercial petroleum derives largely from ancient marine algae and plankton buried in oxygen-poor seabed sediments millions of years ago.",
@@ -765,10 +765,10 @@
     {
       "id": "ani-0040",
       "truths": [
-        "The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath.",
-        "Cuttlefish, or cuttles, are marine molluscs of the family Sepiidae."
+        "The blue whale has a slender body, greyish-blue on its upper surface and lighter underneath.",
+        "Cuttlefish, or cuttles, are marine molluscs belonging to the family Sepiidae."
       ],
-      "lie": "Tomato juice chemically neutralizes the foul smell of a skunk spray.",
+      "lie": "Soaking in tomato juice chemically neutralizes the foul smell of a skunk spray.",
       "explanation": "Tomato juice merely triggers olfactory fatigue so you stop noticing the odor; effective deodorizing requires breaking down thiols chemically.",
       "tags": [
         "mammals",
@@ -787,7 +787,7 @@
     {
       "id": "ani-0041",
       "truths": [
-        "The capybara is a highly social species that usually lives in groups of 10–20 individuals, but can be found in groups as large as 100.",
+        "Capybaras are social rodents, living in groups of 10–20 and sometimes up to 100.",
         "The sea otter inhabits nearshore environments, where it dives to the sea floor to forage."
       ],
       "lie": "Uncooked wedding rice swells inside birds' stomachs and makes them explode.",
@@ -809,7 +809,7 @@
     {
       "id": "ani-0042",
       "truths": [
-        "The octopus order Octopoda consists of some 300 species and is grouped within the class Cephalopoda with squids, cuttlefish, and nautiloids.",
+        "The order Octopoda includes roughly 300 octopus species within class Cephalopoda.",
         "The one extant pangolin family, Manidae, has three genera: Manis, Phataginus, and Smutsia."
       ],
       "lie": "A duck's quack is acoustically incapable of producing an audible echo.",
@@ -831,8 +831,8 @@
     {
       "id": "ani-0043",
       "truths": [
-        "The narwhal is a stocky cetacean with a relatively blunt snout, a large melon, and a shallow ridge in place of a dorsal fin.",
-        "Hummingbirds are birds native to the Americas and comprise the biological family Trochilidae."
+        "Narwhals are stocky cetaceans with blunt snouts and a shallow ridge lacking a dorsal fin.",
+        "Hummingbirds are birds native to the Americas and comprise the family Trochilidae."
       ],
       "lie": "Piranhas are strict carnivores that school solely to swarm and devour humans.",
       "explanation": "Piranhas are omnivorous, school primarily for defense against larger predators, and rarely bite humans in the wild.",
@@ -853,10 +853,10 @@
     {
       "id": "ani-0044",
       "truths": [
-        "The barn owls are owls in the genus Tyto, the most widely distributed genus of owls in the world.",
+        "Barn owls belong to the genus Tyto, the most widely distributed genus of owls in the world.",
         "Tetraodontidae is a family of marine and freshwater fish in the order Tetraodontiformes."
       ],
-      "lie": "Giant clams aggressively snap shut fast enough to trap a swimmer's leg.",
+      "lie": "Giant clams can aggressively snap shut fast enough to trap a passing swimmer's leg.",
       "explanation": "Giant clams close very slowly and cannot always seal completely shut, making diver-trapping stories fictional.",
       "tags": [
         "marine",
@@ -897,7 +897,7 @@
     {
       "id": "ani-0046",
       "truths": [
-        "The diet of adult Komodo dragons mainly consists of Javan rusa and feral pigs, though they also eat considerable amounts of carrion.",
+        "Adult Komodo dragons eat mostly Javan rusa and feral pigs, along with considerable carrion.",
         "Bombardier beetles eject a boiling chemical spray from specialized glands at the tip of their abdomen."
       ],
       "lie": "Baleen whales filter small fish and krill through rows of closely spaced, needle-like teeth.",
@@ -919,8 +919,8 @@
     {
       "id": "ani-0047",
       "truths": [
-        "Like other cephalopods, an octopus is bilaterally symmetric with two eyes and a beaked mouth at the centre point of the eight limbs.",
-        "Six valid extinct species of Giraffa are known from the fossil record."
+        "Octopuses are bilaterally symmetric cephalopods with two eyes and a beak between eight limbs.",
+        "Six valid extinct species of the genus Giraffa are known from the fossil record."
       ],
       "lie": "Orcas are true whales more closely related to sperm whales than to oceanic dolphins.",
       "explanation": "Despite being called killer whales, orcas belong to the oceanic dolphin family (Delphinidae), making them closer to bottlenose dolphins than to sperm whales.",
@@ -963,8 +963,8 @@
     {
       "id": "ani-0049",
       "truths": [
-        "Hummingbirds comprise around 375 species occurring from Alaska to Tierra del Fuego, mostly in Central and South America.",
-        "Risso's dolphins have a diet that contains primarily cephalopods."
+        "Hummingbirds include about 375 species ranging from Alaska to Tierra del Fuego.",
+        "Risso's dolphins maintain a diet that consists primarily of cephalopods."
       ],
       "lie": "Narwhal tusks are bony horns that grow upward from the center of the whale's forehead.",
       "explanation": "A narwhal's long spiral tusk is actually an elongated left canine tooth rich in nerve endings.",
@@ -1051,8 +1051,8 @@
     {
       "id": "ani-0053",
       "truths": [
-        "Archerfish have deep, compressed bodies with a straight profile sloping from the dorsal fin to the mouth.",
-        "Shellfish, including crustaceans like shrimp and molluscs like oysters, are among the most common food allergens."
+        "Archerfish have compressed bodies sloping straight from the dorsal fin to the mouth.",
+        "Shellfish, such as shrimp and oysters, are among the most common food allergens."
       ],
       "lie": "Manta rays defend themselves from predators using a venomous barbed spine on their tail.",
       "explanation": "Unlike stingrays, manta rays have no venomous tail stinger and are harmless filter feeders.",
@@ -1095,8 +1095,8 @@
     {
       "id": "ani-0055",
       "truths": [
-        "Unlike most marine mammals, the sea otter's primary form of insulation is an exceptionally thick coat of fur, the densest in the animal kingdom.",
-        "Vampire bats include three living Central and South American species alongside two extinct North American relatives."
+        "Unlike most marine mammals, sea otters rely on the densest fur coat in the animal kingdom for warmth.",
+        "Vampire bats include three living Central and South American species and two extinct North American ones."
       ],
       "lie": "Flying fish sustain powered flight by flapping their enlarged pectoral fins like bird wings.",
       "explanation": "Flying fish cannot fly with powered wingbeats; they burst upward with their tails and glide over waves on stiff pectoral fins.",
@@ -1161,8 +1161,8 @@
     {
       "id": "ani-0058",
       "truths": [
-        "Echidnas evolved between 20 and 50 million years ago and descend from an amphibious, platypus-like monotreme.",
-        "Manta rays and devil rays share triangular pectoral fins, horn-shaped cephalic fins, and wide, forward-facing mouths."
+        "Echidnas evolved 20 to 50 million years ago from an amphibious, platypus-like monotreme.",
+        "Manta and devil rays share triangular pectoral fins, cephalic fins, and forward-facing mouths."
       ],
       "lie": "Adult giant squid regularly grow over 30 meters long, rivaling the largest blue whales.",
       "explanation": "The largest reliably measured giant squid reach roughly 12 to 13 meters total length, less than half the length of a blue whale.",
@@ -1227,7 +1227,7 @@
     {
       "id": "ani-0061",
       "truths": [
-        "Having a head and neck suggestive of a horse, seahorses also feature segmented bony armour, an upright posture and a curled prehensile tail.",
+        "Seahorses have horse-like heads, bony armor, upright posture, and curled prehensile tails.",
         "The first time the ginkgo-toothed beaked whale was documented alive was late 2020."
       ],
       "lie": "Jellyfish navigate ocean currents using a small central brain inside their translucent bell.",
@@ -1249,8 +1249,8 @@
     {
       "id": "ani-0062",
       "truths": [
-        "Chambered nautilus refers most specifically to Nautilus pompilius, though the name is used for any member of Nautilidae.",
-        "Several navies have trained marine mammals like dolphins and sea lions to locate underwater objects."
+        "Chambered nautilus properly names Nautilus pompilius, though applied to all Nautilidae.",
+        "Several navies train marine mammals like dolphins and sea lions to find submerged objects."
       ],
       "lie": "The Portuguese man o' war is a single giant species of true stinging jellyfish.",
       "explanation": "A Portuguese man o' war is a colonial siphonophore composed of specialized interdependent zooids, not one jellyfish.",
@@ -1271,8 +1271,8 @@
     {
       "id": "ani-0063",
       "truths": [
-        "Clownfish developed a symbiotic and mutually beneficial relationship with sea anemones, on which they rely for shelter and protection from predators.",
-        "Giant salamanders rank among the largest living amphibians, with Chinese species reaching up to 1.8 meters long."
+        "Clownfish live symbiotically with sea anemones, relying on them for shelter and protection.",
+        "Giant salamanders are among the largest living amphibians; Chinese ones reach 1.8 meters."
       ],
       "lie": "Marine sponges are classified as aquatic plants because they lack organs and stay anchored in place.",
       "explanation": "Despite staying anchored and lacking organs, sea sponges are multicellular animals (phylum Porifera) that filter food from water.",
@@ -1315,8 +1315,8 @@
     {
       "id": "ani-0065",
       "truths": [
-        "The number of different giant squid species has been debated, but genetic research suggests that only one species exists.",
-        "Next to humans, leafcutter ants form some of the largest and most complex animal societies on Earth."
+        "Though giant squid taxonomy was debated, genetic studies point to a single species.",
+        "Next to humans, leafcutter ants form some of the largest, most complex animal societies."
       ],
       "lie": "Wandering albatrosses flap their wings continuously throughout every long ocean crossing.",
       "explanation": "Albatrosses use dynamic soaring to extract wind energy from wave gradients, gliding vast distances with minimal flapping.",
@@ -1381,8 +1381,8 @@
     {
       "id": "ani-0068",
       "truths": [
-        "Humpback whales have long pectoral fins and knobby bumps called tubercles along their heads and flippers.",
-        "Barbados is known as \"the land of the flying fish\" and the fish is one of the national symbols of the country."
+        "Humpback whales have long pectoral fins and knobby tubercles on their heads and flippers.",
+        "Barbados is known as \"the land of the flying fish,\" which serves as a national symbol."
       ],
       "lie": "Emus grow taller and heavier than ostriches, making them the largest living birds.",
       "explanation": "Ostriches are the largest living birds, towering well above emus; emus rank second in height and are native to Australia.",
@@ -1425,7 +1425,7 @@
     {
       "id": "ani-0070",
       "truths": [
-        "The whale shark holds many records for size in the animal kingdom, most notably being by far the largest living non-cetacean animal.",
+        "The whale shark is by far the largest living non-cetacean animal in the world.",
         "Fish began evolving about 530 million years ago during the Cambrian explosion."
       ],
       "lie": "Owls can spin their heads continuously around 360 degrees in full circles.",
@@ -1447,10 +1447,10 @@
     {
       "id": "ani-0071",
       "truths": [
-        "Anglerfish occur in marine waters worldwide, from tropical seas to polar regions, and live in both shallow water habitats and the deep sea.",
-        "Cetaceans are fully aquatic mammals belonging to the order Artiodactyla."
+        "Anglerfish inhabit marine waters worldwide, from shallow coasts down to the deep sea.",
+        "Cetaceans are fully aquatic mammals belonging to the even-toed order Artiodactyla."
       ],
-      "lie": "A woodpecker's skull acts like a spongy shock absorber, cushioning its brain during pecking impacts.",
+      "lie": "A woodpecker's skull acts as a spongy shock absorber, cushioning its brain on impact.",
       "explanation": "A 2022 study showed woodpecker skulls act as stiff hammers rather than shock absorbers; their tiny brain size prevents concussion.",
       "tags": [
         "birds",
@@ -1535,8 +1535,8 @@
     {
       "id": "ani-0075",
       "truths": [
-        "In 2014, a study found that the long-finned pilot whale has more neocortical neurons than any other mammal, including humans, examined to date.",
-        "Anadromous fish like salmon hatch in freshwater rivers, migrate to the sea to mature, and return upstream to spawn."
+        "A 2014 study found long-finned pilot whales have more neocortical neurons than any mammal tested.",
+        "Anadromous fish like salmon hatch in rivers, mature at sea, and return upstream to spawn."
       ],
       "lie": "Adult male polar bears hibernate deeply inside snow dens throughout the entire Arctic winter.",
       "explanation": "Only pregnant female polar bears enter winter maternity dens; males and non-pregnant females remain active hunting on sea ice.",
@@ -1579,10 +1579,10 @@
     {
       "id": "ani-0077",
       "truths": [
-        "Common bottlenose dolphins inhabit temperate and tropical oceans throughout the world, absent only from polar waters.",
-        "The U.S. Navy Marine Mammal Program trains California sea lions in San Diego to locate and recover sunken equipment."
+        "Common bottlenose dolphins live in temperate and tropical oceans, absent only from polar seas.",
+        "The U.S. Navy Marine Mammal Program trains California sea lions to recover sunken gear."
       ],
-      "lie": "Koalas are small placental bears closely related to grizzlies and pandas.",
+      "lie": "Koalas are small placental bears closely related to grizzlies and giant pandas.",
       "explanation": "Koalas are arboreal marsupials native to Australia, far removed from true placental bears.",
       "tags": [
         "mammals",
@@ -1601,8 +1601,8 @@
     {
       "id": "ani-0078",
       "truths": [
-        "Many cetaceans perform surfacing behaviors such as breaching and spyhopping to communicate, stun prey, or inspect surroundings.",
-        "Snow leopards inhabit high mountain ranges of Central and South Asia and cannot roar as lions or tigers do."
+        "Many cetaceans breach or spyhop to communicate, stun prey, or inspect their surroundings.",
+        "Snow leopards inhabit Central and South Asian mountains and cannot roar like lions or tigers."
       ],
       "lie": "Giant pandas digest tough bamboo efficiently using a four-chambered stomach similar to cattle.",
       "explanation": "Giant pandas retain a simple carnivore-like digestive tract and must consume massive quantities of bamboo daily.",
@@ -1623,7 +1623,7 @@
     {
       "id": "ani-0079",
       "truths": [
-        "Deep-sea fish inhabit waters below the sunlit photic zone, often producing bioluminescence to hunt or communicate.",
+        "Deep-sea fish live below the sunlit zone and often use bioluminescence.",
         "Japan consumes more than 70 percent of the global eel catch."
       ],
       "lie": "Red pandas are merely juvenile giant pandas that darken as they mature.",
@@ -1645,8 +1645,8 @@
     {
       "id": "ani-0080",
       "truths": [
-        "The common name, frilled shark, derives from the fringed appearance of the six pairs of gill slits at the shark's throat.",
-        "Cuvier's beaked whale holds the record for both the deepest and longest recorded dives among mammals."
+        "The frilled shark is named for the fringed six pairs of gill slits along its throat.",
+        "Cuvier's beaked whale holds the mammal records for both deepest and longest dives."
       ],
       "lie": "Giraffes possess twenty-five distinct cervical neck vertebrae to support their height.",
       "explanation": "Like nearly all mammals including humans, giraffes have only seven neck vertebrae—each greatly elongated.",
@@ -1667,10 +1667,10 @@
     {
       "id": "ani-0081",
       "truths": [
-        "The common dolphin was once divided into two different species, the short-beaked common dolphin and the long-beaked common dolphin.",
-        "Parrotfish scrape algae off coral reefs and excrete fine white sand that helps build tropical beaches."
+        "The common dolphin was once split into two species: short-beaked and long-beaked.",
+        "Parrotfish scrape algae off coral reefs and excrete sand that builds tropical beaches."
       ],
-      "lie": "Wombats release round spherical droppings similar to deer and rabbits.",
+      "lie": "Wombats release round spherical droppings similar to those of deer and rabbits.",
       "explanation": "Wombats uniquely produce cube-shaped feces shaped by varying elasticity along their intestinal walls.",
       "tags": [
         "mammals",
@@ -1689,8 +1689,8 @@
     {
       "id": "ani-0082",
       "truths": [
-        "Tiger sharks are named for the dark vertical stripes running along the flanks of juveniles, which fade with age.",
-        "Nile monitors are large African lizards that have also established invasive populations in Florida."
+        "Tiger sharks are named for juveniles' dark vertical flank stripes, which fade with age.",
+        "Nile monitors are large African lizards with established invasive populations in Florida."
       ],
       "lie": "Pangolins protect themselves with interlocking bony armor plates like armadillos.",
       "explanation": "Pangolin armor consists of overlapping scales made of keratin—the same protein as human fingernails.",
@@ -1799,10 +1799,10 @@
     {
       "id": "ani-0087",
       "truths": [
-        "The bald eagle is an opportunistic feeder that subsists mainly on fish, upon which it swoops down and snatches from the water with its talons.",
+        "Bald eagles feed mostly on fish, snatching prey from the water with their talons.",
         "The insect nervous system consists of a brain and a ventral nerve cord."
       ],
-      "lie": "Tasmanian devils are placental mammals related to badgers and wolverines rather than pouched marsupials.",
+      "lie": "Tasmanian devils are placental mammals related to badgers and wolverines.",
       "explanation": "Tasmanian devils are carnivorous marsupials native to the island of Tasmania, not placental relatives of badgers or wolverines.",
       "tags": [
         "mammals",
@@ -1843,8 +1843,8 @@
     {
       "id": "ani-0089",
       "truths": [
-        "After suffering severe pesticide declines in the mid-1900s, white-tailed eagles have rebounded across much of Europe.",
-        "Great horned owls prey on a remarkably wide menu ranging from mice and beetles to skunks and other raptors."
+        "After mid-1900s pesticide declines, white-tailed eagles rebounded across much of Europe.",
+        "Great horned owls eat a wide menu ranging from mice and beetles to skunks and raptors."
       ],
       "lie": "Aardvarks and giant anteaters belong to the same genus of ant-eating mammals.",
       "explanation": "Despite convergent diets and snouts, African aardvarks and South American anteaters evolved separately in distant orders.",
@@ -1865,8 +1865,8 @@
     {
       "id": "ani-0090",
       "truths": [
-        "Snowy owls are native to the Arctic regions of both North America and the Palearctic, breeding mostly on the tundra.",
-        "Research in animal cognition explores memory, tool use, and problem-solving across mammals, birds, and insects."
+        "Snowy owls are native to Arctic North America and the Palearctic, breeding on tundra.",
+        "Animal cognition research studies memory, tool use, and problem-solving across taxa."
       ],
       "lie": "Komodo dragons kill large prey solely with lethal mouth bacteria rather than producing venom.",
       "explanation": "Imaging and biochemical studies in 2009 showed Komodo dragons possess venom glands in their lower jaws; their mouths carry ordinary bacterial flora.",
@@ -1887,8 +1887,8 @@
     {
       "id": "ani-0091",
       "truths": [
-        "In most bony fish, reproductive gonads form paired organs that shed eggs or sperm into the water during spawning.",
-        "The difficulty of defining or measuring intelligence in non-human animals makes the question of avian intelligence resistant to scientific study."
+        "In most bony fish, paired gonads shed eggs or sperm into the water during spawning.",
+        "Defining non-human intelligence makes avian intelligence difficult to study scientifically."
       ],
       "lie": "Captive poison dart frogs fed harmless crickets retain their lethal skin toxins for life.",
       "explanation": "Wild poison dart frogs sequester toxins from specific native insects; captive-bred ones on toxin-free diets are harmless.",
@@ -1953,8 +1953,8 @@
     {
       "id": "ani-0094",
       "truths": [
-        "Parrots have a generally pantropical distribution with several species inhabiting temperate regions as well.",
-        "Gyrfalcons are the largest members of the falcon family, with females growing noticeably larger than males."
+        "Parrots have a mostly pantropical distribution, with some living in temperate regions.",
+        "Gyrfalcons are the largest falcons, with females growing noticeably larger than males."
       ],
       "lie": "Gharials use their wide, crushing jaws to ambush deer and water buffalo at riverbanks.",
       "explanation": "Gharials have extremely long, slender snouts built for sweeping sideways to catch slippery fish, not large terrestrial prey.",
@@ -1975,8 +1975,8 @@
     {
       "id": "ani-0095",
       "truths": [
-        "Coastal fish, also called inshore fish or neritic fish, inhabit the sea between the shoreline and the edge of the continental shelf.",
-        "Amphibians are ectothermic, anamniotic, four-limbed vertebrate animals that constitute the class Amphibia."
+        "Coastal (neritic) fish live between the shoreline and the continental shelf's edge.",
+        "Amphibians are ectothermic, four-limbed vertebrates that make up the class Amphibia."
       ],
       "lie": "King cobras belong strictly to the true cobra genus Naja alongside Egyptian cobras.",
       "explanation": "Despite the name, the king cobra belongs to its own genus (Ophiophagus) and mainly preys on other snakes.",
@@ -2019,8 +2019,8 @@
     {
       "id": "ani-0097",
       "truths": [
-        "All ten extant salamander families are grouped together under the order Urodela, the sole surviving order from the group Caudata.",
-        "Mammalia spans over 6,000 living species across egg-laying monotremes, pouched marsupials, and placentals."
+        "All ten extant salamander families belong to Urodela, the sole surviving Caudata order.",
+        "Mammalia spans over 6,000 living species of monotremes, marsupials, and placentals."
       ],
       "lie": "Gila monsters inject venom rapidly through hollow fangs like rattlesnakes when biting prey.",
       "explanation": "Unlike vipers with hollow hypodermic fangs, Gila monsters deliver venom slowly through grooved teeth in their lower jaw as they chew.",
@@ -2063,8 +2063,8 @@
     {
       "id": "ani-0099",
       "truths": [
-        "Herpetological societies are formed to promote interest in reptiles and amphibians, both captive and wild.",
-        "Frogs and salamanders share a closer evolutionary link with each other than with legless caecilians."
+        "Herpetological societies promote interest in both captive and wild reptiles and amphibians.",
+        "Frogs and salamanders are more closely related to each other than to legless caecilians."
       ],
       "lie": "Leafcutter ants eat freshly cut leaf pieces directly as their primary food source.",
       "explanation": "Leafcutter ants chew leaves to cultivate underground fungus gardens, feeding primarily on the harvested fungus.",

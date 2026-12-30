@@ -5,10 +5,10 @@
     {
       "id": "his-0001",
       "truths": [
-        "Oxford University began teaching before the Aztec Empire was founded.",
-        "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza."
+        "Teaching at Oxford University began centuries before the founding of the Aztec Empire.",
+        "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid."
       ],
-      "lie": "Vikings wore horned helmets into battle.",
+      "lie": "Viking raiders routinely wore horned helmets into battle across medieval Europe.",
       "explanation": "There is no archaeological evidence of horned Viking battle helmets; the myth came from 19th-century opera costumes.",
       "tags": [],
       "difficulty": "medium",
@@ -21,9 +21,9 @@
       "id": "his-0002",
       "truths": [
         "The shortest war in recorded history lasted under 45 minutes (Anglo-Zanzibar War, 1896).",
-        "The printing press with movable metal type was popularized in Europe by Johannes Gutenberg around 1440."
+        "Johannes Gutenberg popularized the movable-type printing press in Europe around 1440."
       ],
-      "lie": "Napoleon Bonaparte was unusually short, standing under five feet tall.",
+      "lie": "Napoleon Bonaparte was unusually short for his era, standing under five feet tall.",
       "explanation": "Napoleon was about 5’6\"–5’7\", which was actually average or slightly above average for a Frenchman of his era.",
       "tags": [],
       "difficulty": "medium",
@@ -201,9 +201,9 @@
       "id": "his-0014",
       "truths": [
         "Sumerians divided the hour into 60 minutes using a base-60 number system.",
-        "The Gutenberg Bible was one of the first major books printed with movable type in Europe."
+        "The Gutenberg Bible was among the first major European books printed with movable type."
       ],
-      "lie": "The Great Pyramid of Giza was built by enslaved Israelites.",
+      "lie": "The Great Pyramid of Giza was constructed by enslaved Israelite laborers.",
       "explanation": "Archaeological evidence shows the pyramids were built by paid, skilled Egyptian laborers and seasonal workers.",
       "tags": [],
       "difficulty": "medium",
@@ -458,9 +458,9 @@
       "id": "his-0026",
       "truths": [
         "The Black Death was a plague pandemic that occurred in Europe from 1346 to 1353.",
-        "The Great Pyramid of Giza is the largest of the Egyptian pyramids and the most famous landmark of the Giza pyramid complex in Giza, Egypt."
+        "The Great Pyramid of Giza is the largest Egyptian pyramid and centerpiece of the Giza complex."
       ],
-      "lie": "Medieval knights in plate armor needed cranes to hoist them onto their horses.",
+      "lie": "Medieval knights in full plate armor needed cranes to hoist them onto their horses.",
       "explanation": "Well-fitted medieval plate armor distributed weight across the body, letting trained knights mount unaided, run, and even climb ladders.",
       "tags": [
         "medieval",
@@ -479,7 +479,7 @@
     {
       "id": "his-0027",
       "truths": [
-        "Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840.",
+        "Starting in Britain around 1760, the Industrial Revolution reached Europe and the U.S. by 1840.",
         "The Panama Canal added a third, wider lane of locks built between 2007 and 2016."
       ],
       "lie": "Medieval cartographers routinely wrote 'Here be dragons' across uncharted map regions.",
@@ -501,7 +501,7 @@
     {
       "id": "his-0028",
       "truths": [
-        "The Library of Alexandria was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts.",
+        "The Library of Alexandria belonged to the Mouseion, a research center dedicated to the Muses.",
         "The Colosseum ceased to be used for entertainment in the early medieval era."
       ],
       "lie": "Christopher Columbus was the very first European explorer to reach the Americas.",
@@ -523,8 +523,8 @@
     {
       "id": "his-0029",
       "truths": [
-        "The Rosetta Stone's top and middle texts are in Ancient Egyptian using hieroglyphic and Demotic scripts, respectively, while the bottom is in Ancient Greek.",
-        "The Great Wall of China is a series of fortifications in China."
+        "The Rosetta Stone displays text in Egyptian hieroglyphs, Demotic script, and Ancient Greek.",
+        "The Great Wall of China is a vast series of fortifications across northern China."
       ],
       "lie": "The Aztec population widely worshipped Hernán Cortés and his men as returning gods.",
       "explanation": "Later Franciscan chronicles popularized the god-king story, but contemporary indigenous accounts provide little credible evidence for it.",
@@ -545,10 +545,10 @@
     {
       "id": "his-0030",
       "truths": [
-        "The Antikythera mechanism was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "The Antikythera mechanism was recovered from a shipwreck off the Greek island of Antikythera in 1901.",
         "Pompeii remained largely undisturbed until its rediscovery in the late 16th century."
       ],
-      "lie": "Those convicted of witchcraft in Salem were executed by burning at the stake.",
+      "lie": "Convicted witches during the Salem witch trials were executed by burning at the stake.",
       "explanation": "Nineteen convicted victims in Salem were hanged and one was pressed to death; none were burned at the stake.",
       "tags": [
         "early-modern",
@@ -567,7 +567,7 @@
     {
       "id": "his-0031",
       "truths": [
-        "The interconnected global economy of the 21st century traces its roots to trade networks forged during the Age of Discovery.",
+        "Today's global economy traces its roots to trade networks forged during the Age of Discovery.",
         "Conquests by Selim I led the Ottoman Sultans to adopt the title of caliph."
       ],
       "lie": "Benjamin Franklin formally proposed replacing the bald eagle with a wild turkey.",
@@ -589,8 +589,8 @@
     {
       "id": "his-0032",
       "truths": [
-        "Financial crisis and widespread social distress in France led to the convocation of the Estates General in May 1789, its first meeting since February 1614.",
-        "Petra is an ancient city and archaeological site in southern Jordan."
+        "Financial crisis in France led to the May 1789 Estates General, its first meeting since 1614.",
+        "Petra is an ancient rock-cut city and archaeological site in southern Jordan."
       ],
       "lie": "Historical Japanese ninjas routinely wore all-black stealth suits during missions.",
       "explanation": "Real shinobi disguised themselves as ordinary farmers, merchants, or monks; black stealth garb comes from Edo-period stage theater.",
@@ -611,7 +611,7 @@
     {
       "id": "his-0033",
       "truths": [
-        "The Roman Empire was a state that dominated the Mediterranean Sea and much of Europe, Western Asia, and North Africa during the classical period.",
+        "The Roman Empire dominated the Mediterranean, much of Europe, Western Asia, and North Africa.",
         "The Aztec Triple Alliance waged wars of conquest and expanded after its formation."
       ],
       "lie": "Cinco de Mayo celebrates Mexico's declaration of independence from Spanish rule.",
@@ -655,8 +655,8 @@
     {
       "id": "his-0035",
       "truths": [
-        "Sometimes nicknamed Lady Liberty, the statue is a figure of a classically draped woman, inspired by the Roman goddess of liberty, Libertas.",
-        "Octavian was born into an equestrian branch of the gens Octavia."
+        "The Statue of Liberty depicts a draped woman modeled on the Roman goddess Libertas.",
+        "Octavian, later known as Augustus, was born into an equestrian branch of the gens Octavia."
       ],
       "lie": "Polish cavalry bravely charged German tanks with wooden lances in September 1939.",
       "explanation": "Polish horsemen actually skirmished with German infantry until armored cars arrived; wartime propaganda invented the tank-charge myth.",
@@ -721,8 +721,8 @@
     {
       "id": "his-0038",
       "truths": [
-        "The Anglo-Zanzibar War was fought between the United Kingdom and the Sultanate of Zanzibar on 27 August 1896.",
-        "Today there are over 6 million Maya, who live in nearly the same area and speak more than twenty-eight Mayan languages."
+        "The Anglo-Zanzibar War was fought between Britain and the Sultanate of Zanzibar in August 1896.",
+        "Over 6 million Maya still live in their ancestral homelands and speak over 28 Mayan languages."
       ],
       "lie": "The Great Chicago Fire of 1871 began when Mrs. O'Leary's cow kicked over a lantern.",
       "explanation": "A local journalist later confessed to fabricating the cow-and-lantern story to generate sensational newspaper copy.",
@@ -743,8 +743,8 @@
     {
       "id": "his-0039",
       "truths": [
-        "During the early centuries of the Roman Empire, the western provinces were Latinised, but the eastern parts kept their Hellenistic culture.",
-        "The Code of Hammurabi is a Babylonian legal text composed c. 1753 BC."
+        "In the early Roman Empire, the West Latinised while the East kept Hellenistic culture.",
+        "The Code of Hammurabi is a Babylonian legal text composed around 1753 BCE."
       ],
       "lie": "Ellis Island clerks routinely changed or Americanized arriving immigrants' surnames.",
       "explanation": "Inspectors checked names directly against ship passenger manifests written in Europe; most name changes occurred voluntarily years later.",
@@ -787,10 +787,10 @@
     {
       "id": "his-0041",
       "truths": [
-        "A printing press is a machine that applies pressure to transfer ink onto a surface made of paper, cloth, or a similar material.",
+        "A printing press applies pressure to transfer ink onto paper, cloth, or similar surfaces.",
         "Machu Picchu was abandoned roughly a century after construction, likely during the Spanish conquest."
       ],
-      "lie": "Viking warriors customarily drank ale directly from the skulls of slain enemies.",
+      "lie": "Viking warriors customarily drank ale from the hollowed skulls of their slain enemies.",
       "explanation": "The legend came from a mistranslation of a poetic Norse phrase describing curved drinking horns, not actual human skulls.",
       "tags": [
         "medieval",
@@ -809,8 +809,8 @@
     {
       "id": "his-0042",
       "truths": [
-        "The Silk Road was a network of Asian trade routes active from the second century BCE until the mid-15th century.",
-        "The administrative, political, and military center of the Inca Empire was in the city of Cusco."
+        "The Silk Road linked Asian trade routes from the second century BCE to the mid-15th century.",
+        "The Inca Empire's political, administrative, and military center was the city of Cusco."
       ],
       "lie": "Emperor Shah Jahan cut off the hands of Taj Mahal builders to prevent replicas.",
       "explanation": "No historical record supports the mutilation tale; many architects and artisans later worked on other major Mughal projects.",
@@ -831,8 +831,8 @@
     {
       "id": "his-0043",
       "truths": [
-        "The Terracotta Army is a collection of terracotta sculptures depicting the armies of Qin Shi Huang, the first emperor of China.",
-        "The Eiffel Tower is the most visited monument with an entrance fee in the world: 6.91 million people ascended it in 2015."
+        "The Terracotta Army is a collection of sculptures depicting the armies of China's first emperor.",
+        "In 2015, 6.91 million visitors ascended the Eiffel Tower, the top paid monument worldwide."
       ],
       "lie": "George Washington confessed to chopping down a cherry tree saying he could not lie.",
       "explanation": "Both the cherry tree incident and the famous confession were invented by biographer Mason Locke Weems after Washington died.",
@@ -853,8 +853,8 @@
     {
       "id": "his-0044",
       "truths": [
-        "The sinking of the RMS Titanic drew public attention, spurred major changes in maritime safety regulations, and inspired a lasting legacy in popular culture.",
-        "The Mongol Empire was the largest contiguous empire in history."
+        "The sinking of the RMS Titanic spurred major reforms in maritime safety regulations.",
+        "The Mongol Empire was the largest contiguous land empire in world history."
       ],
       "lie": "Congress nearly made German the official U.S. language, losing by a single vote.",
       "explanation": "No such bill ever existed; the myth distorted a 1795 House vote against translating federal laws into German.",
@@ -875,8 +875,8 @@
     {
       "id": "his-0045",
       "truths": [
-        "The Parthenon was built in the 5th century BC in thanksgiving for the Greek victory over the Persian invaders during the Greco-Persian Wars.",
-        "Alexander was born in Pella, Macedon, to King Philip II and his fifth wife, Olympias."
+        "The Parthenon was built in the 5th century BCE to honor the Greek victory over Persia.",
+        "Alexander of Macedon was born in Pella to King Philip II and his wife, Olympias."
       ],
       "lie": "Napoleon's artillery troops blasted off the nose of Egypt's Great Sphinx in 1798.",
       "explanation": "Sketches drawn decades before Napoleon's arrival already show the Great Sphinx missing its nose, likely removed centuries earlier.",
@@ -897,8 +897,8 @@
     {
       "id": "his-0046",
       "truths": [
-        "The Tang dynasty was an imperial dynasty of China that ruled from 618 to 907, with an interregnum between 690 and 705.",
-        "Athens's Acropolis is an ancient fortified citadel rising on a rocky outcrop above the Greek capital."
+        "China's imperial Tang dynasty ruled from 618 to 907, interrupted by an interregnum (690–705).",
+        "The Acropolis of Athens is an ancient fortified citadel rising above the Greek capital."
       ],
       "lie": "Betsy Ross definitely sewed the very first official flag of the United States.",
       "explanation": "No contemporary document links Ross to the first flag; her grandson first publicized the claim nearly a century later in 1870.",
@@ -919,8 +919,8 @@
     {
       "id": "his-0047",
       "truths": [
-        "The Lighthouse of Alexandria was one of the Seven Wonders and among the tallest ancient structures.",
-        "The Han dynasty is considered a golden age in Chinese history, impacting Chinese identity in later periods."
+        "The Lighthouse of Alexandria ranked among the Seven Wonders and tallest ancient buildings.",
+        "The Han dynasty is seen as a golden age in Chinese history that shaped later identity."
       ],
       "lie": "U.S. Prohibition made privately consuming alcoholic beverages illegal nationwide.",
       "explanation": "The Eighteenth Amendment and Volstead Act banned manufacturing, selling, and transporting alcohol, but did not criminalize simply drinking it.",
@@ -941,8 +941,8 @@
     {
       "id": "his-0048",
       "truths": [
-        "The Punic Wars were a series of wars fought between the Roman Republic and the Carthaginian Empire during the period 264 to 146 BC.",
-        "The Ming was the last imperial dynasty of China ruled by the Han people, the majority ethnic group in China."
+        "The Punic Wars were fought between the Roman Republic and Carthage from 264 to 146 BCE.",
+        "The Ming was the last imperial Chinese dynasty ruled by the majority Han people."
       ],
       "lie": "Jonestown victims drank cyanide mixed inside branded packets of Kool-Aid powder.",
       "explanation": "The poisoned drink at Jonestown used Flavor Aid, a cheaper rival powdered beverage, despite the enduring Kool-Aid idiom.",
@@ -1315,8 +1315,8 @@
     {
       "id": "his-0065",
       "truths": [
-        "Carthage was one of the most important trading hubs of the Ancient Mediterranean and one of the most affluent cities of the classical world.",
-        "Historians conventionally divide Europe's Middle Ages into the Early, High, and Late medieval periods."
+        "Carthage was a leading trading hub and one of the wealthiest cities of the classical world.",
+        "Historians divide Europe's Middle Ages into Early, High, and Late medieval periods."
       ],
       "lie": "Ottoman forces permanently captured Constantinople in 1204 during the Fourth Crusade.",
       "explanation": "Western Crusaders sacked Constantinople in 1204; Ottoman Sultan Mehmed II conquered the city nearly 250 years later in 1453.",
@@ -1360,7 +1360,7 @@
       "id": "his-0067",
       "truths": [
         "The Byzantine Empire survived the Western collapse in 476 CE, enduring until Constantinople fell in 1453.",
-        "Successive Roman emperors repeatedly debased silver coinage by reducing its precious-metal content, driving inflation."
+        "Roman emperors repeatedly debased silver coins by cutting precious-metal content, spurring inflation."
       ],
       "lie": "Hadrian's Wall follows the exact modern political border separating England and Scotland.",
       "explanation": "Hadrian's Wall lies entirely inside northern England, running miles south of the Scottish border at both coasts.",
@@ -1381,10 +1381,10 @@
     {
       "id": "his-0068",
       "truths": [
-        "As a member of the First Triumvirate, Julius Caesar led Roman armies through the Gallic Wars and defeated Pompey in civil war.",
+        "Julius Caesar led Roman armies through the Gallic Wars and defeated Pompey in civil war.",
         "The Counts of Montfort were an ancient German noble dynasty from Swabia."
       ],
-      "lie": "Rome's Pantheon is crowned by a concrete dome completely sealed at its apex with no skylight.",
+      "lie": "Rome's Pantheon has a concrete dome completely sealed at its apex with no skylight.",
       "explanation": "Built from unreinforced Roman concrete, the Pantheon's dome remains open to the sky through a wide central oculus.",
       "tags": [
         "ancient",
@@ -1557,8 +1557,8 @@
     {
       "id": "his-0076",
       "truths": [
-        "Mesopotamia is a historical region of West Asia situated within the Tigris–Euphrates river system, in the northern part of the Fertile Crescent.",
-        "Martin Waldseemüller's 1507 world map was the first printed map to label the New World continents 'America.'"
+        "Mesopotamia spans the Tigris–Euphrates river system in the northern Fertile Crescent of West Asia.",
+        "Waldseemüller's 1507 map was the first printed world map to label the New World 'America.'"
       ],
       "lie": "China's Qin dynasty ruled peacefully for nearly three centuries without internal conflict.",
       "explanation": "China's first unified imperial dynasty, the Qin, lasted only fifteen years (221–206 BCE) before giving way to the Han.",
@@ -1579,8 +1579,8 @@
     {
       "id": "his-0077",
       "truths": [
-        "The Babylonian Empire rapidly fell apart after the death of Hammurabi, and reverted to a small kingdom centered around the city of Babylon.",
-        "Intellectual history traces how philosophical, religious, and political ideas evolved across past societies."
+        "After Hammurabi died, the Babylonian Empire shrank to a small kingdom around Babylon.",
+        "Intellectual history traces how philosophical, religious, and political ideas evolved over time."
       ],
       "lie": "The Song dynasty collapsed before paper money or gunpowder ever existed in China.",
       "explanation": "Song-era China pioneered the world's first government-issued paper currency and widespread gunpowder weaponry.",
@@ -1623,8 +1623,8 @@
     {
       "id": "his-0079",
       "truths": [
-        "By the 7th century BCE, the region of Persis, located in the southwestern part of the Iranian plateau, had been settled by Persian people.",
-        "Babylon's Code of Hammurabi is one of the oldest deciphered legal texts, inscribed on a tall basalt stele."
+        "By the 7th century BCE, Persians had settled Persis in the southwestern Iranian plateau.",
+        "Babylon's Code of Hammurabi is one of the oldest deciphered legal codes, carved on basalt."
       ],
       "lie": "French engineers under Ferdinand de Lesseps completed and opened the Panama Canal in 1914.",
       "explanation": "France's canal effort collapsed in the 1880s amid debt and disease; the United States took over in 1904 and opened the canal in 1914.",
@@ -1667,10 +1667,10 @@
     {
       "id": "his-0081",
       "truths": [
-        "Archaeologists use the term 'Kish civilization' for fourth-millennium East Semitic city-states predating the Akkadian Empire.",
-        "Hipparchus compiled one of antiquity's earliest systematic star catalogs on Rhodes in the second century BCE."
+        "Archaeologists term the pre-Akkadian East Semitic city-states the 'Kish civilization.'",
+        "On Rhodes, Hipparchus compiled an early systematic star catalog in the second century BCE."
       ],
-      "lie": "Ferdinand Magellan personally sailed all the way back to Spain alive in 1522.",
+      "lie": "Ferdinand Magellan personally completed the circumnavigation, returning to Spain alive in 1522.",
       "explanation": "Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano led the surviving ship Victoria home.",
       "tags": [
         "early-modern",
@@ -1689,8 +1689,8 @@
     {
       "id": "his-0082",
       "truths": [
-        "Citizenship grants, demographic growth, and settler and military colonies sharply increased the number of Roman citizens.",
-        "Antiochus III fought the Seleucid clash across Greece, the Aegean Sea, and Asia Minor between 192 and 188 BCE."
+        "Citizenship grants, growth, and military colonies sharply expanded the number of Roman citizens.",
+        "Antiochus III fought the Seleucid clash across Greece, the Aegean, and Asia Minor (192–188 BCE)."
       ],
       "lie": "The Hundred Years' War raged without a single truce for exactly one hundred years.",
       "explanation": "Fought between England and France from 1337 to 1453, it spanned 116 years interrupted by lengthy truces.",
@@ -1711,8 +1711,8 @@
     {
       "id": "his-0083",
       "truths": [
-        "Under the early Republic, patrician families monopolized top priesthoods and magistracies before plebeians gained equal rights.",
-        "Ancient Rome began as an Italic settlement, traditionally dated to 753 BCE, beside the River Tiber in the Italian Peninsula."
+        "Early Republic patricians monopolized top priesthoods and offices until plebeians won equal rights.",
+        "Ancient Rome began as an Italic settlement along the River Tiber, traditionally dated to 753 BCE."
       ],
       "lie": "In 1803, the United States bought the Louisiana Territory directly from the Spanish Empire.",
       "explanation": "Although Spain previously held the territory, President Jefferson bought Louisiana from Napoleonic France in 1803—not Spain.",
@@ -1733,8 +1733,8 @@
     {
       "id": "his-0084",
       "truths": [
-        "The last few centuries of Roman Syria, before the region's incorporation into the Rashidun Caliphate, are called Late antique Syria.",
-        "Archaeological evidence from the ancient world shows money lending existed in both China and India millennia ago."
+        "The final centuries of Roman Syria before Rashidun rule are called Late antique Syria.",
+        "Archaeology shows money lending already existed in ancient China and India millennia ago."
       ],
       "lie": "The Wright brothers made their first powered airplane flight over a farm field in Dayton, Ohio.",
       "explanation": "Although the Wright brothers lived and built aircraft in Dayton, Ohio, their historic 1903 first flight occurred near Kitty Hawk, North Carolina.",
@@ -1822,9 +1822,9 @@
       "id": "his-0088",
       "truths": [
         "Modern Greeks call their homeland Hellas, while the English name Greece derives from the Latin Graecia.",
-        "The 19th century began on 1 January 1801 and ended on 31 December 1900."
+        "In the Gregorian calendar, the 19th century ran from 1 January 1801 to 31 December 1900."
       ],
-      "lie": "Notre-Dame de Paris's famous central spire survived intact from the cathedral's original medieval construction until 2019.",
+      "lie": "Notre-Dame de Paris's central spire survived intact from its original medieval build until 2019.",
       "explanation": "The original medieval spire was dismantled starting in 1786; Eugène Viollet-le-Duc designed the rebuilt 1859 spire that burned in 2019.",
       "tags": [
         "medieval",
@@ -1997,8 +1997,8 @@
     {
       "id": "his-0096",
       "truths": [
-        "The Bronze Age is the middle principal period of the three-age system, following the Stone Age and preceding the Iron Age.",
-        "The ancient Kingdom of Aksum, centered in northern Ethiopia and Eritrea, minted its own gold and silver coinage by the late 3rd century CE."
+        "The Bronze Age is the middle period of the three-age system, between the Stone and Iron Ages.",
+        "The ancient Kingdom of Aksum minted gold and silver coins in Ethiopia and Eritrea by the late 3rd century CE."
       ],
       "lie": "Emperor Ashoka founded India's Maurya Empire around 322 BCE before conquering the Kalinga region.",
       "explanation": "Ashoka's grandfather Chandragupta Maurya founded the Maurya Empire around 322 BCE; Ashoka became its third emperor roughly fifty years later.",

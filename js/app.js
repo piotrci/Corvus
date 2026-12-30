@@ -36,7 +36,8 @@ import {
   spawnCelebrationBurst,
   startConfettiShower,
   stopConfettiShower,
-  animateVisuals
+  animateVisuals,
+  setVisualsPaused
 } from "./visuals.js";
 
 /* =========================================================================
@@ -1665,6 +1666,9 @@ function showView(view) {
   if (view === 'summary' || view === 'stats') {
     mountStatsPanels(view);
   }
+  if (view === 'hub') {
+    updateCountdown();
+  }
   if (view !== 'stats') {
     stopStatsCooldownTimer();
   }
@@ -3064,7 +3068,23 @@ function showToast(msg) {
 /* =========================================================================
    8. COUNTDOWN CLOCK & EVENT LISTENERS
    ========================================================================= */
+let corvusWindowPaused = false;
+
+function syncIdlePauseState() {
+  const paused = Boolean(document.hidden || corvusWindowPaused);
+  if (document.body) {
+    document.body.classList.toggle('corvus-paused', paused);
+  }
+  setVisualsPaused(paused);
+  if (!paused) {
+    updateCountdown();
+  }
+}
+
 function updateCountdown() {
+  if (document.hidden || corvusWindowPaused) return;
+  const hubView = document.getElementById('view-hub');
+  if (hubView && hubView.classList.contains('hidden')) return;
   const now = new Date();
   const nextUtcMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
   const diff = Math.max(0, Math.floor((nextUtcMidnight - now.getTime()) / 1000));
@@ -3341,6 +3361,15 @@ function initEvents() {
   }
 
   window.addEventListener('resize', resizeCanvases);
+  document.addEventListener('visibilitychange', syncIdlePauseState);
+  window.addEventListener('blur', () => {
+    corvusWindowPaused = true;
+    syncIdlePauseState();
+  });
+  window.addEventListener('focus', () => {
+    corvusWindowPaused = false;
+    syncIdlePauseState();
+  });
 }
 
 let hubPokeRevertTimer = null;

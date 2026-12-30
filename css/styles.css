@@ -80,8 +80,7 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  background: rgba(20, 25, 45, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 21, 38, 0.94);
   border: 1px solid var(--border);
   border-radius: 14px;
   margin-bottom: 20px;
@@ -4138,6 +4137,13 @@ html, body {
   .cl-stmt-badge {
     margin-left: 36px;
   }
+}
+
+/* Pause all CSS animations when the tab is hidden or window is unfocused */
+body.corvus-paused *,
+body.corvus-paused *::before,
+body.corvus-paused *::after {
+  animation-play-state: paused !important;
 }
 
 .hidden { display: none !important; }

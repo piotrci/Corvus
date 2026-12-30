@@ -5,10 +5,10 @@
     {
       "id": "avi-0001",
       "truths": [
-        "Inflatable evacuation slides deploy automatically within seconds whenever armed jetliner exits open on land.",
-        "Aviation transponders broadcast squawk code 7700 when flight crews declare an in-flight general emergency."
+        "Inflatable slides deploy automatically whenever armed jetliner exits open on land.",
+        "Transponders broadcast squawk 7700 when crews declare an in-flight emergency."
       ],
-      "lie": "Encountering rough cruise turbulence means an airliner is losing lift and likely about to stall or break apart.",
+      "lie": "Rough cruise turbulence means an airliner is losing lift and nearing a stall.",
       "explanation": "Turbulence feels bumpy like a rough road, yet airliners are engineered to flex far past normal gusts and typically shift only slightly in altitude.",
       "tags": [
         "turbulence",
@@ -32,10 +32,10 @@
     {
       "id": "avi-0002",
       "truths": [
-        "Painted airport runway numbers round the magnetic compass direction of landing pavement to the nearest ten degrees.",
-        "Winter ground crews spray heated orange Type I glycol to melt frost before coating wings in green Type IV gel."
+        "Runway numbers round a runway's magnetic compass heading to the nearest ten degrees.",
+        "Crews spray heated orange Type I glycol to de-ice wings, then green Type IV gel to anti-ice."
       ],
-      "lie": "Losing all engine thrust at cruise altitude causes a commercial jetliner to plummet straight downward like a stone.",
+      "lie": "Losing all engine thrust at cruise causes a jetliner to plummet straight down like a stone.",
       "explanation": "Airliner wings continue generating lift without engine power, gliding roughly 15 to 20 miles forward per mile of altitude lost, as proven by the 1983 Gimli Glider and US Airways Flight 1549.",
       "tags": [
         "gliding",
@@ -57,10 +57,10 @@
     {
       "id": "avi-0003",
       "truths": [
-        "Reverse-thrust doors redirect jet fan airflow forward after touchdown to help wheel brakes shorten landing rolls.",
-        "A tailcone auxiliary power unit supplies electricity and cabin air on the ground before main turbines start."
+        "Thrust reversers redirect jet airflow forward on landing to help shorten rollout.",
+        "A tailcone APU supplies power and cabin air on the ground before main engines start."
       ],
-      "lie": "Drop-down passenger oxygen masks dispense calming sedative gas rather than real oxygen during depressurization.",
+      "lie": "Drop-down passenger masks release sedative gas instead of oxygen in depressurization.",
       "explanation": "Pulling down a passenger mask triggers a sodium-chlorate chemical generator (or opens pressurized bottles) that supplies breathable oxygen for at least 15 minutes during descent.",
       "tags": [
         "oxygen-masks",
@@ -82,10 +82,10 @@
     {
       "id": "avi-0004",
       "truths": [
-        "Traffic collision avoidance computers track nearby transponders and issue vertical climb or descent alerts.",
-        "Emergency locator beacons transmit coded 406-megahertz distress bursts to satellites after severe impacts."
+        "TCAS computers track nearby transponders and issue vertical climb or descent alerts.",
+        "Emergency beacons transmit 406-MHz distress bursts to satellites after severe impacts."
       ],
-      "lie": "Airliner cabins recirculate stagnant, unfiltered air front-to-back across rows throughout an entire flight.",
+      "lie": "Airliner cabins recirculate stagnant, unfiltered air front-to-back all flight.",
       "explanation": "Modern jetliners refresh cabin air every two to three minutes through hospital-grade HEPA filters (capturing 99.97% of 0.3-micron particles) using vertical top-to-bottom row airflow.",
       "tags": [
         "cabin-air",
@@ -109,10 +109,10 @@
     {
       "id": "avi-0005",
       "truths": [
-        "Cockpit head-up displays project velocity vectors and horizon cues onto clear glass ahead of the captain.",
-        "A small ram air turbine swings from the belly during total power failure to drive emergency hydraulic pumps."
+        "Head-up displays project flight-path and horizon cues onto glass ahead of the captain.",
+        "A ram air turbine deploys from the belly to drive emergency hydraulics if power fails."
       ],
-      "lie": "Leaving one passenger smartphone switched on during cruise jams flight navigation and crashes modern airliners.",
+      "lie": "One passenger smartphone left on at cruise jams avionics and crashes modern jets.",
       "explanation": "Modern avionics are shielded against consumer electronics; the FAA permits gate-to-gate device use in airplane mode, while FCC bans keep airborne cell signals from overloading ground towers.",
       "tags": [
         "electronics",
@@ -134,10 +134,10 @@
     {
       "id": "avi-0006",
       "truths": [
-        "Terrain warning computers compare ground clearance against elevation maps to alert crews before hillside impacts.",
-        "High-bypass turbofans duct roughly ten times more intake air around the combustion core than straight through it."
+        "Terrain warning systems compare clearance to elevation maps to prevent ground impacts.",
+        "High-bypass turbofans send roughly ten times more air around the core than through it."
       ],
-      "lie": "A determined traveler at cruising altitude can unlatch and push a commercial airliner cabin door open mid-flight.",
+      "lie": "A passenger at cruise altitude can unlatch and push a jetliner cabin door open mid-flight.",
       "explanation": "Airliner plug-type doors sit wider than their frames and are forced outward by roughly eight psi of cabin differential pressure, creating tons of sealing force impossible to overcome by hand.",
       "tags": [
         "cabin-doors",
@@ -160,10 +160,10 @@
     {
       "id": "avi-0007",
       "truths": [
-        "Flight management computers fuse satellite fixes and inertial gyroscopes to sequence lateral route waypoints.",
-        "Airport taxiway borders use blue edge lights so nighttime crews clearly separate them from white runway edges."
+        "Flight management computers blend satellite and inertial data to follow waypoints.",
+        "Taxiways use blue edge lights at night to distinguish them from white runway edges."
       ],
-      "lie": "On long overnight ocean crossings, both airline pilots routinely nap together while leaving the cockpit unattended.",
+      "lie": "On overnight ocean flights, both airline pilots routinely nap together unattended.",
       "explanation": "Two-pilot regulations require an awake, alert pilot on the flight deck at all times; augmented long-haul crews rotate into dedicated rest bunks, while regulators such as EASA and Canada allow strictly timed single-pilot controlled rest.",
       "tags": [
         "pilots",
@@ -184,10 +184,10 @@
     {
       "id": "avi-0008",
       "truths": [
-        "Static discharger wicks mounted along wingtips dissipate accumulated electrical charge harmlessly into the sky.",
-        "Hot compressed bleed air tapped from jet compressor stages warms front wing skins in flight to prevent structural icing."
+        "Static wicks on wingtips discharge accumulated electrical charge into the sky.",
+        "Hot engine bleed air warms wing leading edges in flight to prevent structural icing."
       ],
-      "lie": "Direct lightning strikes routinely destroy electronics and bring down modern passenger jets during thunderstorms.",
+      "lie": "Lightning strikes routinely destroy avionics and bring down modern passenger jets.",
       "explanation": "Commercial airliners are struck by lightning roughly once a year on average, yet conductive aluminum or copper-mesh skins act as Faraday cages that channel current safely around the exterior.",
       "tags": [
         "lightning",
@@ -209,10 +209,10 @@
     {
       "id": "avi-0009",
       "truths": [
-        "Tower controllers watch for transponder squawk code 7600 whenever onboard radios lose voice contact.",
-        "Four-letter ICAO identifiers designate airfields worldwide, beginning with K across the contiguous United States."
+        "Controllers watch for squawk code 7600 when aircraft radios lose voice contact.",
+        "Four-letter ICAO airport codes start with K across the contiguous United States."
       ],
-      "lie": "Modern airliner autopilots execute every takeoff, route adjustment, and landing automatically without pilot input.",
+      "lie": "Airliner autopilots perform every takeoff, route change, and landing without pilot input.",
       "explanation": "Pilots hand-fly nearly all takeoffs and most landings, and even when autopilot or specialized Category III autoland is engaged, flight crews continuously program, monitor, and manage the flight.",
       "tags": [
         "autopilot",
@@ -235,10 +235,10 @@
     {
       "id": "avi-0010",
       "truths": [
-        "Inflatable door slide-rafts convert into floating lifeboats if an airliner must evacuate onto open water.",
-        "Automated airport radio broadcasts deliver continuous weather and active runway updates under phonetic letter codes."
+        "Inflatable door slide-rafts double as lifeboats if an airliner evacuates on water.",
+        "Automated ATIS radio broadcasts give weather and active runway info under letter codes."
       ],
-      "lie": "Commercial airlines routinely divert transatlantic routes around the Bermuda Triangle to avoid mysterious disappearances.",
+      "lie": "Airlines routinely divert transatlantic flights around the Bermuda Triangle.",
       "explanation": "The Bermuda Triangle is a busy commercial air corridor flown daily by scheduled airlines, with normal weather routing and no elevated aviation loss rate.",
       "tags": [
         "bermuda-triangle",
@@ -259,10 +259,10 @@
     {
       "id": "avi-0011",
       "truths": [
-        "Because commercial airliners lack powered wheel reverse gear, motorized airport tugs push them backward from gates.",
-        "Civilian tail registrations assign national prefixes such as N for United States aircraft and G for British fleets."
+        "Because airliners lack reverse wheel gears, motorized tugs push them back from gates.",
+        "Civil tail marks use national prefixes like N for U.S. aircraft and G for British ones."
       ],
-      "lie": "Flushing an airplane vacuum toilet while seated creates enough suction to pull a passenger into the waste system.",
+      "lie": "Flushing an airplane vacuum toilet while seated pulls a passenger into the waste tank.",
       "explanation": "Aircraft vacuum toilets rely on brief differential-pressure suction into closed tanks, and a seated body cannot form the airtight seal needed to generate dangerous downward pull.",
       "tags": [
         "cabin-systems",
@@ -283,10 +283,10 @@
     {
       "id": "avi-0012",
       "truths": [
-        "Aviation weather offices issue SIGMET advisories whenever volcanic ash plumes or severe icing threaten sky routes.",
-        "Above eighteen thousand feet in the United States, aircraft altimeters switch to a standard 29.92-inch pressure baseline."
+        "Weather offices issue SIGMETs when volcanic ash or severe icing threatens flight routes.",
+        "Above 18,000 feet in the U.S., altimeters use a standard 29.92-inch pressure setting."
       ],
-      "lie": "Frozen blue ice falling from passing jets forms when pilots deliberately vent lavatory holding tanks mid-flight.",
+      "lie": "Blue ice falling from jets forms when pilots deliberately vent lavatory tanks mid-flight.",
       "explanation": "Airliners store toilet waste in sealed tanks emptied only on the ground; rare 'blue ice' forms when a faulty exterior service valve leaks disinfectant-dyed liquid that freezes on the fuselage.",
       "tags": [
         "blue-ice",
@@ -309,10 +309,10 @@
     {
       "id": "avi-0013",
       "truths": [
-        "Instrument landing glideslopes project a radio descent beam angled roughly three degrees above runway pavement.",
-        "United States Class A airspace spans from eighteen thousand feet upward and mandates active traffic control clearances."
+        "ILS glideslopes project a radio descent beam angled about three degrees above the runway.",
+        "U.S. Class A airspace starts at 18,000 feet and requires air traffic control clearances."
       ],
-      "lie": "Modern commercial airliners cannot fly safely through dense clouds or heavy rain because pilots must see the ground.",
+      "lie": "Modern airliners cannot fly safely through dense clouds without seeing the ground.",
       "explanation": "Certified crews and airliners operate under Instrument Flight Rules using navigation radios, weather radar, ice protection, and precision approaches without needing continuous visual ground contact.",
       "tags": [
         "instrument-flight",
@@ -333,10 +333,10 @@
     {
       "id": "avi-0014",
       "truths": [
-        "U.S. Part 121 airline rules require at least one flight attendant per fifty seats once cabin capacity exceeds nineteen passengers.",
-        "Takeoff decision speed V1 marks the point beyond which crews continue climbing even if an engine fails on the runway."
+        "U.S. Part 121 rules require one flight attendant per fifty seats on planes over nineteen seats.",
+        "Takeoff decision speed V1 marks the point where crews continue climbing after an engine failure."
       ],
-      "lie": "United States aviation regulations enforce a strict upper age limit barring retirees from earning a private pilot license.",
+      "lie": "U.S. aviation rules set a strict upper age limit barring retirees from private pilot licenses.",
       "explanation": "The FAA sets no upper age limit for private pilots—only medical fitness—and imposes no gender bar, while commercial Part 121 airline pilots face a mandatory retirement age of 65.",
       "tags": [
         "pilot-licensing",
@@ -358,10 +358,10 @@
     {
       "id": "avi-0015",
       "truths": [
-        "Airport fire rescue tenders mount extendable piercing nozzles to inject foam through metal fuselages.",
-        "Widebody jetliners store aviation fuel inside sealed wing compartments as well as central fuselage tanks."
+        "Airport crash tenders use piercing nozzles to inject foam straight into fuselages.",
+        "Widebody jets store aviation fuel in sealed wing bays plus center fuselage tanks."
       ],
-      "lie": "Commercial aircraft black boxes are painted matte black for stealth and are completely indestructible on impact.",
+      "lie": "Airliner black boxes are painted matte black and are indestructible on impact.",
       "explanation": "Flight data and cockpit voice recorders are painted bright international orange for wreckage visibility and, though armored for 3,400 g impacts and 1,000 °C fires, can still be destroyed.",
       "tags": [
         "flight-recorders",
@@ -381,10 +381,10 @@
     {
       "id": "avi-0016",
       "truths": [
-        "Airport passenger boarding bridges telescope laterally and vertically to seal cabin doors directly to terminal gates.",
-        "Secondary surveillance radar tracks airborne traffic via coded transponder replies encoding altitude and identity."
+        "Boarding bridges telescope vertically and laterally to seal cabin doors to gates.",
+        "Secondary radar tracks aircraft via transponder replies encoding altitude and ID."
       ],
-      "lie": "Long white trails behind cruising jets are toxic chemical aerosols sprayed intentionally to modify global weather.",
+      "lie": "Jet contrails are toxic chemical aerosols sprayed deliberately to alter global weather.",
       "explanation": "Jet contrails are condensation trails formed when hot, humid engine exhaust mixes with freezing upper-tropospheric air, freezing water vapor into ice crystals that persist in humid layers.",
       "tags": [
         "contrails",
@@ -405,10 +405,10 @@
     {
       "id": "avi-0017",
       "truths": [
-        "Microburst wind shear produces sudden vertical downdrafts near thunderstorms that abruptly slash airspeed on approach.",
-        "Dual-channel autopilot landings allow certified airliners to track electronic localizer beams down to touchdown."
+        "Microbursts create sudden downdrafts near storms that slash airspeed on approach.",
+        "Dual-channel autoland lets certified jets track localizer beams down to touchdown."
       ],
-      "lie": "Transatlantic flight times differ mainly because Earth spins beneath airborne jets without carrying the surrounding atmosphere along.",
+      "lie": "Transatlantic flight times differ because Earth spins beneath non-rotating air.",
       "explanation": "Earth's atmosphere co-rotates with the planet; eastbound transatlantic flights are faster because aircraft ride high-altitude westerly polar jet stream tailwinds.",
       "tags": [
         "jet-stream",
@@ -429,10 +429,10 @@
     {
       "id": "avi-0018",
       "truths": [
-        "Civilian airports flash alternating white and green rotating beacon lights after dusk to mark airfield locations.",
-        "Transport flight recorders carry underwater acoustic pingers that emit ultrasonic pulses for thirty days."
+        "Civilian airports flash alternating white and green beacons after dusk.",
+        "Flight recorders carry underwater pingers that emit ultrasonic pulses for 30 days."
       ],
-      "lie": "A supersonic jet creates just one brief sonic boom at the exact moment it accelerates past Mach one.",
+      "lie": "A supersonic jet creates just one sonic boom at the moment it passes Mach 1.",
       "explanation": "Supersonic aircraft continuously trail a cone of shock waves throughout supersonic flight, sweeping a steady sonic boom across the ground track beneath them.",
       "tags": [
         "supersonic",
@@ -453,10 +453,10 @@
     {
       "id": "avi-0019",
       "truths": [
-        "Aircraft tires are inflated with dry nitrogen instead of oxygen-rich air to curb moisture and wheel-well fires.",
-        "Modern turbofans must pass certification tests proving safe shutdown after ingesting large birds at takeoff thrust."
+        "Aircraft tires use dry nitrogen instead of air to curb moisture and wheel fires.",
+        "Turbofans must prove safe shutdown after ingesting large birds at takeoff thrust."
       ],
-      "lie": "Official aviation rules define ETOPS as Engines Turn or Passengers Swim and cap twinjets at sixty minutes from land.",
+      "lie": "ETOPS officially stands for Engines Turn or Passengers Swim, capping flights at 60 minutes.",
       "explanation": "ETOPS stands for Extended-range Twin-engine Operational Performance Standards, certifying modern twinjets to fly 180 to 330 or more minutes from diversion airports.",
       "tags": [
         "etops",
@@ -476,10 +476,10 @@
     {
       "id": "avi-0020",
       "truths": [
-        "Primary airport surveillance radar detects aircraft positions by timing reflected radio pulses without transponder help.",
-        "Flight crew training includes Line-Oriented Flight Training scenarios simulating complete gate-to-gate line emergencies."
+        "Primary radar locates aircraft from reflected radio pulses without transponders.",
+        "Airline crews practice full gate-to-gate emergency scenarios in simulator training."
       ],
-      "lie": "Pressurized commercial jet cabins maintain exact sea-level air pressure throughout high-altitude cruise.",
+      "lie": "Pressurized jet cabins maintain exact sea-level air pressure throughout cruise.",
       "explanation": "To limit structural fatigue on the fuselage, commercial airliners normally pressurize cabins to an equivalent altitude of roughly 6,000 to 8,000 feet during cruise.",
       "tags": [
         "pressurization",
@@ -499,10 +499,10 @@
     {
       "id": "avi-0021",
       "truths": [
-        "Modern swept-wing transport jets mount multiple independent hydraulic circuits so single leaks leave control surfaces active.",
-        "Terminal radar approach facilities sequence dozens of arriving airliners onto parallel instrument landing runways."
+        "Swept-wing jets use independent hydraulic circuits so one leak leaves controls working.",
+        "Approach facilities sequence arriving jets onto parallel instrument landing runways."
       ],
-      "lie": "Commercial jetliners burn high-octane automotive gasoline identical in volatility to standard passenger car fuel.",
+      "lie": "Commercial jetliners burn high-octane automotive gasoline identical to passenger car fuel.",
       "explanation": "Commercial turbine jets burn kerosene-based Jet A or Jet A-1 fuel, which has a higher flash point (above 38 °C) and much lower volatility than automotive or piston aviation gasoline.",
       "tags": [
         "jet-fuel",
@@ -522,10 +522,10 @@
     {
       "id": "avi-0022",
       "truths": [
-        "Instrument landing localizers transmit lateral radio beams guiding descending jets onto the runway centerline.",
-        "Transport-category airplane flight decks install quick-donning demand oxygen masks distinct from passenger drop masks."
+        "ILS localizers beam lateral radio guidance aligning jets with the runway centerline.",
+        "Airliner cockpits install quick-donning demand oxygen masks distinct from cabin masks."
       ],
-      "lie": "The tiny pinhole in an airliner window bleeds cabin air straight outside to equalize exterior air pressure.",
+      "lie": "The pinhole in an airliner window bleeds cabin air outside to equalize pressure.",
       "explanation": "The breather hole sits in the middle acrylic pane so cabin pressure presses against the thick outer structural pane while venting moisture to stop window fogging.",
       "tags": [
         "aircraft-windows",
@@ -545,10 +545,10 @@
     {
       "id": "avi-0023",
       "truths": [
-        "Unpowered sailplanes circle tightly inside rising warm thermal columns to gain altitude using buoyant atmospheric updrafts.",
-        "Pneumatic de-icing boots along the leading edges of turboprop wings inflate with pressurized air to crack and shed accumulated ice."
+        "Sailplanes circle inside rising warm thermals to climb on buoyant air updrafts.",
+        "Turboprop wing de-icing boots inflate with air to crack and shed built-up ice."
       ],
-      "lie": "Mastering a desktop flight simulator qualifies a student pilot to earn an FAA Private Pilot license without logging real aircraft hours.",
+      "lie": "Mastering a desktop simulator earns an FAA Private Pilot license with no real flight hours.",
       "explanation": "Federal rule 14 CFR 61.109 caps simulator credit for a Private Pilot certificate and requires actual dual and solo flight hours in a real aircraft.",
       "tags": [
         "flight-training",
@@ -571,10 +571,10 @@
     {
       "id": "avi-0024",
       "truths": [
-        "Modulated fuselage tailcone outflow valves regulate high-altitude cabin pressure by metering escaping air continuously.",
-        "Feathering an inoperative twin-engine propeller rotates its blades edge-on into oncoming flow to slash aerodynamic drag."
+        "Tailcone outflow valves regulate cabin pressure by metering escaping air continuously.",
+        "Feathering a dead prop rotates blades edge-on into the flow to slash aerodynamic drag."
       ],
-      "lie": "Short local visual flights in clear skies safely skip preflight weather checks because local wind and visibility stay constant.",
+      "lie": "Short clear-sky visual flights can safely skip preflight weather and wind checks.",
       "explanation": "Sudden wind shifts, microbursts, fog, and temporary flight restrictions can develop rapidly even on short local hops, making preflight weather and NOTAM checks essential.",
       "tags": [
         "weather",
@@ -596,10 +596,10 @@
     {
       "id": "avi-0025",
       "truths": [
-        "Precision Approach Path Indicators display two white and two red lights side by side when an approaching jet sits on its proper glidepath.",
-        "Extending trailing-edge Fowler flaps increases both wing camber and total wing surface area to lower takeoff and landing speeds."
+        "PAPI lights show two white and two red lamps when a jet sits on the proper glidepath.",
+        "Fowler flaps extend rearward to boost wing camber and area, lowering landing speed."
       ],
-      "lie": "An airplane that flew smoothly the previous evening requires zero walk-around preflight inspection before its morning departure.",
+      "lie": "An airplane that flew well last evening needs no morning walk-around preflight check.",
       "explanation": "Overnight condensation can contaminate fuel tanks, tires or struts can lose pressure, and birds can nest inside cowlings, so every flight requires a preflight check.",
       "tags": [
         "preflight",
@@ -620,10 +620,10 @@
     {
       "id": "avi-0026",
       "truths": [
-        "Standardized aircraft position lights glow red on the port side, green on the starboard side, and white at the tail.",
-        "Ground effect reduces wingtip vortices and induced drag whenever a fixed-wing airplane flies within roughly one wingspan of the runway."
+        "Navigation lights glow red on port, green on starboard, and white at the tail.",
+        "Ground effect cuts wingtip vortices and induced drag within one wingspan of the ground."
       ],
-      "lie": "Modern cockpit GPS receivers remain immune to signal jamming or outages, eliminating every need for backup navigation charts.",
+      "lie": "Cockpit GPS receivers are immune to jamming, removing any need for backup charts.",
       "explanation": "Weak satellite navigation signals are vulnerable to jamming, spoofing, solar events, and avionics failures, so pilots rely on backup charts and ground navaids.",
       "tags": [
         "gps",
@@ -644,10 +644,10 @@
     {
       "id": "avi-0027",
       "truths": [
-        "VHF Omnidirectional Range beacons send phase-compared radio signals for magnetic bearings to or from each station.",
-        "American Navy dirigibles USS Akron and USS Macon carried Curtiss Sparrowhawk biplanes inside airborne hangars."
+        "VOR beacons transmit phase-compared radio signals for magnetic bearings to a station.",
+        "Navy airships USS Akron and USS Macon carried biplanes inside airborne hangars."
       ],
-      "lie": "Digital glass cockpit screens completely eliminate the pitot-static blockages and electrical failure hazards of analog gauges.",
+      "lie": "Glass cockpit screens eliminate the pitot-static blockages affecting analog gauges.",
       "explanation": "Glass Primary Flight Displays still depend on external pitot tubes, static ports, air data computers, and electrical buses, requiring standby instruments and backup batteries.",
       "tags": [
         "glass-cockpit",
@@ -669,10 +669,10 @@
     {
       "id": "avi-0028",
       "truths": [
-        "Aerobatic stunt biplanes install weighted flexible flop tubes inside fuel reservoirs so supply stays steady upside down.",
-        "Boeing gambled private funds on the 1954 Dash 80 jet prototype that spawned both military tankers and commercial airliners."
+        "Aerobatic biplanes use weighted flop tubes inside fuel tanks for inverted supply.",
+        "Boeing's 1954 Dash 80 prototype spawned both military tankers and jet airliners."
       ],
-      "lie": "Losing one engine on a twin-engine propeller airplane reduces climb capability by fifty percent, leaving half the climb rate intact.",
+      "lie": "Losing one engine on a piston twin cuts climb rate in half, leaving 50% intact.",
       "explanation": "Per the FAA Airplane Flying Handbook, losing one engine cuts available power by half but eliminates 80 to 90 percent or more of excess climb performance while creating asymmetric yaw.",
       "tags": [
         "multi-engine",
@@ -694,10 +694,10 @@
     {
       "id": "avi-0029",
       "truths": [
-        "Major United States hub Class B airspace expands outward in stepped circular altitude tiers shaped like an upside-down wedding cake.",
-        "During engine failure, helicopters enter autorotation as upward airflow spins the main rotor, storing energy for a cushioned flare."
+        "Major U.S. hub Class B airspace expands upward like an upside-down wedding cake.",
+        "In engine failure, helicopter rotors autorotate on upward air for a cushioned landing."
       ],
-      "lie": "Visual daytime flight rules allow pilots to depart carrying only enough fuel to reach their destination runway with empty tanks.",
+      "lie": "Daytime VFR rules allow departing with just enough fuel to reach the runway dry.",
       "explanation": "Under 14 CFR 91.151, VFR flights must carry enough fuel to reach the intended landing point plus at least 30 minutes of reserve by day or 45 minutes at night.",
       "tags": [
         "fuel-planning",
@@ -720,10 +720,10 @@
     {
       "id": "avi-0030",
       "truths": [
-        "Automated ADS-B transceivers broadcast satellite-derived aircraft position and velocity continuously to ground stations.",
-        "Standard uncontrolled airfield traffic patterns flow in a left-hand rectangle unless signage or charts mark right turns."
+        "ADS-B transceivers broadcast satellite-derived position and speed to ground stations.",
+        "Uncontrolled traffic patterns default to left-hand rectangles unless marked right."
       ],
-      "lie": "Civilian pilots must pass distance eye exams with uncorrected 20/20 vision to hold any FAA medical certificate.",
+      "lie": "Civilian pilots need uncorrected 20/20 distance vision for any FAA medical.",
       "explanation": "Under 14 CFR Part 67, FAA first- and second-class medicals allow 20/20 vision with corrective lenses, and third-class medicals permit 20/40 corrected.",
       "tags": [
         "medical-certification",
@@ -745,10 +745,10 @@
     {
       "id": "avi-0031",
       "truths": [
-        "Two Douglas World Cruisers completed the first round-the-world aviation expedition over 175 days in 1924.",
-        "Aeronautical navigators define true airspeed as an aircraft's actual velocity relative to the surrounding air mass."
+        "Two Douglas World Cruisers made the first round-the-world flight in 175 days in 1924.",
+        "True airspeed measures an aircraft's actual speed relative to the surrounding air mass."
       ],
-      "lie": "Most student pilots in the United States finish Private Pilot training right at the forty-hour FAA minimum.",
+      "lie": "Most U.S. student pilots finish Private Pilot training right at the 40-hour minimum.",
       "explanation": "While 14 CFR 61.109 sets 40 hours as the legal minimum (35 under Part 141), FAA and industry records show most students average roughly 60 to 75 flight hours.",
       "tags": [
         "flight-training",
@@ -769,10 +769,10 @@
     {
       "id": "avi-0032",
       "truths": [
-        "Visual flight rules mandate specific vertical and horizontal cloud separation distances so pilots spot nearby traffic early.",
-        "Aviation authorities issue NOTAM bulletins to alert crews about closed runways, unlit towers, or active airspace."
+        "VFR rules mandate cloud clearance distances so pilots can spot traffic in time.",
+        "NOTAM bulletins warn crews about closed runways, unlit towers, or active airspace."
       ],
-      "lie": "An airplane wing stalls solely when forward airspeed falls below a fixed minimum speed printed on the cockpit dial.",
+      "lie": "A wing stalls only when forward airspeed drops below a fixed dial speed.",
       "explanation": "A wing stalls whenever it exceeds its critical angle of attack, which can occur at any airspeed and attitude, especially under high G-loads during steep turns or abrupt pull-ups.",
       "tags": [
         "aerodynamics",
@@ -796,10 +796,10 @@
     {
       "id": "avi-0033",
       "truths": [
-        "Lieutenant Jimmy Doolittle completed the first blind instrument takeoff and landing inside a hooded biplane cockpit in September 1929.",
-        "Pan Am's China Clipper flying boat inaugurated scheduled transpacific airmail service linking California and Manila in November 1935."
+        "Jimmy Doolittle made the first blind instrument takeoff and landing in September 1929.",
+        "Pan Am's China Clipper began scheduled transpacific airmail service in November 1935."
       ],
-      "lie": "Federal rule 14 CFR 91.303 legally defines aerobatic flight as any maneuver exceeding sixty degrees of bank or thirty degrees of pitch.",
+      "lie": "Rule 14 CFR 91.303 defines aerobatics as exceeding 60° of bank or 30° of pitch.",
       "explanation": "Those 60-degree bank and 30-degree pitch limits belong to the parachute rule in 14 CFR 91.307(c), whereas 91.303 defines acrobatic flight by intentional abrupt or abnormal attitudes and accelerations.",
       "tags": [
         "aerobatics",
@@ -821,10 +821,10 @@
     {
       "id": "avi-0034",
       "truths": [
-        "France's Raymonde de Laroche became the first woman worldwide to earn an official pilot license in March 1910.",
-        "Glenn Curtiss won the Scientific American prize in July 1908 with a public kilometer flight in his June Bug biplane."
+        "Raymonde de Laroche became the first licensed female pilot worldwide in March 1910.",
+        "Glenn Curtiss won the 1908 Scientific American prize flying his June Bug one kilometer."
       ],
-      "lie": "Banking a light airplane beyond thirty degrees in the landing pattern automatically triggers an aerodynamic stall or spin.",
+      "lie": "Banking past 30° in the landing pattern automatically causes a stall or spin.",
       "explanation": "Bank angle raises stall speed by only about 7 percent at 30 degrees (and 19 percent at 45 degrees), whereas stalls and spins happen only when the wing exceeds its critical angle of attack.",
       "tags": [
         "aerodynamics",
@@ -846,10 +846,10 @@
     {
       "id": "avi-0035",
       "truths": [
-        "French mechanic Paul Cornu lifted a twin-rotor experimental helicopter off the ground briefly for about twenty seconds in 1907.",
-        "Lawrence Sperry amazed Paris judges in 1914 by raising both hands while an early gyroscopic autopilot steadied his biplane."
+        "Paul Cornu lifted an experimental twin-rotor helicopter for about 20 seconds in 1907.",
+        "In 1914, Lawrence Sperry raised both hands while a gyro autopilot steadied his biplane."
       ],
-      "lie": "Commercial airliners routinely jettison unused jet fuel overboard before every scheduled passenger landing.",
+      "lie": "Commercial airliners routinely dump unused fuel overboard before every normal landing.",
       "explanation": "Narrowbody jets like the Boeing 737 and Airbus A320 lack fuel-dump nozzles entirely, and widebody jets jettison fuel only during rare overweight emergencies.",
       "tags": [
         "fuel-dumping",
@@ -870,10 +870,10 @@
     {
       "id": "avi-0036",
       "truths": [
-        "Henry Ford's 1920s Trimotor airliner clad its wings and fuselage in corrugated aluminum sheets for torsional stiffness.",
-        "Journalist Harriet Quimby achieved the first solo female flight over the English Channel in April 1912."
+        "Ford's 1920s Trimotor used corrugated aluminum skins for added structural stiffness.",
+        "Harriet Quimby became the first woman to fly solo across the English Channel in 1912."
       ],
-      "lie": "Small single-engine piston airplanes lack the service ceiling to climb above five thousand feet or cross mountain ranges.",
+      "lie": "Small piston singles cannot climb above 5,000 feet or cross mountain ranges.",
       "explanation": "Standard Cessna 172S singles have a 14,000-foot service ceiling and turbocharged Cirrus SR22T aircraft reach 25,000 feet, allowing small planes to cross mountain ranges with density-altitude planning.",
       "tags": [
         "general-aviation",
@@ -894,10 +894,10 @@
     {
       "id": "avi-0037",
       "truths": [
-        "Pan Am Boeing 314 Clipper flying boats inaugurated scheduled commercial crossings over the North Atlantic in 1939.",
-        "Australian aviator Charles Kingsford Smith led the first transpacific crossing from California to Brisbane in 1928."
+        "Pan Am Boeing 314 flying boats began scheduled North Atlantic passenger flights in 1939.",
+        "Charles Kingsford Smith led the first California-to-Brisbane Pacific crossing in 1928."
       ],
-      "lie": "Modern single-engine general aviation airplanes routinely stow individual bailout parachutes beneath every passenger seat.",
+      "lie": "Modern single-engine light planes routinely stow bailout parachutes under each seat.",
       "explanation": "Light general aviation planes rarely carry individual wearable parachutes outside aerobatics or gliders; instead, equipped models like Cirrus deploy one rocket-fired whole-airframe parachute.",
       "tags": [
         "parachutes",
@@ -919,10 +919,10 @@
     {
       "id": "avi-0038",
       "truths": [
-        "Calbraith Perry Rodgers completed America's first coast-to-coast journey in 1911 piloting his Wright Model EX Vin Fiz biplane.",
-        "Igor Sikorsky's 1939 VS-300 prototype established the practical single main-rotor and anti-torque tail-rotor helicopter layout."
+        "Calbraith Rodgers made the first U.S. coast-to-coast flight in 1911 in his Vin Fiz.",
+        "Igor Sikorsky's 1939 VS-300 set the single main-rotor and tail-rotor helicopter layout."
       ],
-      "lie": "Controlled emergency water ditchings in light general aviation airplanes are almost always fatal, with survival under ten percent.",
+      "lie": "Controlled water ditchings in light planes are almost always fatal, under 10% survival.",
       "explanation": "NTSB and FAA safety studies show roughly 88 to 90 percent of controlled general aviation water ditchings are survivable, with post-ditching drowning or hypothermia causing most fatalities.",
       "tags": [
         "ditching",
@@ -944,10 +944,10 @@
     {
       "id": "avi-0039",
       "truths": [
-        "Standard airport fabric windsocks extend fully horizontal when surface breezes blow at roughly fifteen knots or stronger.",
-        "A sheep, a duck, and a rooster survived an eight-minute hot-air balloon ascent at Versailles in September 1783."
+        "Standard fabric windsocks stand nearly horizontal in winds of fifteen knots or more.",
+        "A sheep, duck, and rooster rode an eight-minute hot-air balloon at Versailles in 1783."
       ],
-      "lie": "Filing a VFR flight plan with Flight Service automatically activates continuous ATC radar traffic advisories along the route.",
+      "lie": "Filing a VFR flight plan automatically starts continuous ATC radar traffic advisories.",
       "explanation": "VFR flight plans exist solely for search-and-rescue alerting if an aircraft goes overdue; pilots must radio Air Traffic Control separately to request VFR flight following for radar advisories.",
       "tags": [
         "flight-plan",
@@ -969,10 +969,10 @@
     {
       "id": "avi-0040",
       "truths": [
-        "The United States Navy Curtiss NC-4 flying boat completed the first transatlantic crossing via stops in the Azores and Lisbon.",
-        "Airship captain Hugo Eckener commanded the rigid Graf Zeppelin on a twenty-one-day global circumnavigation in August 1929."
+        "The U.S. Navy Curtiss NC-4 made the first transatlantic flight via the Azores in 1919.",
+        "Hugo Eckener captained the Graf Zeppelin around the world in 21 days in August 1929."
       ],
-      "lie": "Disclosing any mental health counseling to an Aviation Medical Examiner results in automatic permanent FAA certificate denial.",
+      "lie": "Disclosing any counseling to an FAA examiner triggers automatic permanent denial.",
       "explanation": "Official FAA Pilot Mental Fitness guidance states that most treated conditions do not disqualify pilots and only about 0.1 to 0.2 percent of applicants disclosing health issues receive final denials.",
       "tags": [
         "medical-certification",
@@ -993,10 +993,10 @@
     {
       "id": "avi-0041",
       "truths": [
-        "Turboprop engines send most gas expansion through extra turbine stages to drive a reduction gearbox instead of accelerating exhaust.",
-        "Carrier jets drop forged tailhooks to snag hydraulic steel deck cables, halting heavy landings within roughly two seconds."
+        "Turboprops route most gas expansion through turbines driving a propeller gearbox.",
+        "Carrier jets snag hydraulic deck cables with tailhooks, stopping in about two seconds."
       ],
-      "lie": "Subsonic airplane wings generate lift solely from air molecules bouncing off the lower surface while the upper surface plays no role.",
+      "lie": "Subsonic wings make lift solely from air hitting the bottom; the top plays no role.",
       "explanation": "NASA wind-tunnel studies confirm both upper and lower wing surfaces turn airflow downward, with low pressure above the wing contributing major lift.",
       "tags": [
         "aerodynamics",
@@ -1017,10 +1017,10 @@
     {
       "id": "avi-0042",
       "truths": [
-        "Oleo-pneumatic landing gear struts combine compressed nitrogen gas springs with hydraulic oil damping to absorb touchdown shocks.",
-        "Cockpit machmeters compare pitot ram pressure against ambient static pressure to display cruise speed relative to local sound velocity."
+        "Oleo landing struts pair compressed nitrogen springs with hydraulic oil damping.",
+        "Machmeters compare pitot ram pressure and static pressure to show speed vs. sound."
       ],
-      "lie": "A cambered wing generates lift by acting like half a closed Venturi nozzle that squeezes overhead airflow through a throat.",
+      "lie": "A cambered wing makes lift like half a Venturi nozzle squeezing overhead airflow.",
       "explanation": "An airfoil has no upper pipe wall to form a Venturi constriction, and air velocity decreases gradually away from the wing rather than staying uniform.",
       "tags": [
         "aerodynamics",
@@ -1041,10 +1041,10 @@
     {
       "id": "avi-0043",
       "truths": [
-        "Centrifugal compressors fling intake air radially outward via an impeller for high compression ratios in a single compact stage.",
-        "Nickel-based superalloys resist thermal creep inside jet turbine sections where hot combustion gases reach eighteen hundred kelvins."
+        "Centrifugal compressors fling air outward with an impeller in one compact stage.",
+        "Nickel superalloys resist creep in jet turbines bathed in 1,800-kelvin exhaust gas."
       ],
-      "lie": "Bernoulli pressure differences and Newtonian downward flow deflection are mutually exclusive physical explanations of wing lift.",
+      "lie": "Bernoulli pressure and Newtonian deflection are mutually exclusive lift theories.",
       "explanation": "NASA and aerodynamicists emphasize that Bernoulli's equation and Newton's laws describe the same lift field from pressure versus momentum perspectives.",
       "tags": [
         "aerodynamics",
@@ -1066,10 +1066,10 @@
     {
       "id": "avi-0044",
       "truths": [
-        "Piston aircraft dual magnetos generate high-voltage ignition sparks mechanically without needing battery or alternator electricity.",
-        "Hexagonal honeycomb cores bonded between carbon composite skins deliver high bending stiffness at minimal structural mass."
+        "Dual piston magnetos generate ignition sparks mechanically without battery power.",
+        "Honeycomb cores bonded between composite skins deliver stiffness at low mass."
       ],
-      "lie": "Ground effect floats an airplane near a runway because compressed air builds up as a solid cushion between the wing and pavement.",
+      "lie": "Ground effect floats jets on a solid cushion of air squeezed beneath the wings.",
       "explanation": "Within one wingspan of the surface, the ground restricts wingtip vortices and reduces downwash, cutting induced drag rather than compressing an air cushion.",
       "tags": [
         "ground-effect",
@@ -1092,10 +1092,10 @@
     {
       "id": "avi-0045",
       "truths": [
-        "Large transport airplanes store most of their kerosene fuel inside sealed wing boxes to save space and offset upward bending loads.",
-        "Acoustic nacelle liners inside turbofan inlets dampen compressor whine using perforated sound-absorbing cavities."
+        "Large jets store fuel in sealed wing boxes to save space and cut bending loads.",
+        "Perforated acoustic nacelle liners dampen fan whine inside turbofan inlets."
       ],
-      "lie": "Most general aviation stall accidents occur during the base-to-final turn rather than during takeoff, climb, or approach.",
+      "lie": "Most light-plane stall accidents happen on the base-to-final turn, not takeoff.",
       "explanation": "While base-to-final stalls carry an ~80% fatality rate, AOPA Air Safety Institute data shows downwind, base, and final turns account for under 4% of stalls, with takeoff and climb accounting for far more.",
       "tags": [
         "stall-safety",
@@ -1118,10 +1118,10 @@
     {
       "id": "avi-0046",
       "truths": [
-        "Distance measuring equipment transponders calculate slant-range mileage to ground beacons by timing L-band radio pulse echoes.",
-        "Frequency-modulated radar altimeters sweep transmitted microwave signals to measure exact height above terrain directly beneath the belly."
+        "DME transponders compute slant range by timing L-band radio pulse echoes to beacons.",
+        "Radar altimeters sweep microwave signals to measure exact height above terrain."
       ],
-      "lie": "Turning an airplane from a headwind onto a downwind leg causes it to lose airspeed and lift because wind pushes from behind.",
+      "lie": "Turning from a headwind onto downwind cuts airspeed as wind pushes from behind.",
       "explanation": "Once airborne, an aircraft moves inside the surrounding airmass so steady wind alters groundspeed rather than airspeed; the downwind turn illusion stems from rapid visual terrain drift.",
       "tags": [
         "downwind-turn",
@@ -1143,10 +1143,10 @@
     {
       "id": "avi-0047",
       "truths": [
-        "Single-aisle jets like the Boeing 737 supply overhead passenger drop-down masks using sodium chlorate chemical oxygen generators.",
-        "Thermal fusible plugs in aircraft wheel rims melt under extreme brake heat to deflate tires safely before explosive blowouts."
+        "Boeing 737 jets supply passenger oxygen masks from sodium chlorate generators.",
+        "Wheel-rim fusible plugs melt under extreme brake heat to deflate tires safely."
       ],
-      "lie": "Flying steadily into a strong headwind increases an airplane's cruising airspeed and lift compared with flying in calm conditions.",
+      "lie": "Flying into a steady headwind raises cruising airspeed and lift vs. calm air.",
       "explanation": "Steady wind moves the entire airmass along with an airborne aircraft, reducing groundspeed while leaving true airspeed and wing lift unchanged.",
       "tags": [
         "headwind",
@@ -1168,10 +1168,10 @@
     {
       "id": "avi-0048",
       "truths": [
-        "Frise ailerons dip their forward edge beneath the wing when raised to add balancing drag on the descending side.",
-        "Swept jets can enter Dutch roll, an out-of-phase rolling and yawing oscillation tracing figure-eight paths."
+        "Frise ailerons dip their nose below the wing when raised to counter adverse yaw.",
+        "Swept jets can enter Dutch roll, an out-of-phase rolling and yawing oscillation."
       ],
-      "lie": "Symmetrical airfoils have zero camber and therefore cannot generate lift even at positive angles of attack.",
+      "lie": "Symmetrical airfoils have zero camber and cannot make lift at positive attack angles.",
       "explanation": "Symmetrical airfoils produce zero lift only at zero angle of attack; tilting them into oncoming airflow deflects air downward and generates lift.",
       "tags": [
         "airfoils",
@@ -1193,10 +1193,10 @@
     {
       "id": "avi-0049",
       "truths": [
-        "Commercial hydraulic actuators use fire-resistant phosphate-ester fluid at roughly three thousand pounds per square inch.",
-        "Constant-speed propeller governors adjust oil-driven blade angles automatically to hold steady engine RPM across changing regimes."
+        "Jet hydraulics run fire-resistant phosphate-ester fluid near 3,000 psi.",
+        "Constant-speed prop governors adjust blade pitch to hold steady engine RPM."
       ],
-      "lie": "Slowing an airplane below its best lift-to-drag velocity reduces total aerodynamic drag because all drag forces decrease steadily.",
+      "lie": "Slowing below best L/D speed lowers total drag because every drag force drops.",
       "explanation": "Below L/Dmax, in the region of reverse command, higher angles of attack cause induced drag to climb sharply, increasing total drag as airspeed drops.",
       "tags": [
         "reverse-command",
@@ -1218,10 +1218,10 @@
     {
       "id": "avi-0050",
       "truths": [
-        "Full Authority Digital Engine Control systems eliminate manual mechanical throttle cables in favor of dual redundant digital computers.",
-        "Blended winglets curve wingtips upward to diffuse vortex swirls, cutting fuel burn across long-range jet cruises."
+        "FADEC engine controls replace throttle cables with redundant digital computers.",
+        "Blended winglets curve wingtips up to soften vortices and cut cruise fuel burn."
       ],
-      "lie": "Doubling an aircraft's gross weight cuts its maximum calm-air glide ratio in half and halves how far it can glide.",
+      "lie": "Doubling an aircraft's weight cuts its calm-air glide ratio and distance in half.",
       "explanation": "Maximum lift-to-drag ratio depends on aerodynamic geometry rather than mass; a heavier airplane achieves the same calm-air glide distance at a higher best-glide speed.",
       "tags": [
         "glide-ratio",
@@ -1243,10 +1243,10 @@
     {
       "id": "avi-0051",
       "truths": [
-        "Ramjets contain no rotating compressors or turbines, relying on supersonic forward velocity to compress incoming intake air.",
-        "Fuel tank inerting modules pump nitrogen-enriched gas into empty ullage space to keep oxygen levels below combustion thresholds."
+        "Ramjets lack spinning compressors, using supersonic speed to pack intake air.",
+        "Inerting systems pump nitrogen-rich gas into fuel tanks to prevent combustion."
       ],
-      "lie": "Wing washout twists wingtips to a higher angle of incidence than the root so outer panels stall before the inboard section.",
+      "lie": "Washout twists wingtips to higher incidence so outer panels stall before the root.",
       "explanation": "Washout twists wingtips to a lower incidence angle than the root so inboard sections stall first, preserving outer aileron roll authority.",
       "tags": [
         "washout",
@@ -1268,10 +1268,10 @@
     {
       "id": "avi-0052",
       "truths": [
-        "Semi-monocoque fuselages combine stressed outer skin panels with internal longitudinal stringers and circumferential bulkhead frames.",
-        "Modern widebody inertial reference units measure angular rotation using solid-state ring-laser or fiber-optic gyroscopes."
+        "Semi-monocoque fuselages pair stressed skins with stringers and bulkhead frames.",
+        "Widebody inertial units track rotation with ring-laser or fiber-optic gyros."
       ],
-      "lie": "Loading an airplane's center of gravity too far forward promotes unrecoverable flat spins by making the nose pitch upward.",
+      "lie": "A nose-heavy forward CG promotes unrecoverable flat spins by pitching the nose up.",
       "explanation": "An aft center of gravity reduces pitch stability and favors flat spins, whereas a forward center of gravity aids nose-down stall and spin recovery.",
       "tags": [
         "weight-and-balance",
@@ -1293,10 +1293,10 @@
     {
       "id": "avi-0053",
       "truths": [
-        "Turbojet afterburners inject and ignite fuel downstream of the turbine inside the tailpipe to burn leftover exhaust oxygen.",
-        "Turn coordinators mount a canted gyroscopic gimbal at thirty degrees so cockpit pointers detect both roll rate and yaw rate immediately."
+        "Afterburners inject fuel into jet tailpipes to burn leftover exhaust oxygen.",
+        "Turn coordinators tilt their gyro 30° to sense both roll rate and yaw rate."
       ],
-      "lie": "Accelerating to higher cruise speeds in a piston airplane quickly melts and sheds structural wing ice via air friction.",
+      "lie": "Flying faster in a piston plane quickly melts wing ice through air friction.",
       "explanation": "Per FAA AC 91-74B, normal general-aviation speeds cannot generate enough ram heating to melt wing ice and instead sweep up more supercooled droplets per minute.",
       "tags": [
         "icing",
@@ -1318,10 +1318,10 @@
     {
       "id": "avi-0054",
       "truths": [
-        "Carbon-fiber-reinforced polymer fuselage panels resist moisture corrosion and eliminate metallic fatigue under cyclic pressurization.",
-        "Axial jet compressors stack alternating rotor and stator blade rows, raising pressure modestly across each consecutive stage."
+        "Carbon-fiber fuselage panels resist corrosion and metallic pressurization fatigue.",
+        "Axial compressors stack alternating rotor and stator rows to build pressure."
       ],
-      "lie": "Carburetor ice can form inside piston aircraft induction systems only when ambient air temperatures drop below freezing.",
+      "lie": "Carburetor ice forms in piston engines only when outside air is below freezing.",
       "explanation": "Venturi pressure drops and fuel vaporization cool incoming air by up to seventy degrees Fahrenheit, allowing carburetor ice on humid days above seventy degrees.",
       "tags": [
         "carburetor-icing",
@@ -1343,10 +1343,10 @@
     {
       "id": "avi-0055",
       "truths": [
-        "Tailwheel airplanes locate their center of gravity behind main landing gear, amplifying ground-loop yaw swerves without active rudder.",
-        "Single-crystal nickel superalloy turbine blades survive scorching core streams using laser-drilled film-cooling channels."
+        "Tailwheel planes put the CG behind main gear, amplifying ground-loop yaw swerves.",
+        "Single-crystal turbine blades survive core heat using film-cooling channels."
       ],
-      "lie": "When both a pitot tube ram inlet and its rear drain hole freeze shut, the airspeed indicator drops immediately to zero.",
+      "lie": "If both a pitot inlet and drain hole freeze shut, airspeed drops straight to zero.",
       "explanation": "Only an inlet blockage with an open drain drops indicated airspeed to zero; plugging both traps ram pressure so the gauge climbs during ascents like an altimeter.",
       "tags": [
         "pitot-static",
@@ -1369,10 +1369,10 @@
     {
       "id": "avi-0056",
       "truths": [
-        "Pressurizing a cylindrical airliner fuselage generates twice as much circumferential hoop stress as axial fore-aft tension.",
-        "Cockpit attitude indicators spin a vertical-axis gyroscope to display true pitch and bank angles relative to the horizon in clouds."
+        "Pressurized cylindrical fuselages carry twice as much hoop stress as axial stress.",
+        "Attitude indicators spin a vertical gyro to show pitch and bank in clouds."
       ],
-      "lie": "Blocking an aircraft's static port causes the barometric altimeter needle to unwind steadily all the way down to zero.",
+      "lie": "A blocked static port makes the barometric altimeter unwind all the way to zero.",
       "explanation": "Per the FAA PHAK, plugging the static port traps ambient pressure inside the instrument case, freezing the altimeter in place while pinning the VSI at zero.",
       "tags": [
         "pitot-static",
@@ -1394,10 +1394,10 @@
     {
       "id": "avi-0057",
       "truths": [
-        "Electro-hydrostatic actuators mount self-contained local pumps beside control surfaces to eliminate long central fluid lines.",
-        "Autothrottle servo drives reposition cockpit power levers automatically to track commanded Mach numbers or descent speeds."
+        "Electro-hydrostatic actuators mount local pumps at control surfaces, skipping central lines.",
+        "Autothrottles move power levers automatically to hold target Mach or speed."
       ],
-      "lie": "Flying from a warmer atmosphere into a much colder airmass without resetting the altimeter puts your true altitude higher than indicated.",
+      "lie": "Flying from warm into cold air puts true altitude higher than the altimeter reads.",
       "explanation": "Cold air is denser and compresses pressure levels closer to terrain, putting true altitude dangerously lower than indicated—summarized as 'high to low, look out below.'",
       "tags": [
         "altimetry",
@@ -1419,10 +1419,10 @@
     {
       "id": "avi-0058",
       "truths": [
-        "Aircraft wheel assemblies pass certification aborted-departure stops using fully worn carbon brakes without engine reversers.",
-        "Scalloped sawtooth chevrons along turbofan nozzle rims blend fast core and cool bypass plumes smoothly to quiet jetliner climb noise."
+        "Aircraft wheels must pass aborted-takeoff stops on worn carbon brakes alone.",
+        "Sawtooth turbofan nozzle chevrons blend core and bypass air to cut jet noise."
       ],
-      "lie": "Hot, humid summer air at high-elevation airports increases air density, giving piston engines stronger thrust and shorter takeoffs.",
+      "lie": "Hot, humid, high-elevation air boosts air density for shorter takeoff rolls.",
       "explanation": "High heat, elevation, and humidity all lower air density and raise density altitude, reducing wing lift, engine power, and propeller thrust.",
       "tags": [
         "density-altitude",
@@ -1444,10 +1444,10 @@
     {
       "id": "avi-0059",
       "truths": [
-        "Exhaust-driven turbochargers compress thin high-elevation air so piston engines keep sea-level manifold pressure to critical altitude.",
-        "Upper-wing ground spoilers pop upright upon touchdown to dump aerodynamic lift and press landing gear tires firmly onto pavement."
+        "Turbochargers compress thin high-altitude air so piston engines hold rated power.",
+        "Ground spoilers pop up on touchdown to dump lift and load weight onto tires."
       ],
-      "lie": "Standard nose-mounted airliner weather radar reliably detects dry volcanic ash clouds far ahead just like heavy rainstorms.",
+      "lie": "Standard airliner nose weather radar reliably detects dry volcanic ash ahead.",
       "explanation": "Airborne weather radar relies on echoes from liquid or wet precipitation droplets; dry silicate volcanic ash particles produce no radar return.",
       "tags": [
         "volcanic-ash",
@@ -1469,10 +1469,10 @@
     {
       "id": "avi-0060",
       "truths": [
-        "Variable-sweep swing wings pivot outer panels rearward for supersonic dash efficiency while spreading outward for short runway landings.",
-        "Modern high-bypass turbofans generate most of their forward thrust from the large front ducted fan accelerating cool bypass air."
+        "Swing wings sweep back for supersonic speed and spread out for short landings.",
+        "High-bypass turbofans get most thrust from the front fan moving cool bypass air."
       ],
-      "lie": "Standard FAA and ICAO racetrack holding patterns require left-hand turns unless arrival charts specify right-hand turns.",
+      "lie": "Standard FAA and ICAO holding patterns require left-hand turns unless noted.",
       "explanation": "Per FAA AIM 5-3-8, standard instrument holding patterns use right-hand turns; left-hand holding turns are nonstandard and used only when charted or cleared.",
       "tags": [
         "holding-pattern",
@@ -1494,10 +1494,10 @@
     {
       "id": "avi-0061",
       "truths": [
-        "Leading-edge slats extend forward to open an aerodynamic slot that energizes upper airfoil boundary layers at slow speeds.",
-        "Whitcomb's area rule tapers jet fuselages around wing roots to smooth cross-sectional area changes and reduce transonic wave drag."
+        "Leading-edge slats open slots that energize upper wing airflow at low speed.",
+        "Whitcomb's area rule pinches fuselages near wing roots to trim wave drag."
       ],
-      "lie": "Rapidly pumping hydraulic disc brakes during a light airplane landing roll boosts stopping power and shortens ground roll.",
+      "lie": "Rapidly pumping brakes on a light-plane rollout boosts stopping power.",
       "explanation": "Per the FAA Airplane Flying Handbook, firm, steady brake pressure just shy of skidding yields shortest deceleration; pumping wastes braking distance.",
       "tags": [
         "braking",
@@ -1518,10 +1518,10 @@
     {
       "id": "avi-0062",
       "truths": [
-        "Automatic yaw dampers sense subtle sideslip accelerations and deflect rudder surfaces continuously to suppress Dutch roll oscillations.",
-        "At extreme cruising altitudes, coffin corner narrows the gap between stall speed and critical Mach limits until margins nearly vanish."
+        "Yaw dampers deflect the rudder automatically to suppress Dutch roll oscillations.",
+        "At coffin corner, stall speed and critical Mach nearly meet, erasing margin."
       ],
-      "lie": "Boeing 787 Dreamliner cabin pressurization packs tap hot bleed air straight from its main turbofan engine compressors.",
+      "lie": "Boeing 787 cabin packs tap hot bleed air straight from its turbofan compressors.",
       "explanation": "Unlike legacy jetliners, the Boeing 787 uses a bleedless architecture with dedicated external inlets and electrically driven cabin compressors.",
       "tags": [
         "bleed-air",
@@ -1543,10 +1543,10 @@
     {
       "id": "avi-0063",
       "truths": [
-        "Small hinged trim tabs on trailing control edges deflect airflow to hold desired elevator attitude without steady yoke pressure.",
-        "Swept-wing fences attach chordwise vertical plates across upper skins to block outward spanwise boundary-layer drift."
+        "Trim tabs deflect trailing-edge airflow to hold pitch without yoke pressure.",
+        "Wing fences add vertical plates across swept wings to curb spanwise flow drift."
       ],
-      "lie": "Pulling sharply upward on the collective pitch lever is the standard FAA recovery from helicopter vortex ring state.",
+      "lie": "Pulling collective sharply up is the standard recovery from vortex ring state.",
       "explanation": "Per the FAA Helicopter Flying Handbook, raising collective enlarges the stalled rotor core and worsens descent; standard recovery lowers collective and applies forward cyclic, while the Vuichard technique exits laterally with lateral cyclic and pedal.",
       "tags": [
         "helicopter",
@@ -1568,10 +1568,10 @@
     {
       "id": "avi-0064",
       "truths": [
-        "Supercritical airfoils flatten their upper curvature to weaken transonic shock waves and delay steep aerodynamic wave drag.",
-        "Upward wing dihedral stabilizes lateral roll naturally by giving a descending panel higher angle of attack during any sideslip."
+        "Supercritical airfoils flatten upper curvature to weaken transonic shock waves.",
+        "Upward wing dihedral stabilizes roll by raising the low wing's angle of attack."
       ],
-      "lie": "Conical condensation clouds around jet aircraft form exclusively at the exact speed of Mach 1 while crossing the sound barrier.",
+      "lie": "Conical vapor clouds form only at exact Mach 1 while breaking the sound barrier.",
       "explanation": "Vapor cones condense when rapid local pressure drops cool humid air below its dew point, occurring at high subsonic, transonic, or supersonic speeds.",
       "tags": [
         "vapor-cone",
@@ -1592,10 +1592,10 @@
     {
       "id": "avi-0065",
       "truths": [
-        "Entering airline service in 1940, the Boeing 307 Stratoliner became the first pressurized transport to cruise above weather.",
-        "Triple vertical tail fins allowed the Lockheed Constellation to roll smoothly inside existing maintenance hangars."
+        "The 1940 Boeing 307 Stratoliner was the first pressurized passenger airliner.",
+        "Triple tail fins let the Lockheed Constellation fit inside standard hangars."
       ],
-      "lie": "Joseph-Michel and Jacques-Étienne Montgolfier personally piloted the first untethered human hot-air balloon flight in 1783.",
+      "lie": "The Montgolfier brothers piloted the first untethered human balloon flight in 1783.",
       "explanation": "The Montgolfier brothers designed and built the linen-and-paper balloon, but Jean-François Pilâtre de Rozier and the Marquis d'Arlandes made the first untethered human ascent on November 21, 1783.",
       "tags": [
         "ballooning",
@@ -1616,10 +1616,10 @@
     {
       "id": "avi-0066",
       "truths": [
-        "Introduced in 1933, the all-metal Boeing 247 combined cantilevered wings with retractable landing gear for airline routes.",
-        "Pilots initiate a missed-approach climb whenever required visual cues remain absent at an instrument decision altitude."
+        "The 1933 Boeing 247 combined all-metal wings with retractable landing gear.",
+        "Crews fly a missed approach if visual cues are absent at decision altitude."
       ],
-      "lie": "All passengers and crew aboard the zeppelin Hindenburg perished during its catastrophic fire at Lakehurst in 1937.",
+      "lie": "All passengers and crew aboard the Hindenburg died in its 1937 Lakehurst fire.",
       "explanation": "Of the 97 people aboard the Hindenburg on May 6, 1937, 62 survived—mostly by jumping or escaping as the burning airship settled near the ground—while 35 onboard and one ground crewman died.",
       "tags": [
         "airships",
@@ -1640,10 +1640,10 @@
     {
       "id": "avi-0067",
       "truths": [
-        "German pioneer Otto Lilienthal documented over two thousand repeatable hang-glider descents near Berlin during the 1890s.",
-        "Aviation dispatchers and weather bulletins express timestamps in Coordinated Universal Time using the suffix Zulu."
+        "Otto Lilienthal logged over 2,000 hang-glider flights near Berlin in the 1890s.",
+        "Aviation weather reports use Coordinated Universal Time marked with Zulu."
       ],
-      "lie": "Charles Lindbergh achieved the very first nonstop airplane crossing of the Atlantic Ocean when he reached Paris in 1927.",
+      "lie": "Charles Lindbergh made the very first nonstop airplane crossing of the Atlantic.",
       "explanation": "British aviators John Alcock and Arthur Whitten Brown completed the first nonstop transatlantic airplane flight from Newfoundland to Ireland in June 1919; Lindbergh made the first solo nonstop crossing eight years later.",
       "tags": [
         "transatlantic-flight",
@@ -1664,10 +1664,10 @@
     {
       "id": "avi-0068",
       "truths": [
-        "Powered by Hans von Ohain's centrifugal turbojet, Germany's Heinkel He 178 made its maiden jet-powered takeoff in 1939.",
-        "Three-engine Boeing 727 airliners built a folding rear ventral airstair into the tailcone to serve remote regional airfields."
+        "Powered by von Ohain's turbojet, Germany's Heinkel He 178 first flew in 1939.",
+        "Three-engine Boeing 727s carried a built-in rear airstair for remote fields."
       ],
-      "lie": "French aviator Louis Blériot completed the very first aerial crossing of the English Channel in history aboard a monoplane.",
+      "lie": "Louis Blériot made the very first aerial crossing of the English Channel.",
       "explanation": "Jean-Pierre Blanchard and John Jeffries first crossed the English Channel by air in a hydrogen balloon in January 1785; Blériot made the first heavier-than-air airplane crossing 124 years later in July 1909.",
       "tags": [
         "english-channel",
@@ -1688,10 +1688,10 @@
     {
       "id": "avi-0069",
       "truths": [
-        "The experimental Bell X-5 became the first jet capable of altering its wing sweep angles mid-flight across speed regimes.",
-        "Low-frequency non-directional radio beacons guide automatic direction finder needles straight toward ground stations."
+        "The Bell X-5 was the first jet able to vary its wing sweep angle mid-flight.",
+        "Non-directional radio beacons point ADF needles straight toward ground stations."
       ],
-      "lie": "Howard Hughes's giant H-4 Hercules seaplane was built mostly of spruce wood and never lifted off the water.",
+      "lie": "Howard Hughes's H-4 Hercules was mostly spruce and never left the water.",
       "explanation": "Despite its Spruce Goose nickname, the H-4 Hercules was constructed primarily of laminated birch under wartime aluminum limits, and Hughes flew it about one mile at 70 feet over Long Beach Harbor on November 2, 1947.",
       "tags": [
         "flying-boats",
@@ -1712,10 +1712,10 @@
     {
       "id": "avi-0070",
       "truths": [
-        "Denied U.S. flight schooling, Bessie Coleman traveled to France in 1921 to earn an international pilot license.",
-        "In August 1961, a Douglas DC-8 prototype became the first commercial airliner to exceed Mach 1 during a controlled dive."
+        "Denied U.S. flight school, Bessie Coleman earned her pilot license in France in 1921.",
+        "In 1961, a Douglas DC-8 became the first airliner to exceed Mach 1 in a dive."
       ],
-      "lie": "The Tuskegee Airmen never lost a single escorted heavy bomber to enemy fighters during World War II.",
+      "lie": "The Tuskegee Airmen never lost an escorted bomber to enemy fighters in WWII.",
       "explanation": "A 2006–2007 Air Force Historical Research Agency audit documented at least 25 to 27 escorted bombers lost to enemy fighters, though that rate remained far below the Fifteenth Air Force average of 46.",
       "tags": [
         "tuskegee-airmen",
@@ -1736,10 +1736,10 @@
     {
       "id": "avi-0071",
       "truths": [
-        "Standard NATO radiotelephony spells the letter A as Alfa and the letter J as Juliett to avoid international mispronunciation.",
-        "Because of its bicycle landing gear, the high-altitude Lockheed U-2 drops detachable outrigger wheels right after liftoff."
+        "NATO phonetics spell A as Alfa and J as Juliett to cut radio confusion.",
+        "The Lockheed U-2 drops detachable wingtip outrigger wheels right after takeoff."
       ],
-      "lie": "Chuck Yeager's rocket-propelled Bell X-1 took off from a desert runway under its own power to break Mach 1.",
+      "lie": "Chuck Yeager's Bell X-1 took off under rocket power from a runway to hit Mach 1.",
       "explanation": "To conserve limited rocket propellant, the Bell X-1 was carried aloft inside a modified Boeing B-29 Superfortress bomb bay and air-launched at altitude before igniting its engine.",
       "tags": [
         "bell-x1",
@@ -1760,10 +1760,10 @@
     {
       "id": "avi-0072",
       "truths": [
-        "Sir George Cayley identified lift, weight, thrust, and drag as four distinct aerodynamic forces as early as 1799.",
-        "Runway threshold lighting displays steady green beams toward arriving traffic to mark the usable landing pavement."
+        "Sir George Cayley named lift, weight, thrust, and drag as early as 1799.",
+        "Runway threshold lights shine green toward arriving jets to mark usable pavement."
       ],
-      "lie": "The sound barrier formed an impenetrable physical wall at Mach 1 that shattered any piloted craft attempting faster flight.",
+      "lie": "The sound barrier was a solid wall at Mach 1 that shattered piloted aircraft.",
       "explanation": "The sound barrier referred to steep transonic wave-drag rise and compressibility trim shifts near Mach 1 rather than a solid wall; streamlined shapes and all-moving tailplanes solved those handling issues.",
       "tags": [
         "sound-barrier",
@@ -1784,10 +1784,10 @@
     {
       "id": "avi-0073",
       "truths": [
-        "Supermarine Spitfire fighters featured thin elliptical wings to minimize induced drag while housing eight machine guns.",
-        "Debuting in 1988, the Airbus A320 became the first narrowbody airliner built with digital fly-by-wire flight controls."
+        "Spitfires used thin elliptical wings to cut drag while fitting eight guns.",
+        "The 1988 Airbus A320 was the first narrowbody with digital fly-by-wire controls."
       ],
-      "lie": "The Boeing 707 was the very first jetliner to enter scheduled commercial passenger service worldwide in 1958.",
+      "lie": "The Boeing 707 was the first jetliner in scheduled passenger service in 1958.",
       "explanation": "Britain's de Havilland Comet 1 inaugurated the world's first scheduled passenger jet service with BOAC in May 1952, more than six years before Pan Am introduced the Boeing 707.",
       "tags": [
         "jet-age",
@@ -1809,10 +1809,10 @@
     {
       "id": "avi-0074",
       "truths": [
-        "Built to haul the Soviet Buran orbiter, the six-engine Antonov An-225 Mriya was the heaviest airplane ever flown.",
-        "Aircraft flying under visual rules in North America squawk transponder code 1200 when operating without radar tracking."
+        "Built for the Buran orbiter, the six-engine An-225 was the heaviest plane flown.",
+        "VFR aircraft in North America squawk code 1200 when not under radar tracking."
       ],
-      "lie": "Concorde became the first supersonic passenger airliner to fly when its Anglo-French prototype lifted off in 1969.",
+      "lie": "Concorde became the first supersonic passenger jet to fly in March 1969.",
       "explanation": "The Soviet Tupolev Tu-144 made its maiden flight on December 31, 1968, beating Concorde's March 2, 1969 prototype flight by two months.",
       "tags": [
         "supersonic-transport",
@@ -1833,10 +1833,10 @@
     {
       "id": "avi-0075",
       "truths": [
-        "A main forward fuel tank blocked the nose of the Spirit of St. Louis, requiring a retractable periscope to see ahead.",
-        "Master minimum equipment lists specify which secondary instruments may remain inoperative while an airliner stays legal."
+        "A nose fuel tank blocked the Spirit of St. Louis, requiring a forward periscope.",
+        "Minimum equipment lists state which minor systems may fail while staying legal."
       ],
-      "lie": "Concorde kept its engine afterburners lit continuously throughout its Mach 2 transatlantic passenger cruise.",
+      "lie": "Concorde kept afterburners lit continuously during Mach 2 transatlantic cruise.",
       "explanation": "Concorde engaged afterburners only for takeoff and transonic acceleration from Mach 0.95 to 1.7, then shut them off and supercruised dry at Mach 2.02 on its Olympus 593 turbojets.",
       "tags": [
         "concorde",
@@ -1857,10 +1857,10 @@
     {
       "id": "avi-0076",
       "truths": [
-        "The inverted gull wing let the Vought F4U Corsair swing a huge propeller while keeping landing gear struts short.",
-        "Solo pilots flew the classic tandem-seat Piper J-3 Cub from the rear cockpit to preserve proper weight-and-balance limits."
+        "The F4U Corsair's inverted gull wing cleared a huge prop on short landing gear.",
+        "Solo pilots flew the Piper J-3 Cub from the rear seat for proper balance."
       ],
-      "lie": "Boeing designed the 747's signature upper-deck hump solely to give airlines a luxury first-class cocktail lounge.",
+      "lie": "Boeing added the 747's upper-deck hump solely to house a first-class lounge.",
       "explanation": "Expecting supersonic airliners to take over passenger routes, Boeing raised the 747 cockpit so a hinged nose door could load cargo containers straight in; airlines later furnished the upper cabin behind it as a lounge.",
       "tags": [
         "boeing-747",
@@ -1881,10 +1881,10 @@
     {
       "id": "avi-0077",
       "truths": [
-        "Introduced in 1956, the four-seat Cessna 172 Skyhawk became the most widely produced airplane in aviation history.",
-        "Onboard navigation computers calculate step-climb altitudes as fuel burn gradually lightens long-haul airframes."
+        "The 1956 Cessna 172 Skyhawk is the most widely produced airplane in history.",
+        "Navigation computers plan step-climbs as fuel burn lightens long-haul jets."
       ],
-      "lie": "The Wright brothers rejected wind tunnels and shaped their Flyer's biplane wings purely through outdoor trial and error.",
+      "lie": "The Wright brothers shunned wind tunnels, shaping wings by outdoor trial alone.",
       "explanation": "After their 1901 glider underperformed, Orville and Wilbur Wright built a six-foot wind tunnel in Dayton and tested roughly 200 miniature airfoil shapes to compile accurate lift and drag tables.",
       "tags": [
         "wright-brothers",
@@ -1905,10 +1905,10 @@
     {
       "id": "avi-0078",
       "truths": [
-        "Entering combat service in 1944, the swept-wing Messerschmitt Me 262 became the world's first operational jet fighter.",
-        "Britain's fast de Havilland Mosquito wartime bomber relied on lightweight laminated balsa-and-birch wood construction."
+        "The 1944 Messerschmitt Me 262 became the world's first operational jet fighter.",
+        "Britain's de Havilland Mosquito bomber used laminated balsa-and-birch wood."
       ],
-      "lie": "The Wright brothers' landmark 1906 patent protected the custom cast-aluminum engine mounted inside their biplane.",
+      "lie": "The Wrights' 1906 patent protected the cast-aluminum engine in their Flyer.",
       "explanation": "U.S. Patent 821,393, granted in May 1906, covered the Wrights' three-axis aerodynamic control system linking wing warping with a movable rear rudder rather than their engine.",
       "tags": [
         "wright-brothers",
@@ -1929,10 +1929,10 @@
     {
       "id": "avi-0079",
       "truths": [
-        "First flown in 1952, the eight-engine Boeing B-52 Stratofortress remains active in U.S. Air Force heavy bomber service.",
-        "Instrument runways switch white edge lights to yellow bulbs along the final two thousand feet to warn of runway ends."
+        "First flown in 1952, the eight-engine Boeing B-52 remains in USAF service.",
+        "Instrument runways turn edge lights yellow on the final 2,000 feet of pavement."
       ],
-      "lie": "Alberto Santos-Dumont's 14-bis made the earliest powered airplane flight in world history during October 1906.",
+      "lie": "Santos-Dumont's 14-bis made the earliest powered airplane flight in October 1906.",
       "explanation": "Santos-Dumont's 14-bis achieved the first publicly witnessed powered flight in Europe in 1906, nearly three years after the Wright brothers' December 1903 flights at Kitty Hawk.",
       "tags": [
         "santos-dumont",
@@ -1953,10 +1953,10 @@
     {
       "id": "avi-0080",
       "truths": [
-        "The Beechcraft Model 35 Bonanza paired a V-shaped ruddervator tail with retractable gear in 1947 for high cruise speed.",
-        "Runway visual range sensors measure horizontal visibility along touchdown zones to govern low-ceiling approaches."
+        "The 1947 Beechcraft Bonanza paired a V-tail with retractable gear for speed.",
+        "Runway visual range sensors gauge horizontal visibility along touchdown zones."
       ],
-      "lie": "Lockheed built the Mach 3 SR-71 Blackbird exclusively from domestic titanium ore mined within the United States.",
+      "lie": "Lockheed built the SR-71 Blackbird exclusively from U.S.-mined titanium ore.",
       "explanation": "Because U.S. titanium sponge production fell far short of demand, CIA front companies covertly purchased large quantities of Soviet titanium ore to build Lockheed's A-12 and SR-71 airframes.",
       "tags": [
         "sr-71-blackbird",
@@ -1977,10 +1977,10 @@
     {
       "id": "avi-0081",
       "truths": [
-        "Terminal aerodrome forecasts summarize expected winds, visibility, and cloud ceilings within five miles of an airfield.",
-        "In 1986, Dick Rutan and Jeana Yeager circled the globe nonstop without refueling aboard the composite Voyager."
+        "TAF forecasts cover winds, visibility, and ceilings within five miles of an airport.",
+        "In 1986, Rutan and Yeager circled Earth nonstop without refueling in Voyager."
       ],
-      "lie": "Women Airforce Service Pilots received full U.S. military veteran status and benefits immediately after World War II.",
+      "lie": "WASP pilots received full U.S. military veteran status right after World War II.",
       "explanation": "Classified as civilian civil-service employees during WWII despite ferrying combat aircraft and towing targets, the 1,074 WASP pilots were granted retroactive U.S. veteran status only in November 1977.",
       "tags": [
         "wasp",
@@ -2001,10 +2001,10 @@
     {
       "id": "avi-0082",
       "truths": [
-        "Victor airways designate low-altitude federal corridors linking surface VHF omnidirectional range radio beacons.",
-        "Igor Sikorsky's R-4 entered military service in 1944 as the world's first large-scale mass-produced helicopter."
+        "Victor airways are low-altitude corridors linking surface VOR radio beacons.",
+        "Sikorsky's R-4 entered service in 1944 as the first mass-produced helicopter."
       ],
-      "lie": "Amelia Earhart vanished over the North Atlantic Ocean during her final 1937 round-the-world flight attempt.",
+      "lie": "Amelia Earhart vanished over the North Atlantic on her 1937 round-the-world flight.",
       "explanation": "Having already crossed the Atlantic solo in 1932, Earhart and navigator Fred Noonan disappeared in the central Pacific Ocean in July 1937 while searching for tiny Howland Island after departing New Guinea.",
       "tags": [
         "amelia-earhart",
@@ -2025,10 +2025,10 @@
     {
       "id": "avi-0083",
       "truths": [
-        "Leaded 100LL aviation gasoline uses blue dye and tetraethyllead to prevent knocking inside high-compression piston cylinders.",
-        "Standard departure procedures publish climb gradients and altitude constraints to guide traffic safely past terrain."
+        "Blue-dyed 100LL avgas uses tetraethyllead to stop knock in piston cylinders.",
+        "Departure procedures publish climb gradients to guide jets past terrain."
       ],
-      "lie": "Commercial airliners avoid flying over the geographic North Pole because cockpit navigation relies solely on magnetic compasses.",
+      "lie": "Airliners avoid the North Pole because cockpits rely solely on magnetic compasses.",
       "explanation": "Modern widebody jets cross polar routes routinely using inertial reference units and satellite navigation referenced to true north rather than unreliable high-latitude magnetic compass readings.",
       "tags": [
         "polar-routes",
@@ -2049,10 +2049,10 @@
     {
       "id": "avi-0084",
       "truths": [
-        "Sweeping wings backward postpones shock waves by lowering the perpendicular airflow component across the wing.",
-        "Minimum fuel advisories inform controllers that a flight can accept no undue delays without declaring an emergency."
+        "Sweeping wings back delays shock waves by lowering perpendicular airflow speed.",
+        "Minimum fuel advisories tell ATC a flight cannot accept extra holding delays."
       ],
-      "lie": "An aircraft magnetic compass always points straight toward Earth's geographic North Pole regardless of position.",
+      "lie": "An aircraft magnetic compass always points straight to the geographic North Pole.",
       "explanation": "A compass aligns with local geomagnetic field lines toward magnetic north, which differs from true geographic north by an angle called magnetic variation or declination.",
       "tags": [
         "magnetic-compass",
@@ -2073,10 +2073,10 @@
     {
       "id": "avi-0085",
       "truths": [
-        "Standard international atmospheres model sea-level air at fifteen degrees Celsius with a steady tropospheric lapse rate.",
-        "Cyclist Bryan Allen pedaled the carbon-fiber Gossamer Albatross across the English Channel in 1979 on muscle power."
+        "The standard atmosphere assumes 15 °C sea-level air and a steady lapse rate.",
+        "Bryan Allen pedaled the Gossamer Albatross across the English Channel in 1979."
       ],
-      "lie": "Airline routes look curved on flat Mercator maps because jets detour northward around equatorial storms rather than flying straight.",
+      "lie": "Mercator flight paths curve because jets detour north around equatorial storms.",
       "explanation": "The shortest path between two points on a spherical Earth follows a great-circle arc, which projects as a curved line on flat Mercator maps even though the jet flies the shortest distance.",
       "tags": [
         "great-circle",
@@ -2097,10 +2097,10 @@
     {
       "id": "avi-0086",
       "truths": [
-        "Approaching supersonic speeds shifts a wing's center of lift rearward, producing a nose-down pitch tendency called Mach tuck.",
-        "Spin-recovery and landing drogue parachutes deploy from tailcones to stabilize craft or bleed excess rollout momentum."
+        "Transonic flow shifts lift rearward, causing a nose-down pitch called Mach tuck.",
+        "Drogue parachutes deploy from tailcones to stabilize craft or slow rollouts."
       ],
-      "lie": "Jet and rocket engines generate forward thrust only by pushing hot exhaust against the surrounding outside air behind them.",
+      "lie": "Jet and rocket engines make thrust only by pushing exhaust against outside air.",
       "explanation": "By Newton's third law, engines produce thrust by accelerating exhaust mass rearward inside the nozzle rather than pushing against outside air, which allows rockets to propel spacecraft in vacuum.",
       "tags": [
         "propulsion",
@@ -2121,10 +2121,10 @@
     {
       "id": "avi-0087",
       "truths": [
-        "Ground air traffic controllers separate airborne aircraft vertically, laterally, and longitudinally inside controlled airspace.",
-        "Dead-reckoning navigation estimates position by combining magnetic heading, elapsed time, airspeed, and forecast wind drift."
+        "Air traffic controllers separate aircraft vertically and laterally in airspace.",
+        "Dead reckoning plots position from heading, time, airspeed, and forecast wind."
       ],
-      "lie": "Orville and Wilbur Wright's December 1903 flights immediately triggered front-page headlines worldwide and ended press doubt.",
+      "lie": "The Wrights' 1903 flights sparked instant front-page headlines around the world.",
       "explanation": "Most major newspapers ignored or doubted reports of the 1903 Kitty Hawk flights for years until the Wright brothers stunned global audiences with public demonstrations in France and at Fort Myer in 1908.",
       "tags": [
         "wright-brothers",
@@ -2145,10 +2145,10 @@
     {
       "id": "avi-0088",
       "truths": [
-        "Oceanic planners update North Atlantic Tracks twice daily using jet stream forecasts to optimize fuel burn across corridors.",
-        "Standard terminal arrival procedures link en-route airways down to approach fixes serving busy destination airports."
+        "North Atlantic Tracks shift twice daily to ride favorable jet stream winds.",
+        "STAR arrival procedures link en-route airways to busy airport approach fixes."
       ],
-      "lie": "Cockpit voice recorders permanently archive every audio recording from every flight across an airliner's entire service life.",
+      "lie": "Cockpit voice recorders permanently save every flight across an airliner's life.",
       "explanation": "Cockpit voice recorders record on a continuous loop that overwrites older audio after two hours—or 25 hours under newer FAA mandates for newly manufactured transport aircraft.",
       "tags": [
         "cockpit-voice-recorder",
@@ -2169,10 +2169,10 @@
     {
       "id": "avi-0089",
       "truths": [
-        "The rocket-powered North American X-15 reached Mach 6.7 in 1967, setting an enduring speed record for crewed airplanes.",
-        "Taxiway lead-off lighting alternates green and yellow bulbs where ground lanes exit sensitive precision landing zones."
+        "The rocket-powered X-15 hit Mach 6.7 in 1967, a crewed airplane speed record.",
+        "Lead-off lights alternate green and yellow where taxiways exit precision zones."
       ],
-      "lie": "The 1937 Hindenburg fire caused more fatalities than any other rigid airship disaster in aviation history.",
+      "lie": "The 1937 Hindenburg fire killed more people than any rigid airship disaster.",
       "explanation": "Four years before the Hindenburg fire killed 36 people, the 1933 storm crash of the U.S. Navy helium airship USS Akron off New Jersey killed 73 of the 76 people aboard.",
       "tags": [
         "uss-akron",
@@ -2193,10 +2193,10 @@
     {
       "id": "avi-0090",
       "truths": [
-        "Grooved landing pavements channel heavy rainwater away so aircraft tires preserve grip against hydroplaning.",
-        "Crushable cellular concrete beds placed past runway ends safely decelerate overrunning jets without structural harm."
+        "Grooved runways drain rainwater so aircraft tires keep grip against hydroplaning.",
+        "Crushable concrete beds past runway ends stop overrunning jets without structural harm."
       ],
-      "lie": "Scheduled commercial flying suffers a higher fatality rate per passenger-mile traveled than driving an automobile.",
+      "lie": "Commercial flying has a higher fatality rate per passenger-mile than driving.",
       "explanation": "Per passenger-mile traveled, scheduled commercial aviation is hundreds of times safer than driving a car, though per-journey statistics differ because airline trips cover far longer distances.",
       "tags": [
         "aviation-safety",
@@ -2219,10 +2219,10 @@
     {
       "id": "avi-0091",
       "truths": [
-        "FAA sterile flight deck regulations prohibit non-essential crew conversation below ten thousand feet altitude.",
-        "Federal certification requires transport evacuation trials in darkness with half of all passenger doors blocked."
+        "Sterile cockpit rules bar non-essential crew chatter below 10,000 feet.",
+        "Certification requires dark cabin evacuations with half of all exits blocked."
       ],
-      "lie": "Drinking alcohol inside a pressurized cabin raises blood alcohol concentration much faster than at sea level.",
+      "lie": "Drinking alcohol in a pressurized cabin raises blood alcohol faster than on land.",
       "explanation": "FAA Civil Aerospace Medical Institute studies showed that simulated cabin altitude does not raise blood alcohol concentration faster than sea level, though cabin dryness and mild hypoxia can amplify perceived effects.",
       "tags": [
         "physiology",
@@ -2244,10 +2244,10 @@
     {
       "id": "avi-0092",
       "truths": [
-        "Aviators set transponder squawk code 7500 silently to alert air traffic control of cockpit hijacking or interference.",
-        "Full-motion flight simulators let airline crews practice rare engine fires and hydraulic failures safely on the ground."
+        "Squawk code 7500 silently alerts ATC to an onboard hijacking or interference.",
+        "Full-motion simulators let crews rehearse engine fires safely on the ground."
       ],
-      "lie": "Aviation scholarships and student loans do not exist, forcing aspiring commercial pilots to pay all tuition out of pocket.",
+      "lie": "No pilot scholarships or student loans exist; trainees must pay full tuition directly.",
       "explanation": "While flight training carries substantial tuition, student pilots routinely fund ratings through aviation scholarships, university degree programs, military service, cadet pathways, and modular loans.",
       "tags": [
         "flight-training",
@@ -2267,10 +2267,10 @@
     {
       "id": "avi-0093",
       "truths": [
-        "Carburetor icing can choke a piston aircraft engine in clear humid air even when outside temperatures sit near seventy degrees Fahrenheit.",
-        "Downward-deflected ailerons generate extra induced drag during a roll, causing adverse yaw that pulls the nose opposite the turn direction."
+        "Carburetor ice can choke piston engines in humid clear air near 70 °F.",
+        "Downward ailerons add drag in rolls, creating adverse yaw against the turn."
       ],
-      "lie": "FAA pilot logbook regulations prohibit logging actual instrument flight time over a dark moonless ocean unless the plane enters clouds.",
+      "lie": "FAA rules ban logging instrument time over a dark ocean outside actual clouds.",
       "explanation": "Under the FAA Chief Counsel's 1984 Carr interpretation of 14 CFR 61.51(g), pilots may log actual instrument time when darkness over unlighted terrain or water eliminates outside horizon cues.",
       "tags": [
         "imc",
@@ -2292,10 +2292,10 @@
     {
       "id": "avi-0094",
       "truths": [
-        "Heavy widebody jets generate their strongest trailing wake turbulence vortices when flying slowly in a clean flap-up configuration.",
-        "Electromechanical stick-shaker motors vibrate airliner control yokes rapidly to warn flight crews before an aerodynamic stall develops."
+        "Heavy jets shed their strongest wake turbulence flying slow with flaps up.",
+        "Stick shakers vibrate control yokes rapidly to warn crews before a stall."
       ],
-      "lie": "Possessing an expired paper sectional chart inside a private Part 91 cockpit automatically violates federal aviation law.",
+      "lie": "Carrying an expired sectional chart in Part 91 flight breaks federal law.",
       "explanation": "FAA Chief Counsel policy notes that general Part 91 visual flights face no blanket mandate to carry current charts, though relying on outdated airspace or obstacle data risks enforcement under 14 CFR 91.13.",
       "tags": [
         "aeronautical-charts",
@@ -2317,10 +2317,10 @@
     {
       "id": "avi-0095",
       "truths": [
-        "Single-engine prop aircraft experience P-factor yaw at high angles of attack because descending blades produce more thrust.",
-        "A Northern Hemisphere magnetic compass briefly swings north on east-west acceleration because magnetic dip tilts the card."
+        "Descending prop blades make more thrust at high attack angles, causing P-factor.",
+        "Magnetic dip tilts a compass card, swinging it north during east-west speedup."
       ],
-      "lie": "Every replacement bracket on a certificated American airplane must be made by an FAA-approved Parts Manufacturer holder.",
+      "lie": "Every replacement bracket on a certified U.S. plane must come from a PMA holder.",
       "explanation": "Under 14 CFR 21.9(a)(5), aircraft owners may produce replacement parts for their own aircraft without PMA approval when controlling design or manufacture and obtaining Part 43 installation sign-off.",
       "tags": [
         "maintenance",
@@ -2341,10 +2341,10 @@
     {
       "id": "avi-0096",
       "truths": [
-        "De Havilland Canada DHC-2 Beaver utility aircraft mount wheels, skis, or floats to reach short remote gravel bars.",
-        "Offsetting upper and lower biplane wings horizontally in positive or negative stagger reduces aerodynamic interference."
+        "DHC-2 Beavers fit wheels, skis, or floats to reach short remote gravel bars.",
+        "Staggering upper and lower biplane wings reduces aerodynamic interference."
       ],
-      "lie": "Only an FAA-certificated airframe and powerplant mechanic can legally change engine oil or swap tires on a private plane.",
+      "lie": "Only certified A&P mechanics may legally change oil or tires on a private plane.",
       "explanation": "Under 14 CFR 43.3(g) and Part 43 Appendix A, certificated private pilots and above may perform and sign off listed preventive maintenance tasks on their own non-commercial aircraft.",
       "tags": [
         "preventive-maintenance",
@@ -2365,10 +2365,10 @@
     {
       "id": "avi-0097",
       "truths": [
-        "American pilot Jacqueline Cochran became the first woman to break Mach 1 when she piloted a Canadian Sabre jet in May 1953.",
-        "Standard aviation METAR weather reports summarize surface wind, visibility, cloud ceilings, and barometric altimeter settings."
+        "Jacqueline Cochran became the first woman to break Mach 1 in a Sabre jet in 1953.",
+        "METAR reports list surface wind, visibility, ceilings, and altimeter settings."
       ],
-      "lie": "Pulling piston airplane throttles back rapidly for descent routinely cracks aluminum cylinder heads through sudden shock cooling.",
+      "lie": "Rapid throttle chops on descent routinely crack piston cylinders via shock cooling.",
       "explanation": "Digital engine-monitor data shows normal rapid descents rarely cool cylinders faster than 30 to 50 degrees Fahrenheit per minute, far less than the thermal drop every engine experiences harmlessly after shutdown.",
       "tags": [
         "piston-engines",
@@ -2389,10 +2389,10 @@
     {
       "id": "avi-0098",
       "truths": [
-        "Edwin Link built his pioneering 1929 flight trainer using pneumatic bellows and valves adapted from player-organ factories.",
-        "Wiley Post completed the first solo aerial circumnavigation in 1933 flying his modified Lockheed Vega monoplane Winnie Mae."
+        "Edwin Link built his 1929 flight trainer using player-organ pneumatic bellows.",
+        "Wiley Post flew the first solo circumnavigation in 1933 in his Winnie Mae."
       ],
-      "lie": "An inadvertent spin entered at a thousand-foot traffic pattern altitude is physically unrecoverable in certified light trainers.",
+      "lie": "An inadvertent spin at 1,000 feet AGL is physically unrecoverable in certified trainers.",
       "explanation": "Certified light trainers typically lose around 500 feet during a single-turn spin and recovery, meaning an incipient spin caught immediately can be recovered within 1,000 feet despite severe time pressure.",
       "tags": [
         "spins",
@@ -2414,10 +2414,10 @@
     {
       "id": "avi-0099",
       "truths": [
-        "Four-stroke single-row radial piston engines require an odd cylinder count so firing every second piston spaces power strokes evenly.",
-        "Small wing-mounted vortex generators stir turbulent eddies into boundary layers to delay flow separation and preserve control authority."
+        "Single-row four-stroke radial engines need odd cylinders for even firing spacing.",
+        "Vortex generators stir eddies into boundary layers to delay flow separation."
       ],
-      "lie": "A light airplane's published maximum demonstrated crosswind component is a strict legal limit prohibiting landings in stronger winds.",
+      "lie": "A light plane's max demonstrated crosswind is a strict legal landing limit.",
       "explanation": "For most Part 91 light airplanes, maximum demonstrated crosswind is a certification test benchmark in the POH Performance section rather than a regulatory limit, unless placed in Limitations or airline OpSpecs.",
       "tags": [
         "crosswind",

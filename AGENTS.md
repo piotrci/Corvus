@@ -162,7 +162,7 @@ python3 scripts/bank_tool.py check-links --timeout 8
    }
    ```
 3. Quality guidelines:
-   - Keep each statement under **220 characters** (45-second timed gameplay).
+   - Keep each statement under **145 characters** (`validate_bank.py --strict` warns above `145` chars, spread `> 50` chars, or lie-vs-truth gap `> 35` chars for 45-second timed gameplay).
    - Ensure `truths` has **2 distinct true facts** and `lie` is **objectively false** with no caveat that makes it "technically true".
    - Set `"status": "draft"` unless the user explicitly asks you to mark entries `"verified"`.
    - Include at least one authoritative `http(s)` URL in `"sources"`.

@@ -196,9 +196,9 @@ GENERIC_WORDS = {
     "first", "second", "third", "part", "parts", "body", "bodies", "number",
 }
 
-MAX_STATEMENT_LEN = 220
+MAX_STATEMENT_LEN = 160
 IDEAL_MIN_LEN = 45
-IDEAL_MAX_LEN = 185
+IDEAL_MAX_LEN = 135
 
 
 def stem(word: str) -> str:

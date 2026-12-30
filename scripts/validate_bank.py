@@ -13,7 +13,7 @@ Checks performed:
   - Challenge index consistency, unique challenge IDs, unique daily (date, categoryId)
   - Challenge puzzleIds referential integrity and status checks (no retired in active)
   - Minimum verified puzzle count per enabled category (>= 7 warning)
-  - Statement readability check (> 220 chars warning)
+  - Statement readability & balance checks (> 145 chars, spread > 50, lie gap > 35 warnings)
 
 Usage:
     python3 scripts/validate_bank.py
@@ -62,7 +62,9 @@ ALLOWED_CHAL_KEYS = {
     "schemaVersion", "id", "type", "date", "categoryId",
     "title", "description", "shuffleSeed", "puzzleIds", "createdBy",
 }
-MAX_RECOMMENDED_STATEMENT_LEN = 220
+MAX_RECOMMENDED_STATEMENT_LEN = 145
+MAX_RECOMMENDED_SPREAD = 50
+MAX_RECOMMENDED_LIE_GAP = 35
 NEAR_DUPE_JACCARD_THRESHOLD = 0.72
 
 
@@ -276,6 +278,23 @@ def validate_repo(
                             errors.append(msg)
                         else:
                             warnings.append(msg)
+
+            if status != "retired" and isinstance(truths, list) and len(truths) == 2 and all(
+                isinstance(t, str) and len(t.strip()) >= 5 for t in truths
+            ) and isinstance(lie, str) and len(lie.strip()) >= 5:
+                t1_len, t2_len, lie_len = len(truths[0].strip()), len(truths[1].strip()), len(lie.strip())
+                spread = max(t1_len, t2_len, lie_len) - min(t1_len, t2_len, lie_len)
+                if spread > MAX_RECOMMENDED_SPREAD:
+                    warnings.append(
+                        f"{plabel} ({pid}): statement length spread is {spread} chars "
+                        f"(T1={t1_len}, T2={t2_len}, L={lie_len}; recommended <= {MAX_RECOMMENDED_SPREAD})"
+                    )
+                lie_gap = abs(lie_len - (t1_len + t2_len) / 2)
+                if lie_gap > MAX_RECOMMENDED_LIE_GAP:
+                    warnings.append(
+                        f"{plabel} ({pid}): lie length gap is {lie_gap:.1f} chars vs avg truth "
+                        f"(T1={t1_len}, T2={t2_len}, L={lie_len}; recommended <= {MAX_RECOMMENDED_LIE_GAP})"
+                    )
 
             exp = p.get("explanation")
             if not isinstance(exp, str) or len(exp.strip()) < 5:

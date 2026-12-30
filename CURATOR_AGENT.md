@@ -55,7 +55,7 @@ The compiler **rejects** any `(truth1, truth2, lie)` triple if:
 3. **High token overlap** (`Jaccard >= 0.14`).
 4. **Shared numeric values/years** (e.g., both mentioning `1947` or `100`).
 5. **Direct negation clue** (one statement negated while sharing a subject word with another).
-6. **Length violations** (`< 20` or `> 220` chars) or duplicate/near-duplicate lies already published in `data/categories/*.json`.
+6. **Length violations** (`< 20` or `> 160` chars at compile time; `validate_bank.py` warns at `> 145` chars, spread `> 50`, or lie gap `> 35`) or duplicate/near-duplicate lies already published in `data/categories/*.json`.
 
 Pairs passing hard checks are ranked by `pairingScore` (0–100) using **deductions only** — bonuses never mask penalties (e.g., a large length gap, missing citation, missing category cue, or content warning permanently lowers the score).
 
@@ -91,7 +91,7 @@ Automated regexes cannot catch every defect. During Stage 3 polish and review, e
 Before asking a human to review a batch:
 1. Open `data/review/<category>/<batch-id>.json` (and `.md`).
 2. Refine any rough/stilted phrasing from raw datasets:
-   - Make `truths` and `lie` crisp, parallel-toned declarative sentences (`<= 220` chars).
+   - Make `truths` and `lie` crisp, parallel-toned declarative sentences (`<= 145` chars, ideally `<= 135`).
    - Ensure `explanation` clearly debunks the lie in **1–2 concise sentences** (never leave placeholder notes).
    - Check that raw Wikipedia misconception prose (skipped automatically by `compile` when no declarative `lie` exists) can be manually crafted into additional high-value entries if desired.
    - Replace generic `["physics"]` tags with specific lowercase hyphenated tags (e.g., `["optics", "waves"]`) and tune `difficulty` (`easy` / `medium` / `hard`).
@@ -192,7 +192,7 @@ Use this checklist when starting a fresh session with any model to build a new c
 2. **Manifest registration:** Add `<id>` (slug, unique 2–5 letter `prefix`, `name`, `icon`, `description`, `file`, `counts` all `0`, **`"enabled": false`**) to `data/categories.json` and create an empty `data/categories/<id>.json`. Do not add extra keys outside `data/schema/categories.schema.json`.
 3. **Define the premise & difficulty:** State clearly whether the category uses standard mainstream facts or a deliberate inverted/special-challenge premise, and whether all items share a difficulty (e.g., `"hard"`). Ensure `0` theme bleed or duplicate/near-duplicate overlap with existing categories.
 4. **Build the review batch (`data/review/<id>/<batch-id>.json` + `.md`):**
-   - Author or curate original, standalone, <= 220-char statements with balanced lengths (`lengthGap <= 30` chars ideally), crisp 1–2 sentence `explanation`s debunking the lie, specific lowercase hyphenated `tags`, and verbatim authoritative `https://` `sources` (never copy from `CC BY-NC 4.0` sources like The Trivia API).
+   - Author or curate original, standalone, <= 145-char statements with balanced lengths (`spread <= 50`, `lengthGap <= 30` chars ideally; validator warns at `> 35`), crisp 1–2 sentence `explanation`s debunking the lie, specific lowercase hyphenated `tags`, and verbatim authoritative `https://` `sources` (never copy from `CC BY-NC 4.0` sources like The Trivia API).
    - Run `python3 scripts/curate_sets.py check-batch data/review/<id>/<batch-id>.json` until `0` hard issues and `0` warnings remain.
    - Run manual inspection for standalone context, scientific/factual accuracy, acronyms/equations, paraphrased cross-bank dupes, and lie plausibility.
    - Hold any uncertain or lower-scoring items as `pending` for human review.
@@ -216,7 +216,7 @@ Use this checklist when starting a fresh session with any model to build a new c
 - [ ] **On-category:** Both truths and the lie clearly belong to the target category (no promo venues, book blurbs, or wrong-domain search hits).
 - [ ] **Plausible lie:** Sounds like a real belief a smart person might pick under a 45-second timer (never cartoonish/absurd swaps).
 - [ ] **Unambiguous truth values & accurate notation:** Zero caveats making the lie "technically true", no undefined acronyms, and intact formulas/units (e.g., `I = V/R`, not `I=VR`).
-- [ ] **Balanced lengths:** All 3 statements are roughly similar length (`<= 220` chars; `lengthGap` ideally `<= 30` chars) so length doesn't give away the lie.
+- [ ] **Balanced lengths:** All 3 statements are roughly similar length (`<= 145` chars; `spread <= 50` and `lengthGap` ideally `<= 30` chars, max `35`) so length doesn't give away the lie.
 - [ ] **Proper explanation & real citation:** Debunks the lie directly in 1–2 sentences with verified, non-fabricated `http(s)` URLs.
 - [ ] **Cross-bank uniqueness:** No exact or paraphrased duplicates against existing categories.
 - [ ] **Attribution intact:** `author` credits the actual dataset/origin (never import from The Trivia API / `CC BY-NC 4.0`).

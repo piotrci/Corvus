@@ -23,6 +23,9 @@ import {
   setCloudStatsEnabled,
   getOrCreateClientIdentity,
   submitFlightToCloud,
+  formatStatementsForFeedback,
+  submitQuestionFeedback,
+  hasReportedQuestionInSession,
   fetchCloudStats,
   getCachedCloudStats,
   getStatsRefreshCooldownRemainingMs
@@ -2222,6 +2225,106 @@ function renderRoundDots() {
   }
 }
 
+function ensureGameSessionId() {
+  if (!game.sessionId) {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      game.sessionId = crypto.randomUUID().toLowerCase();
+    } else {
+      const bytes = new Uint8Array(16);
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      game.sessionId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+    }
+  }
+  return game.sessionId;
+}
+
+function getCurrentFeedbackKey(q = null) {
+  const activeQ = q || (game.questions && game.questions[game.qIndex]) || null;
+  if (!activeQ) return '';
+  const puzzleId = typeof activeQ.id === 'string' ? activeQ.id.trim() : '';
+  if (puzzleId) return puzzleId;
+  const statementsText = formatStatementsForFeedback(activeQ.statements);
+  return `${game.catId || 'custom'}:${statementsText}`;
+}
+
+function syncReportQuestionButton(q = null) {
+  const btn = document.getElementById('btn-report-question');
+  if (!btn) return;
+  const key = getCurrentFeedbackKey(q);
+  const alreadyReported = Boolean(key) && hasReportedQuestionInSession(key);
+  btn.disabled = alreadyReported;
+  btn.classList.toggle('reported', alreadyReported);
+  btn.textContent = alreadyReported ? 'Reported' : 'Report Low Quality Question';
+  btn.title = alreadyReported
+    ? 'Already reported in this session'
+    : 'Flag this question set for quality review';
+}
+
+async function handleReportQuestionClick() {
+  const btn = document.getElementById('btn-report-question');
+  const q = game.questions && game.questions[game.qIndex];
+  if (!btn || !q) return;
+
+  const feedbackKey = getCurrentFeedbackKey(q);
+  if (hasReportedQuestionInSession(feedbackKey)) {
+    syncReportQuestionButton(q);
+    return;
+  }
+
+  SoundFX.click();
+  btn.disabled = true;
+  btn.textContent = 'Reporting...';
+
+  const letters = ['A', 'B', 'C'];
+  const statementsText = formatStatementsForFeedback(q.statements);
+  const lieLetter = Number.isInteger(q.lieIndex) && letters[q.lieIndex] ? letters[q.lieIndex] : null;
+  const currentResult = game.results && game.results[game.qIndex] ? game.results[game.qIndex] : null;
+  const answered = Boolean(currentResult);
+  const wasCorrect = currentResult ? Boolean(currentResult.correct) : null;
+  const selectedLetter = currentResult && Number.isInteger(currentResult.pickedIndex) && letters[currentResult.pickedIndex]
+    ? letters[currentResult.pickedIndex]
+    : null;
+
+  const res = await submitQuestionFeedback({
+    sessionId: ensureGameSessionId(),
+    challengeId: game.challengeId || null,
+    puzzleId: typeof q.id === 'string' && q.id.trim() ? q.id.trim() : null,
+    categoryId: game.catId,
+    mode: game.flightMode || (game.isPractice ? 'endless' : 'daily'),
+    playedDateUtc: getTodayKey(),
+    questionIndex: game.qIndex + 1,
+    questionSource: q.source || 'Starter',
+    difficulty: q.difficulty || null,
+    statementsText,
+    lieLetter,
+    answered,
+    wasCorrect,
+    selectedLetter
+  });
+
+  if (res && (res.ok || res.duplicate)) {
+    syncReportQuestionButton(q);
+    showToast(res.duplicate ? 'Already reported this question.' : 'Thanks! Question reported for review.');
+    trackEvent('question_reported', {
+      category: game.catId,
+      puzzle_id: q.id || 'unlisted',
+      mode: game.flightMode
+    });
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('reported');
+    btn.textContent = 'Report Low Quality Question';
+    showToast(res?.error ? `Report failed: ${res.error}` : 'Could not send report. Please try again.');
+  }
+}
+
 async function startFlight(catId, isPractice, archiveQuestions = null, challengeMeta = null) {
   const cat = CATEGORIES.find(c => c.id === catId) || {
     id: catId,
@@ -2315,6 +2418,7 @@ async function startFlight(catId, isPractice, archiveQuestions = null, challenge
     lastUrgentSec: 16,
     perfectWindowBeeped: false
   };
+  ensureGameSessionId();
   clearCelebrationTimers();
   hidePerfectSplash();
 
@@ -2487,13 +2591,14 @@ function renderQuestion() {
   }
   const srcEl = document.getElementById('play-source-pill');
   if (srcEl) srcEl.textContent = (q.source || 'Starter').toUpperCase();
-  const idRowEl = document.getElementById('play-puzzle-id-row');
+  const idWrapEl = document.getElementById('play-puzzle-id-wrap');
   const idValEl = document.getElementById('play-puzzle-id');
-  if (idRowEl && idValEl) {
+  if (idWrapEl && idValEl) {
     const puzzleId = typeof q?.id === 'string' ? q.id.trim() : '';
     idValEl.textContent = puzzleId;
-    idRowEl.classList.toggle('hidden', !puzzleId);
+    idWrapEl.classList.toggle('hidden', !puzzleId);
   }
+  syncReportQuestionButton(q);
   renderRoundDots();
 
   clearCorvusAnimState();
@@ -3026,6 +3131,10 @@ function initEvents() {
     if (currentSummaryRecord) startFlight(currentSummaryRecord.catId, true);
   });
   document.getElementById('btn-next-q').addEventListener('click', nextQuestion);
+  const reportBtn = document.getElementById('btn-report-question');
+  if (reportBtn) {
+    reportBtn.addEventListener('click', handleReportQuestionClick);
+  }
   document.getElementById('btn-share').addEventListener('click', () => {
     SoundFX.click();
     copyShareResult();

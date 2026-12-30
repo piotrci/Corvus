@@ -4,11 +4,13 @@ Zero-secret, free-tier cloud telemetry and statistics backend for **Corvus** (`h
 
 ## Files
 
-- `schema.sql` — Idempotent D1/SQLite DDL for 8 normalized and pre-aggregated tables (`users`, `flight_sessions`, `user_category_stats`, `user_daily_category_activity`, `global_stats`, `global_category_stats`, `global_daily_set_stats`, `global_country_stats`).
+- `schema.sql` — Idempotent D1/SQLite DDL for 9 normalized and pre-aggregated tables (`users`, `flight_sessions`, `user_category_stats`, `user_daily_category_activity`, `global_stats`, `global_category_stats`, `global_daily_set_stats`, `global_country_stats`, `question_feedback`).
 - `migrations/0002_perfect_clean_ultimate.sql` — One-time D1 migration adding `perfect_answers`, `clean_sheet_flights` / `is_clean_sheet`, and `ultimate_flights` / `is_ultimate_flight` plus historical backfills from `flight_sessions`.
+- `migrations/0003_question_feedback.sql` — Idempotent D1 migration adding the `question_feedback` table and indexes for low-quality question reports.
 - `worker.js` — Cloudflare Worker API implementing:
   - `GET /api/health`
   - `POST /api/session` (single atomic `env.DB.batch([...])` write per completed flight)
+  - `POST /api/feedback` (low-quality question feedback report stored in `question_feedback`)
   - `GET /api/stats?userId=<uuid>` (single `env.DB.batch([...])` read from pre-aggregated tables; `userHeatmap` bounded to last 90 days)
 - `wrangler.toml` — Wrangler configuration bound to `corvus-stats`.
 
@@ -38,6 +40,10 @@ Prerequisites: Node.js + Wrangler (`npm install -g wrangler` or `npx wrangler`).
 3. Apply the idempotent D1 schema to a fresh remote `corvus-stats` database:
    ```bash
    wrangler d1 execute corvus-stats --remote --file=cloudflare/schema.sql
+   ```
+   *(For an **existing** database created before `question_feedback` existed, run the idempotent migration **before** deploying the updated Worker:)*
+   ```bash
+   wrangler d1 execute corvus-stats --remote --file=cloudflare/migrations/0003_question_feedback.sql
    ```
    *(For an **existing** database created before Perfect / Clean Sheet / Ultimate Flight scoring, run the one-time migration **before** deploying the updated Worker:)*
    ```bash

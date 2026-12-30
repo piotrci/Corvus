@@ -54,6 +54,7 @@ const NOUNS = [
 let cloudStatsEnabled = true;
 const memoryStorage = new Map();
 const submittedSessionIds = new Set();
+const reportedFeedbackKeys = new Set();
 let memoryStatsCache = null;
 let inFlightStatsPromise = null;
 let inFlightStatsUserId = null;
@@ -584,4 +585,192 @@ export async function fetchCloudStats({ forceRefresh = false, minIntervalMs = 0 
   })();
 
   return inFlightStatsPromise;
+}
+
+const FEEDBACK_PUZZLE_ID_RE = /^[a-z0-9_-]{1,40}$/i;
+const VALID_LETTERS = new Set(["A", "B", "C"]);
+const VALID_DIFFICULTIES = new Set(["easy", "medium", "hard"]);
+
+export function formatStatementsForFeedback(statements) {
+  if (!Array.isArray(statements) || statements.length === 0) return "";
+  const letters = ["A", "B", "C"];
+  return statements
+    .slice(0, 3)
+    .map((st, idx) => {
+      const raw = typeof st === "string" ? st : (st && typeof st.text === "string" ? st.text : "");
+      const clean = raw.replace(/[\r\n\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim();
+      const label = letters[idx] || String(idx + 1);
+      return `${label}: ${clean}`;
+    })
+    .filter(line => line.length > 3)
+    .join("\n");
+}
+
+export function hasReportedQuestionInSession(key) {
+  if (!key) return false;
+  return reportedFeedbackKeys.has(String(key));
+}
+
+export function markQuestionReportedInSession(key) {
+  if (!key) return;
+  reportedFeedbackKeys.add(String(key));
+}
+
+export async function computeFeedbackProof(fields) {
+  const {
+    feedbackId,
+    userId,
+    puzzleId,
+    categoryId,
+    playedDateUtc,
+    clientTimeMs
+  } = fields || {};
+
+  const prefix = `${feedbackId}:${userId}:${puzzleId || ""}:${categoryId}:${playedDateUtc}:${clientTimeMs}:`;
+  for (let proofNonce = 0; proofNonce <= 100000; proofNonce++) {
+    const proofHash = await sha256Hex(`${prefix}${proofNonce}`);
+    if (proofHash.startsWith("00")) {
+      return { proofNonce, proofHash };
+    }
+  }
+  throw new Error("Could not find valid feedback proof nonce within bounds.");
+}
+
+export async function buildFeedbackPayload(report = {}, identity = null) {
+  const resolvedIdentity = identity && UUID_V4_RE.test(String(identity.userId || ""))
+    ? {
+        userId: String(identity.userId).trim().toLowerCase(),
+        username: USERNAME_RE.test(String(identity.username || "").trim())
+          ? String(identity.username).trim()
+          : generateFunnyUsername(identity.userId)
+      }
+    : getOrCreateClientIdentity();
+
+  const rawFeedbackId = typeof report.feedbackId === "string" ? report.feedbackId.trim() : "";
+  const feedbackId = UUID_V4_RE.test(rawFeedbackId) ? rawFeedbackId.toLowerCase() : generateUuidV4();
+
+  const rawSessionId = typeof report.sessionId === "string" ? report.sessionId.trim() : "";
+  const sessionId = UUID_V4_RE.test(rawSessionId) ? rawSessionId.toLowerCase() : null;
+
+  const rawChallengeId = typeof report.challengeId === "string" ? report.challengeId.trim() : "";
+  const challengeId = rawChallengeId && CHALLENGE_ID_RE.test(rawChallengeId) ? rawChallengeId : null;
+
+  const rawPuzzleId = typeof report.puzzleId === "string" ? report.puzzleId.trim() : "";
+  const puzzleId = rawPuzzleId && FEEDBACK_PUZZLE_ID_RE.test(rawPuzzleId) ? rawPuzzleId : null;
+
+  const categoryId = normalizeCloudCategoryId(report.categoryId || report.catId);
+  const rawMode = typeof report.mode === "string" ? report.mode.trim().toLowerCase() : "daily";
+  const mode = VALID_MODES.has(rawMode) ? rawMode : "daily";
+
+  const rawDate = typeof report.playedDateUtc === "string" ? report.playedDateUtc.trim() : "";
+  const playedDateUtc = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getTodayUtcDate();
+
+  const questionIndex = Number.isInteger(report.questionIndex) && report.questionIndex >= 1 && report.questionIndex <= 20
+    ? report.questionIndex
+    : null;
+
+  const rawSource = typeof report.questionSource === "string"
+    ? report.questionSource.replace(/[\x00-\x1f\x7f]/g, "").trim().slice(0, 40)
+    : "";
+  const questionSource = rawSource || null;
+
+  const rawDiff = typeof report.difficulty === "string" ? report.difficulty.trim().toLowerCase() : "";
+  const difficulty = VALID_DIFFICULTIES.has(rawDiff) ? rawDiff : null;
+
+  const rawStatements = typeof report.statementsText === "string"
+    ? report.statementsText
+    : formatStatementsForFeedback(report.statements);
+  const statementsText = rawStatements
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\x00-\x09\x0b-\x1f\x7f]/g, "")
+    .trim()
+    .slice(0, 1500);
+
+  const rawLie = typeof report.lieLetter === "string" ? report.lieLetter.trim().toUpperCase() : "";
+  const lieLetter = VALID_LETTERS.has(rawLie) ? rawLie : null;
+
+  const answered = Boolean(report.answered);
+  const wasCorrect = typeof report.wasCorrect === "boolean" ? report.wasCorrect : null;
+
+  const rawSel = typeof report.selectedLetter === "string" ? report.selectedLetter.trim().toUpperCase() : "";
+  const selectedLetter = VALID_LETTERS.has(rawSel) ? rawSel : null;
+
+  const clientTimeMs = Number.isFinite(Number(report.clientTimeMs))
+    ? Math.round(Number(report.clientTimeMs))
+    : Date.now();
+
+  const { proofNonce, proofHash } = await computeFeedbackProof({
+    feedbackId,
+    userId: resolvedIdentity.userId,
+    puzzleId,
+    categoryId,
+    playedDateUtc,
+    clientTimeMs
+  });
+
+  return {
+    feedbackId,
+    userId: resolvedIdentity.userId,
+    username: resolvedIdentity.username,
+    sessionId,
+    challengeId,
+    puzzleId,
+    categoryId,
+    mode,
+    playedDateUtc,
+    questionIndex,
+    questionSource,
+    difficulty,
+    statementsText,
+    lieLetter,
+    answered,
+    wasCorrect,
+    selectedLetter,
+    clientTimeMs,
+    proofNonce,
+    proofHash
+  };
+}
+
+export async function submitQuestionFeedback(report = {}) {
+  const dedupKey = (typeof report.puzzleId === "string" && report.puzzleId.trim())
+    ? report.puzzleId.trim()
+    : `${normalizeCloudCategoryId(report.categoryId || report.catId)}:${(report.statementsText || formatStatementsForFeedback(report.statements)).trim()}`;
+
+  if (dedupKey && hasReportedQuestionInSession(dedupKey)) {
+    return { ok: true, duplicate: true, skipped: true };
+  }
+
+  if (!cloudStatsEnabled) {
+    return { ok: false, skipped: true, error: "Feedback disabled in test mode." };
+  }
+
+  try {
+    const identity = getOrCreateClientIdentity();
+    const payload = await buildFeedbackPayload(report, identity);
+    const resp = await fetch(`${CLOUD_STATS_ENDPOINT}/api/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    });
+
+    let body = null;
+    try {
+      body = await resp.json();
+    } catch {}
+
+    if (resp.status === 409) {
+      if (dedupKey) markQuestionReportedInSession(dedupKey);
+      return { ok: false, duplicate: true, status: 409, error: body?.error || "Already reported" };
+    }
+    if (!resp.ok) {
+      return { ok: false, status: resp.status, error: body?.error || `HTTP ${resp.status}` };
+    }
+
+    if (dedupKey) markQuestionReportedInSession(dedupKey);
+    return body || { ok: true, feedbackId: payload.feedbackId };
+  } catch (err) {
+    return { ok: false, error: err?.message || "Network error" };
+  }
 }

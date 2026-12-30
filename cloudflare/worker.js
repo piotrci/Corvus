@@ -61,7 +61,35 @@ const MAX_BODY_BYTES = 4096;
 const CLIENT_CLOCK_SKEW_MS = 900000; // ±15 minutes
 const FLIGHT_COOLDOWN_MS = 10000;    // 10 seconds
 const DAILY_FLIGHT_CAP = 50;
+const DAILY_FEEDBACK_CAP = 30;
 const MAX_POW_NONCE = 100000;
+const MAX_STATEMENTS_TEXT_LEN = 1500;
+const FEEDBACK_PUZZLE_ID_RE = /^[a-z0-9_-]{1,40}$/i;
+const ALLOWED_LETTERS = new Set(['A', 'B', 'C']);
+const ALLOWED_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
+
+const ALLOWED_FEEDBACK_KEYS = new Set([
+  'feedbackId',
+  'userId',
+  'username',
+  'sessionId',
+  'challengeId',
+  'puzzleId',
+  'categoryId',
+  'mode',
+  'playedDateUtc',
+  'questionIndex',
+  'questionSource',
+  'difficulty',
+  'statementsText',
+  'lieLetter',
+  'answered',
+  'wasCorrect',
+  'selectedLetter',
+  'clientTimeMs',
+  'proofNonce',
+  'proofHash'
+]);
 
 function parseAllowedOrigins(env) {
   const raw = env && typeof env.ALLOWED_ORIGINS === 'string' && env.ALLOWED_ORIGINS.trim()
@@ -1274,6 +1302,303 @@ async function handleGetStats(request, env, url) {
   );
 }
 
+async function handlePostFeedback(request, env) {
+  const origin = request.headers.get('Origin');
+  const originAllowed = isOriginAllowed(origin, env);
+  const secFetchSite = (request.headers.get('Sec-Fetch-Site') || '').trim().toLowerCase();
+
+  if (!origin || !originAllowed || (secFetchSite === 'cross-site' && !originAllowed)) {
+    return jsonResponse({ ok: false, error: 'Forbidden origin' }, 403, origin, false);
+  }
+
+  const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
+    return jsonResponse({ ok: false, error: 'Content-Type must be application/json' }, 400, origin, true);
+  }
+
+  const declaredLenHeader = request.headers.get('Content-Length');
+  if (declaredLenHeader !== null) {
+    const declaredLen = Number(declaredLenHeader);
+    if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: 'Payload too large' }, 413, origin, true);
+    }
+  }
+
+  let rawBuffer;
+  try {
+    rawBuffer = await request.arrayBuffer();
+  } catch {
+    return jsonResponse({ ok: false, error: 'Unable to read request body' }, 400, origin, true);
+  }
+
+  if (rawBuffer.byteLength > MAX_BODY_BYTES) {
+    return jsonResponse({ ok: false, error: 'Payload too large' }, 413, origin, true);
+  }
+
+  let body;
+  try {
+    body = JSON.parse(new TextDecoder().decode(rawBuffer));
+  } catch {
+    return jsonResponse({ ok: false, error: 'Invalid JSON payload' }, 400, origin, true);
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return jsonResponse({ ok: false, error: 'JSON body must be an object' }, 400, origin, true);
+  }
+
+  for (const key of Object.keys(body)) {
+    if (!ALLOWED_FEEDBACK_KEYS.has(key)) {
+      return jsonResponse({ ok: false, error: `Unknown payload key: ${key}` }, 400, origin, true);
+    }
+  }
+
+  const {
+    feedbackId: rawFeedbackId,
+    userId: rawUserId,
+    username: rawUsername,
+    sessionId: rawSessionId,
+    challengeId: rawChallengeId,
+    puzzleId: rawPuzzleId,
+    categoryId,
+    mode,
+    playedDateUtc,
+    questionIndex: rawQuestionIndex,
+    questionSource: rawQuestionSource,
+    difficulty: rawDifficulty,
+    statementsText: rawStatementsText,
+    lieLetter: rawLieLetter,
+    answered: rawAnswered,
+    wasCorrect: rawWasCorrect,
+    selectedLetter: rawSelectedLetter,
+    clientTimeMs,
+    proofNonce,
+    proofHash: rawProofHash
+  } = body;
+
+  if (typeof rawFeedbackId !== 'string' || !UUID_V4_RE.test(rawFeedbackId)) {
+    return jsonResponse({ ok: false, error: 'Invalid feedbackId' }, 400, origin, true);
+  }
+  if (typeof rawUserId !== 'string' || !UUID_V4_RE.test(rawUserId)) {
+    return jsonResponse({ ok: false, error: 'Invalid userId' }, 400, origin, true);
+  }
+  const feedbackId = rawFeedbackId.toLowerCase();
+  const userId = rawUserId.toLowerCase();
+
+  let username = null;
+  if (rawUsername !== null && rawUsername !== undefined) {
+    if (typeof rawUsername !== 'string' || !USERNAME_RE.test(rawUsername.trim())) {
+      return jsonResponse({ ok: false, error: 'Invalid username' }, 400, origin, true);
+    }
+    username = rawUsername.trim();
+  }
+
+  let sessionId = null;
+  if (rawSessionId !== null && rawSessionId !== undefined) {
+    if (typeof rawSessionId !== 'string' || !UUID_V4_RE.test(rawSessionId)) {
+      return jsonResponse({ ok: false, error: 'Invalid sessionId' }, 400, origin, true);
+    }
+    sessionId = rawSessionId.toLowerCase();
+  }
+
+  let challengeId = null;
+  if (rawChallengeId !== null && rawChallengeId !== undefined) {
+    if (typeof rawChallengeId !== 'string' || !CHALLENGE_ID_RE.test(rawChallengeId)) {
+      return jsonResponse({ ok: false, error: 'Invalid challengeId' }, 400, origin, true);
+    }
+    challengeId = rawChallengeId;
+  }
+
+  let puzzleId = null;
+  if (rawPuzzleId !== null && rawPuzzleId !== undefined) {
+    if (typeof rawPuzzleId !== 'string' || !FEEDBACK_PUZZLE_ID_RE.test(rawPuzzleId.trim())) {
+      return jsonResponse({ ok: false, error: 'Invalid puzzleId' }, 400, origin, true);
+    }
+    puzzleId = rawPuzzleId.trim();
+  }
+
+  if (typeof categoryId !== 'string' || !ALLOWED_CATEGORIES.has(categoryId)) {
+    return jsonResponse({ ok: false, error: 'Invalid categoryId' }, 400, origin, true);
+  }
+  if (typeof mode !== 'string' || !ALLOWED_MODES.has(mode)) {
+    return jsonResponse({ ok: false, error: 'Invalid mode' }, 400, origin, true);
+  }
+
+  const nowMs = Date.now();
+  const playedDateMs = parseUtcDateMs(playedDateUtc);
+  const todayUtcMs = parseUtcDateMs(toUtcDateString(nowMs));
+  if (playedDateMs === null || Math.abs(playedDateMs - todayUtcMs) > 86400000) {
+    return jsonResponse({ ok: false, error: 'Invalid playedDateUtc' }, 400, origin, true);
+  }
+
+  let questionIndex = null;
+  if (rawQuestionIndex !== null && rawQuestionIndex !== undefined) {
+    if (!Number.isInteger(rawQuestionIndex) || rawQuestionIndex < 1 || rawQuestionIndex > 20) {
+      return jsonResponse({ ok: false, error: 'Invalid questionIndex' }, 400, origin, true);
+    }
+    questionIndex = rawQuestionIndex;
+  }
+
+  let questionSource = null;
+  if (rawQuestionSource !== null && rawQuestionSource !== undefined) {
+    if (typeof rawQuestionSource !== 'string') {
+      return jsonResponse({ ok: false, error: 'Invalid questionSource' }, 400, origin, true);
+    }
+    questionSource = sanitizeGeoField(rawQuestionSource, 40);
+  }
+
+  let difficulty = null;
+  if (rawDifficulty !== null && rawDifficulty !== undefined) {
+    const normDiff = typeof rawDifficulty === 'string' ? rawDifficulty.trim().toLowerCase() : '';
+    if (!ALLOWED_DIFFICULTIES.has(normDiff)) {
+      return jsonResponse({ ok: false, error: 'Invalid difficulty' }, 400, origin, true);
+    }
+    difficulty = normDiff;
+  }
+
+  if (typeof rawStatementsText !== 'string') {
+    return jsonResponse({ ok: false, error: 'Invalid statementsText' }, 400, origin, true);
+  }
+  const statementsText = rawStatementsText
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\x00-\x09\x0b-\x1f\x7f]/g, '')
+    .trim();
+  if (!statementsText || statementsText.length > MAX_STATEMENTS_TEXT_LEN) {
+    return jsonResponse({ ok: false, error: 'Invalid statementsText length' }, 400, origin, true);
+  }
+
+  let lieLetter = null;
+  if (rawLieLetter !== null && rawLieLetter !== undefined) {
+    const l = typeof rawLieLetter === 'string' ? rawLieLetter.trim().toUpperCase() : '';
+    if (!ALLOWED_LETTERS.has(l)) {
+      return jsonResponse({ ok: false, error: 'Invalid lieLetter' }, 400, origin, true);
+    }
+    lieLetter = l;
+  }
+
+  if (typeof rawAnswered !== 'boolean') {
+    return jsonResponse({ ok: false, error: 'Invalid answered flag' }, 400, origin, true);
+  }
+  const answered = rawAnswered ? 1 : 0;
+
+  let wasCorrect = null;
+  if (rawWasCorrect !== null && rawWasCorrect !== undefined) {
+    if (typeof rawWasCorrect !== 'boolean') {
+      return jsonResponse({ ok: false, error: 'Invalid wasCorrect flag' }, 400, origin, true);
+    }
+    wasCorrect = rawWasCorrect ? 1 : 0;
+  }
+
+  let selectedLetter = null;
+  if (rawSelectedLetter !== null && rawSelectedLetter !== undefined) {
+    const s = typeof rawSelectedLetter === 'string' ? rawSelectedLetter.trim().toUpperCase() : '';
+    if (!ALLOWED_LETTERS.has(s)) {
+      return jsonResponse({ ok: false, error: 'Invalid selectedLetter' }, 400, origin, true);
+    }
+    selectedLetter = s;
+  }
+
+  if (
+    typeof clientTimeMs !== 'number' ||
+    !Number.isFinite(clientTimeMs) ||
+    !Number.isInteger(clientTimeMs) ||
+    Math.abs(nowMs - clientTimeMs) > CLIENT_CLOCK_SKEW_MS
+  ) {
+    return jsonResponse({ ok: false, error: 'Invalid clientTimeMs' }, 400, origin, true);
+  }
+
+  if (
+    typeof proofNonce !== 'number' ||
+    !Number.isInteger(proofNonce) ||
+    proofNonce < 0 ||
+    proofNonce > MAX_POW_NONCE
+  ) {
+    return jsonResponse({ ok: false, error: 'Invalid proofNonce' }, 400, origin, true);
+  }
+  if (typeof rawProofHash !== 'string' || !PROOF_HASH_RE.test(rawProofHash)) {
+    return jsonResponse({ ok: false, error: 'Invalid proofHash' }, 400, origin, true);
+  }
+  const expectedProofHash = await sha256Hex(
+    `${feedbackId}:${userId}:${puzzleId || ''}:${categoryId}:${playedDateUtc}:${clientTimeMs}:${proofNonce}`
+  );
+  if (rawProofHash.toLowerCase() !== expectedProofHash || !expectedProofHash.startsWith('00')) {
+    return jsonResponse({ ok: false, error: 'Proof-of-work verification failed' }, 400, origin, true);
+  }
+
+  // Idempotency & dedup checks
+  const existing = await env.DB
+    .prepare('SELECT feedback_id FROM question_feedback WHERE feedback_id = ?')
+    .bind(feedbackId)
+    .first();
+  if (existing) {
+    return jsonResponse({ ok: true, duplicate: true, feedbackId }, 200, origin, true);
+  }
+
+  if (sessionId && puzzleId) {
+    const dupRow = await env.DB
+      .prepare('SELECT feedback_id FROM question_feedback WHERE user_id = ? AND session_id = ? AND puzzle_id = ?')
+      .bind(userId, sessionId, puzzleId)
+      .first();
+    if (dupRow) {
+      return jsonResponse({ ok: false, duplicate: true, error: 'Already reported for this session' }, 409, origin, true);
+    }
+  }
+
+  const todayRow = await env.DB
+    .prepare('SELECT COUNT(*) AS cnt FROM question_feedback WHERE user_id = ? AND played_date_utc = ?')
+    .bind(userId, playedDateUtc)
+    .first();
+  if (todayRow && Number(todayRow.cnt || 0) >= DAILY_FEEDBACK_CAP) {
+    return jsonResponse({ ok: false, error: 'Daily feedback limit reached' }, 429, origin, true);
+  }
+
+  const geo = extractCoarseLocation(request);
+  const reportedAt = new Date(nowMs).toISOString();
+
+  try {
+    await env.DB
+      .prepare(
+        `INSERT INTO question_feedback (
+          feedback_id, user_id, username, session_id, challenge_id, puzzle_id,
+          category_id, mode, played_date_utc, question_index, question_source,
+          difficulty, statements_text, lie_letter, answered, was_correct,
+          selected_letter, country, region, city, reported_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        feedbackId,
+        userId,
+        username,
+        sessionId,
+        challengeId,
+        puzzleId,
+        categoryId,
+        mode,
+        playedDateUtc,
+        questionIndex,
+        questionSource,
+        difficulty,
+        statementsText,
+        lieLetter,
+        answered,
+        wasCorrect,
+        selectedLetter,
+        geo.country,
+        geo.region,
+        geo.city,
+        reportedAt
+      )
+      .run();
+  } catch (err) {
+    const msg = err && err.message ? String(err.message) : '';
+    if (/UNIQUE constraint/i.test(msg)) {
+      return jsonResponse({ ok: false, duplicate: true, error: 'Already reported for this session' }, 409, origin, true);
+    }
+    throw err;
+  }
+
+  return jsonResponse({ ok: true, feedbackId, reportedAt }, 201, origin, true);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1300,6 +1625,10 @@ export default {
 
     if (url.pathname === '/api/session' && method === 'POST') {
       return handlePostSession(request, env);
+    }
+
+    if (url.pathname === '/api/feedback' && method === 'POST') {
+      return handlePostFeedback(request, env);
     }
 
     if (url.pathname === '/api/stats' && method === 'GET') {

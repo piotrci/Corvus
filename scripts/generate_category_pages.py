@@ -305,7 +305,6 @@ def render_category_page(rec: dict, all_records: list[dict]) -> str:
         <span style="font-size:1.35rem;" aria-hidden="true">🐦‍⬛</span>
         <div>
           <div class="brand-title">CORVUS</div>
-          <div class="brand-sub">Daily Spot-the-Lie Telemetry</div>
         </div>
       </a>
     </header>
@@ -458,7 +457,6 @@ def render_categories_index(records: list[dict]) -> str:
         <span style="font-size:1.35rem;" aria-hidden="true">🐦‍⬛</span>
         <div>
           <div class="brand-title">CORVUS</div>
-          <div class="brand-sub">Daily Spot-the-Lie Telemetry</div>
         </div>
       </a>
     </header>

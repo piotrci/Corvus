@@ -2141,7 +2141,7 @@ function renderHub() {
               </svg>
               <span>SPECIAL CHALLENGE</span>
             </span>
-            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
+            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'DAILY FLIGHT AWAITS'}</span>
           </div>
           <div class="cat-special-body">
             <div class="cat-icon cat-icon--special">${cat.icon}</div>
@@ -2164,7 +2164,7 @@ function renderHub() {
         <div>
           <div class="cat-top">
             <div class="cat-icon">${cat.icon}</div>
-            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'PLAY DAILY 0/7'}</span>
+            <span class="cat-badge ${rec ? 'done' : 'pending'}">${rec ? '✓ COMPLETED' : 'DAILY FLIGHT AWAITS'}</span>
           </div>
           <div class="cat-name" style="margin-top:12px;">${cat.name}</div>
           <div class="cat-desc">${formattedDesc}</div>
